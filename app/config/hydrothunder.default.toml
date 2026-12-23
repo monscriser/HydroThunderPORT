@@ -1,11 +1,20 @@
 # Hydro Thunder Hurricane: Recompiled - default settings
 #
-# This file ships beside the executable as `hydrothunder.toml`. Everything in
-# it can be changed in-game with F5; the panel merges its changes back into
-# this file rather than rewriting it, so comments and hand-edits survive.
+# This file ships beside the executable as `hydrothunder.toml`. On the first
+# start it is copied to the settings folder, and from then on the game reads
+# only that copy:
+#   Windows: %APPDATA%\HydroThunderRecompiled\hydrothunder.toml
+#   Linux:   $XDG_DATA_HOME/HydroThunderRecompiled/hydrothunder.toml
+#            (~/.local/share/... when XDG_DATA_HOME is unset)
+# HT_SETTINGS_ROOT replaces that folder. Edit the copy there by hand; changes
+# to the file beside the executable are ignored once that copy exists.
 #
-# Delete it and the game will start with engine defaults - but see the
-# licensing note below before you do.
+# Everything in it can be changed in-game with F5; the panel merges its
+# changes back into that copy rather than rewriting it, so comments and
+# hand-edits survive.
+#
+# Delete the copy in the settings folder and the next start copies this file
+# again - but see the licensing note below before you delete both.
 
 # --- Licensing ---------------------------------------------------------------
 # Reported to the game as the content licence. It defaults to 0 in the engine,

@@ -250,9 +250,9 @@ constexpr HtTab kTabs[] = {
     {"Fixes", kFixRows, int(std::size(kFixRows))},
 };
 
-// The frame rate row drives two cvars and names neither, so they are listed
+// The frame rate controls set these cvars without a row naming them, so they are listed
 // here to keep SaveManagedSettings complete.
-constexpr const char* kExtraManagedCvars[] = {"vsync", "video_mode_refresh_rate"};
+constexpr const char* kExtraManagedCvars[] = {"vsync", "video_mode_refresh_rate", "fps_limit"};
 
 std::string ToLower(std::string value) {
   std::transform(value.begin(), value.end(), value.begin(),
