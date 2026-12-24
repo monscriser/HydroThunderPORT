@@ -407,6 +407,9 @@ REX_HOOK_RAW(rex_original_NetDll_XNetXnAddrToInAddr) {
   std::array<uint8_t, kXnAddrSize> x;
   std::memcpy(x.data(), xnaddr, x.size());
   lan.Remember(x);
+  // The game connects to this player next, who has to know our XNet address by then.
+  // That is not only the host: every player connects to every other one.
+  if (Be32(xnaddr) != lan.address && lan.StartDiscovery()) lan.discovery.Hello(Be32(xnaddr));
   std::memcpy(out, xnaddr, 4);  // the peer's LAN address is its IN_ADDR
   HT_TRACE("XNetXnAddrToInAddr -> {}", ht::lan::AddressToString(Be32(xnaddr)));
   Return(ctx, kSuccess);
