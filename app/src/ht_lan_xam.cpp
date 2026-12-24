@@ -616,6 +616,25 @@ void CompleteOverlapped(uint32_t overlapped, uint32_t status, uint32_t bytes) {
   SignalEvent(Be32(o + 16));
 }
 
+// Large game datagrams are lost without an error on a VPN with a small MTU (Tailscale:
+// 1280) while discovery, which stays below that, works. At most one line every 10 s.
+void TraceLargeDatagram(size_t size) {
+  if (size <= ht::lan::kMaxDatagram || !Tracing()) return;
+  static std::mutex mutex;
+  static uint64_t count = 0;
+  static size_t largest = 0;
+  static std::chrono::steady_clock::time_point next{};
+  std::lock_guard<std::mutex> lock(mutex);
+  ++count;
+  largest = std::max(largest, size);
+  const auto now = std::chrono::steady_clock::now();
+  if (now < next) return;
+  next = now + std::chrono::seconds(10);
+  HT_TRACE("sending a game datagram of {} bytes; over {} bytes a VPN may drop it ({} so far, "
+           "largest {})",
+           size, ht::lan::kMaxDatagram, count, largest);
+}
+
 using GuestBufferList = std::vector<std::pair<uint32_t, uint32_t>>;  // (address, length)
 
 // Sends one datagram gathered from guest buffers. Returns bytes sent, or nullopt with
@@ -644,6 +663,7 @@ std::optional<uint32_t> SendDatagram(NativeSocket s, const GuestBufferList& buff
     dest.sin_addr.s_addr = htonl(Be32(to + 4));
     dest_ptr = reinterpret_cast<sockaddr*>(&dest);
   }
+  TraceLargeDatagram(data.size());
   const int sent = sendto(s, reinterpret_cast<const char*>(data.data()), int(data.size()), 0,
                           dest_ptr, dest_ptr ? sizeof(dest) : 0);
   if (sent < 0) {
