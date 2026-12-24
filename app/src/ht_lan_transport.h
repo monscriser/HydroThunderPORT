@@ -145,7 +145,7 @@ std::optional<Message> Decode(const uint8_t* data, size_t size, uint32_t title_i
 
 struct RemoteSession {
   SessionAd ad;
-  uint32_t source = 0;  // sender address (host order)
+  uint32_t source = 0;  // sender address (host order); only it can update or end the session
   std::chrono::steady_clock::time_point last_seen;
 };
 

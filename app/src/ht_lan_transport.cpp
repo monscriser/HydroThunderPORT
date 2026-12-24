@@ -749,9 +749,11 @@ void Discovery::Handle(const uint8_t* data, size_t size, uint32_t source, uint16
                                                  [&](const auto& s) { return s.source == source; });
           if (sessions_.size() >= kMaxSessions || size_t(from_sender) >= kMaxSessionsPerSender) break;
           sessions_.push_back({std::move(message->ad), source, now});
-        } else if (it->ad.instance == message->ad.instance) {  // only its own host updates it
+        } else if (it->source == source && it->ad.instance == message->ad.instance) {
+          // Only its own host updates it. The ids travel in every announce, so they
+          // prove nothing without the address. A host that is heard from two addresses
+          // stays at the first; one that moved is listed again once this entry expires.
           it->ad = std::move(message->ad);
-          it->source = source;
           it->last_seen = now;
         }
         break;
@@ -774,7 +776,8 @@ void Discovery::Handle(const uint8_t* data, size_t size, uint32_t source, uint16
       case MessageType::kLeave:
         sessions_.erase(std::remove_if(sessions_.begin(), sessions_.end(),
                                        [&](const auto& s) {
-                                         return s.ad.session_id == message->session_id &&
+                                         return s.source == source &&
+                                                s.ad.session_id == message->session_id &&
                                                 s.ad.instance == message->instance;
                                        }),
                         sessions_.end());
