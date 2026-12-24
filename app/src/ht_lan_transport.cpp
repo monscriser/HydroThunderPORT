@@ -498,7 +498,9 @@ bool Discovery::Start(const Options& options, std::string* error) {
     return false;
   }
   int on = 1;
-  setsockopt(s, SOL_SOCKET, SO_REUSEADDR, reinterpret_cast<const char*>(&on), sizeof(on));
+  // Not for port 0: Linux may then pick a port another such socket already has.
+  if (options_.port)
+    setsockopt(s, SOL_SOCKET, SO_REUSEADDR, reinterpret_cast<const char*>(&on), sizeof(on));
   setsockopt(s, SOL_SOCKET, SO_BROADCAST, reinterpret_cast<const char*>(&on), sizeof(on));
   sockaddr_in local{};
   local.sin_family = AF_INET;
@@ -509,6 +511,11 @@ bool Discovery::Start(const Options& options, std::string* error) {
     CloseNative(s);
     StopSockets();
     return false;
+  }
+  if (!options_.port) {
+    socklen_t local_len = sizeof(local);
+    getsockname(s, reinterpret_cast<sockaddr*>(&local), &local_len);
+    options_.port = ntohs(local.sin_port);
   }
   socket_ = intptr_t(s);
   running_ = true;
@@ -636,7 +643,7 @@ std::optional<XnAddr> Discovery::FindPeer(uint32_t address) {
   return std::nullopt;
 }
 
-void Discovery::AddTrustedPeer(uint32_t address) {
+void Discovery::AddTrustedPeer(uint32_t address, uint16_t port) {
   std::lock_guard<std::mutex> lock(mutex_);
   if (std::find(trusted_.begin(), trusted_.end(), address) == trusted_.end()) {
     if (trusted_.size() >= kMaxPeers) {
@@ -649,7 +656,7 @@ void Discovery::AddTrustedPeer(uint32_t address) {
     }
     trusted_.push_back(address);
   }
-  const auto peer = std::make_pair(address, options_.port);
+  const auto peer = std::make_pair(address, port ? port : options_.port);
   if (std::find(options_.peers.begin(), options_.peers.end(), peer) == options_.peers.end())
     options_.peers.push_back(peer);
   Send(EncodeQuery(options_.title_id, options_.instance), peer);

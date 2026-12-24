@@ -160,7 +160,8 @@ struct DiscoveryStats {
 class Discovery {
  public:
   struct Options {
-    uint16_t port = 36000;      // listen port, and destination port of broadcasts
+    // Listen port, and destination port of broadcasts. 0 = any free one (tests).
+    uint16_t port = 36000;
     uint32_t bind_address = 0;  // listen on this address only (0 = every interface)
     uint32_t title_id = 0;
     uint64_t instance = 0;      // 0 = pick a random one
@@ -182,6 +183,7 @@ class Discovery {
   void Stop();
   bool running() const { return running_; }
   uint64_t instance() const { return options_.instance; }
+  uint16_t port() const { return options_.port; }  // the real one once started
 
   // Hosting: the ad is announced now, then every announce_interval and to queries.
   void Advertise(const SessionAd& ad);
@@ -202,7 +204,7 @@ class Discovery {
 
   // An address the player typed (join by IP): queried like a peer and accepted even
   // outside the LAN ranges, so a VPN friend (Tailscale 100.x, Radmin 26.x) can play.
-  void AddTrustedPeer(uint32_t address);
+  void AddTrustedPeer(uint32_t address, uint16_t port = 0);  // port 0: the discovery port
   // Stops querying and trusting an address (a saved one the player removed).
   void RemoveTrustedPeer(uint32_t address);
   bool IsTrusted(uint32_t address) const;

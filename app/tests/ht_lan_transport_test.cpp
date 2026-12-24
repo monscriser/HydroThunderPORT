@@ -290,24 +290,38 @@ void TestMalformed() {
 }
 
 // --- loopback --------------------------------------------------------------------
+// Every socket here binds port 0 and reads the port back, so runs can share a machine,
+// and nothing waits a fixed time for something to happen.
 
-Discovery::Options LoopbackOptions(uint16_t port, uint16_t peer_port) {
+// Polls until `done` holds; false when it does not within `limit`.
+template <typename Done>
+bool WaitFor(Done done, std::chrono::milliseconds limit = 10s) {
+  const auto end = std::chrono::steady_clock::now() + limit;
+  while (!done()) {
+    if (std::chrono::steady_clock::now() >= end) return false;
+    std::this_thread::sleep_for(2ms);
+  }
+  return true;
+}
+
+// Entries last a minute, so a busy machine cannot expire one that a test looks for.
+Discovery::Options LoopbackOptions(uint16_t peer_port = 0) {
   Discovery::Options o;
-  o.port = port;
+  o.port = 0;
   o.title_id = kTitle;
   o.broadcast = false;
-  o.peers = {{kLoopback, peer_port}};
+  if (peer_port) o.peers = {{kLoopback, peer_port}};
   o.announce_interval = 200ms;
-  o.expiry = 800ms;
+  o.expiry = 60s;
   return o;
 }
 
-Sock UdpSocket(uint16_t port) {
+Sock UdpSocket(uint16_t port, uint32_t address = INADDR_ANY) {
   Sock s = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
   sockaddr_in a{};
   a.sin_family = AF_INET;
   a.sin_port = htons(port);
-  a.sin_addr.s_addr = htonl(INADDR_ANY);
+  a.sin_addr.s_addr = htonl(address);
   bind(s, reinterpret_cast<sockaddr*>(&a), sizeof(a));
 #if defined(_WIN32)
   DWORD ms = 2000;
@@ -317,6 +331,13 @@ Sock UdpSocket(uint16_t port) {
   setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
 #endif
   return s;
+}
+
+uint16_t PortOf(Sock s) {
+  sockaddr_in a{};
+  socklen_t len = sizeof(a);
+  getsockname(s, reinterpret_cast<sockaddr*>(&a), &len);
+  return ntohs(a.sin_port);
 }
 
 void SendUdp(Sock s, uint32_t ip, uint16_t port, const void* data, size_t size) {
@@ -342,23 +363,32 @@ int RecvUdp(Sock s, std::vector<uint8_t>& buf, uint32_t* ip, uint16_t* port) {
   return got;
 }
 
+// Returns once `d` has handled everything sent from `s` before this call: datagrams
+// arrive in order, and only this one-byte one is malformed.
+bool Handled(Discovery& d, Sock s) {
+  const auto before = d.stats().rejected_malformed;
+  SendUdp(s, kLoopback, d.port(), "x", 1);
+  return WaitFor([&] { return d.stats().rejected_malformed > before; });
+}
+
 void TestLoopback() {
-  const uint16_t host_port = 47100, join_port = 47150;
   Discovery host, joiner;
   std::string error;
-  CHECK(host.Start(LoopbackOptions(host_port, join_port), &error));
-  CHECK(joiner.Start(LoopbackOptions(join_port, host_port), &error));
+  CHECK(host.Start(LoopbackOptions(), &error));
+  CHECK(joiner.Start(LoopbackOptions(host.port()), &error));
   if (!host.running() || !joiner.running()) {
     std::printf("loopback: cannot start (%s)\n", error.c_str());
     return;
   }
+  CHECK(host.port() != 0 && joiner.port() != 0 && host.port() != joiner.port());
+  host.AddTrustedPeer(kLoopback, joiner.port());
   // Nothing hosted yet.
   CHECK(joiner.Search(300ms).empty());
 
   // Discovery and join.
   SessionAd ad = SampleAd();
   host.Advertise(ad);
-  auto found = joiner.Search(1000ms, 1);
+  auto found = joiner.Search(10s, 1);
   CHECK(found.size() == 1);
   if (found.size() == 1) {
     CHECK(found[0].ad.session_id == ad.session_id && found[0].source == kLoopback);
@@ -373,14 +403,16 @@ void TestLoopback() {
   // Updates replace the entry (slots filled after a join).
   ad.filled_public = 2;
   host.Advertise(ad);
-  std::this_thread::sleep_for(300ms);
-  auto updated = joiner.Find(ad.session_id);
-  CHECK(updated && updated->ad.filled_public == 2);
+  CHECK(WaitFor([&] {
+    auto updated = joiner.Find(ad.session_id);
+    return updated && updated->ad.filled_public == 2;
+  }));
 
-  // Game data both ways through the port map, as the game sockets do.
-  PortMap host_map{48000}, join_map{48100};
-  Sock host_game = UdpSocket(host_map.ToHost(1000));
-  Sock join_game = UdpSocket(join_map.ToHost(1000));
+  // Game data both ways through the port map, as the game sockets do: the map is based
+  // on the free port each side got, so that port is console port 1000.
+  Sock host_game = UdpSocket(0);
+  Sock join_game = UdpSocket(0);
+  PortMap host_map{uint16_t(PortOf(host_game) - 1)}, join_map{uint16_t(PortOf(join_game) - 1)};
   const char hello[] = "joiner->host";
   SendUdp(join_game, kLoopback, host_map.ToHost(1000), hello, sizeof(hello));
   std::vector<uint8_t> buf;
@@ -397,27 +429,24 @@ void TestLoopback() {
   CloseSock(join_game);
 
   // Malformed datagrams at the discovery port: counted, ignored, service keeps going.
-  const auto before = joiner.stats();
+  const auto before = joiner.stats().rejected_malformed;
   Sock attacker = UdpSocket(0);
   std::mt19937 rng(99);
-  for (int i = 0; i < 300; ++i) {
+  for (unsigned i = 0; i < 300; ++i) {
     std::vector<uint8_t> noise(rng() % 1400);
     for (auto& b : noise) b = uint8_t(rng());
     if (noise.size() >= 4 && i % 2) std::memcpy(noise.data(), "HTLN", 4);
-    SendUdp(attacker, kLoopback, join_port, noise.data(), noise.size());
+    SendUdp(attacker, kLoopback, joiner.port(), noise.data(), noise.size());
     // Paced so the socket buffer does not drop the burst before it is counted.
-    if (i % 20 == 19) std::this_thread::sleep_for(5ms);
+    if (i % 20 == 19)
+      CHECK(WaitFor([&] { return joiner.stats().rejected_malformed >= before + i + 1; }));
   }
   std::vector<uint8_t> oversized(4000, 0x41);
-  SendUdp(attacker, kLoopback, join_port, oversized.data(), oversized.size());
+  SendUdp(attacker, kLoopback, joiner.port(), oversized.data(), oversized.size());
   CloseSock(attacker);
-  std::this_thread::sleep_for(400ms);
-  const auto after = joiner.stats();
-  std::printf("malformed burst: %llu of 301 counted\n",
-              (unsigned long long)(after.rejected_malformed - before.rejected_malformed));
-  CHECK(after.rejected_malformed >= before.rejected_malformed + 290);
+  CHECK(WaitFor([&] { return joiner.stats().rejected_malformed >= before + 301; }));
   CHECK(joiner.running());
-  CHECK(joiner.Search(600ms, 1).size() == 1);  // still works
+  CHECK(joiner.Search(10s, 1).size() == 1);  // still works
 
   // Joining: the joiner's HELLO gives the host its XNet address, and the host answers
   // with its own, so each can map the other's IP to an XNADDR.
@@ -427,8 +456,8 @@ void TestLoopback() {
   host.SetLocalXnAddr(host_x);
   joiner.SetLocalXnAddr(join_x);
   CHECK(!host.FindPeer(kLoopback));
-  joiner.Hello(kLoopback, host_port);
-  std::this_thread::sleep_for(300ms);
+  joiner.Hello(kLoopback, host.port());
+  CHECK(WaitFor([&] { return host.FindPeer(kLoopback) && joiner.FindPeer(kLoopback); }));
   // The address fields (ina, inaOnline, SGADDR ina) are the sender's, whatever the
   // packet said; the rest (MAC, ids) is kept.
   auto pinned_to_loopback = [](XnAddr x) {
@@ -439,35 +468,41 @@ void TestLoopback() {
   CHECK(host.FindPeer(kLoopback) == pinned_to_loopback(join_x));
   CHECK(joiner.FindPeer(kLoopback) == pinned_to_loopback(host_x));
 
-  // Host leaves the lobby: LEAVE removes it at once.
+  // Host leaves the lobby: LEAVE removes it at once (it would not expire for a minute).
   host.Unadvertise(ad.session_id);
-  std::this_thread::sleep_for(300ms);
-  CHECK(!joiner.Find(ad.session_id));
+  CHECK(WaitFor([&] { return !joiner.Find(ad.session_id); }));
 
   // A flood of announces with new session ids cannot grow the table without bound,
   // and the sessions already listed stay listed.
   host.Advertise(ad);
-  CHECK(joiner.Search(1000ms, 1).size() == 1);
-  Sock flood = UdpSocket(0);
+  CHECK(joiner.Search(10s, 1).size() == 1);
+  Sock flood = UdpSocket(0, kLoopback);
   for (int i = 0; i < 100; ++i) {
     SessionAd fake = SampleAd();
     fake.instance = 0xF000 + i;
     fake.session_id[7] = uint8_t(i);
     fake.session_id[6] = 0xEE;
     const auto p = EncodeAnnounce(kTitle, fake);
-    SendUdp(flood, kLoopback, join_port, p.data(), p.size());
-    if (i % 20 == 19) std::this_thread::sleep_for(5ms);
+    SendUdp(flood, kLoopback, joiner.port(), p.data(), p.size());
+    if (i % 20 == 19) CHECK(Handled(joiner, flood));
   }
-  CloseSock(flood);
-  std::this_thread::sleep_for(300ms);
-  CHECK(joiner.Snapshot().size() <= kMaxSessionsPerSender);  // the real host shares 127.0.0.1
+  CHECK(joiner.Snapshot().size() == kMaxSessionsPerSender);  // the real host shares 127.0.0.1
   CHECK(joiner.Find(ad.session_id).has_value());
-  std::this_thread::sleep_for(1200ms);  // the fakes expire; the real host keeps announcing
-  CHECK(joiner.Snapshot().size() == 1);
+
+  // An announce that reuses the id of a listed session cannot take it over.
+  SessionAd hijack = SampleAd();
+  hijack.instance = 0xBAD;
+  hijack.host_name = "hijack";
+  const auto steal = EncodeAnnounce(kTitle, hijack);
+  SendUdp(flood, kLoopback, joiner.port(), steal.data(), steal.size());
+  CHECK(Handled(joiner, flood));
+  auto kept = joiner.Find(ad.session_id);
+  CHECK(kept && kept->ad.host_name == ad.host_name && kept->ad.instance == host.instance());
+  CloseSock(flood);
 
   // A hostile announce claiming a public host address: players only ever see the
   // address the packet came from.
-  Sock evil = UdpSocket(0);
+  Sock evil = UdpSocket(0, kLoopback + 1);
   SessionAd liar = SampleAd();
   liar.instance = 0xBAD;
   liar.session_id[0] = 0x42;
@@ -476,33 +511,29 @@ void TestLoopback() {
     liar.host_xnaddr[at + 2] = 8, liar.host_xnaddr[at + 3] = 8;
   }
   const auto lie = EncodeAnnounce(kTitle, liar);
-  SendUdp(evil, kLoopback, join_port, lie.data(), lie.size());
-  std::this_thread::sleep_for(200ms);
+  SendUdp(evil, kLoopback, joiner.port(), lie.data(), lie.size());
+  CHECK(Handled(joiner, evil));
   auto pinned = joiner.Find(liar.session_id);
   CHECK(pinned && pinned->ad.host_xnaddr[0] == 127 && pinned->ad.host_xnaddr[4] == 127 &&
-        pinned->ad.host_xnaddr[16] == 127 && pinned->ad.host_xnaddr[3] == 1);
-  // ...and it cannot take over a listed session by reusing its id.
-  SessionAd hijack = liar;
-  hijack.session_id = ad.session_id;
-  hijack.host_name = "hijack";
-  const auto steal = EncodeAnnounce(kTitle, hijack);
-  SendUdp(evil, kLoopback, join_port, steal.data(), steal.size());
-  std::this_thread::sleep_for(200ms);
-  auto kept = joiner.Find(ad.session_id);
-  CHECK(kept && kept->ad.host_name == ad.host_name && kept->ad.instance == host.instance());
+        pinned->ad.host_xnaddr[16] == 127 && pinned->ad.host_xnaddr[3] == 2);
 
   // A burst of queries from one sender gets few answers (one per 250 ms), so a small
   // spoofed query cannot be turned into a stream of large announces.
   const auto query = EncodeQuery(kTitle, 0x5151);
-  for (int i = 0; i < 20; ++i) SendUdp(evil, kLoopback, host_port, query.data(), query.size());
+  const auto burst_start = std::chrono::steady_clock::now();
+  for (int i = 0; i < 20; ++i) SendUdp(evil, kLoopback, host.port(), query.data(), query.size());
+  CHECK(Handled(host, evil));
+  const auto burst = std::chrono::steady_clock::now() - burst_start;
   int answers = 0;
   std::vector<uint8_t> answer;
-  while (RecvUdp(evil, answer, nullptr, nullptr) > 0) ++answers;  // until the 2 s timeout
-  CHECK(answers >= 1 && answers <= 2);
+  while (WaitReadable(intptr_t(evil), answers ? 200 : 10000) > 0 &&
+         RecvUdp(evil, answer, nullptr, nullptr) > 0)
+    ++answers;
+  CHECK(answers >= 1 && answers <= 1 + burst / 250ms);
   CloseSock(evil);
 
   // Destinations outside the LAN are never sent to, even when listed as peers.
-  Discovery::Options outward = LoopbackOptions(47300, 47301);
+  Discovery::Options outward = LoopbackOptions();
   outward.peers = {{*ParseAddress("8.8.8.8"), 47301}};
   Discovery outside;
   CHECK(outside.Start(outward, &error));
@@ -526,25 +557,33 @@ void TestLoopback() {
   CHECK(outside.stats().sent == sent_after_remove);
   outside.Stop();
 
-  // Host stops cleanly (quits the game): Stop() sends LEAVE.
-  host.Advertise(ad);
-  CHECK(joiner.Search(1000ms, 1).size() == 1);
-  host.Stop();
-  std::this_thread::sleep_for(300ms);
-  CHECK(!joiner.Find(ad.session_id));
-
-  // Host vanishes without a word (crash, cable pulled): one ANNOUNCE, then silence.
+  // Host vanishes without a word (crash, cable pulled): announces, then silence. Its
+  // entry expires, while a host that keeps announcing stays.
+  Discovery::Options brief = LoopbackOptions(host.port());
+  brief.expiry = 2s;
+  Discovery watcher;
+  CHECK(watcher.Start(brief, &error));
+  host.AddTrustedPeer(kLoopback, watcher.port());
   Sock ghost = UdpSocket(0);
   SessionAd ghost_ad = SampleAd();
   ghost_ad.instance = 0xDEADBEEF;
   ghost_ad.session_id[0] ^= 0xFF;
   const auto packet = EncodeAnnounce(kTitle, ghost_ad);
-  SendUdp(ghost, kLoopback, join_port, packet.data(), packet.size());
+  const auto ghost_start = std::chrono::steady_clock::now();
+  CHECK(WaitFor([&] {
+    SendUdp(ghost, kLoopback, watcher.port(), packet.data(), packet.size());
+    return watcher.Find(ghost_ad.session_id).has_value();
+  }));
   CloseSock(ghost);
-  std::this_thread::sleep_for(200ms);
-  CHECK(joiner.Find(ghost_ad.session_id).has_value());
-  std::this_thread::sleep_for(1200ms);  // > expiry (800 ms)
-  CHECK(!joiner.Find(ghost_ad.session_id));
+  CHECK(WaitFor([&] { return !watcher.Find(ghost_ad.session_id); }));
+  CHECK(std::chrono::steady_clock::now() - ghost_start >= brief.expiry);
+  CHECK(WaitFor([&] { return watcher.Find(ad.session_id).has_value(); }));
+  watcher.Stop();
+
+  // Host stops cleanly (quits the game): Stop() sends LEAVE.
+  CHECK(joiner.Find(ad.session_id).has_value());
+  host.Stop();
+  CHECK(WaitFor([&] { return !joiner.Find(ad.session_id); }));
   joiner.Stop();
 }
 
