@@ -17,6 +17,7 @@
 #include <net/if.h>
 #include <netinet/in.h>
 #include <poll.h>
+#include <sys/ioctl.h>
 #include <sys/select.h>
 #include <sys/socket.h>
 #include <unistd.h>
@@ -86,6 +87,13 @@ int ReceiveNow(intptr_t socket, void* buffer, size_t size, uint32_t* ip, uint16_
   if (port) *port = ntohs(from.sin_port);
   return int(got);
 }
+
+#if !defined(_WIN32)
+bool SetNonBlocking(intptr_t socket, bool on) {
+  int value = on ? 1 : 0;
+  return ioctl(Native(socket), FIONBIO, &value) == 0;
+}
+#endif
 
 namespace {
 

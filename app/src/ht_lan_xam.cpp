@@ -1019,11 +1019,37 @@ REX_HOOK_RAW(rex_original_NetDll_closesocket) {
   }
 HT_TRACED_FORWARD(socket, "socket")
 HT_TRACED_FORWARD(setsockopt, "setsockopt")
+#if defined(_WIN32)
 HT_TRACED_FORWARD(ioctlsocket, "ioctlsocket")
+#endif
 HT_TRACED_FORWARD(listen, "listen")
 HT_TRACED_FORWARD(XNetStartup, "XNetStartup")
 HT_TRACED_FORWARD(XNetQosServiceLookup, "XNetQosServiceLookup")
 HT_TRACED_FORWARD(XNetQosRelease, "XNetQosRelease")
+
+#if !defined(_WIN32)
+// ioctlsocket(caller, socket, command, arg): the runtime hands the console's command
+// number to Linux, which refuses it. The game then closes the match socket and gives up
+// on the match, so FIONBIO, the only command it uses, is answered here.
+REX_HOOK_RAW(rex_original_NetDll_ioctlsocket) {
+  const uint32_t socket = Arg(ctx, base, 1), command = Arg(ctx, base, 2);
+  const uint8_t* arg = Guest(Arg(ctx, base, 3));
+  if (!Enabled()) return HT_FORWARD(rex_original_NetDll_ioctlsocket);
+  if (command != ht::lan::kConsoleFionbio || !arg) {
+    HT_FORWARD(rex_original_NetDll_ioctlsocket);
+  } else if (auto native = NativeOf(socket); !native) {
+    rex::system::XThread::SetLastError(kWsaEnotsock);
+    Return(ctx, kSocketError);
+  } else if (!ht::lan::SetNonBlocking(*native, Be32(arg) != 0)) {
+    rex::system::XThread::SetLastError(NativeError());
+    Return(ctx, kSocketError);
+  } else {
+    Return(ctx, 0);
+  }
+  HT_TRACE("ioctlsocket({:X}, {:X}, {}) -> {:X}", socket, command, arg ? Be32(arg) : 0,
+           ctx.r3.u32);
+}
+#endif
 
 // accept(caller, socket, addr, addrlen): connections from outside the LAN are closed.
 REX_HOOK_RAW(rex_original_NetDll_accept) {

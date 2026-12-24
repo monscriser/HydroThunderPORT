@@ -423,7 +423,12 @@ void TestReceiveNow() {
   ioctlsocket(s, FIONBIO, &on);
 #else
   CHECK((fcntl(s, F_GETFL) & O_NONBLOCK) == 0);
-  fcntl(s, F_SETFL, O_NONBLOCK);
+  // What the game's ioctlsocket(FIONBIO) becomes on Linux: on, off and on again.
+  CHECK(SetNonBlocking(intptr_t(s), true) && (fcntl(s, F_GETFL) & O_NONBLOCK) != 0);
+  CHECK(recv(s, buf, sizeof(buf), 0) < 0 && WouldBlock());
+  CHECK(SetNonBlocking(intptr_t(s), false) && (fcntl(s, F_GETFL) & O_NONBLOCK) == 0);
+  CHECK(SetNonBlocking(intptr_t(s), true));
+  CHECK(!SetNonBlocking(-1, true) && errno == EBADF);
 #endif
   // The same when the game made it non-blocking.
   CHECK(returns_at_once());

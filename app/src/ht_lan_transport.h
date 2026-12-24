@@ -245,6 +245,12 @@ int WaitReadable(intptr_t socket, int timeout_ms);
 // (EAGAIN / WSAEWOULDBLOCK when nothing is there). On Windows this needs every reader
 // of the socket to come through here.
 int ReceiveNow(intptr_t socket, void* buffer, size_t size, uint32_t* ip, uint16_t* port);
+#if !defined(_WIN32)
+// The console's ioctlsocket(FIONBIO). Its number, 0x8004667E, is the one Windows has;
+// Linux has another and refuses it. Returns false with errno set.
+constexpr uint32_t kConsoleFionbio = 0x8004667E;
+bool SetNonBlocking(intptr_t socket, bool on);
+#endif
 
 uint64_t RandomU64();
 void RandomBytes(uint8_t* out, size_t size);
