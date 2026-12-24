@@ -8,10 +8,13 @@
 // (e.g. "join 36000 192.168.1.20") to also query that machine directly.
 #include "../src/ht_lan_transport.h"
 
+#include <atomic>
+#include <cerrno>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <mutex>
 #include <random>
 #include <string>
 #include <thread>
@@ -26,6 +29,7 @@ using Sock = SOCKET;
 static void CloseSock(Sock s) { closesocket(s); }
 #else
 #include <arpa/inet.h>
+#include <fcntl.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
 #include <sys/time.h>
@@ -363,6 +367,129 @@ int RecvUdp(Sock s, std::vector<uint8_t>& buf, uint32_t* ip, uint16_t* port) {
   return got;
 }
 
+// A game socket as the runtime makes it: blocking, no timeout.
+Sock GameSocket() {
+  Sock s = UdpSocket(0);
+#if defined(_WIN32)
+  DWORD none = 0;
+  setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<const char*>(&none), sizeof(none));
+#else
+  timeval none{};
+  setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, &none, sizeof(none));
+#endif
+  return s;
+}
+
+bool WouldBlock() {
+#if defined(_WIN32)
+  return WSAGetLastError() == WSAEWOULDBLOCK;
+#else
+  return errno == EAGAIN || errno == EWOULDBLOCK;
+#endif
+}
+
+// ReceiveNow on an empty socket: what a reader does whose datagram was just taken.
+void TestReceiveNow() {
+  Sock s = GameSocket(), sender = UdpSocket(0);
+  char buf[64];
+  uint32_t ip = 0;
+  uint16_t port = 0;
+  auto returns_at_once = [&] {
+    std::atomic<bool> done{false}, empty{false};
+    std::thread reader([&] {
+      empty = ReceiveNow(intptr_t(s), buf, sizeof(buf), &ip, &port) == -1 && WouldBlock();
+      done = true;
+    });
+    const bool in_time = WaitFor([&] { return done.load(); }, 5s);
+    if (!in_time) SendUdp(sender, kLoopback, PortOf(s), "x", 1);  // let it go
+    reader.join();
+    return in_time && empty;
+  };
+  auto receives = [&] {
+    SendUdp(sender, kLoopback, PortOf(s), "data", 4);
+    return WaitReadable(intptr_t(s), 5000) > 0 &&
+           ReceiveNow(intptr_t(s), buf, sizeof(buf), &ip, &port) == 4 &&
+           std::memcmp(buf, "data", 4) == 0 && ip == kLoopback && port == PortOf(sender);
+  };
+  CHECK(returns_at_once());
+  CHECK(receives());
+  CHECK(returns_at_once());
+  // The socket itself is still blocking.
+#if defined(_WIN32)
+  DWORD ms = 50;
+  setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<const char*>(&ms), sizeof(ms));
+  CHECK(recv(s, buf, sizeof(buf), 0) < 0 && WSAGetLastError() == WSAETIMEDOUT);
+  u_long on = 1;
+  ioctlsocket(s, FIONBIO, &on);
+#else
+  CHECK((fcntl(s, F_GETFL) & O_NONBLOCK) == 0);
+  fcntl(s, F_SETFL, O_NONBLOCK);
+#endif
+  // The same when the game made it non-blocking.
+  CHECK(returns_at_once());
+  CHECK(receives());
+  CloseSock(s);
+  CloseSock(sender);
+}
+
+// Two readers on one socket, as the game thread and the receive worker are. The worker
+// holds a lock that closing the socket needs too, so it must never wait for a datagram
+// that the other reader took.
+void TestTwoReaders() {
+  Sock s = GameSocket(), sender = UdpSocket(0);
+  const uint16_t port = PortOf(s);
+  std::timed_mutex pending;  // PendingReceives' lock
+  std::atomic<bool> stop{false}, closing{false};
+  std::atomic<int> received{0}, finished{0};
+  auto read = [&] {
+    char buf[64];
+    if (WaitReadable(intptr_t(s), 0) > 0 &&
+        ReceiveNow(intptr_t(s), buf, sizeof(buf), nullptr, nullptr) > 0)
+      ++received;
+  };
+  std::thread game([&] {
+    while (!stop) read();
+    ++finished;
+  });
+  std::thread worker([&] {
+    while (!stop) {
+      if (closing) {
+        std::this_thread::yield();
+        continue;
+      }
+      std::lock_guard<std::timed_mutex> lock(pending);
+      read();
+    }
+    ++finished;
+  });
+  int stuck_at = -1;
+  const auto end = std::chrono::steady_clock::now() + 2s;  // enough on a busy machine
+  for (int i = 0; i < 3000 && stuck_at < 0 && std::chrono::steady_clock::now() < end; ++i) {
+    SendUdp(sender, kLoopback, port, "x", 1);
+    const auto limit = std::chrono::steady_clock::now() + 5s;
+    while (received <= i && std::chrono::steady_clock::now() < limit) std::this_thread::yield();
+    closing = true;  // take the lock as Cancel() does for closesocket
+    if (received <= i || !pending.try_lock_for(5s)) {
+      stuck_at = i;
+    } else {
+      pending.unlock();
+    }
+    closing = false;
+  }
+  if (stuck_at >= 0) std::printf("two readers: stuck after datagram %d\n", stuck_at);
+  CHECK(stuck_at < 0);
+  stop = true;
+  CHECK(WaitFor([&] { return finished == 2; }, 5s));
+  while (finished < 2) {  // let a stuck reader go, so the test ends
+    SendUdp(sender, kLoopback, port, "x", 1);
+    std::this_thread::sleep_for(2ms);
+  }
+  game.join();
+  worker.join();
+  CloseSock(s);
+  CloseSock(sender);
+}
+
 // Returns once `d` has handled everything sent from `s` before this call: datagrams
 // arrive in order, and only this one-byte one is malformed.
 bool Handled(Discovery& d, Sock s) {
@@ -587,6 +714,69 @@ void TestLoopback() {
   joiner.Stop();
 }
 
+// The ids of a session travel in every announce, so anyone on the network knows them:
+// only the address the session was found at can change or end it.
+void TestOnlyTheHostChangesASession() {
+  Discovery::Options options = LoopbackOptions();
+  Discovery joiner;
+  std::string error;
+  CHECK(joiner.Start(options, &error));
+  Sock host = UdpSocket(0, kLoopback), other = UdpSocket(0, kLoopback + 1);
+  auto send = [&](Discovery& to, Sock from, const std::vector<uint8_t>& packet) {
+    SendUdp(from, kLoopback, to.port(), packet.data(), packet.size());
+    CHECK(Handled(to, from));
+  };
+  SessionAd ad = SampleAd();
+  const auto announce = EncodeAnnounce(kTitle, ad);
+  const auto leave = EncodeLeave(kTitle, ad.instance, ad.session_id);
+  send(joiner, host, announce);
+  auto listed = joiner.Find(ad.session_id);
+  CHECK(listed && listed->source == kLoopback);
+
+  // Another PC repeats the ids: no move, no change, no removal.
+  SessionAd moved = ad;
+  moved.host_name = "moved";
+  send(joiner, other, EncodeAnnounce(kTitle, moved));
+  listed = joiner.Find(ad.session_id);
+  CHECK(listed && listed->source == kLoopback && listed->ad.host_xnaddr[3] == 1 &&
+        listed->ad.host_name == ad.host_name);
+  send(joiner, other, leave);
+  CHECK(joiner.Find(ad.session_id).has_value());
+
+  // The host itself still can.
+  ad.filled_public = 5;
+  send(joiner, host, EncodeAnnounce(kTitle, ad));
+  listed = joiner.Find(ad.session_id);
+  CHECK(listed && listed->ad.filled_public == 5);
+  send(joiner, host, leave);
+  CHECK(!joiner.Find(ad.session_id));
+  joiner.Stop();
+
+  // A host heard from two addresses (LAN and VPN) is listed once, at the first. When
+  // that one goes silent, or the host's address changed, the other takes over as soon
+  // as the old entry expires.
+  options.expiry = 2s;
+  Discovery watcher;
+  CHECK(watcher.Start(options, &error));
+  const auto start = std::chrono::steady_clock::now();
+  for (int i = 0; i < 3; ++i) {
+    send(watcher, host, announce);
+    send(watcher, other, announce);
+  }
+  auto sessions = watcher.Snapshot();
+  CHECK(sessions.size() == 1 && sessions[0].source == kLoopback);
+  CHECK(WaitFor([&] {
+    SendUdp(other, kLoopback, watcher.port(), announce.data(), announce.size());
+    listed = watcher.Find(ad.session_id);
+    return listed && listed->source == kLoopback + 1;
+  }));
+  CHECK(std::chrono::steady_clock::now() - start >= options.expiry);
+  CHECK(listed && listed->ad.host_xnaddr[3] == 2);  // players connect to the new address
+  watcher.Stop();
+  CloseSock(host);
+  CloseSock(other);
+}
+
 // --- two machines ------------------------------------------------------------------
 
 Discovery::Options NetworkOptions(uint16_t base, int argc, char** argv) {
@@ -616,11 +806,14 @@ int RunHost(uint16_t base, int argc, char** argv) {
   Sock game = UdpSocket(map.ToHost(1000));
   std::vector<uint8_t> buf;
   bool ok = false;
-  for (int i = 0; i < 60 && !ok; ++i) {  // wait up to ~2 minutes for the joiner
+  for (int i = 0; i < 60; ++i) {  // wait up to ~2 minutes for the joiner
     uint32_t ip = 0;
     uint16_t port = 0;
     const int got = RecvUdp(game, buf, &ip, &port);
-    if (got <= 0) continue;
+    if (got <= 0) {
+      if (ok) break;  // the joiner has its answer
+      continue;
+    }
     if (!IsLanAddress(ip)) {
       std::printf("host: dropped datagram from non-LAN %s\n", AddressToString(ip).c_str());
       continue;
@@ -631,7 +824,6 @@ int RunHost(uint16_t base, int argc, char** argv) {
     SendUdp(game, ip, port, reply.data(), reply.size());
     ok = true;
   }
-  std::this_thread::sleep_for(1500ms);
   std::printf("host: leaving the session\n");
   d.Unadvertise(ad.session_id);
   std::this_thread::sleep_for(500ms);
@@ -667,18 +859,19 @@ int RunJoin(uint16_t base, int argc, char** argv) {
   PortMap map{base};
   Sock game = UdpSocket(map.ToHost(1000));
   const std::string hello = "joiner->host data";
-  SendUdp(game, host->source, map.ToHost(1000), hello.data(), hello.size());
   std::vector<uint8_t> buf;
-  uint32_t ip = 0;
-  const int got = RecvUdp(game, buf, &ip, nullptr);
-  const bool data_ok = got > 0 && ip == host->source;
-  std::printf("join: %s\n", data_ok ? "got the host's reply" : "no reply from the host");
-  bool left = false;
-  for (int i = 0; i < 50 && !left; ++i) {
-    std::this_thread::sleep_for(100ms);
-    left = !d.Find(host->ad.session_id);
+  bool data_ok = false;
+  for (int i = 0; i < 5 && !data_ok; ++i) {  // again when a bad network lost one
+    uint32_t ip = 0;
+    SendUdp(game, host->source, map.ToHost(1000), hello.data(), hello.size());
+    data_ok = RecvUdp(game, buf, &ip, nullptr) > 0 && ip == host->source;
   }
-  std::printf("join: %s\n", left ? "host left, session gone" : "session still listed");
+  std::printf("join: %s\n", data_ok ? "got the host's reply" : "no reply from the host");
+  // LEAVE ends it at once; a killed host or a lost LEAVE when the entry expires (4 s).
+  const auto waiting = std::chrono::steady_clock::now();
+  const bool left = WaitFor([&] { return !d.Find(host->ad.session_id); }, 15s);
+  std::printf("join: %s after %.1f s\n", left ? "session gone" : "session still listed",
+              std::chrono::duration<double>(std::chrono::steady_clock::now() - waiting).count());
   CloseSock(game);
   d.Stop();
   const bool ok = data_ok && left;
@@ -710,7 +903,10 @@ int main(int argc, char** argv) {
   TestPorts();
   TestRoundTrip();
   TestMalformed();
+  TestReceiveNow();
+  TestTwoReaders();
   TestLoopback();
+  TestOnlyTheHostChangesASession();
   std::printf("local address: %s\n", AddressToString(PickLocalAddress("")).c_str());
   std::printf("%d checks, %d failed\n", g_checks, g_failures);
   return g_failures ? 1 : 0;
