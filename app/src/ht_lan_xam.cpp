@@ -154,7 +154,7 @@ constexpr uint32_t kXOnlineSessionFull = 0x80155209;      // X_ONLINE_E_SESSION_
 
 // Guest structure sizes (Xbox 360 SDK layouts).
 constexpr uint32_t kXnAddrSize = 36;       // XNADDR
-constexpr uint32_t kSessionInfoSize = 60;  // XSESSION_INFO: XNKID, XNADDR, XNKEY
+constexpr uint32_t kSessionInfoSize = ht::lan::kSessionInfoSize;  // XSESSION_INFO
 constexpr uint32_t kSearchResultSize = 0x5C;
 constexpr uint32_t kLocalDetailsSize = 0x80;
 constexpr uint32_t kMemberSize = 0x10;
@@ -212,7 +212,11 @@ class Lan {
   std::vector<uint8_t> qos_data;
   std::map<uint32_t, Session> sessions;           // by guest object
   std::map<uint32_t, uint32_t> handles;           // handle -> object
-  std::map<uint32_t, std::array<uint8_t, kXnAddrSize>> addresses;  // ip -> XNADDR
+  struct KnownAddress {
+    std::array<uint8_t, kXnAddrSize> xnaddr{};
+    std::chrono::steady_clock::time_point when;
+  };
+  std::map<uint32_t, KnownAddress> addresses;  // by ip
   UserData users[4];
   // The game's rich-presence value per player (5 on every Multiplayer screen) and the
   // Join Game list state, read by the in-game LAN screens (ht_lan_panel.cpp).
@@ -322,7 +326,27 @@ class Lan {
         }
       if (addresses.size() >= ht::lan::kMaxPeers) return;  // all in use: keep them
     }
-    addresses[ip] = xnaddr;
+    addresses[ip] = {xnaddr, std::chrono::steady_clock::now()};
+  }
+
+  // The XNADDR of the player at an address. A game that was restarted has a new one at
+  // the same address, so the newest wins: from a search, a join or a HELLO.
+  std::optional<std::array<uint8_t, kXnAddrSize>> Lookup(uint32_t ip) {
+    if (ip == address) return LocalXnAddr();
+    // The host of our own match is known from the match itself.
+    for (const auto& [object, s] : sessions)
+      if (s.created && !s.deleted && !s.host && Be32(&s.info[8]) == ip) {
+        std::array<uint8_t, kXnAddrSize> x;
+        std::memcpy(x.data(), &s.info[8], x.size());
+        return x;
+      }
+    const auto it = addresses.find(ip);
+    std::chrono::steady_clock::time_point said_hello;
+    const auto peer = discovery.FindPeer(ip, &said_hello);
+    if (peer && (it == addresses.end() || said_hello > it->second.when)) return peer;
+    if (it != addresses.end()) return it->second.xnaddr;
+    if (const auto remote = discovery.FindByAddress(ip)) return remote->ad.host_xnaddr;
+    return std::nullopt;
   }
 
   Session* Find(uint32_t object) {
@@ -423,11 +447,7 @@ REX_HOOK_RAW(rex_original_NetDll_XNetInAddrToXnAddr) {
   auto& lan = Lan::Get();
   std::lock_guard<std::mutex> lock(lan.mutex);
   lan.Init();
-  std::optional<std::array<uint8_t, kXnAddrSize>> found;
-  if (ina == lan.address) found = lan.LocalXnAddr();
-  else if (auto it = lan.addresses.find(ina); it != lan.addresses.end()) found = it->second;
-  else if (auto remote = lan.discovery.FindByAddress(ina)) found = remote->ad.host_xnaddr;
-  else if (auto peer = lan.discovery.FindPeer(ina)) found = *peer;
+  const auto found = lan.Lookup(ina);
   HT_TRACE("XNetInAddrToXnAddr({}) -> {}", ht::lan::AddressToString(ina), found ? "found" : "unknown");
   if (!found) return Return(ctx, kWsaEinval);
   if (xnaddr) std::memcpy(xnaddr, found->data(), kXnAddrSize);
@@ -1438,11 +1458,7 @@ std::optional<uint32_t> HandleSession(uint32_t message, uint32_t buffer_ptr, uin
       s->host = (s->flags & kSessionHost) ||
                 !(s->flags & (kSessionMatchmaking | kSessionPeerNetwork)) || !info;
       if (s->host) {
-        ht::lan::RandomBytes(&s->info[0], 8);
-        s->info[0] = 0x80;  // XNKID_ONLINE_PEER
-        const auto x = lan.LocalXnAddr();
-        std::memcpy(&s->info[8], x.data(), kXnAddrSize);
-        ht::lan::RandomBytes(&s->info[44], 16);
+        s->info = ht::lan::NewSessionInfo(lan.LocalXnAddr());
         s->nonce = ht::lan::RandomU64();
         if (info) std::memcpy(info, s->info.data(), kSessionInfoSize);
       } else {
@@ -1519,18 +1535,35 @@ std::optional<uint32_t> HandleSession(uint32_t message, uint32_t buffer_ptr, uin
     case 0x000B001D:  // XSessionGetDetails: obj, size, details*
       return WriteDetails(lan, *s, Be32(b + 8), Be32(b + 4));
     case 0x000B001E: {  // XSessionMigrateHost: obj, info*, user
+      // The host is gone. The game has picked the new one (every player by the same
+      // rule): that player passes a user index and gets the match's new identity here,
+      // which the game sends to the others. They pass it in, with no user.
       uint8_t* info = Guest(Be32(b + 4));
-      if (!(s->flags & kSessionHost) && Be32(b + 8) < 4) {
-        // This machine becomes the host: new identity, same session id.
-        s->host = true;
-        s->user_index = Be32(b + 8);
-        const auto x = lan.LocalXnAddr();
-        std::memcpy(&s->info[8], x.data(), kXnAddrSize);
-        ht::lan::RandomBytes(&s->info[44], 16);
+      const uint32_t user = Be32(b + 8);
+      if (!info || !s->created || s->deleted) return kXEInvalidArg;
+      if (user < 4) {
+        if (!s->host) {
+          // A new id: the old one may still be listed, or its host may come back.
+          s->info = ht::lan::NewSessionInfo(lan.LocalXnAddr());
+          s->host = true;
+          s->flags |= kSessionHost;
+          s->user_index = user;
+        }
+        std::memcpy(info, s->info.data(), kSessionInfoSize);
         lan.Advertise(*s);
+      } else {
+        lan.Unadvertise(*s);
+        s->host = false;
+        s->flags &= ~kSessionHost;
+        std::memcpy(s->info.data(), info, kSessionInfoSize);
+        std::array<uint8_t, kXnAddrSize> x;
+        std::memcpy(x.data(), &s->info[8], kXnAddrSize);
+        lan.Remember(x);
+        if (lan.StartDiscovery()) lan.discovery.Hello(Be32(x.data()));
       }
-      if (info) std::memcpy(info, s->info.data(), kSessionInfoSize);
-      REXLOG_WARN("[ht-lan] host migration: {}", s->host ? "now hosting" : "following new host");
+      REXLOG_WARN("[ht-lan] session {:016X}: the host is gone, {}", Be64(&s->info[0]),
+                  s->host ? "hosting it now"
+                          : "following " + ht::lan::AddressToString(Be32(&s->info[8])));
       return kSuccess;
     }
     case 0x000B001A: {  // XSessionArbitrationRegister: obj, flags, nonce, duration, size, results*
@@ -1574,6 +1607,17 @@ uint32_t CompleteIo(uint32_t result, uint32_t overlapped) {
 }
 
 }  // namespace
+
+// The game's own copy of XSessionMigrateHost only asks for it on a console with system
+// 2.0.3305 or newer, and the runtime answers 0. Without an answer the game never ends its
+// takeover, and no later match of that player is hosted. Four more library calls ask
+// (XNetStartup, WSAStartup, XSessionGetDetails, XUserGetXUID) and would run other code
+// for a newer version; they keep the runtime's answer.
+REX_HOOK_RAW(rex_original_XamGetSystemVersion) {
+  constexpr uint32_t kCalledByMigrateHost = 0x826B8824;  // return address in the game
+  if (Enabled() && uint32_t(ctx.lr) == kCalledByMigrateHost) return Return(ctx, 0x200CE900);
+  HT_FORWARD(rex_original_XamGetSystemVersion);
+}
 
 // XMsgStartIORequest(app, message, overlapped, buffer, length)
 REX_HOOK_RAW(rex_original_XMsgStartIORequest) {

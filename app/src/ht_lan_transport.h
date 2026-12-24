@@ -96,6 +96,12 @@ using XnAddr = std::array<uint8_t, kXnAddrSize>;
 
 using SessionId = std::array<uint8_t, 8>;
 
+// XSESSION_INFO, what a player needs to join: session id, host XNADDR, key.
+constexpr size_t kSessionInfoSize = 8 + kXnAddrSize + 16;
+using SessionInfo = std::array<uint8_t, kSessionInfoSize>;
+// A new match at this host: random id and key.
+SessionInfo NewSessionInfo(const XnAddr& host);
+
 // XUSER_DATA types that are plain values: INT32 1, INT64 2, DOUBLE 3, FLOAT 5, DATETIME 7.
 inline bool IsNumericPropertyType(uint8_t type) {
   return type == 1 || type == 2 || type == 3 || type == 5 || type == 7;
@@ -200,7 +206,9 @@ class Discovery {
   // Peers: our XNet address goes out in HELLO; theirs are remembered by sender address.
   void SetLocalXnAddr(const XnAddr& xnaddr);
   void Hello(uint32_t address, uint16_t port = 0);  // port 0: the discovery port
-  std::optional<XnAddr> FindPeer(uint32_t address);
+  // `when`: the time of its last HELLO.
+  std::optional<XnAddr> FindPeer(uint32_t address,
+                                 std::chrono::steady_clock::time_point* when = nullptr);
 
   // An address the player typed (join by IP): queried like a peer and accepted even
   // outside the LAN ranges, so a VPN friend (Tailscale 100.x, Radmin 26.x) can play.
@@ -228,7 +236,12 @@ class Discovery {
   std::condition_variable changed_;
   std::optional<SessionAd> advertised_;
   std::vector<RemoteSession> sessions_;
-  std::vector<std::pair<uint32_t, XnAddr>> peers_;  // bounded, newest last
+  struct Peer {
+    uint32_t address;
+    XnAddr xnaddr;
+    std::chrono::steady_clock::time_point when;
+  };
+  std::vector<Peer> peers_;  // bounded, newest last
   std::optional<XnAddr> local_xnaddr_;
   std::vector<std::pair<uint32_t, std::chrono::steady_clock::time_point>> replies_;  // bounded
   std::vector<uint32_t> trusted_;  // bounded by kMaxPeers

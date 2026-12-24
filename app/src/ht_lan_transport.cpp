@@ -360,6 +360,14 @@ bool IsUsableBasePort(int base) { return base >= 1024 && base + PortMap::kGamePo
 
 // --- Wire format -----------------------------------------------------------------
 
+SessionInfo NewSessionInfo(const XnAddr& host) {
+  SessionInfo info;
+  RandomBytes(info.data(), info.size());
+  info[0] = 0x80;  // XNKID_ONLINE_PEER
+  std::copy(host.begin(), host.end(), info.begin() + 8);
+  return info;
+}
+
 std::vector<uint8_t> EncodeQuery(uint32_t title_id, uint64_t instance) {
   Writer w;
   w.U64(instance);
@@ -644,10 +652,14 @@ void Discovery::Hello(uint32_t address, uint16_t port) {
          std::make_pair(address, port ? port : options_.port));
 }
 
-std::optional<XnAddr> Discovery::FindPeer(uint32_t address) {
+std::optional<XnAddr> Discovery::FindPeer(uint32_t address,
+                                          std::chrono::steady_clock::time_point* when) {
   std::lock_guard<std::mutex> lock(mutex_);
-  for (const auto& [ip, xnaddr] : peers_)
-    if (ip == address) return xnaddr;
+  for (const auto& p : peers_)
+    if (p.address == address) {
+      if (when) *when = p.when;
+      return p.xnaddr;
+    }
   return std::nullopt;
 }
 
@@ -776,12 +788,12 @@ void Discovery::Handle(const uint8_t* data, size_t size, uint32_t source, uint16
       case MessageType::kHello: {
         PinToSender(message->xnaddr, source);
         const bool known = std::any_of(peers_.begin(), peers_.end(),
-                                       [&](const auto& p) { return p.first == source; });
+                                       [&](const auto& p) { return p.address == source; });
         peers_.erase(std::remove_if(peers_.begin(), peers_.end(),
-                                    [&](const auto& p) { return p.first == source; }),
+                                    [&](const auto& p) { return p.address == source; }),
                      peers_.end());
         if (peers_.size() >= kMaxPeers) peers_.erase(peers_.begin());
-        peers_.emplace_back(source, message->xnaddr);
+        peers_.push_back({source, message->xnaddr, now});
         // Answer a new peer once with our own address, so both sides know each other.
         if (!known && local_xnaddr_)
           Send(EncodeHello(options_.title_id, options_.instance, *local_xnaddr_),

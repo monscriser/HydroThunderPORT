@@ -8,6 +8,7 @@
 // (e.g. "join 36000 192.168.1.20") to also query that machine directly.
 #include "../src/ht_lan_transport.h"
 
+#include <algorithm>
 #include <atomic>
 #include <cerrno>
 #include <chrono>
@@ -782,6 +783,106 @@ void TestOnlyTheHostChangesASession() {
   CloseSock(other);
 }
 
+// The host's game is gone and another player hosts the match on, under a new id.
+void TestTakeover() {
+  // A new match: the host's own address, and an id and key nobody has used.
+  XnAddr address{};
+  for (uint8_t i = 0; i < kXnAddrSize; ++i) address[i] = uint8_t(i + 1);
+  const SessionInfo info = NewSessionInfo(address), next = NewSessionInfo(address);
+  CHECK(info[0] == 0x80 && next[0] == 0x80);  // XNKID_ONLINE_PEER
+  CHECK(std::equal(address.begin(), address.end(), info.begin() + 8));
+  CHECK(!std::equal(info.begin(), info.begin() + 8, next.begin()));
+  CHECK(!std::equal(info.begin() + 44, info.end(), next.begin() + 44));
+
+  Discovery::Options options = LoopbackOptions();
+  options.expiry = 2s;
+  Discovery watcher;
+  std::string error;
+  CHECK(watcher.Start(options, &error));
+  Sock host = UdpSocket(0, kLoopback), second = UdpSocket(0, kLoopback + 1),
+       third = UdpSocket(0, kLoopback + 2);
+  auto send = [&](Sock from, const std::vector<uint8_t>& packet) {
+    SendUdp(from, kLoopback, watcher.port(), packet.data(), packet.size());
+    CHECK(Handled(watcher, from));
+  };
+  auto ad_for = [&](const SessionInfo& match, uint64_t instance) {
+    SessionAd ad = SampleAd();
+    ad.instance = instance;
+    std::copy_n(match.begin(), 8, ad.session_id.begin());
+    std::copy_n(match.begin() + 44, 16, ad.key.begin());
+    return ad;
+  };
+  const SessionAd old_ad = ad_for(info, 11), new_ad = ad_for(next, 22),
+                  other_ad = ad_for(NewSessionInfo(address), 33);
+  const auto old_announce = EncodeAnnounce(kTitle, old_ad);
+  const auto new_announce = EncodeAnnounce(kTitle, new_ad);
+  auto listed_at = [&](const SessionAd& ad, uint32_t source) {
+    const auto s = watcher.Find(ad.session_id);
+    return s && s->source == source && s->ad.key == ad.key &&
+           s->ad.host_xnaddr[3] == uint8_t(source);  // players connect there
+  };
+  send(host, old_announce);
+  CHECK(listed_at(old_ad, kLoopback));
+
+  // The new host is listed at once, at its own address, while the old entry is still
+  // there; and it can't end that entry, which is the old host's.
+  send(second, new_announce);
+  CHECK(listed_at(new_ad, kLoopback + 1) && listed_at(old_ad, kLoopback));
+  send(second, EncodeLeave(kTitle, old_ad.instance, old_ad.session_id));
+  CHECK(listed_at(old_ad, kLoopback));
+
+  // An old host that was only cut off for a while has no say in the new match.
+  send(host, old_announce);
+  send(host, EncodeAnnounce(kTitle, new_ad));
+  send(host, EncodeLeave(kTitle, new_ad.instance, new_ad.session_id));
+  CHECK(listed_at(new_ad, kLoopback + 1));
+
+  // Two players cut off from each other may both take over: two matches, not one that
+  // jumps between them.
+  send(third, EncodeAnnounce(kTitle, other_ad));
+  CHECK(listed_at(new_ad, kLoopback + 1) && listed_at(other_ad, kLoopback + 2));
+  CHECK(watcher.Snapshot().size() == 3);
+
+  // The old entry expires, the match of the new host stays.
+  CHECK(WaitFor([&] {
+    SendUdp(second, kLoopback, watcher.port(), new_announce.data(), new_announce.size());
+    return !watcher.Find(old_ad.session_id);
+  }));
+  CHECK(listed_at(new_ad, kLoopback + 1));
+
+  // The killed game is started again at the same address: its new HELLO counts.
+  std::chrono::steady_clock::time_point first, later;
+  send(host, EncodeHello(kTitle, 11, address));
+  const auto before = watcher.FindPeer(kLoopback, &first);
+  XnAddr restarted = address;
+  restarted[kXnAddrSize - 1] ^= 0xFF;
+  std::this_thread::sleep_for(20ms);
+  send(host, EncodeHello(kTitle, 44, restarted));
+  const auto after = watcher.FindPeer(kLoopback, &later);
+  CHECK(before && after && before->back() == address.back() && after->back() == restarted.back());
+  CHECK(later > first);
+  watcher.Stop();
+  CloseSock(host);
+  CloseSock(second);
+  CloseSock(third);
+
+  // The same with real players: a joiner that turns host is found by a new game.
+  Discovery survivor, fresh;
+  Discovery::Options at_second = LoopbackOptions();
+  at_second.bind_address = kLoopback + 1;
+  CHECK(survivor.Start(at_second, &error));
+  Discovery::Options searching = LoopbackOptions();
+  searching.peers = {{kLoopback + 1, survivor.port()}};
+  CHECK(fresh.Start(searching, &error));
+  CHECK(fresh.Search(200ms).empty());
+  survivor.Advertise(new_ad);
+  const auto found = fresh.Search(10s, 1);
+  CHECK(found.size() == 1 && found[0].source == kLoopback + 1 &&
+        found[0].ad.session_id == new_ad.session_id && found[0].ad.key == new_ad.key);
+  survivor.Stop();
+  fresh.Stop();
+}
+
 // --- two machines ------------------------------------------------------------------
 
 Discovery::Options NetworkOptions(uint16_t base, int argc, char** argv) {
@@ -912,6 +1013,7 @@ int main(int argc, char** argv) {
   TestTwoReaders();
   TestLoopback();
   TestOnlyTheHostChangesASession();
+  TestTakeover();
   std::printf("local address: %s\n", AddressToString(PickLocalAddress("")).c_str());
   std::printf("%d checks, %d failed\n", g_checks, g_failures);
   return g_failures ? 1 : 0;
