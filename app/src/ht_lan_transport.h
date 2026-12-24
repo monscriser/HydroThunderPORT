@@ -237,6 +237,12 @@ class Discovery {
 
 // > 0 when the socket has data within timeout_ms (poll on POSIX, select on Windows).
 int WaitReadable(intptr_t socket, int timeout_ms);
+// recvfrom that never waits, whatever the socket's own mode is (and without changing
+// it): WaitReadable alone is no promise, as another thread can take the datagram first.
+// Returns the size and the sender (host order), or -1 with the native error set
+// (EAGAIN / WSAEWOULDBLOCK when nothing is there). On Windows this needs every reader
+// of the socket to come through here.
+int ReceiveNow(intptr_t socket, void* buffer, size_t size, uint32_t* ip, uint16_t* port);
 
 uint64_t RandomU64();
 void RandomBytes(uint8_t* out, size_t size);

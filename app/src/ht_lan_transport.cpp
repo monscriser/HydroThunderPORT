@@ -61,6 +61,32 @@ int WaitReadable(intptr_t socket, int timeout_ms) {
 #endif
 }
 
+int ReceiveNow(intptr_t socket, void* buffer, size_t size, uint32_t* ip, uint16_t* port) {
+  sockaddr_in from{};
+  socklen_t from_len = sizeof(from);
+#if defined(_WIN32)
+  // Winsock has no MSG_DONTWAIT, and FIONBIO would change the socket for every other
+  // call on it. So the readers take turns: none of them can wait for a packet that
+  // another one took between the check and the receive.
+  static std::mutex turn;
+  std::lock_guard<std::mutex> lock(turn);
+  const int ready = WaitReadable(socket, 0);
+  if (ready <= 0) {
+    if (ready == 0) WSASetLastError(WSAEWOULDBLOCK);
+    return -1;
+  }
+  const int got = recvfrom(Native(socket), static_cast<char*>(buffer), int(size), 0,
+                           reinterpret_cast<sockaddr*>(&from), &from_len);
+#else
+  const ssize_t got = recvfrom(Native(socket), buffer, size, MSG_DONTWAIT,
+                               reinterpret_cast<sockaddr*>(&from), &from_len);
+#endif
+  if (got < 0) return -1;
+  if (ip) *ip = ntohl(from.sin_addr.s_addr);
+  if (port) *port = ntohs(from.sin_port);
+  return int(got);
+}
+
 namespace {
 
 constexpr uint8_t kMagic[4] = {'H', 'T', 'L', 'N'};

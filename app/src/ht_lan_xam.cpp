@@ -666,10 +666,11 @@ std::optional<uint32_t> ReceiveDatagram(NativeSocket s, const GuestBufferList& b
       *error = kWsaEwouldblock;
       return std::nullopt;
     }
-    sockaddr_in from{};
-    socklen_t from_len = sizeof(from);
-    const int got = recvfrom(s, reinterpret_cast<char*>(data.data()), int(data.size()), 0,
-                             reinterpret_cast<sockaddr*>(&from), &from_len);
+    // The game and the receive worker can read the same socket, so the datagram seen
+    // above may be gone by now. Never wait for the next one: the worker holds its lock.
+    uint32_t ip = 0;
+    uint16_t port = 0;
+    const int got = ht::lan::ReceiveNow(intptr_t(s), data.data(), data.size(), &ip, &port);
     if (got < 0) {
       *error = NativeError();
 #if defined(_WIN32)
@@ -678,7 +679,6 @@ std::optional<uint32_t> ReceiveDatagram(NativeSocket s, const GuestBufferList& b
 #endif
       return std::nullopt;
     }
-    const uint32_t ip = ntohl(from.sin_addr.s_addr);
     if (!AllowedSource(ip)) {
       DroppedSource(ip);
       ++dropped;
@@ -694,7 +694,7 @@ std::optional<uint32_t> ReceiveDatagram(NativeSocket s, const GuestBufferList& b
     if (uint8_t* f = Guest(from_ptr)) {
       std::memset(f, 0, 16);
       Put16(f, 2);  // AF_INET
-      Put16(f + 2, Lan::Get().Ports().ToGuest(ntohs(from.sin_port)));
+      Put16(f + 2, Lan::Get().Ports().ToGuest(port));
       Put32(f + 4, ip);
     }
     if (uint8_t* fl = Guest(fromlen_ptr)) Put32(fl, 16);
@@ -887,6 +887,28 @@ REX_HOOK_RAW(rex_original_NetDll_recvfrom) {
   uint32_t error = 0;
   auto got = ReceiveDatagram(*native, {{Arg(ctx, base, 2), Arg(ctx, base, 3)}},
                              Arg(ctx, base, 5), Arg(ctx, base, 6), &error);
+  if (!got) {
+    rex::system::XThread::SetLastError(error);
+    return Return(ctx, kSocketError);
+  }
+  ++g_io.received;
+  Return(ctx, *got);
+}
+
+// recv(caller, socket, buf, len, flags): on a datagram socket the same as recvfrom, so
+// that every reader of it goes through ReceiveNow. Streams stay with the runtime.
+REX_HOOK_RAW(rex_original_NetDll_recv) {
+  if (!Enabled()) return HT_FORWARD(rex_original_NetDll_recv);
+  auto native = NativeOf(Arg(ctx, base, 1));
+  int type = 0;
+  socklen_t type_len = sizeof(type);
+  if (!native ||
+      getsockopt(*native, SOL_SOCKET, SO_TYPE, reinterpret_cast<char*>(&type), &type_len) != 0 ||
+      type != SOCK_DGRAM)
+    return HT_FORWARD(rex_original_NetDll_recv);
+  uint32_t error = 0;
+  auto got =
+      ReceiveDatagram(*native, {{Arg(ctx, base, 2), Arg(ctx, base, 3)}}, 0, 0, &error);
   if (!got) {
     rex::system::XThread::SetLastError(error);
     return Return(ctx, kSocketError);
