@@ -26,7 +26,8 @@
   ],
   "start": {
     "program": ["data/hydrothunder.exe", "HydroThunder-FINAL-BUILD-Linux-PGO.AppImage"],
-    "args": ["--ht_direct_launch=true"]
+    "args": ["--ht_direct_launch=true"],
+    "opens": "game"
   },
   "prepare": {
     "program": ["data/hydrothunder.exe", "HydroThunder-FINAL-BUILD-Linux-PGO.AppImage"],
@@ -59,8 +60,8 @@
     { "id": "shaders", "label": "Shader cache", "help": "Shaders built for your graphics card. Clearing only helps if graphics look wrong after a driver update; they are built again on the next start.", "clear": "cache/shaders" }
   ],
   "system": {
-    "windows": { "version": "10", "graphics": { "vulkan": "1.0" } },
-    "linux": { "glibc": "2.38", "graphics": { "vulkan": "1.0" } }
+    "windows": { "version": "10", "graphics": { "vulkan": "1.0" }, "minimum": { "os": "Windows 10/11 (x64)" } },
+    "linux": { "glibc": "2.38", "graphics": { "vulkan": "1.0" }, "minimum": { "os": "Linux x64" } }
   },
   "settings": [
     {
