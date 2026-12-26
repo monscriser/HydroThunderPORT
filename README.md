@@ -149,6 +149,10 @@ When reporting an [issue](https://github.com/monscriser/HydroThunderPORT/issues)
 
 Never upload copyrighted game content, DLC, updates or personal save data to public issues.
 
+## Support my work
+
+If you would like to support my work as an independent developer, you can do so on [Patreon](https://www.patreon.com/monscriser). Support is entirely optional: every release stays free and identical for everyone, and no game files are ever offered.
+
 ## Credits and legal notice
 
 Special thanks to visibou and [htrecomp](https://github.com/visibou/htrecomp), the foundation of this port and the original documentation of the save checksum format. Thanks to the contributors to ReXGlue, Xenia, Dear ImGui, FidelityFX, lsfg-vk and the graphics/emulation community. Steam artwork belongs to its SteamGridDB contributors, including Monscriser.
