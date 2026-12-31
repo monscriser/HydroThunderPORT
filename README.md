@@ -153,7 +153,7 @@ The package carries the integration file of RecompLauncher: guided setup, straig
 - FSR 3.1 and XeSS can leave trails in the foam. NVIDIA DLSS needs Windows and an RTX card (RTX 40 or newer for frame generation).
 - 21:9 and 32:9 were tested in windows of that shape, not yet on a real ultrawide screen.
 - With effects on, the first opening of each track takes a few seconds more.
-- There is no Xbox LIVE: races are on one computer.
+- There is no Xbox LIVE. In Original, Multiplayer also races over the local network, or over a VPN such as Radmin VPN, where a match can also be joined by its host's address. A lobby can have a code: it keeps out players who were not invited, but it is no strong password, as nothing is encrypted. Everyone needs the same version, and the firewall of each computer has to let UDP ports 36000 to 36016 through (Windows asks at the first match). We do not recommend opening ports on the router. Reworked has split screen only.
 
 ## Versions
 

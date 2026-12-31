@@ -153,7 +153,7 @@ O pacote traz o arquivo de integração do RecompLauncher: instalação guiada, 
 - O FSR 3.1 e o XeSS podem deixar rastros na espuma. O NVIDIA DLSS precisa de Windows e placa RTX (RTX 40 ou mais nova para geração de quadros).
 - 21:9 e 32:9 foram testados em janelas desse formato, ainda não numa tela ultrawide de verdade.
 - Com os efeitos ligados, a primeira abertura de cada pista demora alguns segundos a mais.
-- Não há Xbox LIVE: as corridas são num computador só.
+- Não há Xbox LIVE. No Original, o Multijogador também corre pela rede local, ou por uma VPN como a Radmin VPN, onde também dá para entrar pelo endereço de quem criou a partida. Uma sala pode ter um código: ele deixa de fora quem não foi convidado, mas não é uma senha forte, pois nada é criptografado. Todos precisam da mesma versão, e o firewall de cada computador tem de liberar as portas UDP 36000 a 36016 (o Windows pergunta na primeira partida). Não recomendamos abrir portas no roteador. O Reworked tem só a tela dividida.
 
 ## Versões
 
