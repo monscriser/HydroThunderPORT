@@ -1,0 +1,11 @@
+--- a/nxr/src/renderer.cpp
++++ b/nxr/src/renderer.cpp
+@@ -2466,5 +2466,7 @@
+   const uint32_t width = offscreen ? g_scale.HostWidth(g_profile->output_width) : swap_desc.Width;
+   const uint32_t height = offscreen ? g_scale.HostHeight(g_profile->output_height) : swap_desc.Height;
+-  const auto format = offscreen ? TEX_FORMAT_RGBA8_UNORM : swap_desc.ColorBufferFormat;
++  // FidelityFX keeps its history as RGBA8. A BGRA window must only swap channels at ShowFrame.
++  const auto format = offscreen || swap_desc.ColorBufferFormat == TEX_FORMAT_BGRA8_UNORM
++                          ? TEX_FORMAT_RGBA8_UNORM : swap_desc.ColorBufferFormat;
+   if (!EnsureFrameImage(g_frame_generation_image, width, height, format)) return false;
+   auto* context = g_device->context();

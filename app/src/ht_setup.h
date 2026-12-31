@@ -35,6 +35,8 @@ namespace ht {
 // Safe to call every launch - it does nothing once game_data/default.xex is
 // there.
 bool EnsureGameData(const std::filesystem::path& exe_dir);
+// If no destination is supplied, only check the disc contents.
+bool ReadGameDisc(const std::filesystem::path& image, const std::filesystem::path& dest = {});
 bool ExtractPackageTo(const std::filesystem::path& package, const std::filesystem::path& dest);
 
 }  // namespace ht

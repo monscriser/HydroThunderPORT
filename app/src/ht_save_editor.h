@@ -178,6 +178,7 @@ inline void PutU32(std::vector<uint8_t>& b, size_t o, uint32_t v) {
 // The four local players' profiles (see ht_player_names.h / SDK patch_player_profiles.py).
 inline const char* ProfileFolder(int player) {
   static const char* ids[4] = {"B13EBABEBABEBABE", "B13EBABEBABEBABF", "B13EBABEBABEBAC0", "B13EBABEBABEBAC1"};
+  if (player < 0 || player >= 4) throw std::out_of_range("invalid player");
   return ids[player];
 }
 inline fs::path SaveFile(const fs::path& user_data, int player) {
@@ -192,6 +193,7 @@ struct Info {
 };
 inline Info Load(const fs::path& user_data, int player) {
   Info info;
+  if (player < 0 || player >= 4) { info.error = "invalid player"; return info; }
   const auto file = SaveFile(user_data, player);
   std::error_code ec;
   if (!fs::is_regular_file(file, ec)) return info;
@@ -215,11 +217,18 @@ inline Info Load(const fs::path& user_data, int player) {
 constexpr int32_t kMaxCredits = 9'999'999;
 
 // Sets Data/Unlock/TotalCredits and re-signs the save. The saves are exported to
-// <library>/save_backups first; the new file replaces the old one atomically.
+// the game backup folder first; the new file replaces the old one atomically.
 // Returns the backup folder.
 inline fs::path SetCredits(const fs::path& library, int player, int32_t credits) {
   if (credits < 0 || credits > kMaxCredits) throw std::runtime_error("credits out of range");
-  const auto file = SaveFile(UserDataRoot(library), player);
+  const auto user = UserDataRoot(library);
+  const auto file = SaveFile(user, player);
+  auto path = user;
+  for (const auto& component : file.lexically_relative(user)) {
+    path /= component;
+    if (fs::is_symlink(path)) throw std::runtime_error("invalid profile path");
+  }
+  if (!saves::Within(file, user)) throw std::runtime_error("invalid save path");
   auto p = Parse(ReadFile(file));
   if (p.stored_crc != p.computed_crc || p.version != 6)
     throw std::runtime_error("checksum");
@@ -233,10 +242,10 @@ inline fs::path SetCredits(const fs::path& library, int player, int32_t credits)
   if (check.stored_crc != check.computed_crc || !check.Find("TotalCredits") ||
       check.Find("TotalCredits")->value != credits || check.bytes.size() != p.bytes.size())
     throw std::runtime_error("edit check failed");
-  const auto backup = saves::Export(library, library / "save_backups");
+  const auto backup = saves::Export(library, extras::PrepareBackupFolder(library));
   const auto temp = file.parent_path() / "ht2save.dat.ht-edit";
   {
-    std::ofstream out(temp, std::ios::binary | std::ios::trunc);
+    std::ofstream out(temp, std::ios::binary | std::ios::noreplace);
     out.write(reinterpret_cast<const char*>(check.bytes.data()), std::streamsize(check.bytes.size()));
     out.close();
     if (!out) throw std::runtime_error("cannot write the save");

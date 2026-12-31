@@ -19,6 +19,8 @@
 #include <cmath>
 #include <memory>
 #include <set>
+#include <tuple>
+#include <utility>
 #include <vector>
 
 namespace ht::launcher_fonts {
@@ -26,20 +28,20 @@ namespace ht::launcher_fonts {
 class SharpFonts {
  public:
   // Call at the start of the dialog's frame, before any window is begun.
-  // sizes: final pixel sizes in ImGui (logical) units; density: monitor scale (1 = 96 DPI).
-  void Ensure(rex::ui::ImGuiDrawer* drawer, const std::vector<float>& sizes, float density) {
+  // sizes: each font with a final pixel size in ImGui (logical) units; density: monitor scale (1 = 96 DPI).
+  void Ensure(rex::ui::ImGuiDrawer* drawer, const std::vector<std::pair<ImFont*, float>>& sizes, float density) {
     ImGuiIO& io = ImGui::GetIO();
     if (!drawer || (io.BackendFlags & ImGuiBackendFlags_RendererHasTextures)) return;
     ImFontAtlas* atlas = io.Fonts;
-    ImFont* font = io.FontDefault ? io.FontDefault : ImGui::GetDefaultFont();
-    if (!atlas || !font || !atlas->Builder || !atlas->TexData || font->OwnerAtlas != atlas) return;
+    if (!atlas || !atlas->Builder || !atlas->TexData) return;
     density = std::clamp(std::round(density * 4.0f) / 4.0f, 1.0f, 3.0f);
 
-    std::vector<float> missing;
-    for (float size : sizes) {
+    std::vector<std::pair<ImFont*, float>> missing;
+    for (const auto& [font, size] : sizes) {
+      if (!font || font->OwnerAtlas != atlas) continue;
       const int px = int(std::lround(size));
       if (px < 6 || px > 160) continue;
-      if (baked_.insert({px, int(density * 4.0f)}).second) missing.push_back(float(px));
+      if (baked_.insert({font, px, int(density * 4.0f)}).second) missing.emplace_back(font, float(px));
     }
     if (!missing.empty()) {
       ImFontAtlasBuilder* builder = atlas->Builder;
@@ -48,7 +50,7 @@ class SharpFonts {
       for (int i = 0; i < builder->BakedPool.Size; ++i) builder->BakedPool[i].LastUsedFrame = builder->FrameCount;
       const bool was_locked = atlas->Locked;
       atlas->Locked = false;  // legacy renderer: ImGui re-locks it on the next NewFrame anyway
-      for (float px : missing) {
+      for (const auto& [font, px] : missing) {
         ImFontBaked* baked = font->GetFontBaked(px, density);
         if (!baked) continue;
         // Same glyphs ImGui preloads for legacy renderers (all configured ranges).
@@ -59,11 +61,11 @@ class SharpFonts {
           for (; ranges[0]; ranges += 2)
             for (unsigned c = ranges[0]; c <= ranges[1] && c <= IM_UNICODE_CODEPOINT_MAX; ++c) baked->FindGlyph(ImWchar(c));
         }
+        // Later lookups (UpdateCurrentFontSize) prefer sizes baked at this density.
+        font->CurrentRasterizerDensity = density;
+        font->LastBaked = nullptr;
       }
       atlas->Locked = was_locked;
-      // Later lookups (UpdateCurrentFontSize) prefer sizes baked at this density.
-      font->CurrentRasterizerDensity = density;
-      font->LastBaked = nullptr;
       dirty_ = true;
     }
     if (atlas->TexData != uploaded_) dirty_ = true;
@@ -110,7 +112,7 @@ class SharpFonts {
     dirty_ = false;
   }
 
-  std::set<std::pair<int, int>> baked_;
+  std::set<std::tuple<ImFont*, int, int>> baked_;
   std::unique_ptr<rex::ui::ImmediateTexture> texture_, previous_;
   ImTextureData* uploaded_ = nullptr;
   bool dirty_ = false;

@@ -1,0 +1,181 @@
+diff -u -r -N a/src/guest_textures.cpp b/src/guest_textures.cpp
+--- a/src/guest_textures.cpp	2026-12-25 09:20:18.138152828 -0300
++++ b/src/guest_textures.cpp	2026-12-25 09:20:18.151475632 -0300
+@@ -278,6 +278,7 @@
+     stats.host_bytes -= GetHostMemoryUsage();
+     cache.hd_bytes_ -= hd_size_;
+     std::erase(cache.hd_pending_, this);
++    std::erase(cache.small_pictures_, this);
+   }
+   ITexture* texture() const { return texture_; }
+   ITextureView* view() const { return hd_texture_ ? hd_view_ : view_; }
+@@ -477,6 +478,7 @@
+   BeginSubmission(frame);
+   TextureCache::BeginFrame();
+   ++generation_;  // the textures are marked used again in the new submission (D83)
++  if (ButtonIconsChanged()) ReloadButtonIcons();
+   if (!hd_pending_.empty()) ApplyHdTextures();
+ }
+ 
+@@ -667,6 +669,10 @@
+     if (load_base) {
+       host_texture.base_hash = base_hash;
+       if (host_texture.texture()->GetDesc().MipLevels > key.mip_max_level + 1) GenerateMips(host_texture);
++      if (key.format == xenos::TextureFormat::k_8_8_8_8 && std::max(key.GetWidth(), key.GetHeight()) <= 64 &&
++          std::ranges::find(small_pictures_, &host_texture) == small_pictures_.end()) {
++        small_pictures_.push_back(&host_texture);
++      }
+       if (HdTexturesOn()) RequestHdTexture(host_texture);
+     }
+     if (load_mips) host_texture.mips_hash = mips_hash;
+@@ -774,6 +780,17 @@
+   hd_pending_.push_back(&host_texture);
+ }
+ 
++// The same file name may hold another drawing now, so every small picture asks again.
++void GuestTextures::ReloadButtonIcons() {
++  for (HostTexture* texture : small_pictures_) {
++    std::erase(hd_pending_, texture);
++    texture->hd_name.clear();
++    if (texture->has_hd_texture()) texture->SetHdTexture({}, 0);
++    if (HdTexturesOn()) RequestHdTexture(*texture);
++  }
++  ++generation_;
++}
++
+ // As many replacements a frame as fit in native_x_renderer_hd_textures_ms, at least one: a track's first frames ask for
+ // dozens at once. The game's own texture shows until then.
+ void GuestTextures::ApplyHdTextures() {
+diff -u -r -N a/src/guest_textures.h b/src/guest_textures.h
+--- a/src/guest_textures.h	2026-12-25 09:20:18.138199205 -0300
++++ b/src/guest_textures.h	2026-12-25 09:20:18.151768073 -0300
+@@ -109,6 +109,7 @@
+   void GenerateMips(HostTexture& texture);
+   void RequestHdTexture(HostTexture& texture);
+   void ApplyHdTextures();
++  void ReloadButtonIcons();
+ 
+   struct LoadPipeline {
+     Diligent::RefCntAutoPtr<Diligent::IPipelineState> pso;
+@@ -137,6 +138,8 @@
+   // Textures whose HD replacement is being read, and the video memory the replacements take.
+   std::vector<HostTexture*> hd_pending_;
+   uint64_t hd_bytes_ = 0;
++  // The small pictures of the interface, the button icons among them: their replacements can change while the game runs.
++  std::vector<HostTexture*> small_pictures_;
+   // The replacements since none was pending, for the log.
+   struct HdBurst {
+     std::chrono::steady_clock::time_point start;
+diff -u -r -N a/src/hd_textures.cpp b/src/hd_textures.cpp
+--- a/src/hd_textures.cpp	2026-12-25 09:20:18.138227276 -0300
++++ b/src/hd_textures.cpp	2026-12-25 09:20:18.152064964 -0300
+@@ -18,6 +18,8 @@
+                       "UFC3MONS: folder of an HD texture pack (empty: the game's own textures)");
+ REXCVAR_DEFINE_STRING(native_x_renderer_button_icons, "", "NativeXRenderer",
+                       "UFC3MONS: folder of replacement button icons, read before the HD texture pack (empty: the game's own)");
++REXCVAR_DEFINE_INT32(native_x_renderer_button_icons_turn, 0, "NativeXRenderer",
++                     "HydroThunderPORT: raised by the program after it changed the button icons: they are read again");
+ REXCVAR_DEFINE_STRING(native_x_renderer_dump_textures, "", "NativeXRenderer",
+                       "UFC3MONS: folder that receives the game's textures as DDS files (empty: none)");
+ 
+@@ -34,24 +36,41 @@
+ 
+ std::filesystem::path Folder(const std::string& utf8) { return std::filesystem::path(std::u8string(utf8.begin(), utf8.end())); }
+ 
++using Files = std::unordered_map<std::string, std::filesystem::path>;
++
++Files List(const std::string& folder) {
++  Files files;
++  if (folder.empty()) return files;
++  std::error_code error;
++  for (std::filesystem::recursive_directory_iterator it(Folder(folder), error), end; !error && it != end;
++       it.increment(error)) {
++    if (it->path().extension() == ".dds") files.emplace(it->path().stem().string(), it->path());
++  }
++  return files;
++}
++
+ // The pack's files by texture name, listed once.
+-const std::unordered_map<std::string, std::filesystem::path>& Pack() {
+-  static const auto pack = [] {
+-    std::unordered_map<std::string, std::filesystem::path> files;
+-    for (const std::string& folder : {REXCVAR_GET(native_x_renderer_button_icons), REXCVAR_GET(native_x_renderer_hd_textures)}) {
+-      if (folder.empty()) continue;
+-      std::error_code error;
+-      for (std::filesystem::recursive_directory_iterator it(Folder(folder), error), end; !error && it != end;
+-           it.increment(error)) {
+-        if (it->path().extension() == ".dds") files.emplace(it->path().stem().string(), it->path());
+-      }
+-    }
++const Files& Pack() {
++  static const Files pack = [] {
++    Files files = List(REXCVAR_GET(native_x_renderer_hd_textures));
+     REXLOG_INFO("[nxr-hd] {} textures in the pack", files.size());
+     return files;
+   }();
+   return pack;
+ }
+ 
++// The button icons, which come before the pack. Listed again when they change (render thread only).
++Files& Icons() {
++  static Files icons = List(REXCVAR_GET(native_x_renderer_button_icons));
++  return icons;
++}
++
++const std::filesystem::path* Find(const std::string& name) {
++  if (const auto it = Icons().find(name); it != Icons().end()) return &it->second;
++  if (const auto it = Pack().find(name); it != Pack().end()) return &it->second;
++  return nullptr;
++}
++
+ RefCntAutoPtr<ITexture> LoadDds(IRenderDevice* device, const std::vector<char>& data, uint64_t& size) {
+   auto word = [&](size_t offset) {
+     uint32_t value;
+@@ -143,20 +162,29 @@
+ 
+ bool HdTexturesOn() {
+   static const bool on =
+-      !REXCVAR_GET(native_x_renderer_hd_textures).empty() || !REXCVAR_GET(native_x_renderer_button_icons).empty() ||
+-      !REXCVAR_GET(native_x_renderer_dump_textures).empty();
+-  return on;
++      !REXCVAR_GET(native_x_renderer_hd_textures).empty() || !REXCVAR_GET(native_x_renderer_dump_textures).empty();
++  return on || !Icons().empty();
++}
++
++bool ButtonIconsChanged() {
++  static int32_t seen = REXCVAR_GET(native_x_renderer_button_icons_turn);
++  const int32_t now = REXCVAR_GET(native_x_renderer_button_icons_turn);
++  if (now == seen) return false;
++  seen = now;
++  Icons() = List(REXCVAR_GET(native_x_renderer_button_icons));
++  REXLOG_INFO("[nxr-hd] button icons read again: {} files", Icons().size());
++  return true;
+ }
+ 
+ std::string HdName(const char* kind, uint32_t width, uint32_t height, const std::vector<uint32_t>& data) {
+   const std::string name = fmt::format("{:016x}_{}x{}_{}", XXH3_64bits(data.data(), data.size() * 4), width, height, kind);
+   const std::string folder = REXCVAR_GET(native_x_renderer_dump_textures);
+   if (!folder.empty()) Dump(Folder(folder), name, kind, width, height, data);
+-  return Pack().contains(name) ? name : std::string();
++  return Find(name) ? name : std::string();
+ }
+ 
+ std::future<std::vector<char>> ReadHdFile(const std::string& name) {
+-  return std::async(std::launch::async, [path = Pack().at(name)] {
++  return std::async(std::launch::async, [path = *Find(name)] {
+     std::ifstream file(path, std::ios::binary | std::ios::ate);
+     std::vector<char> data(file ? size_t(file.tellg()) : 0);
+     file.seekg(0);
+diff -u -r -N a/src/hd_textures.h b/src/hd_textures.h
+--- a/src/hd_textures.h	2026-12-25 09:20:18.138260973 -0300
++++ b/src/hd_textures.h	2026-12-25 09:20:18.152276307 -0300
+@@ -19,6 +19,9 @@
+ 
+ bool HdTexturesOn();
+ 
++// Whether the program changed the button icons since the last call. Once per frame, from the render thread.
++bool ButtonIconsChanged();
++
+ // Writes the texture to the extraction folder, and returns its name if the pack replaces it, or an empty string. `data` is
+ // its base level, linear; `kind` is "bc1", "bc3", "dxn" (the normal maps) or "argb" (8_8_8_8: bytes B, G, R, A) or
+ // "cube" (BC1, the six faces one after another).

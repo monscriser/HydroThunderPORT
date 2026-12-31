@@ -1,0 +1,121 @@
+# English lines (";;" between lines said the same way)|ru|pl|tr|zh-Hans
+This ain't no yacht club.|Это вам не яхт-клуб.|To nie jest klub żeglarski.|Burası yat kulübü değil.|这里可不是游艇俱乐部。
+Almost out of boost!;;Boost getting low.;;Running low on boost.;;We're almost out of boost.;;Hey, we're almost out of boost.|Турбо почти кончилось!|Turbo się kończy!|Turbo bitmek üzere!|加速快用完了！
+There's always a next time, right?|Всегда есть следующий раз, правда?|Zawsze jest następny raz, prawda?|Bir dahaki sefer hep vardır, değil mi?|总还有下一次，对吧？
+Boost activated.;;Boost is a go.|Турбо включено.|Turbo włączone.|Turbo devrede.|加速启动。
+Boost for the win!|Турбо решает!|Turbo rządzi!|Zafer turboyla gelir!|加速制胜！
+Close enough for government work.|Сойдёт и так.|Ujdzie w tłoku.|Bu kadarı da iş görür.|差不多就行了。
+I hear the cruise ships are hiring.|Говорят, на круизные лайнеры набирают людей.|Podobno na wycieczkowcach szukają ludzi.|Yolcu gemilerinin adam aradığını duydum.|听说游轮正在招人。
+You can always get a job on a cruise ship.|Всегда можно устроиться на круизный лайнер.|Zawsze możesz znaleźć pracę na wycieczkowcu.|Her zaman bir yolcu gemisinde iş bulabilirsin.|你随时可以去游轮上找份工作。
+Yawn... oh, oh... did we finish?|А-а-ах... ой... мы уже финишировали?|Ziew... o, o... już skończyliśmy?|Esneme... a, a... bitirdik mi?|哈欠……哦，哦……我们跑完了吗？
+I don't like the looks of this!;;I do not like the looks of this!|Не нравится мне это!|Nie podoba mi się to!|Bunun görünüşü hiç hoşuma gitmedi!|我不喜欢这个样子！
+The gate is open.|Ворота открыты.|Brama otwarta.|Kapı açıldı.|门开了。
+Great job!|Отлично!|Świetna robota!|Harika iş!|干得漂亮！
+Holy cow!|Ничего себе!|O rany!|Vay canına!|我的天哪！
+Alright, I'll take that.|Ладно, годится.|Dobra, biorę to.|Tamam, buna razıyım.|好吧，我接受。
+I love it!|Обожаю!|Uwielbiam to!|Bayıldım!|我喜欢！
+I knew we shouldn't have taken that left turn at Albuquerque.|Так и знал, что не надо было сворачивать налево в Альбукерке.|Wiedziałem, że nie trzeba było skręcać w lewo w Albuquerque.|Albuquerque'de sola dönmememiz gerektiğini biliyordum.|我就知道不该在阿尔伯克基左转。
+Nice drafting.|Хорошо идёшь в кильватере.|Ładna jazda w tunelu.|İzi güzel kullandın.|尾流跟得漂亮。
+Nice driving.|Хорошо едешь.|Ładna jazda.|Güzel sürüş.|开得不错。
+Not bad, not bad.|Неплохо, неплохо.|Nieźle, nieźle.|Fena değil, fena değil.|不错，不错。
+Ramp coming up.;;One ramp, coming up.|Впереди трамплин.|Zbliża się rampa.|Rampa geliyor.|前面有跳台。
+Ramp is up.;;The ramp is up.|Трамплин поднят.|Rampa podniesiona.|Rampa kalktı.|跳台升起来了。
+Definitely room for improvement.|Есть куда расти.|Zdecydowanie jest co poprawiać.|Kesinlikle geliştirilecek yanları var.|绝对还有进步空间。
+Man, that was close.;;Man, that was close!|Ух, пронесло!|Rany, mało brakowało!|Vay, ucuz atlattık!|天啊，好险！
+Oh, this is gonna hurt!;;This is gonna hurt!|Ой, будет больно!|Oj, to zaboli!|Bu acıtacak!|哦，这下要疼了！
+Wave machines are on.;;Waves activated.;;Waves are activated.|Волны запущены.|Fale włączone.|Dalgalar çalışıyor.|造浪机启动。
+We almost had them.|Мы почти их догнали.|Prawie ich mieliśmy.|Neredeyse yakalamıştık.|差一点就追上了。
+We're a go for boost.;;Alright, we're a go for boost.;;We're good to go with boost.;;Boost is ready.;;Boost is armed and ready.;;Boost is armed and ready;;Boost armed and ready.|Турбо готово.|Turbo gotowe.|Turbo hazır.|加速准备就绪。
+Ok, we're in the draft.|Есть, мы в кильватере.|Dobra, jesteśmy w tunelu.|Tamam, izin içindeyiz.|好，进入尾流了。
+What a finish!|Вот это финиш!|Co za finisz!|Ne bitiriş ama!|多么精彩的冲线！
+Woo Hoo!|У-ху!|Juhu!|Yuuhu!|哇呼！
+Yeah!|Да!|Tak!|Evet!|耶！
+You opened a gate.;;One gate, open.|Ворота открыты.|Otworzyłeś bramę.|Bir kapı açtın.|你打开了一道门。
+You turned on the wave machines.|Ты включил волны.|Włączyłeś maszyny do fal.|Dalga makinelerini çalıştırdın.|你启动了造浪机。
+You won!|Победа!|Wygrałeś!|Kazandın!|你赢了！
+Hahah!  You won!;;Haha!  You won!|Ха-ха! Победа!|Haha! Wygrałeś!|Haha! Kazandın!|哈哈！你赢了！
+We need a boost before we can jump.;;Let's find a boost, then we'll try to jump.|Сначала нужно турбо, потом прыгнем.|Najpierw turbo, potem skok.|Zıplamadan önce turbo lazım.|得先有加速才能跳。
+No boost, no boost jump.;;Without a boost, we're not jumping.;;No boost, no jump.;;Without boost, we can't jump.|Нет турбо - нет прыжка.|Bez turbo nie ma skoku.|Turbo yoksa zıplama da yok.|没有加速就不能跳。
+We could reach that with a boost jump.;;We could get that with a boost jump.;;I bet we could boost jump to that.|Туда можно достать турбопрыжком.|Dosięgniemy tam turboskokiem.|Oraya turbo zıplayışıyla ulaşabiliriz.|加速跳跃就能够到那里。
+We need to pick up a power boost.;;We need to pick up a boost power-up.;;We're gonna have to pick up a boost power-up.|Нужно подобрать турбо.|Musimy zebrać turbo.|Bir turbo gücü almamız lazım.|我们得捡个加速道具。
+We need to find a boost power-up before that'll work.;;Let's find a boost power-up and try that again.;;That won't work until we pick up a boost power-up.|Без турбо не выйдет. Сначала найдём его.|Bez turbo to nie zadziała. Najpierw je znajdźmy.|Turbo almadan bu işe yaramaz.|先找到加速道具才行。
+We could have got that with a boost jump.|Туда можно было достать турбопрыжком.|Turboskokiem byśmy to złapali.|Turbo zıplayışıyla onu alabilirdik.|用加速跳跃本来能拿到的。
+Yeeee-hoooo!|Йи-ху-у!|Jiii-huuu!|Yiiii-huuu!|呀——呼！
+Yeeee-haaaa!|Йи-ха-а!|Jiii-haaa!|Yiiii-haaa!|呀——哈！
+Huh... I wonder what that does.;;Huh... I wonder what that thing does.|Хм... интересно, что это делает.|Hm... ciekawe, do czego to służy.|Hım... acaba bu ne işe yarıyor.|嗯……不知道那是干什么用的。
+He hey... who came in first?  Oh... not you.|Хе-хей... кто пришёл первым? А... не ты.|Hej, hej... kto był pierwszy? O... nie ty.|Hey hey... kim birinci oldu? Aa... sen değil.|嘿嘿……谁是第一？哦……不是你。
+Whoah!|Ого!|Łoo!|Vay!|哇！
+What the **** is that?|Что это за ****?|Co to za ****?|Bu da ne ****?|那****是什么？
+What the...|Что за...|Co do...|Bu da ne...|什么……
+Argh!  What the...|А-а! Что за...|Aaa! Co do...|Ah! Bu da ne...|啊！什么……
+Any idea what that was you just picked up?|Ты хоть знаешь, что сейчас подобрал?|Masz pojęcie, co właśnie zebrałeś?|Az önce aldığın şeyin ne olduğunu biliyor musun?|知道你刚才捡的是什么吗？
+He hey, we wo... eh, we lost.|Хе-хей, мы выи... э, проиграли.|Hej, wygra... e, przegraliśmy.|Hey, kazan... eh, kaybettik.|嘿嘿，我们赢……呃，输了。
+He he, nice, we won... eh, we didn't.|Хе-хе, здорово, победа... э, нет.|He, he, super, wygraliśmy... e, jednak nie.|He he, güzel, kazandık... eh, kazanamadık.|呵呵，不错，我们赢了……呃，没有。
+Hey, we win! ... eh, not so much.|Эй, победа!.. э, не совсем.|Hej, wygrana!... e, nie bardzo.|Hey, kazandık! ... eh, pek sayılmaz.|嘿，我们赢了！……呃，并没有。
+Man, we stink on ice.|Да уж, хуже некуда.|Rany, ale jesteśmy kiepscy.|Of, berbatız.|天啊，我们烂透了。
+You, ah, you want some popcorn?|Э-э... попкорна хочешь?|To, eee, chcesz popcornu?|Şey, patlamış mısır ister misin?|你，呃，要来点爆米花吗？
+Victory!|Победа!|Zwycięstwo!|Zafer!|胜利！
+Let's try that again.  But let's actually use all that boost we collected.;;Let's try that again.  Ok, but next time, use the boost.|Попробуем ещё раз. Только теперь с турбо.|Spróbujmy jeszcze raz. Ale tym razem użyj turbo.|Bir daha deneyelim. Ama bu sefer turboyu kullan.|再来一次。不过这次要用上加速。
+Oh... I thought you had them!|Эх... я думал, ты их сделал!|Och... myślałem, że ich masz!|Ah... onları geçtin sanmıştım!|哦……我还以为你赢定了！
+Oh, this is insane!;;This is insane!;;Oh, this is insaaaane!|Это безумие!|To szaleństwo!|Bu çılgınlık!|这太疯狂了！
+This is crazy, this is crazy, this is crazy, this is crazy!|С ума сойти, с ума сойти, с ума сойти!|To wariactwo, to wariactwo, to wariactwo!|Bu delilik, bu delilik, bu delilik!|疯了，疯了，疯了，疯了！
+This is crazy!|С ума сойти!|To wariactwo!|Bu delilik!|这太疯了！
+That was insane, this is crazy!|Это было безумие!|To było szaleństwo!|Bu çılgıncaydı!|刚才太疯狂了！
+That was awesome!|Это было круто!|To było świetne!|Bu harikaydı!|太棒了！
+That was amazing.|Это было потрясающе.|To było niesamowite.|Bu inanılmazdı.|太神奇了。
+No, that's ok, that's ok.  I'm sure it's something with "the boat".|Нет-нет, ничего. Уверен, это что-то с «лодкой».|Nie, w porządku. Na pewno coś jest nie tak z "łodzią".|Yok, sorun değil. Eminim "teknede" bir şey vardır.|没事，没事。肯定是“船”的问题。
+That's a long way down.|Высоковато падать.|Daleko w dół.|Aşağısı epey uzak.|这下面可真深。
+Ahhhh... sweet, sweet gold.|А-а-ах... золото, милое золото.|Aaach... słodkie, słodkie złoto.|Ahhh... tatlı, tatlı altın.|啊……美妙的金牌。
+We're still in the top three.|Мы всё ещё в тройке.|Wciąż jesteśmy w pierwszej trójce.|Hâlâ ilk üçteyiz.|我们还在前三名。
+Well, we've still got our health, right?;;Well, we still have our health.|Ну, зато живы и здоровы.|Cóż, zdrowie nam dopisuje.|Eh, sağlığımız yerinde ya.|好吧，至少我们还健康。
+It's shiny.  Must be important.;;It's shiny, and spinning.  Must be important.|Блестит. Наверное, что-то важное.|Błyszczy się. To musi być ważne.|Parlıyor. Önemli olmalı.|闪闪发光，肯定很重要。
+Oooo... shiny.|О-о-о... блестит.|Ooo... błyszczące.|Oooo... parlak.|哦……闪亮亮的。
+Alright, give me one good reason why you didn't use the boost.|Ну-ка, назови хоть одну причину, почему ты не включил турбо.|Dobra, podaj mi jeden dobry powód, czemu nie użyłeś turbo.|Peki, turboyu neden kullanmadığına dair tek bir iyi neden söyle.|好吧，给我一个不用加速的好理由。
+And that is one for the record books.|А вот это войдёт в историю.|To przejdzie do historii.|İşte bu tarihe geçer.|这一场可以载入史册了。
+Oh man, oh man, oh man, oh man, oh man, oh man!;;Oh man.  Oh man, oh man, oh man, oh man!|Ой-ой-ой-ой-ой!|O rany, o rany, o rany!|Aman, aman, aman, aman!|天啊，天啊，天啊，天啊！
+No ooohhh man!|Не-е-ет!|O nieee!|Olamaaaz!|不——天哪！
+Yeah now I've seen everything.;;Alright, I've seen everything now.;;Now I've seen everything.|Ну всё, теперь я видел всё.|No, teraz widziałem już wszystko.|Artık her şeyi gördüm.|这下我什么都见识过了。
+Nice work.|Хорошая работа.|Dobra robota.|İyi iş.|干得好。
+Nice job.  First round's on me.;;Congratulations.  First round is on me.|Молодец. Первый круг за мой счёт.|Gratulacje. Pierwsza kolejka na mój koszt.|Tebrikler. İlk içkiler benden.|恭喜。第一轮我请客。
+Next time maybe you should try using your boost.;;You never used any of your boost power.;;Here's an idea:  Actually use your boost next time.;;Here's an idea:  Use your boost next time.|Есть идея: в следующий раз включи турбо.|Mam pomysł: następnym razem użyj turbo.|Bir fikrim var: Bir dahaki sefere turbonu kullan.|出个主意：下次用一下加速吧。
+That's ok, that's ok, I've got a plan:  Next time, lose less.|Ничего, у меня есть план: в следующий раз проиграть не так сильно.|Spokojnie, mam plan: następnym razem przegrajmy mniej.|Sorun değil, bir planım var: Bir dahaki sefere daha az kaybedelim.|没关系，我有个计划：下次少输一点。
+Next time, I'm driving.|В следующий раз поведу я.|Następnym razem ja prowadzę.|Bir dahaki sefere ben sürerim.|下次我来开。
+Mmmm... first place... love it.;;Mmmm... I love the smell of first place.|М-м-м... первое место... обожаю.|Mmm... pierwsze miejsce... uwielbiam.|Mmm... birincilik... bayılıyorum.|嗯……第一名……我喜欢。
+Mmmm... pretty shiny thing.|М-м-м... красивая блестяшка.|Mmm... ładne świecidełko.|Mmm... güzel, parlak şey.|嗯……漂亮的闪亮玩意儿。
+You made it to the podium.|Ты на подиуме.|Jesteś na podium.|Kürsüye çıktın.|你登上领奖台了。
+You know, I just love the color of gold.|Знаешь, обожаю цвет золота.|Wiesz, uwielbiam kolor złota.|Biliyor musun, altının rengine bayılıyorum.|你知道吗，我就爱金色。
+That thing looks important.  Let's pick it up.;;Hey, that looks important.  Let's pick it up.|Похоже, важная штука. Давай подберём.|To wygląda na coś ważnego. Weźmy to.|Şu şey önemli görünüyor. Alalım.|那东西看起来很重要，捡起来吧。
+Look, there's a medallion.|Смотри, медальон.|Patrz, medalion.|Bak, bir madalyon.|看，有一枚奖章。
+Let's get that medallion.;;Get that medallion.|Возьмём этот медальон.|Zgarnij ten medalion.|Şu madalyonu alalım.|去拿那枚奖章。
+I did not sign up for this.;;I did not sign up for this!;;Hey, I didn't sign up for this!|Я на такое не подписывался!|Nie na to się pisałem!|Ben buna razı olmamıştım!|我可没答应干这个！
+Hey, I can see my house from here.|О, отсюда виден мой дом.|Hej, widzę stąd swój dom.|Hey, buradan evim görünüyor.|嘿，从这儿能看到我家。
+Hah hah... we stink.|Ха-ха... мы ужасны.|Ha, ha... jesteśmy beznadziejni.|Ha ha... berbatız.|哈哈……我们真烂。
+Yeah... we... lose.;;Heh-hey, and we... lose.|Да-а... мы... проиграли.|Taak... prze... graliśmy.|Evet... kay... bettik.|是啊……我们……输了。
+Huh... I'm glad that's over.|Уф... хорошо, что всё закончилось.|Uff... dobrze, że już po wszystkim.|Oh... bittiğine sevindim.|呼……总算结束了。
+Alright, give me the keys.  I'm driving.|Так, давай ключи. Я поведу.|Dobra, dawaj kluczyki. Ja prowadzę.|Tamam, anahtarları ver. Ben sürüyorum.|好了，把钥匙给我。我来开。
+Cool, you found a secret... thing.;;Hey, you found a secret... thing.|Здорово, ты нашёл секретную... штуку.|Super, znalazłeś tajną... rzecz.|Güzel, gizli bir... şey buldun.|酷，你找到了一个秘密……东西。
+No, don't feel bad, no, I'm sure it's something wrong with "the boat".;;Don't feel bad, I'm sure it's the boat's fault.|Не расстраивайся, это наверняка лодка виновата.|Nie martw się, to na pewno wina łodzi.|Üzülme, eminim suç teknededir.|别难过，肯定是船的错。
+We'd do better if you actually used your boost.|Было бы лучше, если бы ты включал турбо.|Poszłoby lepiej, gdybyś używał turbo.|Turbonu kullansan daha iyi olurduk.|你要是真用加速，我们会表现更好。
+Hey you know, we should go back 'cause I think there's a couple of walls we "didn't" hit.;;Hey can we go back?  I think there were a few walls we "didn't" hit.;;Hey can we go back?  I think there's some walls we forgot to hit.|Может, вернёмся? Кажется, мы врезались ещё не во все стены.|Możemy wrócić? Chyba zostało parę ścian, w które nie uderzyliśmy.|Geri dönebilir miyiz? Galiba çarpmayı unuttuğumuz birkaç duvar kaldı.|能回去一趟吗？好像还有几面墙没撞到。
+Can we go back?  I think I dropped my wallet.|Может, вернёмся? Я, кажется, уронил бумажник.|Możemy wrócić? Chyba upuściłem portfel.|Geri dönebilir miyiz? Galiba cüzdanımı düşürdüm.|能回去吗？我好像把钱包掉了。
+Can we go back?  I think I dropped my keys.|Может, вернёмся? Я, кажется, уронил ключи.|Możemy wrócić? Chyba upuściłem klucze.|Geri dönebilir miyiz? Galiba anahtarlarımı düşürdüm.|能回去吗？我好像把钥匙掉了。
+How about if I drive next time?;;Can I drive next time?|Можно в следующий раз поведу я?|Mogę następnym razem prowadzić?|Bir dahaki sefere ben sürebilir miyim?|下次能让我开吗？
+We would have had a much better time if you used your boost.|С турбо время было бы гораздо лучше.|Z turbo mielibyśmy znacznie lepszy czas.|Turbonu kullansaydın süremiz çok daha iyi olurdu.|如果你用了加速，我们的成绩会好得多。
+Awesome.  Just plain awesome.;;Awesome.|Круто. Просто круто.|Super. Po prostu super.|Müthiş. Tek kelimeyle müthiş.|太棒了，简直太棒了。
+What are you, a pack rat?  We don't even know what that thing does.;;What are you, a pack rat?  Do you even know what that thing does?;;What are you, a pack rat?  Even know what that thing does?|Ты что, барахольщик? Хоть знаешь, что это такое?|Co ty, zbieracz? Wiesz w ogóle, do czego to służy?|Sen istifçi misin? O şeyin ne işe yaradığını biliyor musun?|你是收破烂的吗？你知道那东西是干什么用的吗？
+And that, ladies and gentlemen, was awesome!;;And that, ladies and gentlemen, was awesome.;;And that, ladies and gentlemen, was amazing.|Дамы и господа, это было великолепно!|Panie i panowie, to było niesamowite!|Bayanlar baylar, bu muhteşemdi!|女士们先生们，这太精彩了！
+All that boost power we collected only helps if you use it.;;All that boost we've got only helps if you use it.|Турбо помогает, только если его включать.|Turbo pomaga tylko wtedy, gdy go używasz.|Topladığımız turbo ancak kullanırsan işe yarar.|收集的加速只有用了才有意义。
+Ai, chi mama!|Ай, мамочки!|O mamuśku!|Aman anam!|哎呀，妈呀！
+Ah well, winning isn't everything.|Ну что ж, победа - не главное.|Cóż, wygrana to nie wszystko.|Neyse, kazanmak her şey değil.|好吧，胜利不是一切。
+Third place.  That's still a trophy.|Третье место. Всё равно трофей.|Trzecie miejsce. To też trofeum.|Üçüncülük. O da bir kupa.|第三名。那也算有奖杯。
+Third place.  Well, we made it to the podium.|Третье место. Ну, мы на подиуме.|Trzecie miejsce. No, jesteśmy na podium.|Üçüncülük. Eh, kürsüye çıktık.|第三名。好吧，我们登上了领奖台。
+Second place!  I thought you had them.;;Second!  I thought you had 'em.|Второе место! А я думал, ты их сделал.|Drugie miejsce! Myślałem, że ich masz.|İkincilik! Onları geçtin sanmıştım.|第二名！我还以为你赢定了。
+Second place, not bad...|Второе место, неплохо...|Drugie miejsce, nieźle...|İkincilik, fena değil...|第二名，还不赖……
+Well, this is something you don't see every day.|Такое увидишь не каждый день.|Czegoś takiego nie widuje się codziennie.|Eh, bu her gün görülecek bir şey değil.|嗯，这可不是天天能见到的。
+Is this way... hey, what's wrong with my voice?;;Ahh, this is wha... hey, hey, what's wrong with my voice?;;That was... hey, hey, what's wrong with my voice?;;Alright this is weird...  hey, what's going on with my voice?;;Hey what's going on with my voice?;;Hey, what's up with my voice?|Эй, что с моим голосом?|Hej, co się dzieje z moim głosem?|Hey, sesime ne oldu?|嘿，我的声音怎么了？
+Yeah something tells me we're not in Kansas anymore.;;Hey Toto, we're not in Kansas anymore.|Тотошка, кажется, мы уже не в Канзасе.|Toto, chyba nie jesteśmy już w Kansas.|Toto, artık Kansas'ta değiliz.|托托，我们已经不在堪萨斯了。
+Umm... ok... this is strange.;;Umm... this is weird.;;Ahhh... this is weird.|Э-э... как-то странно.|Eee... dziwne to.|Iıı... bu tuhaf.|呃……这很奇怪。
+Meanwhile, back on earth...|А тем временем на Земле...|Tymczasem na Ziemi...|Bu arada, dünyada...|与此同时，回到地球……
+Ahh, back to normal.;;Oh look, back to normal.|О, всё снова как обычно.|O, wszystko wróciło do normy.|Oh, her şey normale döndü.|啊，恢复正常了。
+We've got boost, let's use it.;;Alright, let's hit that boost.|Турбо есть, включай.|Mamy turbo, użyjmy go.|Turbomuz var, kullanalım.|有加速了，用起来吧。
+We've got boost.|У нас есть турбо.|Mamy turbo.|Turbomuz var.|我们有加速了。

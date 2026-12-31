@@ -1,0 +1,1258 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Hydro Thunder Hurricane",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Hydro Thunder Hurricane base game (Xbox 360 package, title 5841096A, or extracted folder with default.xex and Base.apf)",
+      "help": "Your own copy. Nothing is downloaded and nothing is shared.",
+      "formats": [
+        {
+          "type": "file"
+        },
+        {
+          "type": "folder"
+        }
+      ],
+      "check": {
+        "ids": [
+          "5841096A"
+        ]
+      }
+    },
+    {
+      "id": "update",
+      "role": "update",
+      "label": "Hydro Thunder Hurricane title update 0.0.2.1 (package or default.xexp)",
+      "help": "This build only works with update 0.0.2.1.",
+      "formats": [
+        {
+          "type": "file"
+        },
+        {
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "id": "dlc",
+      "role": "dlc",
+      "optional": true,
+      "label": "Hydro Thunder Hurricane DLC (package or folder with Pack01.apf)",
+      "formats": [
+        {
+          "type": "file"
+        },
+        {
+          "type": "folder"
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "HydroThunder.exe",
+      "HydroThunderPORT-linux-x64.AppImage"
+    ],
+    "args": [
+      "--ht_direct_launch=true"
+    ],
+    "opens": "game"
+  },
+  "prepare": {
+    "program": [
+      "data/ht-import.exe",
+      "HydroThunderPORT-linux-x64.AppImage"
+    ],
+    "args": [
+      "--prepare",
+      "--library={data}/library",
+      "--game={input:game}",
+      "--update={input:update}",
+      "--dlc={input:dlc}"
+    ],
+    "label": "Preparing your game files with the update",
+    "done": [
+      "{data}/library/game_data/default.xex",
+      "{data}/library/game_data/Base.apf",
+      "{data}/library/hydrothunder-prepared.txt"
+    ],
+    "keeps_copy": true,
+    "options": [
+      {
+        "id": "dlss",
+        "label": "NVIDIA DLSS and frame generation",
+        "note": "Downloads nvngx_dlss.dll and nvngx_dlssg.dll from NVIDIA's official DLSS repository on GitHub.",
+        "gpu": "nvidia",
+        "os": [
+          "windows"
+        ],
+        "args": [
+          "--fetch-ngx-sdk",
+          "--accept-nvidia-license"
+        ],
+        "license": {
+          "name": "NVIDIA RTX SDKs license",
+          "url": "https://github.com/NVIDIA/DLSS/blob/v310.9.16/LICENSE.txt"
+        }
+      }
+    ]
+  },
+  "saves": [
+    "{data}/library/user_data/B13EBABEBABEBABE",
+    "{data}/library/user_data/B13EBABEBABEBABF",
+    "{data}/library/user_data/B13EBABEBABEBAC0",
+    "{data}/library/user_data/B13EBABEBABEBAC1",
+    "{data}/library/user_data/achievements",
+    "{data}/library/user_data/last_choice.txt",
+    "{data}/library/user_data/aviso-conheca-reworked.txt",
+    "{data}/library/user_data_reworked/B13EBABEBABEBABE",
+    "{data}/library/user_data_reworked/B13EBABEBABEBABF",
+    "{data}/library/user_data_reworked/B13EBABEBABEBAC0",
+    "{data}/library/user_data_reworked/B13EBABEBABEBAC1",
+    "{data}/library/user_data_reworked/achievements",
+    "{data}/library/user_data_reworked/garage",
+    "{data}/library/user_data_reworked/carteira.txt",
+    "{data}/library/user_data_reworked/estatisticas.txt",
+    "{data}/library/user_data_reworked/last_choice.txt",
+    "{data}/library/user_data_reworked/reworked.txt",
+    "{data}/library/user_data_reworked/aviso-dlc.txt",
+    "{data}/library/user_data_reworked/aviso-reworked.txt",
+    "{data}/hydrothunder.toml"
+  ],
+  "repo": "monscriser/HydroThunderPORT",
+  "config": [
+    {
+      "id": "main",
+      "format": "toml",
+      "file": [
+        {
+          "path": "{data}/hydrothunder.toml"
+        }
+      ]
+    }
+  ],
+  "folders": {
+    "logs": [
+      {
+        "path": "{data}/logs"
+      }
+    ],
+    "backups": [
+      {
+        "path": "{data}/library/game_data/save_backups"
+      }
+    ],
+    "game": [
+      {
+        "path": "{data}/library/game_data"
+      }
+    ],
+    "cache": [
+      {
+        "path": "{data}/cache"
+      }
+    ],
+    "mods": [
+      {
+        "path": "{data}/library/MODS"
+      }
+    ],
+    "photos": [
+      {
+        "path": "{data}/library/FOTOS"
+      }
+    ],
+    "analyses": [
+      {
+        "path": "{data}/library/ANALISES"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "logs",
+      "label": "Open Logs Folder",
+      "open": "logs"
+    },
+    {
+      "id": "backups",
+      "label": "Open Save Copies",
+      "open": "backups"
+    },
+    {
+      "id": "mods",
+      "label": "Open Mods Folder",
+      "open": "mods"
+    },
+    {
+      "id": "photos",
+      "label": "Open Photos",
+      "open": "photos"
+    },
+    {
+      "id": "analyses",
+      "label": "Open Performance Reports",
+      "open": "analyses"
+    },
+    {
+      "id": "shaders",
+      "label": "Shader cache",
+      "help": "Shaders built for your graphics card. Clear it only if the picture looks wrong after a driver update: they are built again on the next start.",
+      "clear": "cache"
+    }
+  ],
+  "groups": [
+    {
+      "id": "Video"
+    },
+    {
+      "id": "Performance"
+    },
+    {
+      "id": "Controls"
+    },
+    {
+      "id": "Game"
+    },
+    {
+      "id": "Diagnostics",
+      "advanced": true
+    }
+  ],
+  "settings": [
+    {
+      "id": "display_mode",
+      "label": "Display mode",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Window",
+          "set": {
+            "ht_game_fullscreen": "false",
+            "fullscreen": "false",
+            "fullscreen_mode": "\"borderless\""
+          }
+        },
+        {
+          "label": "Borderless fullscreen",
+          "set": {
+            "ht_game_fullscreen": "true",
+            "fullscreen": "true",
+            "fullscreen_mode": "\"borderless\""
+          }
+        },
+        {
+          "label": "Exclusive fullscreen",
+          "set": {
+            "ht_game_fullscreen": "true",
+            "fullscreen": "true",
+            "fullscreen_mode": "\"exclusive\""
+          }
+        }
+      ],
+      "defaults": {
+        "ht_game_fullscreen": "true",
+        "fullscreen": "true",
+        "fullscreen_mode": "\"borderless\""
+      }
+    },
+    {
+      "id": "output",
+      "label": "Output resolution",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "1280 x 720",
+          "set": {
+            "ht_output_width": "1280",
+            "window_width": "1280",
+            "window_height": "720"
+          }
+        },
+        {
+          "label": "1920 x 1080",
+          "set": {
+            "ht_output_width": "1920",
+            "window_width": "1920",
+            "window_height": "1080"
+          }
+        },
+        {
+          "label": "2560 x 1440",
+          "set": {
+            "ht_output_width": "2560",
+            "window_width": "2560",
+            "window_height": "1440"
+          }
+        },
+        {
+          "label": "3840 x 2160",
+          "set": {
+            "ht_output_width": "3840",
+            "window_width": "3840",
+            "window_height": "2160"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_output_width": "1280",
+        "window_width": "1280",
+        "window_height": "720"
+      }
+    },
+    {
+      "id": "aspect",
+      "label": "Aspect ratio",
+      "help": "A wider picture shows more to the sides, a taller one more above and below.",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Automatic (the screen)",
+          "set": {
+            "ht_aspect": "0"
+          }
+        },
+        {
+          "label": "16:9",
+          "set": {
+            "ht_aspect": "1"
+          }
+        },
+        {
+          "label": "16:10",
+          "set": {
+            "ht_aspect": "2"
+          }
+        },
+        {
+          "label": "21:9",
+          "set": {
+            "ht_aspect": "3"
+          }
+        },
+        {
+          "label": "32:9",
+          "set": {
+            "ht_aspect": "4"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_aspect": "0"
+      }
+    },
+    {
+      "id": "internal",
+      "label": "Internal resolution",
+      "help": "Size the 3D scene is drawn at. Smaller is lighter and less sharp.",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Same as the output",
+          "set": {
+            "ht_internal_resolution": "0"
+          }
+        },
+        {
+          "label": "540p",
+          "set": {
+            "ht_internal_resolution": "1"
+          }
+        },
+        {
+          "label": "720p",
+          "set": {
+            "ht_internal_resolution": "2"
+          }
+        },
+        {
+          "label": "900p",
+          "set": {
+            "ht_internal_resolution": "3"
+          }
+        },
+        {
+          "label": "1080p",
+          "set": {
+            "ht_internal_resolution": "4"
+          }
+        },
+        {
+          "label": "1440p",
+          "set": {
+            "ht_internal_resolution": "5"
+          }
+        },
+        {
+          "label": "2160p",
+          "set": {
+            "ht_internal_resolution": "6"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_internal_resolution": "0"
+      }
+    },
+    {
+      "id": "antialiasing",
+      "label": "Anti-aliasing",
+      "help": "The game uses SMAA when a choice is not available on this PC.",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "ht_antialiasing": "0"
+          }
+        },
+        {
+          "label": "FXAA",
+          "set": {
+            "ht_antialiasing": "1"
+          }
+        },
+        {
+          "label": "SMAA",
+          "set": {
+            "ht_antialiasing": "2"
+          }
+        },
+        {
+          "label": "MSAA 2x",
+          "set": {
+            "ht_antialiasing": "3"
+          }
+        },
+        {
+          "label": "MSAA 4x",
+          "set": {
+            "ht_antialiasing": "4"
+          }
+        },
+        {
+          "label": "AMD FSR 3.1",
+          "set": {
+            "ht_antialiasing": "5"
+          }
+        },
+        {
+          "label": "NVIDIA DLSS (Windows, RTX cards)",
+          "set": {
+            "ht_antialiasing": "6"
+          }
+        },
+        {
+          "label": "Intel XeSS (Windows)",
+          "set": {
+            "ht_antialiasing": "7"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_antialiasing": "2"
+      }
+    },
+    {
+      "id": "upscale_mode",
+      "label": "FSR, DLSS and XeSS mode",
+      "help": "Only matters with FSR, DLSS or XeSS above.",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Native size",
+          "set": {
+            "ht_upscale_mode": "0"
+          }
+        },
+        {
+          "label": "Quality",
+          "set": {
+            "ht_upscale_mode": "1"
+          }
+        },
+        {
+          "label": "Balanced",
+          "set": {
+            "ht_upscale_mode": "2"
+          }
+        },
+        {
+          "label": "Performance",
+          "set": {
+            "ht_upscale_mode": "3"
+          }
+        },
+        {
+          "label": "Ultra performance",
+          "set": {
+            "ht_upscale_mode": "4"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_upscale_mode": "0"
+      }
+    },
+    {
+      "id": "sharpness",
+      "label": "Sharpness",
+      "group": "Video",
+      "slider": {
+        "key": "ht_image_sharpness",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "format": "%d"
+      },
+      "defaults": {
+        "ht_image_sharpness": "0"
+      }
+    },
+    {
+      "id": "anisotropic",
+      "label": "Anisotropic filtering",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Game default",
+          "set": {
+            "anisotropic_override": "-1"
+          }
+        },
+        {
+          "label": "2x",
+          "set": {
+            "anisotropic_override": "2"
+          }
+        },
+        {
+          "label": "4x",
+          "set": {
+            "anisotropic_override": "3"
+          }
+        },
+        {
+          "label": "8x",
+          "set": {
+            "anisotropic_override": "4"
+          }
+        },
+        {
+          "label": "16x",
+          "set": {
+            "anisotropic_override": "5"
+          }
+        }
+      ],
+      "defaults": {
+        "anisotropic_override": "5"
+      }
+    },
+    {
+      "id": "shadows",
+      "label": "Shadows",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Same as the internal resolution",
+          "set": {
+            "ht_shadows": "0"
+          }
+        },
+        {
+          "label": "Light",
+          "set": {
+            "ht_shadows": "1"
+          }
+        },
+        {
+          "label": "High",
+          "set": {
+            "ht_shadows": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_shadows": "0"
+      }
+    },
+    {
+      "id": "draw_distance",
+      "label": "Draw distance",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Original",
+          "set": {
+            "ht_draw_distance": "0"
+          }
+        },
+        {
+          "label": "Intermediate",
+          "set": {
+            "ht_draw_distance": "1"
+          }
+        },
+        {
+          "label": "Maximum",
+          "set": {
+            "ht_draw_distance": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_draw_distance": "0"
+      }
+    },
+    {
+      "id": "hd_textures",
+      "label": "HD textures",
+      "help": "Used only when an hd_textures folder is beside the game.",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "ht_hd_textures": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "ht_hd_textures": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_hd_textures": "true"
+      }
+    },
+    {
+      "id": "effects",
+      "label": "Graphics effects",
+      "help": "Water, shadows, light, fog and more. The higher ones need a stronger GPU. Each effect can be set by itself in the game.",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Off (the original picture)",
+          "set": {
+            "ht_fx_light": "0",
+            "ht_fx_shadows": "0",
+            "ht_fx_occlusion": "0",
+            "ht_fx_water": "0",
+            "ht_fx_caustics": "0",
+            "ht_fx_shore": "0",
+            "ht_fx_fog": "0",
+            "ht_fx_shafts": "0",
+            "ht_fx_bloom": "0",
+            "ht_fx_tone": "0",
+            "ht_fx_exposure": "0",
+            "ht_fx_vignette": "0",
+            "ht_fx_motion": "0",
+            "ht_fx_grain": "0",
+            "ht_fx_aberration": "0"
+          }
+        },
+        {
+          "label": "Handheld",
+          "set": {
+            "ht_fx_light": "0",
+            "ht_fx_shadows": "0",
+            "ht_fx_occlusion": "0",
+            "ht_fx_water": "1",
+            "ht_fx_caustics": "0",
+            "ht_fx_shore": "1",
+            "ht_fx_fog": "1",
+            "ht_fx_shafts": "0",
+            "ht_fx_bloom": "0",
+            "ht_fx_tone": "1",
+            "ht_fx_exposure": "0",
+            "ht_fx_vignette": "0",
+            "ht_fx_motion": "0",
+            "ht_fx_grain": "0",
+            "ht_fx_aberration": "0"
+          }
+        },
+        {
+          "label": "Low",
+          "set": {
+            "ht_fx_light": "1",
+            "ht_fx_shadows": "1",
+            "ht_fx_occlusion": "0",
+            "ht_fx_water": "1",
+            "ht_fx_caustics": "0",
+            "ht_fx_shore": "1",
+            "ht_fx_fog": "1",
+            "ht_fx_shafts": "0",
+            "ht_fx_bloom": "1",
+            "ht_fx_tone": "1",
+            "ht_fx_exposure": "0",
+            "ht_fx_vignette": "0",
+            "ht_fx_motion": "0",
+            "ht_fx_grain": "0",
+            "ht_fx_aberration": "0"
+          }
+        },
+        {
+          "label": "Medium",
+          "set": {
+            "ht_fx_light": "1",
+            "ht_fx_shadows": "1",
+            "ht_fx_occlusion": "1",
+            "ht_fx_water": "1",
+            "ht_fx_caustics": "1",
+            "ht_fx_shore": "1",
+            "ht_fx_fog": "1",
+            "ht_fx_shafts": "1",
+            "ht_fx_bloom": "1",
+            "ht_fx_tone": "1",
+            "ht_fx_exposure": "0",
+            "ht_fx_vignette": "0",
+            "ht_fx_motion": "0",
+            "ht_fx_grain": "0",
+            "ht_fx_aberration": "0"
+          }
+        },
+        {
+          "label": "High",
+          "set": {
+            "ht_fx_light": "2",
+            "ht_fx_shadows": "2",
+            "ht_fx_occlusion": "2",
+            "ht_fx_water": "2",
+            "ht_fx_caustics": "2",
+            "ht_fx_shore": "1",
+            "ht_fx_fog": "2",
+            "ht_fx_shafts": "2",
+            "ht_fx_bloom": "2",
+            "ht_fx_tone": "1",
+            "ht_fx_exposure": "1",
+            "ht_fx_vignette": "0",
+            "ht_fx_motion": "0",
+            "ht_fx_grain": "0",
+            "ht_fx_aberration": "0"
+          }
+        },
+        {
+          "label": "Ultra",
+          "set": {
+            "ht_fx_light": "2",
+            "ht_fx_shadows": "2",
+            "ht_fx_occlusion": "3",
+            "ht_fx_water": "2",
+            "ht_fx_caustics": "2",
+            "ht_fx_shore": "1",
+            "ht_fx_fog": "2",
+            "ht_fx_shafts": "3",
+            "ht_fx_bloom": "2",
+            "ht_fx_tone": "1",
+            "ht_fx_exposure": "1",
+            "ht_fx_vignette": "1",
+            "ht_fx_motion": "1",
+            "ht_fx_grain": "0",
+            "ht_fx_aberration": "0"
+          }
+        },
+        {
+          "label": "Cinematic",
+          "set": {
+            "ht_fx_light": "2",
+            "ht_fx_shadows": "2",
+            "ht_fx_occlusion": "3",
+            "ht_fx_water": "2",
+            "ht_fx_caustics": "2",
+            "ht_fx_shore": "1",
+            "ht_fx_fog": "2",
+            "ht_fx_shafts": "3",
+            "ht_fx_bloom": "3",
+            "ht_fx_tone": "2",
+            "ht_fx_exposure": "1",
+            "ht_fx_vignette": "2",
+            "ht_fx_motion": "1",
+            "ht_fx_grain": "0",
+            "ht_fx_aberration": "0"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_fx_light": "0",
+        "ht_fx_shadows": "0",
+        "ht_fx_occlusion": "0",
+        "ht_fx_water": "0",
+        "ht_fx_caustics": "0",
+        "ht_fx_shore": "0",
+        "ht_fx_fog": "0",
+        "ht_fx_shafts": "0",
+        "ht_fx_bloom": "0",
+        "ht_fx_tone": "0",
+        "ht_fx_exposure": "0",
+        "ht_fx_vignette": "0",
+        "ht_fx_motion": "0",
+        "ht_fx_grain": "0",
+        "ht_fx_aberration": "0"
+      }
+    },
+    {
+      "id": "colors",
+      "label": "Colors",
+      "help": "The same at every level of the graphics effects.",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "The game's",
+          "set": {
+            "ht_fx_colors": "0"
+          }
+        },
+        {
+          "label": "More vivid",
+          "set": {
+            "ht_fx_colors": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_fx_colors": "0"
+      }
+    },
+    {
+      "id": "frame_rate",
+      "label": "Frame rate",
+      "help": "Above 120 FPS is experimental.",
+      "group": "Performance",
+      "choices": [
+        {
+          "label": "30 FPS",
+          "set": {
+            "fps_limit": "30",
+            "video_mode_refresh_rate": "30.0",
+            "vsync": "true"
+          }
+        },
+        {
+          "label": "40 FPS",
+          "set": {
+            "fps_limit": "40",
+            "video_mode_refresh_rate": "40.0",
+            "vsync": "true"
+          }
+        },
+        {
+          "label": "60 FPS - original",
+          "set": {
+            "fps_limit": "60",
+            "video_mode_refresh_rate": "60.0",
+            "vsync": "true"
+          }
+        },
+        {
+          "label": "90 FPS",
+          "set": {
+            "fps_limit": "90",
+            "video_mode_refresh_rate": "90.0",
+            "vsync": "true"
+          }
+        },
+        {
+          "label": "120 FPS",
+          "set": {
+            "fps_limit": "120",
+            "video_mode_refresh_rate": "120.0",
+            "vsync": "true"
+          }
+        },
+        {
+          "label": "Unlimited - experimental",
+          "set": {
+            "fps_limit": "0",
+            "video_mode_refresh_rate": "60.0",
+            "vsync": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "fps_limit": "60",
+        "video_mode_refresh_rate": "60.0",
+        "vsync": "true"
+      }
+    },
+    {
+      "id": "frame_generation",
+      "label": "Frame generation",
+      "help": "Makes a new frame between each two of the game's. Needs an FPS limit of half the screen's Hz (60 FPS on 120 Hz). NVIDIA DLSS needs Windows and an RTX 40 card or newer.",
+      "group": "Performance",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "ht_frame_generation": "0"
+          }
+        },
+        {
+          "label": "AMD FSR 3.1",
+          "set": {
+            "ht_frame_generation": "1"
+          }
+        },
+        {
+          "label": "NVIDIA DLSS (Windows, RTX 40+)",
+          "set": {
+            "ht_frame_generation": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_frame_generation": "0"
+      }
+    },
+    {
+      "id": "show_fps",
+      "label": "FPS counter",
+      "group": "Performance",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "ht_show_fps": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "ht_show_fps": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_show_fps": "false"
+      }
+    },
+    {
+      "id": "keys",
+      "label": "Keyboard controls",
+      "help": "Up to two keys per action. Can also be changed inside the game.",
+      "group": "Controls",
+      "bindings": {
+        "separator": ",",
+        "max": 2,
+        "actions": [
+          {
+            "label": "Throttle",
+            "key": "keybind_right_trigger"
+          },
+          {
+            "label": "Brake",
+            "key": "keybind_left_trigger"
+          },
+          {
+            "label": "Boost / Confirm",
+            "key": "keybind_a"
+          },
+          {
+            "label": "Jump",
+            "key": "keybind_x"
+          },
+          {
+            "label": "Steer left",
+            "key": "keybind_lstick_left"
+          },
+          {
+            "label": "Steer right",
+            "key": "keybind_lstick_right"
+          },
+          {
+            "label": "Up (menus)",
+            "key": "keybind_lstick_up"
+          },
+          {
+            "label": "Down (menus)",
+            "key": "keybind_lstick_down"
+          },
+          {
+            "label": "Back",
+            "key": "keybind_b"
+          },
+          {
+            "label": "Y button",
+            "key": "keybind_y"
+          },
+          {
+            "label": "Start / Pause",
+            "key": "keybind_start"
+          },
+          {
+            "label": "Back / Select",
+            "key": "keybind_back"
+          },
+          {
+            "label": "LB",
+            "key": "keybind_left_shoulder"
+          },
+          {
+            "label": "RB",
+            "key": "keybind_right_shoulder"
+          }
+        ]
+      },
+      "defaults": {
+        "keybind_right_trigger": "\"E\"",
+        "keybind_left_trigger": "\"Q\"",
+        "keybind_a": "\"Space\"",
+        "keybind_x": "\"X\"",
+        "keybind_lstick_left": "\"A,Left\"",
+        "keybind_lstick_right": "\"D,Right\"",
+        "keybind_lstick_up": "\"W,Up\"",
+        "keybind_lstick_down": "\"S,Down\"",
+        "keybind_b": "\"Backspace\"",
+        "keybind_y": "\"Y\"",
+        "keybind_start": "\"Return\"",
+        "keybind_back": "\"Tab\"",
+        "keybind_left_shoulder": "\"F\"",
+        "keybind_right_shoulder": "\"R\""
+      }
+    },
+    {
+      "id": "mode",
+      "label": "Version",
+      "help": "Reworked adds the garage, upgrades, mods, a new difficulty and graphics effects. Each version has its own saves.",
+      "group": "Game",
+      "choices": [
+        {
+          "label": "Original",
+          "set": {
+            "ht_game_mode": "\"original\""
+          }
+        },
+        {
+          "label": "Reworked",
+          "set": {
+            "ht_game_mode": "\"reworked\""
+          }
+        }
+      ],
+      "defaults": {
+        "ht_game_mode": "\"original\""
+      }
+    },
+    {
+      "id": "language",
+      "label": "Game language",
+      "group": "Game",
+      "choices": [
+        {
+          "label": "English",
+          "set": {
+            "user_language": "1"
+          }
+        },
+        {
+          "label": "Japanese",
+          "set": {
+            "user_language": "2"
+          }
+        },
+        {
+          "label": "German",
+          "set": {
+            "user_language": "3"
+          }
+        },
+        {
+          "label": "French",
+          "set": {
+            "user_language": "4"
+          }
+        },
+        {
+          "label": "Spanish",
+          "set": {
+            "user_language": "5"
+          }
+        },
+        {
+          "label": "Italian",
+          "set": {
+            "user_language": "6"
+          }
+        },
+        {
+          "label": "Korean",
+          "set": {
+            "user_language": "7"
+          }
+        },
+        {
+          "label": "Chinese (Traditional)",
+          "set": {
+            "user_language": "8"
+          }
+        },
+        {
+          "label": "Portuguese (Brazil)",
+          "set": {
+            "user_language": "9"
+          }
+        }
+      ],
+      "defaults": {
+        "user_language": "9"
+      }
+    },
+    {
+      "id": "button_icons",
+      "label": "Button icons",
+      "group": "Game",
+      "choices": [
+        {
+          "label": "Automatic",
+          "set": {
+            "ht_button_icons": "0"
+          }
+        },
+        {
+          "label": "Keyboard",
+          "set": {
+            "ht_button_icons": "1"
+          }
+        },
+        {
+          "label": "PlayStation",
+          "set": {
+            "ht_button_icons": "2"
+          }
+        },
+        {
+          "label": "Xbox",
+          "set": {
+            "ht_button_icons": "3"
+          }
+        },
+        {
+          "label": "Nintendo Switch",
+          "set": {
+            "ht_button_icons": "4"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_button_icons": "0"
+      }
+    },
+    {
+      "id": "auto_backup",
+      "label": "Automatic save copies",
+      "group": "Game",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "ht_save_auto_backup": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "ht_save_auto_backup": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_save_auto_backup": "true"
+      }
+    },
+    {
+      "id": "logs",
+      "label": "Write logs",
+      "help": "Turn on before reporting a problem.",
+      "group": "Diagnostics",
+      "advanced": true,
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "ht_write_logs": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "ht_write_logs": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_write_logs": "false"
+      }
+    },
+    {
+      "id": "analyzer",
+      "label": "Performance analyzer",
+      "help": "Measures the races and leaves a page with charts and the likely cause of each drop.",
+      "group": "Diagnostics",
+      "advanced": true,
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "ht_analyzer": "0"
+          }
+        },
+        {
+          "label": "Light",
+          "set": {
+            "ht_analyzer": "1"
+          }
+        },
+        {
+          "label": "Detailed",
+          "set": {
+            "ht_analyzer": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "ht_analyzer": "0"
+      }
+    }
+  ],
+  "exit_codes": {
+    "0": "ok",
+    "20": "Your copy of the game is missing or incomplete. Run Set Up again and choose your base game and update 0.0.2.1.",
+    "21": "Hydro Thunder is already open with these saves. Close the other window before starting it again.",
+    "22": "This processor does not support SSSE3 and SSE4.1, which the game needs.",
+    "23": "Could not write to the game's data folder. Check disk space and folder permissions."
+  },
+  "system": {
+    "windows": {
+      "version": "10",
+      "graphics": {
+        "vulkan": "1.3"
+      },
+      "minimum": {
+        "os": "Windows 10/11 (64-bit)"
+      }
+    },
+    "linux": {
+      "glibc": "2.38",
+      "graphics": {
+        "vulkan": "1.3"
+      },
+      "minimum": {
+        "os": "Linux x64 (glibc 2.38 or newer)"
+      }
+    },
+    "minimum": {
+      "cpu": "64-bit x86 processor with SSSE3 and SSE4.1",
+      "gpu": "Graphics card with Vulkan 1.3",
+      "storage": "2 GB (plus ~4 GB for optional HD textures)"
+    },
+    "recommended": {
+      "gpu": "ROG Ally (Ryzen Z1 Extreme) or NVIDIA GeForce RTX 5060 Ti"
+    },
+    "notes": "Tested on NVIDIA GeForce RTX 5060 Ti (Windows) and ROG Ally Z1 Extreme (CachyOS). NVIDIA DLSS requires Windows and an RTX card (RTX 40 or newer for frame generation)."
+  }
+}

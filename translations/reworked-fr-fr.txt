@@ -1,0 +1,34 @@
+# Texts of Reworked: key<TAB>value. Made by tools/reworked/make_texts.py.
+Option_Difficulty	DIFFICULTÉ
+Common_DifficultyI	DÉMENT
+Option_Championship_ChampC1_Info	Niveau : Novice. Tous les bateaux. 2 épreuves.
+Option_Championship_ChampC2_Info	Niveau : Novice. Tous les bateaux. 3 épreuves.
+Option_Championship_ChampB1_Info	Niveau : Pro. Tous les bateaux. 3 épreuves.
+Option_Championship_ChampB2_Info	Niveau : Pro. Tous les bateaux. 4 épreuves.
+Option_Championship_ChampB3_Info	Niveau : Pro. Tous les bateaux. 4 épreuves.
+Option_Championship_ChampA1_Info	Niveau : Expert. Tous les bateaux. 5 épreuves.
+Option_Championship_ChampA2_Info	Niveau : Expert. Tous les bateaux. 6 épreuves.
+Option_Championship_ChampA3_Info	Niveau : Expert. Tous les bateaux. 8 épreuves, courses uniquement.
+Option_Championship_ChampA4_Info	Niveau : Expert. Tous les bateaux. 8 épreuves, Slalom uniquement.
+Option_Championship_ChampA5_Info	Niveau : Expert. Tous les bateaux. 8 épreuves, Derby uniquement.
+HowToPlayBoats_001	BATEAUX. Chaque bateau a sa propre accélération, sa vitesse maximale, sa maniabilité et son contrôle aérien. Tous les bateaux peuvent participer à toutes les épreuves.\n\nDIFFICULTÉ. Choisissez le niveau juste sous le bateau : Novice, Pro ou Expert. Il détermine la vitesse de vos rivaux et les crédits à gagner. Vous avez du mal à terminer une course ? Essayez un niveau inférieur avec le même bateau. Dément reprend les rivaux du niveau Expert, mais votre bateau explose au moindre contact avec un mur.\n\nTYPES DE BATEAUX. Les bateaux à fond plat comme le Banshee prennent les virages en dérapage alors que les multicoques comme le Thresher adhèrent à la surface de l'eau ; enfin, les coques en V telles que le Razorback constituent un compromis entre puissance et maniabilité. Faites des essais. Comme l'a dit jadis un sage, à chaque bateau son épreuve et à chaque épreuve son bateau.
+ProTip_007	Conseil de pro :\nVous avez du mal à terminer une épreuve ? Essayez le niveau Novice. Vous gagnerez moins de crédits mais la victoire sera plus aisée.
+ProTip_008	Conseil de pro :\nLes niveaux Pro et Expert vous donnent plus de crédits, mais la concurrence est plus âpre.
+BoatBody_Vector_Info	Un bon choix pour débuter : cette coque en V démarre vite et reste très stable, mais son contrôle aérien laisse à désirer.
+BoatBody_Dam_Info	Un hydroplane bien équilibré à la double coque unique. Il part en travers dans les virages mais se rattrape en ligne droite.
+BoatBody_Cutthroat_Info	Une excellente adhérence et des statistiques impressionnantes font du Cutthroat l'un des bateaux rapides les plus accessibles.
+Unlock_Thresher	Le Thresher est maintenant disponible.\nLe niveau Pro est plus difficile mais donne plus de crédits.
+Unlock_Cutthroat	Le Cutthroat est maintenant disponible.\nLe niveau Expert est difficile mais offre d'importantes récompenses !
+HowToPlayUnlocking_001	CRÉDITS. Les crédits sont votre argent. Choisissez un bateau, un circuit ou un championnat verrouillé et appuyez sur le bouton de validation pour l'acheter ; le prix figure sur le cadenas et votre solde en bas à gauche de l'écran. Rien ne se déverrouille tout seul : c'est vous qui décidez. Les apparences spéciales du jeu récompensent des exploits ; certains bateaux de mods vendent les leurs.\n\t\nGAGNER DES CRÉDITS. En course, seuls les 3 premiers sont payés. Les autres épreuves et les championnats rapportent selon le trophée. Une épreuve déjà gagnée rapporte à nouveau : jouez comme bon vous semble, dans l'ordre que vous voulez.\n\t\nPRISE DE RISQUE = RÉCOMPENSE. Les niveaux Pro et Expert rapportent plus. Évidemment, c'est plus dur. On n'a rien sans rien.\n\t
+HowToPlaySP_001	COURSE. Affrontez une armada de 15 autres bateaux. Les trophées et les crédits vont aux 3 premiers.\n\t\nSLALOM. Chaque porte que vous franchissez ajoute du boost à votre jauge. Chaque porte ratée vide votre jauge de boost et vous donne un malus de temps. Vous gagnez des trophées et crédits en fonction de votre temps à l'arrivée.\n\t\nDERBY. Un contre-la-montre classique, avec juste une petite joyeuseté : des tonneaux explosifs. Vous gagnez des trophées et crédits en fonction de votre temps à l'arrivée.\n\t\nCHAMPIONNAT. Affrontez 15 autres pilotes dans une série d'épreuves variées. Vous gagnez des points en fonction de vos performances dans chaque épreuve ; c'est votre total final qui détermine vos gains. 
+HowToPlayMP_001	COURSE. Une série d'épreuves de vitesse jouables jusqu'à 4. Vous gagnez des points (et le droit de jouer les grandes gueules) en fonction de votre place à l'arrivée de chaque course. Les trophées et les crédits vont aux 3 premiers.\n\t\nV.I.C. Les joueurs sont répartis entre les équipes bleue et rouge. Chaque équipe désigne un joueur qui pilote le Coin-Coin. Le but est ici de faire passer la ligne d'arrivée à votre canard avant le canard adverse. Par tous les moyens.\n\t\nÉCRAN PARTAGÉ. Jouez jusqu'à 4 sur le même écran, chacun avec sa manette.\n\t
+ProTip_011	Conseil de pro :\nLes crédits sont faits pour être dépensés. Choisissez un bateau ou un circuit verrouillé pour voir son prix et l'acheter. Une épreuve déjà gagnée rapporte à nouveau.
+BoatBody_RubberDucky_Info	Il n'est ni rapide, ni maniable... et encore moins cool. Mais si vous arrivez à battre quelqu'un avec le Coin-Coin, vous êtes autorisé à lui dire « Bonjour ! C'est moi Coin-Coin, le gentil petit canard » pour le restant de vos jours.
+Reworked_Word_1_Title	Mode Reworked (1/3)
+Reworked_Word_1	Votre progression est séparée du mode Original et repart de zéro, succès compris.\nSeul le podium rapporte des crédits. Dépensez-les en bateaux, circuits, championnats et améliorations.
+Reworked_Word_2_Title	Mode Reworked (2/3)
+Reworked_Word_2	Dans le garage, peignez vos bateaux, nommez-les et améliorez chacun jusqu'à sa limite.\nLe Coin-Coin court aussi. Le launcher propose des bateaux de la communauté.
+Reworked_Word_3_Title	Mode Reworked (3/3)
+Reworked_Word_3	En Dément, toucher un mur fait exploser le bateau. Le mode photo est dans le menu pause.\nGraphismes, commandes et triches : dans Reworked. Textures HD : dans le launcher.
+Reworked_Try_Title	ESSAYEZ REWORKED
+Reworked_Try	Reworked est la nouvelle version du jeu : garage, améliorations, peintures et niveau Dément.\nVotre progression ici ne change pas. Pour essayer, choisissez Reworked dans le launcher.

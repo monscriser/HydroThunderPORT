@@ -1,0 +1,177 @@
+--- a/src/renderer.cpp
++++ b/src/renderer.cpp
+@@ -71,6 +71,20 @@
+ #endif
+ #endif
+ 
++#if defined(_WIN32)
++#ifndef WIN32_LEAN_AND_MEAN
++#define WIN32_LEAN_AND_MEAN
++#endif
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
++#include <windows.h>
++#include <psapi.h>
++#endif
++
++REXCVAR_DEFINE_BOOL(native_x_renderer_test_memory, false, "NativeXRenderer",
++                    "QA only: report process memory at initialization and periodic render milestones.");
++
+ REXCVAR_DEFINE_BOOL(native_x_renderer, false, "NativeXRenderer",
+                     "Draw the game with NativeXRenderer instead of the SDK's Xenos emulation (read at startup). Off "
+                     "in the library; a game that is ready turns it on in its own configuration (POTCAWE: D56). "
+@@ -880,12 +894,35 @@
+   }
+ }
+ 
++void ReportTestMemory(const char* phase, uint64_t frame = 0) {
++#if defined(_WIN32)
++  static const bool enabled = [] {
++    const char* boot = std::getenv("HT_BOOT_TEST");
++    return boot && std::string_view(boot) == "1" && REXCVAR_GET(native_x_renderer_test_memory);
++  }();
++  if (!enabled) return;
++  PROCESS_MEMORY_COUNTERS_EX counters{};
++  counters.cb = sizeof(counters);
++  if (K32GetProcessMemoryInfo(GetCurrentProcess(), reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&counters),
++                             sizeof(counters))) {
++    REXLOG_INFO("[nxr-memory] phase={} frame={} working_set_bytes={} private_commit_bytes={}",
++                phase, frame, counters.WorkingSetSize, counters.PrivateUsage);
++  } else {
++    REXLOG_WARN("[nxr-memory] phase={} GetProcessMemoryInfo failed: {}", phase, GetLastError());
++  }
++#else
++  (void)phase;
++  (void)frame;
++#endif
++}
++
+ void ExecuteDraw(const Command& c) {
+   RendererTime time;
+   if (SkipCommand(c)) return;
+   if (!g_draw) {
+     if (g_draw_failed) return;
+     auto* kernel = rex::system::kernel_state();
++    ReportTestMemory("before-draw-path");
+     auto draw = std::make_unique<DrawPath>();
+     if (!kernel || !kernel->memory() ||
+         !draw->Initialize(*g_device, *g_registers, *kernel->memory(), g_resolved, g_scale,
+@@ -894,6 +931,7 @@
+       g_draw_failed = true;
+       return;
+     }
++    ReportTestMemory("after-draw-path");
+     g_draw = std::move(draw);
+     g_draw->SetUploadAhead(UploadAhead);
+     g_draw->SetTextureSizeConstants(g_profile->texture_size_constants, g_profile->texture_size_constant_count);
+@@ -2680,6 +2718,8 @@
+ 
+ }  // namespace
+ 
++void ReportTestDeviceMemory(const char* phase) { ReportTestMemory(phase); }
++
+ bool Initialize(const Profile& profile, rex::system::IGraphicsSystem* graphics, rex::ui::Window* window,
+                 const std::filesystem::path& cache_root) {
+   g_profile = &profile;
+@@ -2704,6 +2744,7 @@
+ 
+   // The window can hold one swap chain: take it from the SDK's presenter. If NativeXRenderer cannot start, the
+   // presenter gets it back and the Xenos path draws (D56: NativeXRenderer can be a game's default).
++  ReportTestMemory("before-presenter-detach");
+   window->SetPresenter(nullptr);
+   auto device = std::make_unique<Device>();
+   auto fall_back = [&](const char* reason) {
+@@ -2713,9 +2754,11 @@
+     REXLOG_ERROR("[native_x_renderer] renderer: {}; the Xenos path draws", reason);
+     return false;
+   };
++  ReportTestMemory("before-native-device");
+   if (!device->Create(window)) {
+     return fall_back("no Vulkan device or swap chain");
+   }
++  ReportTestMemory("after-native-device");
+   if (!g_blit.Initialize(device->device())) {
+     return fall_back("could not initialize the Vulkan blit shaders");
+   }
+@@ -3033,6 +3076,7 @@
+   CommandQueue::Poller poller = nullptr;
+   if (g_present_with_swaps) poller = [] { PresentPending(); };
+   else poller = [] { PresentWhilePaused(); };
++  ReportTestMemory("before-command-queue");
+   g_queue.Start(threaded, &Execute, poller);
+   if (threaded) {
+     graphics->SetSignalGate([](void*) { g_queue.WaitIdle(); }, nullptr);
+@@ -3047,6 +3091,7 @@
+         },
+         nullptr);
+   }
++  ReportTestMemory("after-command-queue");
+   REXLOG_INFO("[native_x_renderer] renderer on: the SDK runs the command buffer for synchronization only; the "
+               "renderer runs {}; frames are shown {}",
+               threaded ? "on a thread of its own (D71)" : "on the game's render thread",
+@@ -3243,6 +3288,7 @@
+   g_motion.camera += draws.motion_camera;
+   g_motion.max_drawn = std::max<uint64_t>(g_motion.max_drawn, draws.motion_drawn);
+   if (g_frames_presented == 1 || g_frames_presented % 600 == 0) {
++    ReportTestMemory("render", frame);
+     REXLOG_INFO("[native_x_renderer] renderer: frame {}: {} clears, {} resolves ({} skipped); {} render targets, {} "
+                 "resolve targets ({} invalidated by guest memory changes, {} kept with their memory unchanged, {} written while being kept; {} fetches in "
+                 "600 frames read guest memory a resolve had written)",
+--- a/src/device.cpp
++++ b/src/device.cpp
+@@ -282,8 +282,14 @@
+   return counts;
+ }
+ 
++namespace renderer {
++void ReportTestDeviceMemory(const char* phase);
++}
++
+ bool Device::Create(rex::ui::Window* game_window, uint32_t compile_threads) {
++  renderer::ReportTestDeviceMemory("before-device-factory");
+   IEngineFactoryVk* factory = GetEngineFactoryVk();
++  renderer::ReportTestDeviceMemory("after-device-factory");
+   if (!factory) {
+     REXLOG_ERROR("[native_x_renderer] no DiligentCore Vulkan factory");
+     return false;
+@@ -327,7 +333,9 @@
+   ThreadPoolCreateInfo pool_info;
+   pool_info.NumThreads = compile_threads ? compile_threads : 4;
+   pool_info.OnThreadStarted = [](Uint32) { SetThreadRole(true); };
++  renderer::ReportTestDeviceMemory("before-compile-pool");
+   const RefCntAutoPtr<IThreadPool> compile_pool = CreateThreadPool(pool_info);
++  renderer::ReportTestDeviceMemory("after-compile-pool");
+   create_info.pAsyncShaderCompilationThreadPool = compile_pool;
+   // D130: no render pass or framebuffer objects; DiligentCore begins and ends rendering itself (vkCmdBeginRendering).
+   if (REXCVAR_GET(native_x_renderer_dynamic_rendering)) {
+@@ -378,7 +386,9 @@
+   create_info.DynamicHeapSize = uint32_t(std::clamp(REXCVAR_GET(native_x_renderer_dynamic_heap_mb), 32, 512)) << 20;
+   create_info.DynamicHeapPageSize = 1 << 20;
+   IDeviceContext* contexts[1] = {};
++  renderer::ReportTestDeviceMemory("before-diligent-context");
+   factory->CreateDeviceAndContextsVk(create_info, &device_, contexts);
++  renderer::ReportTestDeviceMemory("after-diligent-context");
+   context_.Attach(contexts[0]);
+   if (!device_ || !context_) {
+     REXLOG_ERROR("[native_x_renderer] could not create the Vulkan device");
+@@ -388,7 +398,9 @@
+   FenceDesc fence_desc;
+   fence_desc.Name = "NativeXRenderer frames";
+   fence_desc.Type = FENCE_TYPE_CPU_WAIT_ONLY;
++  renderer::ReportTestDeviceMemory("before-device-fence");
+   device_->CreateFence(fence_desc, &frame_fence_);
++  renderer::ReportTestDeviceMemory("after-device-fence");
+   if (!frame_fence_) {
+     REXLOG_ERROR("[native_x_renderer] could not create the frame fence");
+     return false;
+@@ -461,7 +473,9 @@
+ #else
+   NativeWindow window{};
+ #endif
++  renderer::ReportTestDeviceMemory("before-swapchain");
+   factory->CreateSwapChainVk(device_, context_, swap_chain_desc, window, &swap_chain_);
++  renderer::ReportTestDeviceMemory("after-swapchain");
+   if (!swap_chain_) {
+     REXLOG_ERROR("[native_x_renderer] could not create the swap chain on the game window");
+     return false;

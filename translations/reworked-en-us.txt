@@ -1,0 +1,34 @@
+# Texts of Reworked: key<TAB>value. Made by tools/reworked/make_texts.py.
+Option_Difficulty	DIFFICULTY
+Common_DifficultyI	INSANE
+Option_Championship_ChampC1_Info	Level: Novice. Any boat. 2 events.
+Option_Championship_ChampC2_Info	Level: Novice. Any boat. 3 events.
+Option_Championship_ChampB1_Info	Level: Pro. Any boat. 3 events.
+Option_Championship_ChampB2_Info	Level: Pro. Any boat. 4 events.
+Option_Championship_ChampB3_Info	Level: Pro. Any boat. 4 events.
+Option_Championship_ChampA1_Info	Level: Expert. Any boat. 5 events.
+Option_Championship_ChampA2_Info	Level: Expert. Any boat. 6 events.
+Option_Championship_ChampA3_Info	Level: Expert. Any boat. 8 events, all Races.
+Option_Championship_ChampA4_Info	Level: Expert. Any boat. 8 events, all Ring Master.
+Option_Championship_ChampA5_Info	Level: Expert. Any boat. 8 events, all Gauntlet.
+HowToPlayBoats_001	BOATS.  Every boat has its own acceleration, top speed, handling and air control.  Any boat can enter any event.\n\nDIFFICULTY.  Pick the level right below the boat: Novice, Pro or Expert.  It sets how fast your rivals are and how many credits you can win.  Having a hard time finishing a Race?  Try a lower level with the same boat.  Insane has the rivals of Expert, but your boat blows up if it touches a wall.\n\nBOAT TYPES.  Flat-bottomed boats like Banshee power slide through corners, while multi-hulled boats like Thresher grip the surface of the water and V-hulls like Razorback offer a balance of power and control. Experiment.  As a wise man once said, every boat has its event, and every event has its boat.
+ProTip_007	Pro Tip:\nHaving trouble finishing a Race or Gauntlet event?  Try the Novice level.  You'll earn fewer credits, but it's easier to win.
+ProTip_008	Pro Tip:\nThe Pro and Expert levels earn you more credits, but the competition is more challenging.
+BoatBody_Vector_Info	A solid choice for getting your feet wet, this V-hull is quick off the line and very stable, but its air controls leave something to be desired.
+BoatBody_Dam_Info	A well balanced hydroplane with a unique twin-hulled design.  It gets sideways in turns but makes up for it on the straights.
+BoatBody_Cutthroat_Info	Great grip and impressive stats make Cutthroat one of the most approachable fast boats.
+Unlock_Thresher	Thresher is now available.\nThe Pro level is harder but earns more credits.
+Unlock_Cutthroat	Cutthroat is now available.\nThe Expert level is hard but offers big rewards!
+HowToPlayUnlocking_001	CREDITS.  Credits are money.  Choose a locked boat, track or championship and press the accept button to buy it; the price is on the lock and your balance is in the lower left corner.  Nothing unlocks by itself, so you decide what comes first.  The game's own special skins come from special feats; some mod boats sell theirs.\n\t\nEARNING CREDITS.  Only the top 3 of a Race are paid.  Ring Master, Gauntlet and Championship events pay for trophies.  Events you have already won pay again, so play any way you want, in any order.\n\t\nMORE RISK, MORE REWARD.  The Pro and Expert levels pay more.  But they are harder.  So, you know, tradeoffs.\n\t
+HowToPlaySP_001	RACE.  Speed your way through a field of 15 other boats.  Trophies and credits go to the top 3.\n\t\nRING MASTER.  Each gate you drive through adds boost to your meter.  Each gate you miss empties your boost meter and adds a time penalty.  Trophies and credits are awarded based on your finishing time.\n\t\nGAUNTLET. Pretty much your every day time trial...with exploding barrels.  Trophies and credits are awarded based on your finishing time.\n\t\nCHAMPIONSHIP. Compete against 15 other drivers in a series of mixed events.  You earn points based on how well you finish each event, and your final point score determines your winnings. 
+HowToPlayMP_001	RACE.  A freeform series of race events with up to 4 players.  Earn points (and smack-talking rights) based on how well you finish each race.  Trophies and credits go to the top 3.\n\t\nRUBBER DUCKY.  Players divide into Red and Blue teams.  Each team chooses one player to control the Rubber Ducky.  It's all about getting your team's duck across the finish line ahead of the other team's duck.  By any means necessary.\n\t\nSPLIT SCREEN.  Play with up to 4 players on the same screen, each with a controller.\n\t
+ProTip_011	Pro Tip:\nCredits are yours to spend.  Choose a locked boat or track to see its price and buy it.  Events you have already won pay again.
+BoatBody_RubberDucky_Info	It's not fast.  Or maneuverable.  Or cool.  But if you can beat anybody using the Rubber Duck, you can pretty much make fun of them for the rest of your natural life.
+Reworked_Word_1_Title	Reworked Mode (1/3)
+Reworked_Word_1	Your progress is separate from Original and starts from zero. Win the achievements again.\nOnly the podium earns credits. Spend them on boats, tracks and upgrades.
+Reworked_Word_2_Title	Reworked Mode (2/3)
+Reworked_Word_2	In the Garage, paint your boats, name them and upgrade each up to its limits.\nThe Rubber Ducky races too. Get boats made by the community in the launcher.
+Reworked_Word_3_Title	Reworked Mode (3/3)
+Reworked_Word_3	On Insane, walls blow up your boat. Photo mode is in the pause menu.\nGraphics, controls and cheats: under Reworked. HD textures: in the launcher.
+Reworked_Try_Title	TRY REWORKED
+Reworked_Try	Reworked is the new version of the game: garage, upgrades, paints and the Insane level.\nYour progress here stays as it is. To try it, choose Reworked in the launcher.

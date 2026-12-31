@@ -1,0 +1,34 @@
+# Texts of Reworked: key<TAB>value. Made by tools/reworked/make_texts.py.
+Option_Difficulty	SCHWIERIGKEIT
+Common_DifficultyI	WAHNSINN
+Option_Championship_ChampC1_Info	Stufe: Anfänger. Alle Boote. 2 Wettkämpfe.
+Option_Championship_ChampC2_Info	Stufe: Anfänger. Alle Boote. 3 Wettkämpfe.
+Option_Championship_ChampB1_Info	Stufe: Profi. Alle Boote. 3 Wettkämpfe.
+Option_Championship_ChampB2_Info	Stufe: Profi. Alle Boote. 4 Wettkämpfe.
+Option_Championship_ChampB3_Info	Stufe: Profi. Alle Boote. 4 Wettkämpfe.
+Option_Championship_ChampA1_Info	Stufe: Experte. Alle Boote. 5 Wettkämpfe.
+Option_Championship_ChampA2_Info	Stufe: Experte. Alle Boote. 6 Wettkämpfe.
+Option_Championship_ChampA3_Info	Stufe: Experte. Alle Boote. 8 Wettkämpfe, nur Wettrennen.
+Option_Championship_ChampA4_Info	Stufe: Experte. Alle Boote. 8 Wettkämpfe, nur Slaloms.
+Option_Championship_ChampA5_Info	Stufe: Experte. Alle Boote. 8 Wettkämpfe, nur Hindernisrennen.
+HowToPlayBoats_001	BOOTE. Jedes Boot hat eigene Werte für Beschleunigung, Höchstgeschwindigkeit, Handling und Luftkontrolle. Jedes Boot darf an jedem Wettkampf teilnehmen.\n\nSCHWIERIGKEITSGRAD. Wähle die Stufe direkt unter dem Boot: Anfänger, Profi oder Experte. Sie bestimmt, wie schnell deine Gegner sind und wie viele Credits du gewinnen kannst. Fällt dir ein Wettrennen schwer, versuch eine niedrigere Stufe mit demselben Boot. Wahnsinn hat die Gegner von Experte, aber dein Boot explodiert, sobald es eine Wand berührt.\n\nBOOTSTYPEN. Flache Boote wie die Banshee driften flüssig durch die Kurven, während Boote mit mehreren Rümpfen wie die Thresher förmlich auf der Wasseroberfläche kleben. Bei V-förmigen Booten wie der Razorback sind Kraft und Kontrolle ausgeglichen. Wie einmal ein weiser Mann sagte: Für jedes Boot einen Wettkampf, für jeden Wettkampf ein Boot.
+ProTip_007	Profitipp:\nSiehst du bei Wett- oder Hindernisrennen kein Land? Die Stufe Anfänger gibt weniger Credits, ist aber leichter zu gewinnen.
+ProTip_008	Profitipp:\nDie Stufen Profi und Experte geben mehr Credits, aber die Konkurrenz ist härter.
+BoatBody_Vector_Info	Eine gute Wahl für den Einstieg: Dieser V-Rumpf startet schnell und liegt sehr stabil, nur die Luftkontrolle lässt zu wünschen übrig.
+BoatBody_Dam_Info	Ein ausgewogenes Gleitboot mit einzigartigem Doppelrumpf. In Kurven bricht es aus, auf Geraden macht es das wieder wett.
+BoatBody_Cutthroat_Info	Dank toller Haftung und beeindruckender Werte ist die Cutthroat eines der zugänglichsten schnellen Boote.
+Unlock_Thresher	Die Thresher ist jetzt verfügbar.\nDie Stufe Profi ist schwerer, bringt aber mehr Credits.
+Unlock_Cutthroat	Die Cutthroat ist jetzt verfügbar.\nDie Stufe Experte ist schwer, bringt aber hohe Belohnungen!
+HowToPlayUnlocking_001	CREDITS. Credits sind dein Geld. Wähle ein gesperrtes Boot, eine Strecke oder eine Meisterschaft und drücke die Bestätigungstaste, um zu kaufen. Der Preis steht auf dem Schloss, dein Guthaben unten links. Nichts wird von selbst freigeschaltet: Du entscheidest, was zuerst kommt. Die besonderen Designs des Spiels bekommst du für besondere Ziele; manche Mod-Boote verkaufen ihre.\n\t\nCREDITS VERDIENEN. Im Wettrennen bekommen nur die ersten 3 Credits. Die anderen Wettkämpfe und Meisterschaften zahlen für Trophäen. Schon gewonnene Wettkämpfe zahlen erneut. Spiel also, wie und in welcher Reihenfolge du willst.\n\t\nMEHR RISIKO, MEHR CREDITS. Die Stufen Profi und Experte zahlen mehr, sind aber auch schwieriger. Von nichts kommt nichts.\n\t
+HowToPlaySP_001	WETTRENNEN. Rase mit 15 weiteren Booten übers Wasser. Trophäen und Credits gibt es für die ersten 3.\n\t\nSLALOM. Immer, wenn du ein Tor durchquerst, füllt sich deine Leiste mit Schubenergie. Bei jedem verfehlten Tor leert sich die Schubleiste. Zusätzlich erhältst du eine Zeitstrafe. Die Trophäen und Credits werden dir auf der Grundlage deiner Gesamtzeit verliehen.\n\t\nHINDERNISRENNEN. Ganz alltägliches Zeitrennen ... mit dem ein oder anderen explodierenden Fass im Rennverlauf. Die Trophäen und Credits werden dir auf der Grundlage deiner Gesamtzeit verliehen.\n\t\nMEISTERSCHAFT. Tritt in einer Reihe verschiedener Wettkämpfe gegen 15 andere Fahrer an. Du erhältst entsprechend deiner Platzierung bei den einzelnen Wettkämpfen Punkte. Der Gesamtpunktestand bestimmt dann deine Preise. 
+HowToPlayMP_001	WETTRENNEN. Verschiedene Wettrennen mit bis zu 4 Spielern. Hol dir durch deine Zieleinfahrten bei den Wettrennen Punkte (und die Angeberrechte). Trophäen und Credits gibt es für die ersten 3.\n\t\nGUMMIENTE. Die Spieler werden in ein rotes und ein blaues Team aufgeteilt. Jedes Team wählt einen Spieler für die Gummiente aus. Das einzige Ziel: mit seiner Gummiente schneller über die Ziellinie zu kommen als der Gegner. Und zwar um jeden Preis.\n\t\nSPLITSCREEN. Spiele mit bis zu 4 Spielern auf demselben Bildschirm, jeder mit einem Controller.\n\t
+ProTip_011	Profitipp:\nCredits sind zum Ausgeben da. Wähle ein gesperrtes Boot oder eine Strecke, um den Preis zu sehen und zu kaufen. Schon gewonnene Wettkämpfe zahlen erneut.
+BoatBody_RubberDucky_Info	Die Gummiente ist weder schnell noch gut steuerbar noch cool. Aber wenn du damit jemanden schlägst, kannst du ihn damit bis ans Ende seiner Tage aufziehen.
+Reworked_Word_1_Title	Reworked-Modus (1/3)
+Reworked_Word_1	Dein Fortschritt ist von Original getrennt und beginnt bei null. Hol dir die Erfolge neu.\nNur das Podium bringt Credits für Boote, Strecken und Upgrades.
+Reworked_Word_2_Title	Reworked-Modus (2/3)
+Reworked_Word_2	In der Garage kannst du Boote lackieren, benennen und bis zu ihrem Limit verbessern.\nAuch die Gummiente fährt mit. Community-Boote gibt es im Launcher.
+Reworked_Word_3_Title	Reworked-Modus (3/3)
+Reworked_Word_3	Stufe Wahnsinn: Wände lassen dein Boot explodieren. Fotomodus: im Pausemenü.\nGrafik, Steuerung und Cheats: unter Reworked. HD-Texturen: im Launcher.
+Reworked_Try_Title	TESTE REWORKED
+Reworked_Try	Reworked ist die neue Version des Spiels: Garage, Upgrades, Lackierungen und die Stufe Wahnsinn.\nDein Fortschritt hier bleibt. Zum Testen im Launcher Reworked wählen.

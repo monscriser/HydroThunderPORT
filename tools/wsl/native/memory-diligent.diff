@@ -1,0 +1,248 @@
+--- a/Graphics/GraphicsEngine/interface/GraphicsTypes.h
++++ b/Graphics/GraphicsEngine/interface/GraphicsTypes.h
+@@ -4112,6 +4112,10 @@
+     /// If there is no available GPU memory, the resource will fail to be created.
+     Uint32 DeviceLocalMemoryPageSize        DEFAULT_INITIALIZER(16 << 20);
+ 
++    /// Hydro Thunder: a device-local resource of at least this size gets a page of its own, of exactly its size,
++    /// given back when the resource is released. 0: every resource shares the common pages.
++    Uint32 DeviceLocalMemoryOwnPageMinSize  DEFAULT_INITIALIZER(0);
++
+     /// Allocation granularity for host-visible memory.
+ 
+     /// Host-visible memory is primarily used to upload data to GPU resources.
+--- a/Graphics/GraphicsEngineVulkan/include/VulkanUtilities/MemoryManager.hpp
++++ b/Graphics/GraphicsEngineVulkan/include/VulkanUtilities/MemoryManager.hpp
+@@ -111,6 +111,9 @@
+                VkMemoryAllocateFlags AllocateFlags);
+     ~MemoryPage();
+ 
++    // The largest free range, and the number of free ranges.
++    VkDeviceSize GetLargestFree() const { return m_AllocationMgr.GetMaxFreeBlockSize(); }
++
+     // clang-format off
+     MemoryPage(MemoryPage&& rhs)noexcept :
+         m_ParentMemoryMgr {rhs.m_ParentMemoryMgr         },
+@@ -163,7 +166,8 @@
+                   VkDeviceSize                 DeviceLocalPageSize,
+                   VkDeviceSize                 HostVisiblePageSize,
+                   VkDeviceSize                 DeviceLocalReserveSize,
+-                  VkDeviceSize                 HostVisibleReserveSize) :
++                  VkDeviceSize                 HostVisibleReserveSize,
++                  VkDeviceSize                 OwnPageMinSize = 0) :
+         m_MgrName               {std::move(MgrName)    },
+         m_LogicalDevice         {Device                },
+         m_PhysicalDevice        {PhysDevice            },
+@@ -171,7 +175,8 @@
+         m_DeviceLocalPageSize   {DeviceLocalPageSize   },
+         m_HostVisiblePageSize   {HostVisiblePageSize   },
+         m_DeviceLocalReserveSize{DeviceLocalReserveSize},
+-        m_HostVisibleReserveSize{HostVisibleReserveSize}
++        m_HostVisibleReserveSize{HostVisibleReserveSize},
++        m_OwnPageMinSize        {OwnPageMinSize        }
+     {}
+ 
+ 
+@@ -189,6 +194,7 @@
+         m_HostVisiblePageSize    {rhs.m_HostVisiblePageSize   },
+         m_DeviceLocalReserveSize {rhs.m_DeviceLocalReserveSize},
+         m_HostVisibleReserveSize {rhs.m_HostVisibleReserveSize},
++        m_OwnPageMinSize         {rhs.m_OwnPageMinSize        },
+ 
+         //m_CurrUsedSize      {rhs.m_CurrUsedSize},
+         m_PeakUsedSize      {rhs.m_PeakUsedSize     },
+@@ -216,6 +222,9 @@
+     /// index 0 for device-local memory, 1 for host-visible memory.
+     void GetUsage(VkDeviceSize Used[2], VkDeviceSize Allocated[2], uint32_t& PageCount);
+ 
++    /// The pages by kind and size, in one line of text (for the log).
++    std::string DescribePages();
++
+ protected:
+     friend class MemoryPage;
+ 
+@@ -235,21 +244,25 @@
+         const uint32_t              MemoryTypeIndex;
+         const VkMemoryAllocateFlags AllocateFlags;
+         const bool                  IsHostVisible;
++        const bool                  IsOwn; // holds one resource, of the page's size
+ 
+         // clang-format off
+         MemoryPageIndex(uint32_t              _MemoryTypeIndex,
+                         bool                  _IsHostVisible,
+-                        VkMemoryAllocateFlags _AllocateFlags) :
++                        VkMemoryAllocateFlags _AllocateFlags,
++                        bool                  _IsOwn) :
+             MemoryTypeIndex{_MemoryTypeIndex},
+             AllocateFlags  {_AllocateFlags},
+-            IsHostVisible  {_IsHostVisible}
++            IsHostVisible  {_IsHostVisible},
++            IsOwn          {_IsOwn}
+         {}
+ 
+         bool operator == (const MemoryPageIndex& rhs)const
+         {
+             return MemoryTypeIndex == rhs.MemoryTypeIndex &&
+                    AllocateFlags   == rhs.AllocateFlags   &&
+-                   IsHostVisible   == rhs.IsHostVisible;
++                   IsHostVisible   == rhs.IsHostVisible   &&
++                   IsOwn           == rhs.IsOwn;
+         }
+         // clang-format on
+ 
+@@ -257,7 +270,7 @@
+         {
+             size_t operator()(const MemoryPageIndex& PageIndex) const
+             {
+-                return Diligent::ComputeHash(PageIndex.MemoryTypeIndex, PageIndex.AllocateFlags, PageIndex.IsHostVisible);
++                return Diligent::ComputeHash(PageIndex.MemoryTypeIndex, PageIndex.AllocateFlags, PageIndex.IsHostVisible, PageIndex.IsOwn);
+             }
+         };
+     };
+@@ -267,6 +280,7 @@
+     const VkDeviceSize m_HostVisiblePageSize;
+     const VkDeviceSize m_DeviceLocalReserveSize;
+     const VkDeviceSize m_HostVisibleReserveSize;
++    const VkDeviceSize m_OwnPageMinSize;
+ 
+     void OnFreeAllocation(VkDeviceSize Size, bool IsHostVisible);
+ 
+--- a/Graphics/GraphicsEngineVulkan/src/VulkanUtilities/MemoryManager.cpp
++++ b/Graphics/GraphicsEngineVulkan/src/VulkanUtilities/MemoryManager.cpp
+@@ -29,6 +29,9 @@
+ #include <sstream>
+ #include "VulkanUtilities/MemoryManager.hpp"
+ 
++#include <chrono>
++#include <map>
++
+ namespace VulkanUtilities
+ {
+ 
+@@ -170,12 +173,19 @@
+     // even though on integrated GPUs same pages can be used for both GPU-only and staging
+     // allocations. Staging allocations are short-living and will be released when upload is
+     // complete, while GPU-only allocations are expected to be long-living.
+-    MemoryPageIndex             PageIdx{MemoryTypeIndex, HostVisible, AllocateFlags};
++    // Hydro Thunder: a large resource gets a page of its own. In a common one, whatever small resource shared the page
++    // kept all of it when the large one was gone.
++    const bool Own = !HostVisible && m_OwnPageMinSize != 0 && Size >= m_OwnPageMinSize;
++    if (Own)
++        Size = Diligent::AlignUp(Size, Alignment);
++    MemoryPageIndex             PageIdx{MemoryTypeIndex, HostVisible, AllocateFlags, Own};
+     std::lock_guard<std::mutex> Lock{m_PagesMtx};
+ 
+     auto range = m_Pages.equal_range(PageIdx);
+     for (auto page_it = range.first; page_it != range.second; ++page_it)
+     {
++        if (Own && page_it->second.GetPageSize() != Size)
++            continue;
+         Allocation = page_it->second.Allocate(Size, Alignment);
+         if (Allocation.Page != nullptr)
+             break;
+@@ -187,14 +197,18 @@
+         VkDeviceSize PageSize = HostVisible ? m_HostVisiblePageSize : m_DeviceLocalPageSize;
+         while (PageSize < Size)
+             PageSize *= 2;
++        if (Own)
++            PageSize = Size;
++        const auto Start = std::chrono::steady_clock::now();
+ 
+         m_CurrAllocatedSize[stat_ind] += PageSize;
+         m_PeakAllocatedSize[stat_ind] = std::max(m_PeakAllocatedSize[stat_ind], m_CurrAllocatedSize[stat_ind]);
+ 
+         auto it = m_Pages.emplace(PageIdx, MemoryPage{*this, PageSize, MemoryTypeIndex, HostVisible, AllocateFlags});
+-        LOG_INFO_MESSAGE("MemoryManager '", m_MgrName, "': created new ", (HostVisible ? "host-visible" : "device-local"),
++        LOG_INFO_MESSAGE("MemoryManager '", m_MgrName, "': created new ", (HostVisible ? "host-visible" : Own ? "own device-local" : "device-local"),
+                          " page. (", Diligent::FormatMemorySize(PageSize, 2), ", type idx: ", MemoryTypeIndex,
+-                         "). Current allocated size: ", Diligent::FormatMemorySize(m_CurrAllocatedSize[stat_ind], 2));
++                         "). Current allocated size: ", Diligent::FormatMemorySize(m_CurrAllocatedSize[stat_ind], 2),
++                         ", ", std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - Start).count(), " ms");
+         OnNewPageCreated(it->second);
+         Allocation = it->second.Allocate(Size, Alignment);
+         DEV_CHECK_ERR(Allocation.Page != nullptr, "Failed to allocate new memory page");
+@@ -250,6 +264,45 @@
+     PageCount = static_cast<uint32_t>(m_Pages.size());
+ }
+ 
++std::string MemoryManager::DescribePages()
++{
++    struct Group
++    {
++        uint32_t     Count = 0, Empty = 0, Low = 0;
++        VkDeviceSize Size = 0, Used = 0, LowFree = 0, Largest = 0;
++    };
++    std::map<std::pair<int, VkDeviceSize>, Group> Groups;
++    std::lock_guard<std::mutex>                   Lock{m_PagesMtx};
++    for (const auto& Item : m_Pages)
++    {
++        const MemoryPage&  Page = Item.second;
++        const VkDeviceSize Size = Page.GetPageSize(), Used = Page.GetUsedSize();
++        const int          Kind = Item.first.IsHostVisible ? 2 : Item.first.IsOwn ? 1 : 0;
++        Group&             G    = Groups[{Kind, Kind == 1 ? 0 : Size}];
++        ++G.Count;
++        G.Size += Size;
++        G.Used += Used;
++        G.Empty += Used == 0 ? 1 : 0;
++        if (Used < Size / 4)
++        {
++            ++G.Low;
++            G.LowFree += Size - Used;
++        }
++        G.Largest = std::max(G.Largest, Page.GetLargestFree());
++    }
++    std::string                    Text;
++    static constexpr const char*   Names[] = {"common", "own", "host-visible"};
++    static constexpr VkDeviceSize  MB      = VkDeviceSize{1} << 20;
++    for (const auto& Item : Groups)
++    {
++        const Group& G = Item.second;
++        Text += Diligent::FormatString(Text.empty() ? "" : "; ", Names[Item.first.first], Item.first.second ? Diligent::FormatString(" ", Item.first.second / MB, " MB") : std::string{},
++                                       " x", G.Count, ": ", G.Used / MB, " of ", G.Size / MB, " MB used, ", G.Empty, " empty, ", G.Low,
++                                       " under 25% (", G.LowFree / MB, " MB free), largest free range ", G.Largest / MB, " MB");
++    }
++    return Text;
++}
++
+ void MemoryManager::OnFreeAllocation(VkDeviceSize Size, bool IsHostVisible)
+ {
+     m_CurrUsedSize[IsHostVisible ? 1 : 0].fetch_add(-static_cast<int64_t>(Size));
+--- a/Graphics/GraphicsEngineVulkan/src/RenderDeviceVkImpl.cpp
++++ b/Graphics/GraphicsEngineVulkan/src/RenderDeviceVkImpl.cpp
+@@ -138,7 +138,8 @@
+         EngineCI.DeviceLocalMemoryPageSize,
+         EngineCI.HostVisibleMemoryPageSize,
+         EngineCI.DeviceLocalMemoryReserveSize,
+-        EngineCI.HostVisibleMemoryReserveSize
++        EngineCI.HostVisibleMemoryReserveSize,
++        EngineCI.DeviceLocalMemoryOwnPageMinSize
+     },
+     m_DynamicMemoryManager
+     {
+--- a/Graphics/GraphicsEngineVulkan/include/RenderDeviceVkImpl.hpp
++++ b/Graphics/GraphicsEngineVulkan/include/RenderDeviceVkImpl.hpp
+@@ -265,6 +265,12 @@
+     VkPipeline GetPipelineLibrary(Uint32 Kind, const std::string& Key, const std::function<VulkanUtilities::PipelineWrapper()>& Create);
+     void       CountPipelineLibraryStat(Uint32 Index) { ++m_PipelineLibraryStats[Index]; }
+ 
++    /// Implementation of IRenderDeviceVk::LogMemoryPages().
++    virtual void DILIGENT_CALL_TYPE LogMemoryPages() override final
++    {
++        LOG_INFO_MESSAGE("memory pages: ", m_MemoryMgr.DescribePages());
++    }
++
+     /// Implementation of IRenderDeviceVk::GetDXCompiler().
+     virtual IDXCompiler* DILIGENT_CALL_TYPE GetDXCompiler() const override final
+     {
+--- a/Graphics/GraphicsEngineVulkan/interface/RenderDeviceVk.h
++++ b/Graphics/GraphicsEngineVulkan/interface/RenderDeviceVk.h
+@@ -186,6 +186,9 @@
+                                         Uint64* pHostVisibleAllocated,
+                                         Uint32* pPageCount) PURE;
+ 
++    /// Writes the pages of the device's global memory manager to the log, by kind and size.
++    VIRTUAL void METHOD(LogMemoryPages)(THIS) PURE;
++
+     /// Returns the counts of NativeXRenderer's patch for PSO_CREATE_FLAG_VK_LINK_FROM_LIBRARIES (since the device's start).
+ 
+     /// \param [out] pCounts - five counts: [0] pipeline library parts made, [1] parts reused, [2] pipelines linked

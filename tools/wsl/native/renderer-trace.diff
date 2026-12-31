@@ -1,0 +1,1641 @@
+--- a/include/native_x_renderer/native_x_renderer.h
++++ b/include/native_x_renderer/native_x_renderer.h
+@@ -146,6 +146,11 @@
+   // that copy, a texture of the game's output size (resolves from the same caller to other sizes are not
+   // the scene). 0: no antialiasing.
+   uint32_t scene_resolve_caller = 0;
++  // Optional 3D scene dimensions when the game renders 3D at a sub-output size (e.g. Hydro Thunder 1024x576
++  // inside a 1280x720 front buffer). 0: match output_width x output_height.
++  uint32_t scene_width = 0, scene_height = 0;
++  // Square R32F (format 14) color + depth shadow maps (e.g. Hydro Thunder 512x512 / 1024x1024) scale with shadow_scale.
++  bool r32f_shadow_maps = false;
+   // When the game resolves through a function of its own that every resolve goes through (GRAW), the return
+   // address one level up as well, in the function that called that one (D65; the trace prints both, as
+   // "from <caller> < <its caller>"). It is read from the frame's LR slot, which __savegprlr fills: a game
+@@ -170,6 +175,9 @@
+   // ends here, where DLSS or FSR 3.1 runs on it before the copy. It may be scene_resolve_caller (GH Metallica: its
+   // copy comes before its HUD and note highway, which stay out of the view). 0: no DLSS or FSR 3.1 without hooks.
+   uint32_t upscale_resolve_caller = 0;
++  // Optional pixel shader of the full-screen scene composite. Capture after it, before overlays,
++  // and skip interpolation on frames without that capture. Zero keeps the shader-change heuristic.
++  uint64_t hudless_composite_shader = 0;
+   // The game draws its 2D layer after the main 3D view (its HUD; GH Metallica's note highway and notes) with inline
+   // vertices whose first two floats are their position in pixels of the output canvas (output_width x output_height).
+   // With frame generation those draws' motion comes from their vertices, each draw matched with the last frame's
+--- a/src/device.cpp
++++ b/src/device.cpp
+@@ -140,6 +140,7 @@
+ // it does not have would fail the device).
+ struct GpuQuery {
+   VkPhysicalDeviceProperties properties{};
++  VkPhysicalDeviceFeatures core_features{};
+   std::vector<std::string> extensions;
+   std::function<void(void*)> features;         // fills a chain of feature structures
+   std::function<void(void*)> more_properties;  // fills a chain of property structures
+@@ -149,7 +150,8 @@
+ };
+ 
+ // Whether `accept` takes one of the GPUs (the discrete ones, where there are several); `reason` says why not.
+-bool FindGpu(std::string& reason, const std::function<bool(const GpuQuery&, std::string&)>& accept) {
++bool FindGpu(std::string& reason, const std::function<bool(const GpuQuery&, std::string&)>& accept,
++             bool require_all = false) {
+   const auto get = VulkanFunction;
+   auto create_instance = reinterpret_cast<PFN_vkCreateInstance>(get("vkCreateInstance"));
+   auto destroy_instance = reinterpret_cast<PFN_vkDestroyInstance>(get("vkDestroyInstance"));
+@@ -181,8 +183,10 @@
+   for (VkPhysicalDevice device : devices) {
+     GpuQuery gpu;
+     properties(device, &gpu.properties);
+-    if (gpu.properties.deviceType != VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU && devices.size() > 1) continue;
+-    if (gpu.properties.apiVersion < VK_API_VERSION_1_3) {
++    if (!require_all && gpu.properties.deviceType != VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU && devices.size() > 1) {
++      continue;
++    }
++    if (!require_all && gpu.properties.apiVersion < VK_API_VERSION_1_3) {
+       reason = "Vulkan 1.3 missing";
+       continue;
+     }
+@@ -191,6 +195,11 @@
+     std::vector<VkExtensionProperties> list(extension_count);
+     if (extension_count) extensions(device, nullptr, &extension_count, list.data());
+     for (const VkExtensionProperties& e : list) gpu.extensions.emplace_back(e.extensionName);
++    if (require_all) {
++      VkPhysicalDeviceFeatures2 all{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
++      features2(device, &all);
++      gpu.core_features = all.features;
++    }
+     gpu.features = [&](void* chain) {
+       VkPhysicalDeviceFeatures2 all{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2, chain};
+       features2(device, &all);
+@@ -199,8 +208,11 @@
+       VkPhysicalDeviceProperties2 all{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2, chain};
+       properties2(device, &all);
+     };
+-    if (accept(gpu, reason)) {
+-      found = true;
++    const bool accepted = accept(gpu, reason);
++    found |= accepted;
++    if (!require_all && accepted) break;
++    if (require_all && !accepted) {
++      found = false;
+       break;
+     }
+   }
+@@ -299,7 +311,18 @@
+   create_info.Features.AsyncShaderCompilation = DEVICE_FEATURE_STATE_OPTIONAL;
+   // The temporal upscaler's needs, only with its mode: FSR 3.1 picks 16-bit shaders where the GPU has them (D116).
+   const std::string& antialiasing = REXCVAR_GET(native_x_renderer_antialiasing);
+-  if (antialiasing.rfind("fsr", 0) == 0) create_info.Features.ShaderFloat16 = DEVICE_FEATURE_STATE_OPTIONAL;
++  const bool fsr_selected = antialiasing.rfind("fsr", 0) == 0 ||
++                            (REXCVAR_GET(native_x_renderer_frame_generation) != "off" &&
++                             REXCVAR_GET(native_x_renderer_frame_generation_by) == "fsr");
++  if (fsr_selected) {
++    create_info.Features.ShaderFloat16 = DEVICE_FEATURE_STATE_OPTIONAL;
++    // This Diligent build enables shaderInt16 with its 16-bit buffer feature.
++    // Check every adapter because Diligent chooses the device later.
++    std::string reason;
++    if (FindGpu(reason, [](const GpuQuery& gpu, std::string&) { return bool(gpu.core_features.shaderInt16); }, true)) {
++      create_info.Features.ResourceBuffer16BitAccess = DEVICE_FEATURE_STATE_OPTIONAL;
++    }
++  }
+   if (antialiasing.rfind("xess", 0) == 0) create_info.Features.ShaderInt8 = DEVICE_FEATURE_STATE_OPTIONAL;
+   ThreadPoolCreateInfo pool_info;
+   pool_info.NumThreads = compile_threads ? compile_threads : 4;
+--- a/src/device.h
++++ b/src/device.h
+@@ -91,6 +91,9 @@
+   FenceState GetFenceState();
+   // Frames presented so far, and the last one the GPU finished.
+   uint64_t frames_presented() const { return frame_; }
++  void WaitForLastSubmittedFrame() {
++    if (frame_) frame_fence_->Wait(frame_);
++  }
+   uint64_t frames_completed() const { return frame_fence_->GetCompletedValue(); }
+ 
+  private:
+--- a/src/draw.cpp
++++ b/src/draw.cpp
+@@ -45,6 +45,8 @@
+ REXCVAR_DEFINE_STRING(native_x_renderer_dump_memexport, "", "NativeXRenderer",
+                       "UFC3MONS diagnostic: an existing folder; the first 8 draws with memory export save their color "
+                       "target (raw texels, me-NN-<w>x<h>-f<host format>.bin) and the exported memory (me-NN-export.bin)");
++REXCVAR_DEFINE_BOOL(native_x_renderer_msaa_centroid, true, "NativeXRenderer",
++                    "With msaa2 or msaa4, interpolate at covered samples: no bright rim on silhouettes (D151)");
+ REXCVAR_DEFINE_BOOL(native_x_renderer_shorts_normal_map, true, "NativeXRenderer",
+                     "UFC3MONS: shorts without a second normal map use none, instead of the last draw's texture");
+ REXCVAR_DEFINE_STRING(native_x_renderer_depth_pull, 
+@@ -583,24 +585,34 @@
+   if (memory_) memory_->EndWindow();
+ }
+ 
+-void DrawPath::Draw(const StateTracker::Program& vertex_program, const StateTracker::Program& pixel_program,
+-                    std::span<const Copy> copies, const std::array<HostTarget*, 5>& targets, bool tiled) {
++bool DrawPath::Draw(const StateTracker::Program& vertex_program, const StateTracker::Program& pixel_program,
++                    std::span<const Copy> copies, const std::array<HostTarget*, 5>& targets, bool tiled, bool occlusion_query_open) {
+   ++stats_.draws;
+   ScopedRegisters overrides(*registers_);
+   rg::RegisterFile& regs = *registers_;
+   // Host targets have one sample (D60): the translated shaders (alpha to coverage) and the interpolation
+   // are those of a surface without MSAA.
+-  overrides.Set(rg::XE_GPU_REG_RB_SURFACE_INFO, regs[rg::XE_GPU_REG_RB_SURFACE_INFO] & ~(3u << 16));
++  uint32_t surface_info = regs[rg::XE_GPU_REG_RB_SURFACE_INFO] & ~(3u << 16);
+   if (tiled) {
++    // Horizontal tiling (e.g. 2x 512x576 -> 1024x576) sets RB_SURFACE_INFO.surface_pitch to one tile's
++    // width, which would clamp GetScissor horizontally; widen pitch to the combined tiled target width.
++    uint32_t tiled_w = surface_info & 0x3FFFu;
++    for (HostTarget* t : targets) {
++      if (t) tiled_w = std::max(tiled_w, t->guest_width);
++    }
++    surface_info = (surface_info & ~0x3FFFu) | (tiled_w & 0x3FFFu);
+     // The tile's window offset and scissor are in bin-predicated packets, which the tracker skips. The
+     // host target holds every tile (D60): no offset, no window scissor (the screen scissor still applies).
+     overrides.Set(rg::XE_GPU_REG_PA_SC_WINDOW_OFFSET, 0);
+     overrides.Set(rg::XE_GPU_REG_PA_SC_WINDOW_SCISSOR_TL, regs[rg::XE_GPU_REG_PA_SC_WINDOW_SCISSOR_TL] & 0x80000000u);
+     overrides.Set(rg::XE_GPU_REG_PA_SC_WINDOW_SCISSOR_BR, 0x2000u | (0x2000u << 16));
++    overrides.Set(rg::XE_GPU_REG_PA_SC_SCREEN_SCISSOR_TL, 0);
++    overrides.Set(rg::XE_GPU_REG_PA_SC_SCREEN_SCISSOR_BR, 0x2000u | (0x2000u << 16));
+   }
++  overrides.Set(rg::XE_GPU_REG_RB_SURFACE_INFO, surface_info);
+   const Stats before = g_frame_log ? stats_ : Stats{};
+   if (g_frame_log) g_frame_log_textures.clear();
+-  const bool drawn = DrawInternal(vertex_program, pixel_program, copies, targets);
++  const bool drawn = DrawInternal(vertex_program, pixel_program, copies, targets, occlusion_query_open);
+   if (drawn) {
+     ++stats_.drawn;
+   }
+@@ -700,6 +712,7 @@
+     g_frame_log = false;
+     memexport_forced_log_ = false;
+   }
++  return drawn;
+ }
+ 
+ // The fighters' cloth shorts (pixel shader 21f00be57aeca1d7) add two normal maps. Those without a second one draw with
+@@ -744,7 +757,8 @@
+ }
+ 
+ bool DrawPath::DrawInternal(const StateTracker::Program& vertex_program, const StateTracker::Program& pixel_program,
+-                            std::span<const Copy> copies, const std::array<HostTarget*, 5>& targets) {
++                            std::span<const Copy> copies, const std::array<HostTarget*, 5>& targets,
++                            bool occlusion_query_open) {
+   const rg::RegisterFile& regs = *registers_;
+   IDeviceContext* context = device_->context();
+   const uint64_t copies_at_start = memory_->copies();  // D98
+@@ -881,9 +895,23 @@
+     Translator::Modification pixel_modification(translator.GetDefaultPixelShaderModification(
+         pixel_shader->GetDynamicAddressableRegisterCount(program_cntl.ps_num_reg)));
+     pixel_modification.pixel.interpolator_mask = interpolator_mask;
++    // UFC3MONS (D151): the game samples its interpolators at pixel centers when it draws without MSAA. With the
++    // player's MSAA the samples at a triangle's edge then take values from outside it: a bright rim on silhouettes.
++    // With host samples, interpolate at centroids as the guest's own MSAA would.
++    xenos::MsaaSamples interpolation_samples = regs.Get<reg::RB_SURFACE_INFO>().msaa_samples;
++    xenos::SampleControl sample_control = regs.Get<reg::SQ_CONTEXT_MISC>().sc_sample_cntl;
++    uint32_t host_samples = 1;
++    for (const HostTarget* target : targets) {
++      if (target) host_samples = std::max(host_samples, target->samples);
++    }
++    if (host_samples > 1 && REXCVAR_GET(native_x_renderer_msaa_centroid)) {
++      if (interpolation_samples == xenos::MsaaSamples::k1X) {
++        interpolation_samples = host_samples >= 4 ? xenos::MsaaSamples::k4X : xenos::MsaaSamples::k2X;
++      }
++      if (sample_control == xenos::SampleControl::kCentersOnly) sample_control = xenos::SampleControl::kCentroidsOnly;
++    }
+     pixel_modification.pixel.interpolators_centroid =
+-        interpolator_mask & ~xenos::GetInterpolatorSamplingPattern(regs.Get<reg::RB_SURFACE_INFO>().msaa_samples,
+-                                                                   regs.Get<reg::SQ_CONTEXT_MISC>().sc_sample_cntl,
++        interpolator_mask & ~xenos::GetInterpolatorSamplingPattern(interpolation_samples, sample_control,
+                                                                    regs.Get<reg::SQ_INTERPOLATOR_CNTL>().sampling_pattern);
+     if (param_gen_position < xenos::kMaxInterpolators) {
+       pixel_modification.pixel.param_gen_enable = 1;
+@@ -965,6 +993,12 @@
+     samples = target->samples;
+   }
+   HostTarget* depth = (depth_control.z_enable || depth_control.stencil_enable) ? targets[4] : nullptr;
++  if (!render_target_count && !depth && occlusion_query_open && targets[4]) {
++    // Hydro Thunder Hurricane issues a second occlusion query with z_enable=0 and color_mask=0 to
++    // count total unoccluded samples (denominator for lamp glow/flare visibility). Bind the depth
++    // target so Vulkan rasterizes the query volume with DepthEnable=False and DepthWrite=False.
++    depth = targets[4];
++  }
+   if (!render_target_count && !depth) {
+     ++stats_.no_targets;
+     return false;
+@@ -1307,6 +1341,42 @@
+       }
+       break;
+     }
++    std::array<std::pair<uint32_t, float>, 4> filter_sizes;  // a constant, and its x for the host's map
++    uint32_t filter_size_count = 0;
++    if (stage == 1 && shadow_filter_sizes_) {
++      const ResolvedTexture* map_texture = nullptr;
++      for (uint32_t used = shader->GetUsedTextureMaskAfterTranslation(); used && !map_texture; used &= used - 1) {
++        const ResolvedTexture* texture = textures_->Resolved(regs.GetTextureFetch(uint32_t(std::countr_zero(used))));
++        if (texture && texture->guest_width == texture->guest_height && texture->width != texture->guest_width) {
++          map_texture = texture;
++        }
++      }
++      if (map_texture) {
++        const float size = float(map_texture->guest_width), host = float(map_texture->width);
++        auto uses = [&](uint32_t c) { return c < 256 && (constants.float_bitmap[c >> 6] >> (c & 63)) & 1; };
++        auto x = [&](uint32_t c) {
++          float value;
++          std::memcpy(&value, &regs[first + (c << 2)], sizeof(value));
++          return value;
++        };
++        for (uint32_t i = 0; i < 4 && filter_size_count < 4; ++i) {
++          for (uint64_t bits = constants.float_bitmap[i]; bits && filter_size_count < 4; bits &= bits - 1) {
++            const uint32_t c = (i << 6) + uint32_t(std::countr_zero(bits));
++            if (x(c) != size || !uses(c + 1) || std::abs(x(c + 1) * size - 1.0f) > 1e-5f) continue;
++            filter_sizes[filter_size_count++] = {c, host};
++            filter_sizes[filter_size_count++] = {c + 1, 1.0f / host};
++          }
++        }
++        static bool logged = false;
++        if (filter_size_count && !logged) {
++          logged = true;
++          REXLOG_INFO("[native_x_renderer] the game's shadow filter works on the host's texels: {}x{} instead of "
++                      "{}x{} (pixel shader {:016x}, c{})",
++                      map_texture->width, map_texture->height, map_texture->guest_width, map_texture->guest_height,
++                      pixel_program.hash, filter_sizes[0].first);
++        }
++      }
++    }
+     // A run of consecutive constants at a time (the register file holds them in order): a shader's constants are
+     // mostly whole ranges (matrices, bones, lights), and one copy per constant was a tenth of the renderer thread's
+     // time in Kameo (D100).
+@@ -1322,6 +1392,12 @@
+         if (sized_constant >= first_register && sized_constant < first_register + count) {
+           std::memcpy(out + size_t(sized_constant - first_register) * 16, host_size, 16);
+         }
++        for (uint32_t k = 0; k < filter_size_count; ++k) {
++          if (filter_sizes[k].first >= first_register && filter_sizes[k].first < first_register + count) {
++            std::memcpy(out + size_t(filter_sizes[k].first - first_register) * 16, &filter_sizes[k].second,
++                        sizeof(float));
++          }
++        }
+         if (keep) {
+           // From the register file, not from `out`: the mapped buffer is write-combined memory, slow to read back
+           // (with DLAA in a GH Metallica song, a sixth of the renderer thread's time, D120).
+@@ -2067,23 +2143,42 @@
+   }
+   // Resolve results are at the render scale: the shaders revert it in texel offsets and weights (D37). Not the
+   // native ones, at scale 1 (D127).
+-  if (!draw.textures_kept) c.textures_resolution_scaled = 0;
+-  if (scale_.scaled() && !draw.textures_kept) {
++  if (!draw.textures_kept) c.textures_resolution_scaled = 0, texture_scale_ = scale_;
++  bool scene_read = false;
++  if ((scale_.scaled() || scene_scaled_) && !draw.textures_kept) {
+     uint32_t used = draw.used_texture_mask;
+     while (rex::bit_scan_forward(used, &index)) {
+       used &= ~(1u << index);
+       if (textures_->IsResolutionScaled(index, regs.GetTextureFetch(index))) {
+         c.textures_resolution_scaled |= 1u << index;
++        // Hydro: the 3D scene's copies have a scale of their own (scale.h).
++        if (scene_scaled_) {
++          if (const ResolvedTexture* resolved = textures_->Resolved(regs.GetTextureFetch(index))) {
++            // UFC 3's D150: images made at one scale and read at another do not meet. The shaders take one scale per
++            // draw, so a draw that reads two is reported.
++            if (!resolved->shadow) {
++              static uint32_t reported = 0;
++              if (scene_read && texture_scale_.x != resolved->scale.x && reported < 8) {
++                ++reported;
++                REXLOG_WARN("[native_x_renderer] a draw reads resolves of two scales: {:.4f} and {:.4f} ({:#x}, {}x{})",
++                            texture_scale_.x, resolved->scale.x, resolved->address, resolved->guest_width,
++                            resolved->guest_height);
++              }
++              if (!scene_read || resolved->scale.x > texture_scale_.x) texture_scale_ = resolved->scale;
++              scene_read = true;
++            }
++          }
++        }
+       }
+     }
+   }
+   // The scales the shaders revert, constants of the draw rather than of the translation (D128): the textures marked
+   // above are at the render scale; the pixel position is the draw's own target's. The reciprocals as the
+   // translator computed them when the scale was a constant, so a draw at the render scale computes what it did.
+-  c.texture_resolution_scale[0] = scale_.x;
+-  c.texture_resolution_scale[1] = scale_.y;
+-  c.texture_resolution_scale[2] = 1.0f / scale_.x;
+-  c.texture_resolution_scale[3] = 1.0f / scale_.y;
++  c.texture_resolution_scale[0] = texture_scale_.x;
++  c.texture_resolution_scale[1] = texture_scale_.y;
++  c.texture_resolution_scale[2] = 1.0f / texture_scale_.x;
++  c.texture_resolution_scale[3] = 1.0f / texture_scale_.y;
+   c.pixel_position_scale_reciprocal[0] = 1.0f / draw.target_scale.x;
+   c.pixel_position_scale_reciprocal[1] = 1.0f / draw.target_scale.y;
+ 
+--- a/src/draw.h
++++ b/src/draw.h
+@@ -82,8 +82,8 @@
+   // of the surfaces the device has bound (RT0-3, then depth), null where none. `tiled`: inside
+   // BeginTiling/EndTiling, where the per-tile window registers are not in the tracker; the draw covers every tile
+   // once, the targets being of their size (D60).
+-  void Draw(const StateTracker::Program& vertex_program, const StateTracker::Program& pixel_program,
+-            std::span<const Copy> copies, const std::array<HostTarget*, 5>& targets, bool tiled);
++  bool Draw(const StateTracker::Program& vertex_program, const StateTracker::Program& pixel_program,
++            std::span<const Copy> copies, const std::array<HostTarget*, 5>& targets, bool tiled, bool occlusion_query_open = false);
+ 
+   // Uploads ahead (D98): a draw whose own requests copied (ending the render pass) calls `callback` before it
+   // draws, which looks at the draws queued behind it: AddDrawRanges adds the guest memory ranges a draw reads as
+@@ -121,6 +121,7 @@
+   // when near is above far, as in games that clear depth to 0.
+   float jittered_z_min() const { return jittered_z_[0]; }
+   float jittered_z_max() const { return jittered_z_[1]; }
++  void SetSceneScaled(bool on) { scene_scaled_ = on; }
+   void SetJitter(bool on, float x, float y, uint32_t guest_width, uint32_t guest_height) {
+     jitter_on_ = on;
+     jitter_[0] = x;
+@@ -164,6 +165,10 @@
+     wait_for_pipelines_ = on;
+     steady_pass_ = steady_pass;
+   }
++  // Pixel shaders that filter a square resolved map themselves (Hydro Thunder Hurricane's shadow cascades: four point
++  // samples a texel apart, blended by frac(uv * size)), with its size and 1 / size in the x of two consecutive float
++  // constants, which ones depending on the shader: they get the host's size, as with the constants below.
++  void SetShadowFilterSizes(bool on) { shadow_filter_sizes_ = on; }
+   // The float constants that hold a texture's size (Profile::texture_size_constants, D93).
+   void SetTextureSizeConstants(const Profile::TextureSizeConstant* constants, uint32_t count) {
+     texture_size_constants_ = std::span(constants, count);
+@@ -221,7 +226,8 @@
+ 
+  private:
+   bool DrawInternal(const StateTracker::Program& vertex_program, const StateTracker::Program& pixel_program,
+-                    std::span<const Copy> copies, const std::array<HostTarget*, 5>& targets);
++                    std::span<const Copy> copies, const std::array<HostTarget*, 5>& targets,
++                    bool occlusion_query_open);
+   // ShaderCache::Get and GetHostShader through the caches below (D81).
+   rex::graphics::SpirvShader* FindShader(rex::graphics::xenos::ShaderType type, const StateTracker::Program& program,
+                                          bool* new_failure);
+@@ -242,6 +248,8 @@
+   Device* device_ = nullptr;
+   rex::graphics::RegisterFile* registers_ = nullptr;
+   RenderScale scale_;  // D37
++  RenderScale texture_scale_;    // of the resolved textures the draw reads
++  bool scene_scaled_ = false;    // the 3D scene has a scale of its own (scale.h)
+   bool aspect_box_ = false;  // D43
+   std::vector<uint32_t> point_sampled_;  // UFC3MONS: see point_sampled()
+   bool wait_for_pipelines_ = false;  // D101
+@@ -311,6 +319,7 @@
+   bool camera_winner_valid_ = false;
+   Mat4d camera_winner_{};
+   std::span<const Profile::TextureSizeConstant> texture_size_constants_;
++  bool shadow_filter_sizes_ = false;
+   // native_x_renderer_alpha_to_coverage (D69, D114): blended by the alpha on surfaces the game draws with MSAA
+   // (`msaa`), at 1x (`one`); else the shader's dither.
+   struct {
+--- a/src/framegen.h
++++ b/src/framegen.h
+@@ -30,6 +30,7 @@
+   // Loads AMD's library (or, with `nvidia`, NVIDIA's DLSS Frame Generation) from the executable's folder. False (logged)
+   // when it is missing, not in this build or not for this GPU.
+   bool Load(Diligent::IRenderDevice* device, bool nvidia = false);
++  bool UsesFidelityFx() const { return module_ && !dlss_; }
+ 
+   // This frame's 3D view, after the upscale.
+   struct View {
+--- a/src/guest_textures.cpp
++++ b/src/guest_textures.cpp
+@@ -16,6 +16,7 @@
+ #include <rex/math.h>
+ 
+ #include <algorithm>
++#include <bit>
+ #include <chrono>
+ #include <cstring>
+ #include <optional>
+@@ -27,6 +28,8 @@
+ 
+ REXCVAR_DEFINE_BOOL(native_x_renderer_generate_mips, true, "NativeXRenderer",
+                     "NativeXRenderer: make the mips of repeating DXT1 and DXT4_5 textures that have none (UFC 3's canvas)");
++REXCVAR_DEFINE_DOUBLE(native_x_renderer_hd_textures_ms, 4.0, "NativeXRenderer",
++                      "Time a frame may spend on putting HD textures in place, in milliseconds (one at least)");
+ REXCVAR_DEFINE_INT32(native_x_renderer_hd_textures_mb, 1024, "NativeXRenderer",
+                      "UFC3MONS: most video memory the HD texture pack takes, in MB");
+ REXCVAR_DEFINE_BOOL(native_x_renderer_check_mips, false, "NativeXRenderer",
+@@ -289,6 +292,10 @@
+     hd_view_ = hd_texture_ ? hd_texture_->GetDefaultView(TEXTURE_VIEW_SHADER_RESOURCE) : nullptr;
+   }
+   bool has_hd_texture() const { return hd_texture_ != nullptr; }
++  // The replacement's levels larger than the game's base level.
++  uint32_t hd_levels() const {
++    return hd_texture_ ? uint32_t(std::bit_width(hd_texture_->GetDesc().Width / std::max(key().GetWidth(), 1u))) - 1 : 0;
++  }
+   // The bits read as signed normalized values (D85); null when the format has no such reading.
+   ITextureView* signed_view() const { return signed_view_; }
+ 
+@@ -459,12 +466,18 @@
+   return texture->view();
+ }
+ 
++uint32_t GuestTextures::HdLevels(uint32_t fetch_constant) {
++  if (!hd_bytes_) return 0;
++  const TextureBinding* binding = GetValidTextureBinding(fetch_constant);
++  return binding && binding->texture ? static_cast<HostTexture*>(binding->texture)->hd_levels() : 0;
++}
++
+ void GuestTextures::BeginFrame(uint64_t frame, uint64_t completed_frame) {
+   CompletedSubmissionUpdated(completed_frame);
+   BeginSubmission(frame);
+   TextureCache::BeginFrame();
+   ++generation_;  // the textures are marked used again in the new submission (D83)
+-  if (!hd_pending_.empty()) ApplyHdTexture();
++  if (!hd_pending_.empty()) ApplyHdTextures();
+ }
+ 
+ uint32_t GuestTextures::GetHostFormatSwizzle(TextureKey key) const { return GetHostFormat(key).swizzle; }
+@@ -720,15 +733,35 @@
+ 
+ void GuestTextures::RequestHdTexture(HostTexture& host_texture) {
+   TextureKey key = host_texture.key();
+-  const bool bc3 = key.format == xenos::TextureFormat::k_DXT4_5;
+-  if ((!bc3 && key.format != xenos::TextureFormat::k_DXT1) || key.dimension != xenos::DataDimension::k2DOrStacked ||
+-      key.GetDepthOrArraySize() != 1 ||
++  // DXN: two 64-bit blocks, as BC3. Its replacement is BC5, read with the same swizzle.
++  const bool dxn = key.format == xenos::TextureFormat::k_DXN;
++  const bool bc3 = dxn || key.format == xenos::TextureFormat::k_DXT4_5;
++  const bool argb = key.format == xenos::TextureFormat::k_8_8_8_8;  // the interface's pictures, the loading screens
++  const bool cube = key.dimension == xenos::DataDimension::kCube;  // the reflections
++  if ((!bc3 && !argb && key.format != xenos::TextureFormat::k_DXT1) || (cube && (bc3 || argb)) ||
++      (!cube && (key.dimension != xenos::DataDimension::k2DOrStacked || key.GetDepthOrArraySize() != 1)) ||
+       std::min(key.GetWidth(), key.GetHeight()) < 16) {  // the button icons are 64x32
+     return;
+   }
+-  std::string name = HdName(bc3, key.GetWidth(), key.GetHeight(),
+-                            BlockReader(key, memory_.memory().TranslatePhysical<const uint8_t*>(key.base_page << 12),
+-                                        host_texture.guest_layout().base.row_pitch_bytes, bc3));
++  const auto& layout = host_texture.guest_layout();
++  const uint8_t* source = memory_.memory().TranslatePhysical<const uint8_t*>(key.base_page << 12);
++  const uint32_t pitch = layout.base.row_pitch_bytes, width = key.GetWidth(), height = key.GetHeight();
++  const uint32_t block = argb ? 1 : 4, bytes = argb ? 4 : bc3 ? 16 : 8, log2 = argb ? 2 : bc3 ? 4 : 3;
++  const uint32_t columns = (width + block - 1) / block, rows = (height + block - 1) / block;
++  uint32_t left = 0, top = 0, slice = 0;  // a small texture with mips keeps its base level among them
++  if (!layout.packed_level) texture_util::GetPackedMipOffset(width, height, 1, key.format, 0, left, top, slice);
++  const uint32_t faces = cube ? 6 : 1;
++  std::vector<uint32_t> data(size_t(columns) * rows * (bytes / 4) * faces);
++  uint32_t* out = data.data();
++  for (uint32_t face = 0; face < faces; ++face, source += layout.base.array_slice_stride_bytes)
++  for (uint32_t y = top; y < top + rows; ++y) {
++    for (uint32_t x = left; x < left + columns; ++x, out += bytes / 4) {
++      std::memcpy(out, source + (key.tiled ? size_t(texture_util::GetTiledOffset2D(int32_t(x), int32_t(y), pitch / bytes, log2))
++                                           : size_t(y) * pitch + size_t(x) * bytes), bytes);
++    }
++  }
++  for (uint32_t& word : data) word = xenos::GpuSwap(word, key.endianness);
++  std::string name = HdName(cube ? "cube" : dxn ? "dxn" : bc3 ? "bc3" : argb ? "argb" : "bc1", width, height, data);
+   if (name == host_texture.hd_name) return;
+   host_texture.hd_name = std::move(name);
+   std::erase(hd_pending_, &host_texture);
+@@ -741,22 +774,40 @@
+   hd_pending_.push_back(&host_texture);
+ }
+ 
+-// One replacement a frame: its upload takes a few milliseconds. The game's own texture shows until then.
+-void GuestTextures::ApplyHdTexture() {
+-  for (HostTexture* texture : hd_pending_) {
+-    if (texture->hd_file.wait_for(std::chrono::seconds(0)) != std::future_status::ready) continue;
+-    std::erase(hd_pending_, texture);
++// As many replacements a frame as fit in native_x_renderer_hd_textures_ms, at least one: a track's first frames ask for
++// dozens at once. The game's own texture shows until then.
++void GuestTextures::ApplyHdTextures() {
++  using Clock = std::chrono::steady_clock;
++  const Clock::time_point start = Clock::now();
++  auto elapsed = [&] { return std::chrono::duration<double, std::milli>(Clock::now() - start).count(); };
++  if (!hd_burst_.frames++) hd_burst_.start = start;
++  for (size_t i = 0; i < hd_pending_.size();) {
++    HostTexture* texture = hd_pending_[i];
++    if (texture->hd_file.wait_for(std::chrono::seconds(0)) != std::future_status::ready) {
++      ++i;
++      continue;
++    }
++    hd_pending_.erase(hd_pending_.begin() + ptrdiff_t(i));
+     const std::vector<char> data = texture->hd_file.get();
+     if (hd_bytes_ + data.size() > uint64_t(REXCVAR_GET(native_x_renderer_hd_textures_mb)) << 20) {
+       REXLOG_INFO("[nxr-hd] {} left out: the replacements take {} MB already", texture->hd_name, hd_bytes_ >> 20);
+-      return;
++      continue;
+     }
+     uint64_t size = 0;
+     if (RefCntAutoPtr<ITexture> replacement = CreateHdTexture(device_, texture->hd_name, data, size)) {
+       texture->SetHdTexture(replacement, size);
+       ++generation_;
++      ++hd_burst_.textures;
++      hd_burst_.bytes += size;
+     }
+-    return;
++    if (elapsed() >= REXCVAR_GET(native_x_renderer_hd_textures_ms)) break;
++  }
++  hd_burst_.longest_ms = std::max(hd_burst_.longest_ms, elapsed());
++  if (hd_pending_.empty()) {
++    REXLOG_INFO("[nxr-hd] {} replacements, {} MB, in {} frames, {:.0f} ms; the most in a frame {:.1f} ms", hd_burst_.textures,
++                hd_burst_.bytes >> 20, hd_burst_.frames,
++                std::chrono::duration<double, std::milli>(Clock::now() - hd_burst_.start).count(), hd_burst_.longest_ms);
++    hd_burst_ = {};
+   }
+ }
+ 
+--- a/src/guest_textures.h
++++ b/src/guest_textures.h
+@@ -18,6 +18,7 @@
+ #include <rex/graphics/xenos.h>
+ 
+ #include <array>
++#include <chrono>
+ #include <cstdint>
+ #include <memory>
+ #include <unordered_map>
+@@ -64,6 +65,9 @@
+   Diligent::ITextureView* GetView(uint32_t fetch_constant, rex::graphics::xenos::FetchOpDimension dimension,
+                                   bool is_signed, bool& other_dimension);
+ 
++  // How many levels above the game's own base level the HD replacement bound for the fetch constant has (0: none).
++  uint32_t HdLevels(uint32_t fetch_constant);
++
+   // Once per frame: `frame` is the frame starting, `completed_frame` the last one the GPU finished (the
+   // SDK's LRU destroys textures only after their last use completed).
+   void BeginFrame(uint64_t frame, uint64_t completed_frame);
+@@ -104,7 +108,7 @@
+   bool LoadFromMemory(HostTexture& texture, bool load_base, bool load_mips);
+   void GenerateMips(HostTexture& texture);
+   void RequestHdTexture(HostTexture& texture);
+-  void ApplyHdTexture();
++  void ApplyHdTextures();
+ 
+   struct LoadPipeline {
+     Diligent::RefCntAutoPtr<Diligent::IPipelineState> pso;
+@@ -133,6 +137,12 @@
+   // Textures whose HD replacement is being read, and the video memory the replacements take.
+   std::vector<HostTexture*> hd_pending_;
+   uint64_t hd_bytes_ = 0;
++  // The replacements since none was pending, for the log.
++  struct HdBurst {
++    std::chrono::steady_clock::time_point start;
++    uint64_t textures = 0, bytes = 0, frames = 0;
++    double longest_ms = 0;
++  } hd_burst_;
+   // Texture ranges the game wrote while they were loaded: invalidated again once the request is done (1.10).
+   std::vector<std::pair<uint32_t, uint32_t>> reload_ranges_;
+ };
+--- a/src/hd_textures.cpp
++++ b/src/hd_textures.cpp
+@@ -69,6 +69,7 @@
+     offset = 148;
+     if (word(128) == 71) format = TEX_FORMAT_BC1_UNORM;  // DXGI_FORMAT values
+     if (word(128) == 77) format = TEX_FORMAT_BC3_UNORM;
++    if (word(128) == 83) format = TEX_FORMAT_BC5_UNORM;  // the normal maps
+     if (word(128) == 98) format = TEX_FORMAT_BC7_UNORM;
+   }
+   const uint32_t height = word(12), width = word(16), levels = std::max(word(28), 1u);
+@@ -76,9 +77,12 @@
+       levels > 14 || std::max(width, height) >> (levels - 1) == 0) {
+     return {};
+   }
++  const bool cube = offset == 148 && (word(136) & 4);  // DDS_RESOURCE_MISC_TEXTURECUBE: the faces, each with its levels
++  const uint32_t faces = cube ? 6 : 1;
+   std::vector<TextureSubResData> sources;
+   const size_t first = offset;
+-  for (uint32_t i = 0; i < levels; ++i) {
++  for (uint32_t n = 0; n < levels * faces; ++n) {
++    const uint32_t i = n % levels;
+     const uint64_t columns = std::max(width >> i, 1u), rows = std::max(height >> i, 1u);
+     const uint64_t pitch = plain ? columns * 4 : (columns + 3) / 4 * (format == TEX_FORMAT_BC1_UNORM ? 8 : 16);
+     const uint64_t bytes = pitch * (plain ? rows : (rows + 3) / 4);
+@@ -88,23 +92,23 @@
+   }
+   TextureDesc desc;
+   desc.Name = "NativeXRenderer HD texture";
+-  desc.Type = RESOURCE_DIM_TEX_2D_ARRAY;  // what the translated shaders sample
++  desc.Type = cube ? RESOURCE_DIM_TEX_CUBE : RESOURCE_DIM_TEX_2D_ARRAY;  // what the translated shaders sample
+   desc.Width = width;
+   desc.Height = height;
+-  desc.ArraySize = 1;
++  desc.ArraySize = faces;
+   desc.MipLevels = levels;
+   desc.Format = format;
+   desc.Usage = USAGE_IMMUTABLE;
+   desc.BindFlags = BIND_SHADER_RESOURCE;
+-  TextureData initial{sources.data(), levels};
++  TextureData initial{sources.data(), levels * faces};
+   RefCntAutoPtr<ITexture> texture;
+   device->CreateTexture(desc, &initial, &texture);
+   size = offset - first;
+   return texture;
+ }
+ 
+-void Dump(const std::filesystem::path& folder, const std::string& name, bool bc3, uint32_t width, uint32_t height,
+-          const std::vector<uint64_t>& blocks) {
++void Dump(const std::filesystem::path& folder, const std::string& name, std::string_view kind, uint32_t width,
++          uint32_t height, const std::vector<uint32_t>& data) {
+   const std::filesystem::path path = folder / (name + ".dds");
+   std::error_code error;
+   if (std::filesystem::exists(path, error)) return;
+@@ -113,17 +117,26 @@
+   header[0] = FourCC("DDS ");
+   header[1] = 124;
+   header[2] = 0x81007;  // caps, height, width, pixel format, linear size
+-  header[3] = height;
++  header[3] = height * (kind == "cube" ? 6 : 1);  // one face under the other
+   header[4] = width;
+-  header[5] = uint32_t(blocks.size() * 8);
++  header[5] = uint32_t(data.size() * 4);
+   header[7] = 1;
+   header[19] = 32;
+-  header[20] = 4;  // FourCC
+-  header[21] = bc3 ? FourCC("DXT5") : FourCC("DXT1");
++  if (kind == "argb") {
++    header[20] = 0x41;  // RGB with alpha
++    header[22] = 32;
++    header[23] = 0xFF0000;
++    header[24] = 0xFF00;
++    header[25] = 0xFF;
++    header[26] = 0xFF000000;
++  } else {
++    header[20] = 4;  // FourCC
++    header[21] = kind == "dxn" ? FourCC("ATI2") : kind == "bc3" ? FourCC("DXT5") : FourCC("DXT1");
++  }
+   header[27] = 0x1000;  // texture
+   std::ofstream file(path, std::ios::binary);
+   file.write(reinterpret_cast<const char*>(header.data()), sizeof(header));
+-  file.write(reinterpret_cast<const char*>(blocks.data()), std::streamsize(blocks.size() * 8));
++  file.write(reinterpret_cast<const char*>(data.data()), std::streamsize(data.size() * 4));
+ }
+ 
+ }  // namespace
+@@ -135,22 +148,10 @@
+   return on;
+ }
+ 
+-std::string HdName(bool bc3, uint32_t width, uint32_t height,
+-                   const std::function<BcBlock(uint32_t x, uint32_t y)>& block) {
+-  std::vector<uint64_t> blocks;
+-  const uint32_t columns = (width + 3) / 4, rows = (height + 3) / 4;
+-  blocks.reserve(size_t(columns) * rows * (bc3 ? 2 : 1));
+-  for (uint32_t y = 0; y < rows; ++y) {
+-    for (uint32_t x = 0; x < columns; ++x) {
+-      const BcBlock b = block(x, y);
+-      if (bc3) blocks.push_back(b.alpha);
+-      blocks.push_back(b.color);
+-    }
+-  }
+-  const std::string name =
+-      fmt::format("{:016x}_{}x{}_{}", XXH3_64bits(blocks.data(), blocks.size() * 8), width, height, bc3 ? "bc3" : "bc1");
++std::string HdName(const char* kind, uint32_t width, uint32_t height, const std::vector<uint32_t>& data) {
++  const std::string name = fmt::format("{:016x}_{}x{}_{}", XXH3_64bits(data.data(), data.size() * 4), width, height, kind);
+   const std::string folder = REXCVAR_GET(native_x_renderer_dump_textures);
+-  if (!folder.empty()) Dump(Folder(folder), name, bc3, width, height, blocks);
++  if (!folder.empty()) Dump(Folder(folder), name, kind, width, height, data);
+   return Pack().contains(name) ? name : std::string();
+ }
+ 
+@@ -167,6 +168,8 @@
+ RefCntAutoPtr<ITexture> CreateHdTexture(IRenderDevice* device, const std::string& name, const std::vector<char>& data,
+                                         uint64_t& size) {
+   RefCntAutoPtr<ITexture> texture = LoadDds(device, data, size);
++  // A file of the other shape would not fit the binding.
++  if (texture && (texture->GetDesc().Type == RESOURCE_DIM_TEX_CUBE) != name.ends_with("_cube")) texture.Release();
+   if (texture) {
+     REXLOG_INFO("[nxr-hd] {} replaced by {}x{}", name, texture->GetDesc().Width, texture->GetDesc().Height);
+   } else {
+--- a/src/hd_textures.h
++++ b/src/hd_textures.h
+@@ -19,10 +19,10 @@
+ 
+ bool HdTexturesOn();
+ 
+-// Writes the texture (BC1, or BC3 with `bc3`) to the extraction folder, and returns its name if the pack replaces it, or
+-// an empty string.
+-std::string HdName(bool bc3, uint32_t width, uint32_t height,
+-                   const std::function<BcBlock(uint32_t x, uint32_t y)>& block);
++// Writes the texture to the extraction folder, and returns its name if the pack replaces it, or an empty string. `data` is
++// its base level, linear; `kind` is "bc1", "bc3", "dxn" (the normal maps) or "argb" (8_8_8_8: bytes B, G, R, A) or
++// "cube" (BC1, the six faces one after another).
++std::string HdName(const char* kind, uint32_t width, uint32_t height, const std::vector<uint32_t>& data);
+ 
+ // The replacement's file, read on another thread.
+ std::future<std::vector<char>> ReadHdFile(const std::string& name);
+--- a/src/renderer.cpp
++++ b/src/renderer.cpp
+@@ -106,7 +106,7 @@
+ REXCVAR_DEFINE_BOOL(native_x_renderer_frame_generation_unsynced, false, "NativeXRenderer",
+                     "Tests: \"double\" on any display, without V-Sync (the pictures tear, but are all made and shown)");
+ REXCVAR_DEFINE_STRING(native_x_renderer_dump_generated, "", "NativeXRenderer",
+-                      "Tests: a folder for the generated frame, the drawn one and its picture without the HUD, four in a row every 300");
++                      "Tests: a folder for generated, drawn and HUD-less images (also renders offscreen when minimized), four in a row every 300");
+ REXCVAR_DEFINE_STRING(native_x_renderer_frame_rates, "", "NativeXRenderer",
+                       "Written by the renderer with frame generation: frames drawn and generated in the last second");
+ REXCVAR_DEFINE_BOOL(native_x_renderer_paused, false, "NativeXRenderer",
+@@ -147,6 +147,12 @@
+                       "Render scale, host pixels per guest pixel (read at startup). 0: from the screen, the largest "
+                       "at which the game's image fits the monitor or the window (at least 1); forced: 0.25 at least (D175) "
+                       "(UFC3MONS: 0.75 = 540p, 1 = 720p, 1.25 = 900p, 1.5 = 1080p, 2 = 1440p, 3 = 2160p)");
++REXCVAR_DEFINE_BOOL(native_x_renderer_scene_at_output, true, "NativeXRenderer",
++                    "A 3D scene the game draws below its output's size has the output's pixels (read at startup); "
++                    "false: scaled as the rest and enlarged over the screen");
++REXCVAR_DEFINE_BOOL(native_x_renderer_shadow_filter, true, "NativeXRenderer",
++                    "The game's own shadow filter works on the texels of the shadow map as drawn here instead of the "
++                    "console's smaller one (a profile with r32f_shadow_maps)");
+ REXCVAR_DEFINE_DOUBLE(native_x_renderer_shadow_scale, 0.0, "NativeXRenderer",
+                       "The shadow maps' scale, host pixels per guest pixel on both axes (read at startup, D92): the "
+                       "depth passes with no color target that are not of the game's output size are drawn at least "
+@@ -167,7 +173,6 @@
+                      "something writes there; above it the least recently used are freed (D96). 0: freed after a "
+                      "minute unused, as before D96");
+ REXCVAR_DECLARE(bool, gpu_allow_invalid_fetch_constants);  // the SDK's (rex/graphics/flags.h)
+-extern "C" std::atomic<int> ufc_cp_log_lines;  // UFC3MONS: sdk-native command_processor.cpp
+ REXCVAR_DEFINE_BOOL(native_x_renderer_keep_host_rendering, false, "NativeXRenderer",
+                     "UFC3MONS diagnostic: the SDK's Xenos path keeps drawing (and resolving into guest memory) under "
+                     "the renderer, to tell whether the game reads GPU results back");
+@@ -231,6 +236,8 @@
+ rex::ui::Window* g_window = nullptr;
+ DisplayGamma g_gamma;  // the guest's display gamma ramp, applied when presenting (D36)
+ Scaling g_scaling;     // the image scaled into the window by FSR 1 or NIS, and sharpened (D115)
++Antialiasing g_split_aa;
++std::array<uint64_t, 4> g_split_aa_resolves{};
+ Antialiasing g_aa;     // on the finished scene (D41)
+ // D141: on the game's copy of the whole screen in a frame without the finished scene's copy (menus, the select
+ // screen): the chosen antialiasing, SMAA for MSAA and the temporal upscalers.
+@@ -259,6 +266,7 @@
+ OcclusionQueries g_queries;  // the guest's occlusion queries (D32)
+ bool g_queries_on = false;
+ RenderScale g_scale;  // host pixels per guest pixel (D37), per axis when filling the output (D43)
++RenderScale g_scene_scale;  // the 3D scene's surfaces (scale.h); g_scale where the scene has the output's size
+ double g_aspect_factor = 1.0;  // g_scale.x / g_scale.y: how much wider the image is than the game's
+ bool g_aspect_box = false;     // the draws are a 2D layer kept at the game's aspect ratio (D43)
+ // DLSS or FSR 3.1 (D47, D49, D116): on when native_x_renderer_antialiasing is dlaa, a DLSS mode, fsr_native or an FSR
+@@ -588,12 +596,18 @@
+   return surface && surface.width == g_profile->output_width && surface.height == g_profile->output_height;
+ }
+ 
++bool IsSceneSize(const GuestSurface& surface) {
++  const uint32_t w = g_profile->scene_width ? g_profile->scene_width : g_profile->output_width;
++  const uint32_t h = g_profile->scene_height ? g_profile->scene_height : g_profile->output_height;
++  return surface && surface.width == w && surface.height == h;
++}
++
+ // UFC3MONS: whether the command's color surface is of another size than the screen's. UFC 3 draws its shadow maps and
+ // other small images with the screen's depth surface bound as their depth: that depth is then at the render scale, as
+ // their color is, not the reduced scene's (the draws were dropped for their different scales: no crowd, no shadows).
+ bool SmallColor(const Command& c) {
+   for (uint32_t i = 0; i < 4; ++i) {
+-    if (GuestSurface color = Tiled(c.surfaces[i])) return !color.depth && !IsOutputSize(color);
++    if (GuestSurface color = Tiled(c.surfaces[i])) return !color.depth && !IsSceneSize(color);
+   }
+   return false;
+ }
+@@ -642,12 +656,16 @@
+ }
+ 
+ HostTarget* TargetFor(const GuestSurface& surface, Binding binding = Binding::kUnknown, bool small_color = false) {
+-  bool output_size = IsOutputSize(surface);
++  bool output_size = IsSceneSize(surface);
+   bool reduced = g_reduced && (g_scene_view || g_auto_reduced) && output_size && !(surface.depth && small_color);
+   bool native = (g_unscaled_fractions && !output_size && IsScreenFraction(surface)) ||
+                 (surface && !surface.depth && g_targets.IsFeedback(surface));
+   bool shadow = false;
+-  if (g_shadow_scaled && !native && surface && surface.depth && !output_size && binding != Binding::kWithColor) {
++  if (g_shadow_scaled && !native && surface && !output_size && g_profile->r32f_shadow_maps &&
++      surface.width == surface.height && (surface.width == 512 || surface.width == 1024) &&
++      (surface.depth || surface.format() == 14)) {
++    shadow = true;
++  } else if (g_shadow_scaled && !native && surface && surface.depth && !output_size && binding != Binding::kWithColor) {
+     shadow = g_targets.IsShadow(surface);
+     if (!shadow && binding == Binding::kDepthOnly) {
+       g_targets.MarkShadow(surface);
+@@ -659,7 +677,7 @@
+   }
+   // D175 (upstream f7dc97d, ported): below the game's resolution, every surface not of the output size at least at its
+   // guest size (kNative, scale 1); the shadow maps at the shadow scale, at least 1.
+-  if (g_below_guest && surface && !output_size && !shadow) native = true;
++  if (g_below_guest && surface && !output_size && !IsOutputSize(surface) && !shadow) native = true;
+   using Kind = RenderTargets::Kind;
+   HostTarget* target = g_targets.Get(
+       surface, reduced ? Kind::kReduced : native ? Kind::kNative : shadow ? Kind::kShadow : Kind::kRender);
+@@ -788,10 +806,16 @@
+ 
+ // Frame generation: the picture before the HUD. The game draws its post-processing over the finished scene with one
+ // vertex shader; the first draw on the screen with another one starts the HUD.
+-void KeepHudless(const Command& c, HostTarget* target) {
++void KeepHudless(const Command& c, HostTarget* target, bool after_draw = false) {
+   if (!g_hudless_open || !target || !c.programs[0] || !IsOutputSize(Tiled(c.surfaces[0]))) return;
+-  if (!g_post_shader) g_post_shader = c.programs[0]->hash;
+-  if (c.programs[0]->hash == g_post_shader) return;
++  if (!after_draw) {
++    if (!g_post_shader) g_post_shader = c.programs[0]->hash;
++    if (c.programs[0]->hash == g_post_shader) return;
++  }
++  if (g_frame_log) {
++    REXLOG_INFO("[nxr-frame] HUD-less capture after_draw={} vs={:016x} ps={:016x}", after_draw,
++                c.programs[0]->hash, c.programs[1] ? c.programs[1]->hash : 0);
++  }
+   g_hudless_open = false;
+   const TextureDesc& desc = target->texture->GetDesc();
+   if (!target->srv) return;
+@@ -824,9 +848,43 @@
+ bool SkipCommand(const Command& c) {
+   if (!g_skip_frame || (g_queries_on && g_queries.open())) return false;
+   for (uint32_t i = 0; i < 4; ++i) {
+-    if (GuestSurface color = Tiled(c.surfaces[i])) return IsOutputSize(color);
++    if (GuestSurface color = Tiled(c.surfaces[i])) return IsSceneSize(color) || IsOutputSize(color);
++  }
++  return IsSceneSize(Tiled(c.surfaces[4])) || IsOutputSize(Tiled(c.surfaces[4]));
++}
++
++// Hydro composites a resolved scene texture into each viewport before drawing the HUD.
++void ApplySplitAntialiasing(const Command& c) {
++  if (g_split_aa.mode() == Antialiasing::Mode::kOff || !c.programs[1] ||
++      c.programs[1]->hash != g_profile->hudless_composite_shader || !IsOutputSize(Tiled(c.surfaces[0]))) {
++    return;
++  }
++  const uint32_t fetch = g_registers->values[rex::graphics::XE_GPU_REG_SHADER_CONSTANT_FETCH_00_0 + 1];
++  if ((fetch & 0x3F) != 6) return;  // The composited RGBA8 resolve.
++  ResolvedTexture* scene = g_resolved.FindNewest(GpuAddress(fetch & 0xFFFFF000u), false);
++  if (!scene || scene->guest_format != 6 || scene->slices != 1 || scene->mips != 1 ||
++      !g_resolved.WasResolvedThisFrame(*scene) ||
++      scene->guest_height != g_profile->scene_height / 2 ||
++      (scene->guest_width != g_profile->scene_width && scene->guest_width != g_profile->scene_width / 2)) {
++    return;
++  }
++  for (uint64_t& resolve : g_split_aa_resolves) {
++    if (resolve == scene->last_resolve) return;
++    if (resolve) continue;
++    ITextureView* target = scene->SliceView(0);
++    if (!target) return;
++    resolve = scene->last_resolve;
++    std::string path;
++    if (g_frame_log && !REXCVAR_GET(native_x_renderer_dump_resolves).empty()) {
++      path = fmt::format("{}/split-aa-{}-{:08x}", REXCVAR_GET(native_x_renderer_dump_resolves),
++                         g_frames_presented, scene->address);
++      DumpTexture(scene->texture, 0, 0, path + "-before.ppm", false);
++    }
++    g_split_aa.Apply(g_device->context(), scene->texture, target);
++    if (!path.empty()) DumpTexture(scene->texture, 0, 0, path + "-after.ppm", false);
++    g_draw->TargetsChanged();
++    return;
+   }
+-  return IsOutputSize(Tiled(c.surfaces[4]));
+ }
+ 
+ void ExecuteDraw(const Command& c) {
+@@ -844,7 +902,9 @@
+       return;
+     }
+     g_draw = std::move(draw);
++    g_draw->SetSceneScaled(g_scene_scale.x != g_scale.x || g_scene_scale.y != g_scale.y);
+     g_draw->SetUploadAhead(UploadAhead);
++    g_draw->SetShadowFilterSizes(g_profile->r32f_shadow_maps && REXCVAR_GET(native_x_renderer_shadow_filter));
+     g_draw->SetTextureSizeConstants(g_profile->texture_size_constants, g_profile->texture_size_constant_count);
+   }
+   std::array<HostTarget*, 5> targets;
+@@ -896,8 +956,9 @@
+   // frame whose view reached the upscale point, D119).
+   bool scene = g_scene_view && g_temporal;
+   bool jitter = scene && (!g_auto_views || g_auto_upscaled_last_frame);
+-  g_draw->SetJitter(jitter, g_upscaler.jitter_x(), g_upscaler.jitter_y(), g_profile->output_width,
+-                    g_profile->output_height);
++  const uint32_t scene_w = g_profile->scene_width ? g_profile->scene_width : g_profile->output_width;
++  const uint32_t scene_h = g_profile->scene_height ? g_profile->scene_height : g_profile->output_height;
++  g_draw->SetJitter(jitter, g_upscaler.jitter_x(), g_upscaler.jitter_y(), scene_w, scene_h);
+   g_draw->SetSceneStart(g_auto_views && !g_skip_frame && !g_scene_view && !g_auto_view_done, g_auto_upscaled_last_frame);
+   g_draw->SetObjectMotion(g_object_motion);
+   g_draw->SetCameraVote(g_camera_vote);
+@@ -905,7 +966,8 @@
+   for (uint32_t i = 0; i < c.copy_count; ++i) {
+     copies[i] = {c.copies[i].address, c.data.data() + c.copies[i].offset, c.copies[i].size};
+   }
+-  if (g_frame_generation) KeepHudless(c, targets[0]);
++  const uint64_t hudless_shader = g_frame_generation ? g_profile->hudless_composite_shader : 0;
++  if (g_frame_generation && !hudless_shader) KeepHudless(c, targets[0]);
+   g_draw->TakePackedRead();
+   if (g_frame_log) {
+     g_frame_log_targets.clear();
+@@ -943,9 +1005,14 @@
+       REXCVAR_GET(native_x_renderer_skip_ps).find(fmt::format("{:016x}", c.programs[1]->hash)) != std::string::npos) {
+     return;
+   }
+-  g_draw->Draw(c.programs[0] ? *c.programs[0] : StateTracker::kNoProgram,
+-               c.programs[1] ? *c.programs[1] : StateTracker::kNoProgram, std::span(copies.data(), c.copy_count),
+-               targets, g_tiling);
++  ApplySplitAntialiasing(c);
++  const bool drawn = g_draw->Draw(c.programs[0] ? *c.programs[0] : StateTracker::kNoProgram,
++                                  c.programs[1] ? *c.programs[1] : StateTracker::kNoProgram,
++                                  std::span(copies.data(), c.copy_count), targets, g_tiling,
++                                  g_queries_on && g_queries.open());
++  if (hudless_shader && drawn && c.programs[1] && c.programs[1]->hash == hudless_shader) {
++    KeepHudless(c, targets[0], true);
++  }
+   // UFC3MONS feedback rule: a draw whose pixel shader point-samples the newest resolve of its own color surface runs a
+   // simulation on a grid of guest texels (UFC 3's blood on the floor and on the fighters: the previous map read with
+   // point filtering, moved by a flow texture). Point filtering snaps the moves below half a texel at the console's
+@@ -1031,8 +1098,8 @@
+     g_scene_view = scene = true;
+     g_scene_color = g_scene_depth = nullptr;
+   }
+-  if (scene && targets[0] && targets[0]->guest_width == g_profile->output_width &&
+-      targets[0]->guest_height == g_profile->output_height) {
++  if (scene && targets[0] && targets[0]->guest_width == scene_w &&
++      targets[0]->guest_height == scene_h) {
+     g_scene_color = targets[0];
+     g_scene_color_surface = Tiled(c.surfaces[0]);
+     if (targets[4]) g_scene_depth = targets[4];
+@@ -1349,13 +1416,21 @@
+ // its first column, black at 2x, and the skin's diffuse light, linearly filtered near those face edges, came out
+ // dark: red dots and lines of 1 px over the skin's triangle edges, 2x only). As there, the left columns and top rows
+ // of the copied rectangle take the first surely covered host pixel's column / row.
++// Hydro Thunder Hurricane's local split screen puts a quad per view on the output surface: each one leaves the same gap
++// where it starts, in the middle of the picture. The size of the views resolved in this frame tells where (guest
++// pixels of the profile's 3D scene); 0 without split screen.
++uint32_t g_split_view_width = 0, g_split_view_height = 0;
++
+ void FillHalfPixelOffsetGap(HostTarget* source, Blitter::Source kind, const Blitter::Rect& from,
+                             Diligent::ITextureView* target_view, const Blitter::Rect& to,
+                             const Blitter::Options& options, bool scaled) {
+   if (scaled || !REXCVAR_GET(half_pixel_offset) || !REXCVAR_GET(resolve_resolution_scale_fill_half_pixel_offset)) {
+     return;
+   }
+-  if (kind != Blitter::Source::kColor && kind != Blitter::Source::kDepth) return;
++  if (kind != Blitter::Source::kColor && kind != Blitter::Source::kDepth && kind != Blitter::Source::kColorMsaa &&
++      kind != Blitter::Source::kDepthMsaa) {
++    return;
++  }
+   // PA_SU_VTX_CNTL bit 0: pix_center, 0 = Direct3D 9's (kD3DZero).
+   if (g_registers->values[rex::graphics::XE_GPU_REG_PA_SU_VTX_CNTL] & 1) return;
+   // Host pixels k with centers (k + 0.5) / scale before the first guest pixel's center 0.5: k < (scale - 1) / 2.
+@@ -1379,6 +1454,20 @@
+       copy(from.x + int32_t(gx), from.y + int32_t(gy), 1, 1, to.x + int32_t(i), to.y + int32_t(j));
+     }
+   }
++  if (source->depth || !g_split_view_height || source->guest_width != g_profile->output_width ||
++      source->guest_height != g_profile->output_height) {
++    return;
++  }
++  int32_t x = int32_t(from.width / 2), y = int32_t(from.height / 2);
++  if (g_split_view_width < g_profile->scene_width) {  // views side by side
++    for (int32_t i = 0; i < int32_t(gx); ++i) {
++      copy(from.x + x + int32_t(gx), from.y, 1, from.height, to.x + x + i, to.y);
++    }
++  }
++  for (int32_t j = 0; j < int32_t(gy); ++j) {  // views one over the other
++    copy(from.x, from.y + y + int32_t(gy), from.width, 1, to.x, to.y + y + j);
++  }
++  g_split_view_width = g_split_view_height = 0;
+ }
+ 
+ void ExecuteResolve(const Command& c) {
+@@ -1389,14 +1478,21 @@
+   // D119: the profile's upscale point, the copy of the finished 3D scene of the output size: DLSS or FSR 3.1 on the
+   // view first, so that the copy takes their image. No view again until the next Present. Before the copy's source is
+   // chosen: with reduced targets (D121) it is then the upscaled image's, at the render scale.
++  const uint32_t scene_w = g_profile->scene_width ? g_profile->scene_width : g_profile->output_width;
++  const uint32_t scene_h = g_profile->scene_height ? g_profile->scene_height : g_profile->output_height;
+   if (g_auto_views && g_scene_view && c.caller == g_profile->upscale_resolve_caller &&
+       (!g_profile->scene_resolve_flags || flags == g_profile->scene_resolve_flags) && surface && !surface.depth &&
+-      surface.width == g_profile->output_width && surface.height == g_profile->output_height) {
++      surface.width == scene_w && surface.height == scene_h) {
+     UpscaleScene();
+     g_hudless_open = g_frame_generation;
+     g_auto_view_done = true;
+     g_auto_reduced = false;
+   }
++  if (g_profile->scene_height && surface && surface.height == g_profile->scene_height / 2 &&
++      (surface.width == g_profile->scene_width || surface.width == g_profile->scene_width / 2)) {
++    g_split_view_width = surface.width;
++    g_split_view_height = surface.height;
++  }
+   HostTarget* source = TargetFor(surface);
+   if (g_frame_log) {
+     REXLOG_INFO("[nxr-frame] resolve flags {:#x} caller {:#x} from {} rect {} -> fetch {:08x} {:08x} {:08x} {:08x} "
+@@ -1631,8 +1727,8 @@
+   // The copy of the finished scene (the profile's scene_resolve_caller): antialiased in place (D41).
+   // It is of the game's output size (D65).
+   if (g_aa.mode() != Antialiasing::Mode::kOff && c.scene_caller && slice == 0 &&
+-      target->guest_width == g_profile->output_width &&
+-      target->guest_height == g_profile->output_height &&
++      target->guest_width == scene_w &&
++      target->guest_height == scene_h &&
+       !(g_profile->scene_resolve_once && g_scene_antialiased)) {
+     g_aa.Apply(g_device->context(), target->texture, target_view);
+     g_scene_antialiased = true;
+@@ -1696,7 +1792,7 @@
+   if (flags & 2) {
+     // Samples are reported at the game's scale: from the scale of the targets the query's draws go to, the
+     // reduced one in an upscaled view (D49).
+-    const RenderScale& scale = g_reduced && (g_scene_view || g_auto_reduced) ? g_reduced_scale : g_scale;
++    const RenderScale& scale = g_reduced && (g_scene_view || g_auto_reduced) ? g_reduced_scale : g_scene_scale;
+     g_queries.SetSampleScale(double(scale.x) * double(scale.y) * g_targets.samples());
+     g_queries.Begin(g_device->context());
+   } else if (flags & 1) {
+@@ -1809,6 +1905,7 @@
+ }
+ 
+ // Composes the frame into `back_buffer` (the swap chain's, or a frame image of its size, D86).
++bool EnsureFrameImage(FrameImage& image, uint32_t width, uint32_t height, TEXTURE_FORMAT format);
+ bool EnsureFrameImage(FrameImage& image);
+ 
+ // The guest's picture `srv` (`width` x `height`, of guest texture format `format`, read with `swizzle`) into `target`
+@@ -1834,7 +1931,7 @@
+   context->ClearRenderTarget(target, black, RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
+   if (!srv) return;
+   // Letterbox: keep the picture's aspect ratio in the window.
+-  const auto& desc = g_device->swap_chain()->GetDesc();
++  const auto& desc = target->GetTexture()->GetDesc();
+   float scale = std::min(float(desc.Width) / float(width), float(desc.Height) / float(height));
+   uint32_t scaled_width = uint32_t(float(width) * scale), scaled_height = uint32_t(float(height) * scale);
+   Blitter::Rect from{0, 0, width, height};
+@@ -2076,7 +2173,7 @@
+                       : std::string("NO FRONT BUFFER"));
+   }
+   if (g_capture_pending.load(std::memory_order_relaxed)) CaptureFrontBuffer(c, front);
+-  const auto& desc = g_device->swap_chain()->GetDesc();
++  const auto& desc = back_buffer->GetTexture()->GetDesc();
+   g_present_area[0] = g_present_area[1] = 0;
+   g_present_area[2] = int32_t(desc.Width);
+   g_present_area[3] = int32_t(desc.Height);
+@@ -2085,7 +2182,8 @@
+   ComposePicture(front ? front->srv : nullptr, front ? front->width : 0, front ? front->height : 0, fetch1 & 0x3F,
+                  (c.fetch[3] >> 1) & 0xFFF, back_buffer);
+   // Frame generation (D123): the scene before the HUD, composed the same way.
+-  if (g_frame_generation && g_hudless_this_frame && front && g_hudless_copy && EnsureFrameImage(g_hudless_image)) {
++  if (g_frame_generation && g_hudless_this_frame && front && g_hudless_copy &&
++      EnsureFrameImage(g_hudless_image, desc.Width, desc.Height, desc.Format)) {
+     const TextureDesc& hudless = g_hudless_copy->GetDesc();
+     ComposePicture(g_hudless_copy->GetDefaultView(TEXTURE_VIEW_SHADER_RESOURCE), hudless.Width, hudless.Height,
+                    fetch1 & 0x3F, (c.fetch[3] >> 1) & 0xFFF, g_hudless_image.rtv);
+@@ -2116,17 +2214,16 @@
+   g_pacing.last_present = now;
+ }
+ 
+-// A frame image at the swap chain's size and format (created again when it changes).
+-bool EnsureFrameImage(FrameImage& image) {
+-  const auto& desc = g_device->swap_chain()->GetDesc();
+-  if (!image.texture || image.texture->GetDesc().Width != desc.Width ||
+-      image.texture->GetDesc().Height != desc.Height) {
++// Allocate again when the composition's dimensions or format change.
++bool EnsureFrameImage(FrameImage& image, uint32_t width, uint32_t height, TEXTURE_FORMAT format) {
++  if (!image.texture || image.texture->GetDesc().Width != width || image.texture->GetDesc().Height != height ||
++      image.texture->GetDesc().Format != format) {
+     TextureDesc texture;
+     texture.Name = "NativeXRenderer frame image";
+     texture.Type = RESOURCE_DIM_TEX_2D;
+-    texture.Width = desc.Width;
+-    texture.Height = desc.Height;
+-    texture.Format = desc.ColorBufferFormat;
++    texture.Width = width;
++    texture.Height = height;
++    texture.Format = format;
+     texture.BindFlags = BIND_RENDER_TARGET | BIND_SHADER_RESOURCE;
+     image = {};
+     g_device->device()->CreateTexture(texture, nullptr, &image.texture);
+@@ -2137,6 +2234,11 @@
+   return true;
+ }
+ 
++bool EnsureFrameImage(FrameImage& image) {
++  const auto& desc = g_device->swap_chain()->GetDesc();
++  return EnsureFrameImage(image, desc.Width, desc.Height, desc.ColorBufferFormat);
++}
++
+ // The frame image to compose into (D86).
+ FrameImage* NextFrameImage() {
+   FrameImage& image = g_frame_images[g_next_frame_image];
+@@ -2167,11 +2269,22 @@
+ // one and it, both copied into the swap chain's back buffer and presented, the generated one first: with V-Sync,
+ // which frame generation turns on, the swap chain shows them a refresh apart. False when there is no image to
+ // compose into.
+-bool PresentWithGeneratedFrame(const Command& c) {
+-  if (!EnsureFrameImage(g_frame_generation_image)) return false;
+-  auto* context = g_device->context();
++bool PresentWithGeneratedFrame(const Command& c, bool offscreen = false) {
+   const auto& swap_desc = g_device->swap_chain()->GetDesc();
+-  if (g_frame_inputs_valid) {
++  // A minimized window can have a 1x1 swap chain. QA composes at the configured render scale.
++  const uint32_t width = offscreen ? g_scale.HostWidth(g_profile->output_width) : swap_desc.Width;
++  const uint32_t height = offscreen ? g_scale.HostHeight(g_profile->output_height) : swap_desc.Height;
++  const auto format = offscreen ? TEX_FORMAT_RGBA8_UNORM : swap_desc.ColorBufferFormat;
++  if (!EnsureFrameImage(g_frame_generation_image, width, height, format)) return false;
++  auto* context = g_device->context();
++  if (offscreen && g_frame_inputs_valid) {
++    static bool logged = false;
++    if (!std::exchange(logged, true)) {
++      REXLOG_INFO("[native_x_renderer] frame generation QA: composing {}x{} offscreen; no swap-chain presents",
++                  width, height);
++    }
++  }
++  if (g_frame_inputs_valid && (!g_profile->hudless_composite_shader || g_hudless_this_frame)) {
+     // The 2D layer's motion over the view's (D124), then FidelityFX's prepare pass on them.
+     if (g_profile->overlay_motion) {
+       g_overlay_motion.Draw(g_device->device(), context, g_frame_inputs.motion, g_frame_inputs.depth,
+@@ -2187,7 +2300,11 @@
+     view.fov_y = g_frame_inputs.fov_y;
+     view.reprojection = g_frame_inputs.reprojection;
+     view.reset = g_frame_inputs.reset;
+-    g_framegen.Prepare(context, view, swap_desc.Width, swap_desc.Height);
++    context->SetRenderTargets(0, nullptr, nullptr, RESOURCE_STATE_TRANSITION_MODE_NONE);
++    // FidelityFX recycles image views during prepare/dispatch. The queue must
++    // finish the previous generated frame before the SDK can recycle its views.
++    if (g_framegen.UsesFidelityFx()) g_device->WaitForLastSubmittedFrame();
++    g_framegen.Prepare(context, view, width, height);
+   } else {
+     g_overlay_motion.Clear();
+   }
+@@ -2200,7 +2317,10 @@
+   }
+   g_last_game_frame = now;
+   const bool hudless = g_hudless_this_frame;
+-  bool generated = g_framegen.Generate(context, g_frame_generation_image.texture,
++  context->SetRenderTargets(0, nullptr, nullptr, RESOURCE_STATE_TRANSITION_MODE_NONE);
++  // With an explicit scene compositor, do not interpolate an unidentified picture or HUD.
++  ITexture* picture = !g_profile->hudless_composite_shader || hudless ? g_frame_generation_image.texture.RawPtr() : nullptr;
++  bool generated = g_framegen.Generate(context, picture,
+                                        g_hudless_this_frame ? g_hudless_image.texture.RawPtr() : nullptr,
+                                        g_present_area);
+   g_hudless_this_frame = false;
+@@ -2212,6 +2332,10 @@
+     DumpTexture(g_frame_inputs.motion, 0, 0, path + "-motion.ppm", false);
+   }
+   g_generated_in_a_row = generated ? g_generated_in_a_row + 1 : 0;
++  if (offscreen) {
++    g_framegen.EndFrame();
++    return true;
++  }
+   g_skip_frame = g_half_rate && g_generated_in_a_row >= kSteadyGeneration;
+   const bool show_generated = generated && (!g_half_rate || g_skip_frame);
+   if (show_generated) ShowFrame(g_framegen.output_srv());
+@@ -2311,6 +2435,7 @@
+ }
+ 
+ void ExecutePresent(const Command& c) {
++  g_split_aa_resolves.fill(0);
+   g_last_present.has_texture = c.has_texture;
+   std::copy(std::begin(c.fetch), std::end(c.fetch), std::begin(g_last_present.fetch));
+   bool with_swap = g_present_with_swaps && c.swap_tag;
+@@ -2335,7 +2460,10 @@
+   }
+   if (!g_device->UpdateSize()) {
+     // UFC3MONS: the QA bench's captures go on while the window is minimized (the front buffer is the guest's).
+-    if (g_capture_pending.load(std::memory_order_relaxed) && c.has_texture) {
++    const bool composed = g_frame_generation && !with_swap &&
++                          !REXCVAR_GET(native_x_renderer_dump_generated).empty() &&
++                          PresentWithGeneratedFrame(c, true);
++    if (!composed && g_capture_pending.load(std::memory_order_relaxed) && c.has_texture) {
+       ResolvedTexture* front = g_resolved.FindNewest(GpuAddress(c.fetch[1] & 0xFFFFF000u));
+       CaptureFrontBuffer(c, front);
+     }
+@@ -2699,6 +2827,18 @@
+   }
+   g_targets.Initialize(device->device(), g_scale);
+   g_resolved.Initialize(device->device(), g_scale);
++  g_scene_scale = g_scale;
++  if (REXCVAR_GET(native_x_renderer_scene_at_output) && profile.scene_width && profile.scene_height &&
++      (profile.scene_width != profile.output_width || profile.scene_height != profile.output_height)) {
++    g_scene_scale.x = float(double(g_scale.x) * profile.output_width / profile.scene_width);
++    g_scene_scale.y = float(double(g_scale.y) * profile.output_height / profile.scene_height);
++    const SceneScale scene{profile.output_width, profile.output_height, g_scene_scale};
++    g_targets.SetSceneScale(scene);
++    g_resolved.SetSceneScale(scene);
++    REXLOG_INFO("[native_x_renderer] the 3D scene at the output's pixels: the game's {}x{} rendered at {}x{}",
++                profile.scene_width, profile.scene_height, g_scene_scale.HostWidth(profile.scene_width),
++                g_scene_scale.HostHeight(profile.scene_height));
++  }
+   // The shadow maps' scale (D92): at least native_x_renderer_shadow_scale on both axes, when that is above the render
+   // scale; at most what the largest texture allows for a 2048x2048 map.
+   {
+@@ -2707,7 +2847,7 @@
+     uint32_t max_dimension = device->device()->GetAdapterInfo().Texture.MaxTexture2DDimension;
+     double highest = max_dimension ? double(max_dimension) / 2048.0 : 1.0;
+     double shadow = std::min(asked, highest);
+-    g_shadow_scaled = shadow > double(std::max(g_scale.x, g_scale.y));
++    g_shadow_scaled = shadow > 0.0 && std::abs(shadow - double(std::max(g_scale.x, g_scale.y))) > 1e-4;
+     if (g_shadow_scaled) {
+       g_shadow_scale.x = g_shadow_scale.y = float(shadow);
+       g_targets.SetShadowScale(g_shadow_scale);
+@@ -2741,7 +2881,7 @@
+   g_queries_on = measure_queries && g_queries.Initialize(device->device()) &&
+                  graphics->SetOcclusionQueryResolver(&OcclusionQueries::Resolve, &g_queries);
+   // Samples are counted at the render scale and reported at the game's (D32, D37).
+-  g_queries.SetSampleScale(double(g_scale.x) * double(g_scale.y));
++  g_queries.SetSampleScale(double(g_scene_scale.x) * double(g_scene_scale.y));
+   if (!measure_queries) {
+     REXLOG_INFO("[native_x_renderer] occlusion queries not measured (occlusion_query_enable = false): the command "
+                 "processor's fake sample count, as on the Xenos path");
+@@ -2783,14 +2923,23 @@
+       const auto supported = [&](TEXTURE_FORMAT format) {
+         return (device->device()->GetTextureFormatInfoExt(format).SampleCounts & SAMPLE_COUNT(wanted)) != 0;
+       };
++      const bool separate_scene = profile.scene_width && profile.scene_height &&
++                                  (profile.scene_width != profile.output_width ||
++                                   profile.scene_height != profile.output_height);
++      const bool scene_formats_supported = !separate_scene ||
++                                           (supported(TEX_FORMAT_R32_FLOAT) &&
++                                            (!DepthUnorm24Supported(device->device()) ||
++                                             supported(TEX_FORMAT_D24_UNORM_S8_UINT)));
+       const bool on = !g_frame_generation && supported(TEX_FORMAT_RGBA8_UNORM) &&
+-                      supported(TEX_FORMAT_D32_FLOAT_S8X24_UINT);
++                      supported(TEX_FORMAT_D32_FLOAT_S8X24_UINT) && scene_formats_supported;
+       name = on ? "off" : "smaa";
+       if (on) {
+-        g_targets.SetSamples(wanted, profile.output_width, profile.output_height);
++        g_targets.SetSamples(wanted, separate_scene ? profile.scene_width : profile.output_width,
++                             separate_scene ? profile.scene_height : profile.output_height,
++                             profile.title_id == 0x5841096A ? profile.scene_height / 2 : 0);
+       }
+       REXLOG_INFO("[native_x_renderer] antialiasing: {}",
+-                  on ? fmt::format("MSAA, {} samples per pixel of the screen", wanted)
++                  on ? fmt::format("MSAA, {} samples per pixel of the {}", wanted, separate_scene ? "3D scene" : "screen")
+                      : fmt::format("MSAA {}x not possible here ({}): SMAA", wanted,
+                                    g_frame_generation ? "frame generation is on" : "the GPU lacks it"));
+     }
+@@ -2819,8 +2968,9 @@
+                           {"xess_ultra_performance", Upscaler::Mode::kUltraPerformance, Provider::kXess}};
+     for (const auto& entry : kTemporalModes) {
+       if (name != entry.name) continue;
+-      uint32_t guest_width = std::max(profile.output_width, 1u), guest_height = std::max(profile.output_height, 1u);
+-      uint32_t width = g_scale.HostWidth(guest_width), height = g_scale.HostHeight(guest_height);
++      uint32_t guest_width = std::max(profile.scene_width ? profile.scene_width : profile.output_width, 1u);
++      uint32_t guest_height = std::max(profile.scene_height ? profile.scene_height : profile.output_height, 1u);
++      uint32_t width = g_scene_scale.HostWidth(guest_width), height = g_scene_scale.HostHeight(guest_height);
+       g_upscaler.SetFrameGenerationInputs(g_frame_generation);
+       g_temporal = g_upscaler.Initialize(device->device(), width, height, entry.mode, entry.provider);
+       const char* provider = Upscaler::ProviderName(entry.provider);
+@@ -2867,8 +3017,10 @@
+     // Frame generation without a temporal upscaler: its motion vectors and depth only.
+     if (g_frame_generation && !g_temporal) {
+       g_temporal = profile.upscale_resolve_caller &&
+-                   g_upscaler.Initialize(device->device(), g_scale.HostWidth(std::max(profile.output_width, 1u)),
+-                                         g_scale.HostHeight(std::max(profile.output_height, 1u)), Upscaler::Mode::kDlaa,
++                   g_upscaler.Initialize(device->device(),
++                                         g_scene_scale.HostWidth(std::max(profile.scene_width ? profile.scene_width : profile.output_width, 1u)),
++                                         g_scene_scale.HostHeight(std::max(profile.scene_height ? profile.scene_height : profile.output_height, 1u)),
++                                         Upscaler::Mode::kDlaa,
+                                          Upscaler::Provider::kNone);
+       g_auto_views = g_camera_vote = g_frame_generation = g_temporal;
+       g_object_motion = g_temporal && REXCVAR_GET(native_x_renderer_object_motion);
+@@ -2884,6 +3036,13 @@
+       mode = Antialiasing::Mode::kOff;
+     }
+     g_aa.Initialize(device->device(), mode);
++    if (profile.hudless_composite_shader && profile.scene_width && profile.scene_height) {
++      const bool temporal_fallback = mode == Antialiasing::Mode::kOff && antialiasing_chosen &&
++                                     g_temporal && g_targets.samples() == 1;
++      const auto split_mode = temporal_fallback
++                                  ? Antialiasing::Mode::kSmaa : mode;
++      g_split_aa.Initialize(device->device(), split_mode, "split-screen antialiasing before HUD");
++    }
+     // D141: SMAA with edges in the alpha too, for any choice of antialiasing (FXAA keeps the alpha as it is).
+     g_menu_aa.Initialize(device->device(),
+                          antialiasing_chosen && profile.scene_resolve_caller ? Antialiasing::Mode::kSmaa
+@@ -2947,7 +3106,14 @@
+ void OnEnter(Call call, PPCContext& ctx, uint8_t* base, bool nested) {
+   if (call == Call::kClearF) {
+     // Captured right away (ClearF is also called from inside Clear): the bound targets are the ones to clear.
+-    CaptureClear(ctx, base);
++    if (nested && g_call.call == Call::kBeginTiling) {
++      // BeginTiling clears tile 0's rectangle; in NativeXRenderer the tiled target covers every tile (D60).
++      PPCContext full = ctx;
++      full.r5.u64 = 0;
++      CaptureClear(full, base);
++    } else {
++      CaptureClear(ctx, base);
++    }
+     return;
+   }
+   if (nested) return;
+@@ -2971,6 +3137,7 @@
+                         ? OuterReturnAddress(base, ctx.r1.u32)
+                         : 0;
+   if (call == Call::kPresent) g_front_buffer = ctx.r4.u32;
++  if (call == Call::kBeginTiling) CaptureBeginTiling(base, g_call);
+ }
+ 
+ void OnLeave(const TrackedCall& tracked, StateTracker& tracker, PPCContext& ctx, uint8_t* base) {
+@@ -2982,7 +3149,6 @@
+   }
+   switch (tracked.call) {
+     case Call::kBeginTiling:
+-      CaptureBeginTiling(base, g_call);
+       break;
+     case Call::kEndTiling: {
+       // UFC3MONS: EndTiling(dev, resolveFlags, resolveRects, destTexture, clearColor, Z, stencil, params) with a
+@@ -3075,7 +3241,6 @@
+       rex::cvar::SetFlagByName("native_x_renderer_frame_log_request", "false");
+     }
+     if (g_frame_log) REXLOG_INFO("[nxr-frame] begin renderer frame {} (guest frame {})", g_frames_presented, frame);
+-    if (g_frame_log && !was) ufc_cp_log_lines.store(4000);  // the SDK's command processor logs its draws too ([sdk-cp])
+     if (was && !g_frame_log) REXLOG_INFO("[nxr-frame] end of the frame log");
+   }
+   g_upload_ahead = REXCVAR_GET(native_x_renderer_upload_ahead);
+@@ -3154,6 +3319,10 @@
+       REXLOG_INFO("[native_x_renderer] renderer: frame {}: antialiasing ({}) applied {} times in {} frames", frame,
+                   Antialiasing::ModeName(g_aa.mode()), g_aa.TakeApplied(), g_uploads.frames);
+     }
++    if (g_split_aa.mode() != Antialiasing::Mode::kOff) {
++      REXLOG_INFO("[native_x_renderer] renderer: frame {}: split-screen antialiasing ({}) applied {} times in {} frames",
++                  frame, Antialiasing::ModeName(g_split_aa.mode()), g_split_aa.TakeApplied(), g_uploads.frames);
++    }
+     if (g_scaling.active()) {
+       REXLOG_INFO("[native_x_renderer] renderer: frame {}: scaling into the window applied {} times in {} frames",
+                   frame, g_scaling.TakeApplied(), g_uploads.frames);
+--- a/src/scale.h
++++ b/src/scale.h
+@@ -27,4 +27,18 @@
+   uint32_t HostHeight(uint32_t guest) const { return uint32_t(std::max(HostY(guest), int32_t(1))); }
+ };
+ 
++// Hydro Thunder draws its 3D scene at 1024x576 and stretches it over its 1280x720 output. At the output's scale the
++// scene would have fewer pixels than the screen (1536x864 for 1080p) and be enlarged. Every surface but the output's
++// gets a scale of its own, at which the whole scene has the output's pixels: the shadow maps and the reflection too,
++// as the scene's draws read them together with its copies and the shaders take one texture scale per draw (images at
++// two scales do not meet, as UFC 3's composed skins did not: D150).
++struct SceneScale {
++  uint32_t output_width = 0, output_height = 0;  // in guest pixels; 0: the scene has no scale of its own
++  RenderScale scale;
++
++  bool Covers(uint32_t w, uint32_t h) const {
++    return output_width && !(w == output_width && h == output_height);
++  }
++};
++
+ }  // namespace native_x_renderer
+--- a/src/sdk_shared_memory.cpp
++++ b/src/sdk_shared_memory.cpp
+@@ -0,0 +1,3 @@
++#include "sdk_cvars.h"
++
++#include NATIVE_X_RENDERER_SDK_SHARED_MEMORY_CPP
+--- a/src/sdk_spirv.cpp
++++ b/src/sdk_spirv.cpp
+@@ -0,0 +1,23 @@
++#include "sdk_cvars.h"
++
++#include <initializer_list>
++#include <string_view>
++
++namespace {
++struct ForwardedStringRegistration {
++  constexpr native_x_renderer::sdk::IgnoredRegistration allowed(std::initializer_list<std::string_view>) const {
++    return {};
++  }
++};
++}  // namespace
++
++#undef REXCVAR_DEFINE_STRING
++#define REXCVAR_DEFINE_STRING(name, default_value, category, description)                 \
++  std::string& FLAGS_##name##_storage_() {                                               \
++    thread_local native_x_renderer::sdk::Forwarded<std::string> forwarded;                \
++    return forwarded.Get(#name, default_value);                                          \
++  }                                                                                     \
++  [[maybe_unused]] static constexpr auto native_x_renderer_cvar_##name =                  \
++      ForwardedStringRegistration{}
++
++#include NATIVE_X_RENDERER_SDK_SPIRV_CPP
+--- a/src/state.cpp
++++ b/src/state.cpp
+@@ -8,6 +8,7 @@
+ 
+ #include <rex/graphics/register_file.h>
+ #include <rex/logging.h>
++#include <rex/system/kernel_state.h>
+ 
+ #include <fmt/format.h>
+ #include <xxhash.h>
+@@ -57,6 +58,16 @@
+ // Physical address -> the guest's 0xA0000000 view of physical memory.
+ uint32_t PhysicalToVirtual(uint32_t physical) { return 0xA0000000u | (physical & 0x1FFFFFFFu); }
+ 
++// GPU packet operands refer to physical memory as seen by the command processor.
++const uint32_t* PhysicalWords(uint32_t address, uint32_t count) {
++  address &= 0x1FFFFFFFu;
++  auto* kernel = rex::system::kernel_state();
++  if (!kernel || !kernel->memory() || count > (0x20000000u - address) / sizeof(uint32_t)) {
++    return nullptr;
++  }
++  return kernel->memory()->TranslatePhysical<const uint32_t*>(address);
++}
++
+ uint32_t ConstantBase(uint32_t type) {
+   switch (type) {
+     case 0: return kFloatConstants;
+@@ -196,23 +207,31 @@
+               break;
+             }
+             case 0x2F: {  // LOAD_ALU_CONSTANT
+-              uint32_t address = PhysicalToVirtual(Load32(base, p) & 0x3FFFFFFF);
+-              uint32_t ot = Load32(base, p + 4);
+-              uint32_t size = Load32(base, p + 8) & 0xFFF;
+-              uint32_t reg = ConstantBase((ot >> 16) & 0xFF) + (ot & 0x7FF);
+-              for (uint32_t i = 0; i < size; ++i) out.loads.emplace_back(reg + i, Load32(base, address + 4 * i));
++              if (count < 3) return void(out.complete = false);
++              const uint32_t address = Load32(base, p) & 0x1FFFFFFF;
++              const uint32_t ot = Load32(base, p + 4);
++              const uint32_t size = Load32(base, p + 8) & 0xFFF;
++              const uint32_t reg = ConstantBase((ot >> 16) & 0xFF) + (ot & 0x7FF);
++              const auto* values = PhysicalWords(address, size);
++              if (!values) return void(out.complete = false);
++              for (uint32_t i = 0; i < size; ++i) {
++                out.loads.emplace_back(reg + i, std::byteswap(values[i]));
++              }
+               break;
+             }
+             case 0x27:    // IM_LOAD
+             case 0x2B: {  // IM_LOAD_IMMEDIATE: the microcode follows in the packet
++              if (count < 2) return void(out.complete = false);
+               uint32_t type = Load32(base, p);
+               uint32_t start_size = Load32(base, p + 4);
+               bool immediate = opcode == 0x2B;
+               uint32_t address = immediate ? p + 8 : PhysicalToVirtual(type & ~3u);
+               uint32_t dwords = start_size & 0xFFFF;
+               if (immediate && dwords > count - 2) dwords = count - 2;
+-              const auto* ucode = reinterpret_cast<const uint32_t*>(GuestPointer(base, address));
+               if (copy_microcode) {
++                const auto* ucode = immediate ? reinterpret_cast<const uint32_t*>(GuestPointer(base, address))
++                                             : PhysicalWords(address, dwords);
++                if (!ucode) return void(out.complete = false);
+                 out.shader_loads.push_back(
+                     {type & 3, address, dwords, p - 4, immediate, uint32_t(out.shader_ucode.size())});
+                 out.shader_ucode.insert(out.shader_ucode.end(), ucode, ucode + dwords);
+@@ -819,9 +838,17 @@
+     if (load.type >= 2) continue;
+     // One shared copy per program: the renderer's thread may still draw with the one before (D71). A program
+     // loaded before is taken from the cache, without a copy.
+-    const uint32_t* ucode = load.ucode_offset == PacketScan::kInGuestMemory
+-                                ? reinterpret_cast<const uint32_t*>(GuestPointer(base, load.address))
+-                                : scan.shader_ucode.data() + load.ucode_offset;
++    const uint32_t* ucode = scan.shader_ucode.data();
++    if (load.ucode_offset == PacketScan::kInGuestMemory) {
++      ucode = load.immediate ? reinterpret_cast<const uint32_t*>(GuestPointer(base, load.address))
++                             : PhysicalWords(load.address, load.dwords);
++    } else if (ucode) {
++      ucode += load.ucode_offset;
++    }
++    if (!ucode) {
++      programs_[load.type] = nullptr;
++      continue;
++    }
+     LoadedAt* at = load.immediate ? nullptr : &loaded_at_[((load.address >> 4) ^ (load.address >> 12)) & 255];
+     if (at && at->program && at->address == load.address && at->dwords == load.dwords &&
+         !std::memcmp(at->program->ucode.data(), ucode, size_t(load.dwords) * sizeof(uint32_t))) {
+--- a/src/targets.cpp
++++ b/src/targets.cpp
+@@ -211,7 +211,8 @@
+                      "x" + std::to_string(s.height) + " base " + std::to_string(s.edram_base()) +
+                      (reduced ? " reduced" : shadow ? " shadow" : native ? " native" : "");
+   static const RenderScale kNativeScale;
+-  const RenderScale& scale = reduced ? reduced_scale_ : shadow ? shadow_scale_ : native ? kNativeScale : scale_;
++  const RenderScale& scale = reduced ? reduced_scale_ : shadow ? shadow_scale_ : native ? kNativeScale
++                             : scene_.Covers(s.width, s.height) ? scene_.scale : scale_;
+   desc.Name = name.c_str();
+   desc.Type = RESOURCE_DIM_TEX_2D;
+   desc.Width = scale.HostWidth(s.width);
+@@ -220,7 +221,11 @@
+   // Without the game's MSAA (D31, D60): one sample per pixel, whatever the surface has. On the console MSAA
+   // is what splits a scene into EDRAM tiles; NativeXRenderer antialiases with its own techniques.
+   // UFC3MONS: unless the player asks for MSAA; then the screen's surfaces, not the images the game draws for it.
+-  desc.SampleCount = kind == Kind::kRender && s.width == sampled_width_ && s.height == sampled_height_ ? samples_ : 1;
++  const bool sampled_full = s.width == sampled_width_ && s.height == sampled_height_;
++  const bool sampled_split = sampled_alternate_height_ && s.height == sampled_alternate_height_ &&
++                             (s.width == sampled_width_ || s.width == sampled_width_ / 2);
++  const bool sampled = sampled_full || sampled_split;
++  desc.SampleCount = kind == Kind::kRender && sampled ? samples_ : 1;
+   desc.BindFlags = BIND_SHADER_RESOURCE | (s.depth ? BIND_DEPTH_STENCIL : BIND_RENDER_TARGET);
+   device_->CreateTexture(desc, nullptr, &target.texture);
+   if (!target.texture) {
+@@ -514,7 +519,8 @@
+                      std::to_string(width) + "x" + std::to_string(height) + "x" + std::to_string(slices) + " at " +
+                      std::to_string(address) + (shadow ? " shadow" : native ? " native" : "");
+   static const RenderScale kNativeScale;
+-  const RenderScale& scale = shadow ? shadow_scale_ : native ? kNativeScale : scale_;
++  const RenderScale& scale = shadow ? shadow_scale_ : native ? kNativeScale
++                             : scene_.Covers(width, height) ? scene_.scale : scale_;
+   desc.Name = name.c_str();
+   // A cube is a 2D array of six faces that can also be viewed as a cube (its default view).
+   desc.Type = cube ? RESOURCE_DIM_TEX_CUBE : RESOURCE_DIM_TEX_2D_ARRAY;
+--- a/src/targets.h
++++ b/src/targets.h
+@@ -124,13 +124,16 @@
+   void Initialize(Diligent::IRenderDevice* device, const RenderScale& scale);
+   // The scale of the reduced targets (D49).
+   void SetReducedScale(const RenderScale& scale) { reduced_scale_ = scale; }
++  // Hydro: the scale of the 3D scene's surfaces, when the game draws its scene below its output's size.
++  void SetSceneScale(const SceneScale& scene) { scene_ = scene; }
+   // The scale of the shadow maps (D92).
+   void SetShadowScale(const RenderScale& scale) { shadow_scale_ = scale; }
+   // UFC3MONS: host MSAA, for the surfaces of the game's output size at the render scale.
+-  void SetSamples(uint32_t samples, uint32_t width, uint32_t height) {
++  void SetSamples(uint32_t samples, uint32_t width, uint32_t height, uint32_t alternate_height = 0) {
+     samples_ = samples;
+     sampled_width_ = width;
+     sampled_height_ = height;
++    sampled_alternate_height_ = alternate_height;
+   }
+   uint32_t samples() const { return samples_; }
+   // The host target of a guest surface, created on first use, at the scale of its kind. nullptr for an unknown
+@@ -189,7 +192,8 @@
+   Diligent::IRenderDevice* device_ = nullptr;
+   bool depth_unorm24_ = true;  // the device has D24_UNORM_S8_UINT depth targets (D103)
+   RenderScale scale_, reduced_scale_, shadow_scale_;
+-  uint32_t samples_ = 1, sampled_width_ = 0, sampled_height_ = 0;
++  SceneScale scene_;
++  uint32_t samples_ = 1, sampled_width_ = 0, sampled_height_ = 0, sampled_alternate_height_ = 0;
+   std::map<Key, HostTarget> targets_;
+   // The targets found last (D139): a draw's surfaces are mostly those of the draws before it, and the map's look-up,
+   // seven numbers and a kind compared at every step, was 2.5 % of the renderer thread. Forgotten when targets are
+@@ -274,6 +278,7 @@
+     scale_ = scale;
+     shadow_scale_ = scale;
+   }
++  void SetSceneScale(const SceneScale& scene) { scene_ = scene; }
+   // The scale of the textures resolved from shadow maps (D92).
+   void SetShadowScale(const RenderScale& scale) { shadow_scale_ = scale; }
+   // Watches the guest memory the resolved textures cover, through the invalidation callbacks of the memory
+@@ -305,6 +310,9 @@
+   void Touch(ResolvedTexture* texture, uint32_t guest_bytes);
+   // Sampled or presented this frame (D52).
+   void MarkUsed(ResolvedTexture* texture) { texture->last_used = frame_; }
++  bool WasResolvedThisFrame(const ResolvedTexture& texture) const {
++    return texture.last_resolve_frame == frame_;
++  }
+   // Invalidates the textures the guest memory ranges queued by the watch overlap: always for a CPU write, else if the
+   // guest's data there changed since the resolve (D74). The calls above apply them first; cheap when none is queued.
+   void ApplyInvalidations();
+@@ -359,6 +367,7 @@
+ 
+   Diligent::IRenderDevice* device_ = nullptr;
+   RenderScale scale_, shadow_scale_;
++  SceneScale scene_;
+   std::map<Key, ResolvedTexture> textures_;
+   std::unordered_map<uint32_t, std::pair<Key, uint32_t>> levels_;  // UFC3MONS: level address -> texture, level
+   uint64_t counter_ = 0;
+--- a/src/textures.cpp
++++ b/src/textures.cpp
+@@ -359,15 +359,16 @@
+ ISampler* Textures::Sampler(const xenos::xe_gpu_texture_fetch_t& fetch,
+                             const rex::graphics::SpirvShader::SamplerBinding& binding, float lod_bias) {
+   bool point = ReadsPacked(binding.fetch_constant, fetch);
++  const uint32_t hd_levels = point ? 0 : guest_->HdLevels(binding.fetch_constant);
+   std::array<uint32_t, 9> key;
+   std::memcpy(key.data(), &fetch, sizeof(fetch));
+   key[6] = uint32_t(binding.fetch_constant) | uint32_t(binding.mag_filter) << 5 | uint32_t(binding.min_filter) << 7 |
+-           uint32_t(binding.mip_filter) << 9 | uint32_t(binding.aniso_filter) << 11 | uint32_t(point) << 14;
++           uint32_t(binding.mip_filter) << 9 | uint32_t(binding.aniso_filter) << 11 | uint32_t(point) << 14 | hd_levels << 15;
+   std::memcpy(&key[7], &lod_bias, sizeof(lod_bias));
+   key[8] = uint32_t(REXCVAR_GET(anisotropic_override));
+   SamplerKept& kept = samplers_kept_[(key[6] * UINT32_C(0x9E3779B1)) >> 25];
+   if (!kept.sampler || kept.key != key) {
+-    kept.sampler = FindSampler(fetch, binding, lod_bias, point);
++    kept.sampler = FindSampler(fetch, binding, lod_bias, point, hd_levels);
+     kept.key = key;
+   }
+   if (g_frame_log) {  // UFC3MONS: the sampler's inputs, for the frame log
+@@ -376,12 +377,14 @@
+     uint32_t mip_min = 0, mip_max = 0;
+     texture_util::GetSubresourcesFromFetchConstant(fetch, nullptr, nullptr, nullptr, nullptr, nullptr, &mip_min,
+                                                    &mip_max);
+-    g_frame_log_textures += fmt::format(" [s fc{} clamp {}{} filt {}{}{}/{}{}{} aniso {}/{} border {} mips {}-{} bias {:.3g}{}]",
++    g_frame_log_textures += fmt::format(" [s fc{} clamp {}{} filt {}{}{}/{}{}{} aniso {}/{} host-aniso {} border {} mips {}-{} bias {:.3g}{}]",
+                                         binding.fetch_constant, uint32_t(cx), uint32_t(cy), uint32_t(binding.mag_filter),
+                                         uint32_t(binding.min_filter), uint32_t(binding.mip_filter),
+                                         uint32_t(fetch.mag_filter), uint32_t(fetch.min_filter),
+                                         uint32_t(fetch.mip_filter), uint32_t(binding.aniso_filter),
+-                                        uint32_t(fetch.aniso_filter), uint32_t(fetch.border_color), mip_min, mip_max,
++                                        uint32_t(fetch.aniso_filter),
++                                        kept.sampler ? kept.sampler->GetDesc().MaxAnisotropy : 0,
++                                        uint32_t(fetch.border_color), mip_min, mip_max,
+                                         lod_bias, point ? " point" : "");
+   }
+   return kept.sampler;
+@@ -405,7 +408,8 @@
+ }
+ 
+ ISampler* Textures::FindSampler(const xenos::xe_gpu_texture_fetch_t& fetch,
+-                                const rex::graphics::SpirvShader::SamplerBinding& binding, float lod_bias, bool point) {
++                                const rex::graphics::SpirvShader::SamplerBinding& binding, float lod_bias, bool point,
++                                uint32_t hd_levels) {
+   // As the SDK's texture caches derive it (GetSamplerParameters), without the host format checks.
+   xenos::ClampMode clamp_x, clamp_y, clamp_z;
+   texture_util::GetClampModesForDimension(fetch, clamp_x, clamp_y, clamp_z);
+@@ -429,6 +433,15 @@
+     mip_max_level = generated;
+     if (!point) mip = xenos::TextureFilter::kLinear;
+   }
++  // An HD replacement's levels down to the game's own size: without them a picture of the interface shown smaller than
++  // its replacement would skip texels and shimmer.
++  if (hd_levels) {
++    if (mip_max_level <= mip_min_level || mip == xenos::TextureFilter::kBaseMap) {
++      mip_max_level = mip_min_level;
++      mip = xenos::TextureFilter::kLinear;
++    }
++    mip_max_level += hd_levels;
++  }
+   bool base_map = mip == xenos::TextureFilter::kBaseMap;
+   // anisotropic_override as the SDK's texture caches apply it (D44): to textures with mips, linear
+   // filtering and no base map.
+--- a/src/textures.h
++++ b/src/textures.h
+@@ -121,7 +121,7 @@
+                    uint32_t& swizzle, uint8_t& signs) const;
+   Diligent::ISampler* FindSampler(const rex::graphics::xenos::xe_gpu_texture_fetch_t& fetch,
+                                   const rex::graphics::SpirvShader::SamplerBinding& binding, float lod_bias,
+-                                  bool point);
++                                  bool point, uint32_t hd_levels);
+   // Whether the fetch reads a depth resolve's words as k_8_8_8_8 (D64): sampled at the nearest texel (D113).
+   bool ReadsPacked(uint32_t fetch_constant, const rex::graphics::xenos::xe_gpu_texture_fetch_t& fetch);
+   // The resolved textures' queued invalidations applied, and a new generation of kept look-ups when the

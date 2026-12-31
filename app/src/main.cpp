@@ -4,15 +4,26 @@
 
 #include "hydrothunder_init.h"
 #include "ht_app_common.h"
+#include "ht_update_fetch.h"
+#if HT_D3D_OBSERVER_PROBE
+#include "ht_d3d_probe.h"
+#endif
+#if HT_NXR_TRACE
+#include "ht_nxr_trace.h"
+#endif
 #include <rex/input/input_system.h>
+#include <rex/ui/window.h>
+#include <rex/ui/ui_event.h>
 #include "ht_boot_test.h"
 
+#include "ht_achievement_notice.h"
 #include "ht_fps_overlay.h"
 #include "ht_shader_progress.h"
 #include "ht_shader_seed.h"
-#include "ht_settings_overlay.h"
 #include "ht_owned_content_labels.h"
 #include "ht_diag.h"
+#include "ht_rest.h"
+#include "ht_autopilot.h"
 
 #include <atomic>
 #include <cmath>
@@ -47,11 +58,77 @@ struct HtPgoDumper {
 #include <rex/ppc.h>
 #include <rex/cvar.h>
 #include <rex/runtime.h>
+#include <rex/system/achievement_manager.h>
 #include <rex/system/xnotifylistener.h>
 extern "C" void rex_original_XamShowMarketplaceUI(PPCContext&, uint8_t*);
 extern "C" void rex_original_XGetLanguage(PPCContext&, uint8_t*);
 #include <rex/ui/keybinds.h>
 #include <imgui.h>
+
+#include "ht_crash_report.h"
+#include "ht_launch.h"
+#include "ht_pad_state.h"
+#include <rex/hook.h>
+#include <mutex>
+
+namespace {
+// The SDK keeps one list of devices and expects one caller at a time.
+std::recursive_mutex device_lock;
+std::atomic<int64_t> game_read_at{0};
+
+int64_t SteadyMs() {
+  return std::chrono::duration_cast<std::chrono::milliseconds>(
+      std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+
+}  // namespace
+
+// The generated wrapper calls XamInputGetState(user, 1, state). Preserve
+// its return code and packet number. Filter only the gamepad payload.
+namespace ht::photo { std::atomic<bool>& Active(); uint16_t Filter(uint16_t buttons, float lx, float ly); }  // ht_photo.h
+REX_EXTERN(rex_original_sub_823EFDD0);
+REX_HOOK_RAW(sub_823EFDD0) {
+  const uint32_t slot = (ctx.r3.u32 & 255) == 255 ? 0 : ctx.r3.u32;
+  const uint32_t address = ctx.r4.u32;
+  {
+    std::lock_guard devices(device_lock);
+    rex_original_sub_823EFDD0(ctx, base);
+  }
+  if (slot >= 4 || !address) return;
+  if (!game_read_at.exchange(SteadyMs(), std::memory_order_relaxed)) {
+    // Once: the game is past its loading. Away from this thread, so the first frame does not wait for the disk.
+    std::thread([] { ht::session::Current().Playing(); }).detach();
+    ht::crash::TestCrash(true);
+  }
+  if (ctx.r3.u32 == 0) {
+    ht::pad::Seen(slot, REX_LOAD_U16(address + 4), REX_LOAD_U8(address + 6), REX_LOAD_U8(address + 7), int16_t(REX_LOAD_U16(address + 8)), int16_t(REX_LOAD_U16(address + 10)),
+                  int16_t(REX_LOAD_U16(address + 12)), int16_t(REX_LOAD_U16(address + 14)));
+  }
+  if (ctx.r3.u32 == 0 && ht::autopilot::Allowed() && slot == ht::pad::Last()) {
+    if (const auto pad = ht::autopilot::Run::Get().Read(REX_LOAD_U16(address + 4)); pad.ours) {
+      REX_STORE_U32(address + 4, 0); REX_STORE_U32(address + 8, 0); REX_STORE_U32(address + 12, 0);
+      REX_STORE_U16(address + 4, pad.buttons); REX_STORE_U8(address + 7, pad.gas); REX_STORE_U16(address + 8, uint16_t(pad.steer));
+      return;
+    }
+  }
+  if (ht::photo::Active() && ctx.r3.u32 == 0) {  // the camera has the sticks
+    const uint16_t left = ht::photo::Filter(REX_LOAD_U16(address + 4), float(int16_t(REX_LOAD_U16(address + 8))), float(int16_t(REX_LOAD_U16(address + 10))));
+    REX_STORE_U32(address + 4, 0); REX_STORE_U32(address + 8, 0); REX_STORE_U32(address + 12, 0);
+    REX_STORE_U16(address + 4, left);
+  }
+}
+
+// The game's other calls into the same list: capabilities and vibration.
+#define HT_ONE_DEVICE_CALLER(name)               \
+  REX_EXTERN(rex_original_##name);               \
+  REX_HOOK_RAW(name) {                           \
+    std::lock_guard devices(device_lock);        \
+    rex_original_##name(ctx, base);              \
+  }
+HT_ONE_DEVICE_CALLER(sub_823EFDC8)
+HT_ONE_DEVICE_CALLER(sub_823EFDE0)
+HT_ONE_DEVICE_CALLER(sub_826A0708)
+#undef HT_ONE_DEVICE_CALLER
 
 // NVIDIA Optimus / AMD PowerXpress discrete-GPU opt-in. The drivers only read
 // these from the executable's export table; copies inside rexruntime.dll are
@@ -68,49 +145,6 @@ __declspec(dllexport) unsigned long AmdPowerXpressRequestHighPerformance = 1;
 
 #if defined(_WIN32)
 namespace {
-
-// Last-resort crash reporter.
-//
-// Installed from OnPreSetup so it covers runtime construction and XEX load, not
-// just guest execution. A guest fault surfaces here as an access violation whose
-// RIP lands inside a recompiled sub_XXXXXXXX; the shipped PDB resolves it, so the
-// faulting guest address is recoverable from the report:
-//
-//   llvm-symbolizer.exe --obj=hydrothunder.exe <rip - live base + 0x140000000>
-LONG WINAPI HtUnhandledExceptionFilter(EXCEPTION_POINTERS* info) {
-  if (!info || !info->ExceptionRecord || !info->ContextRecord) {
-    return EXCEPTION_CONTINUE_SEARCH;
-  }
-
-  auto path = rex::filesystem::GetExecutableFolder() / "crash_dump.txt";
-  std::ofstream out(path, std::ios::app);
-  if (!out) {
-    return EXCEPTION_EXECUTE_HANDLER;
-  }
-
-  const auto* rec = info->ExceptionRecord;
-  const auto* ctx = info->ContextRecord;
-
-  out << std::hex << std::uppercase;
-  out << "--- htrecomp crash ---\n";
-  out << "code    0x" << rec->ExceptionCode << "\n";
-  out << "address 0x" << rec->ExceptionAddress << "\n";
-  if (rec->ExceptionCode == EXCEPTION_ACCESS_VIOLATION &&
-      rec->NumberParameters >= 2) {
-    static const char* kAccess[] = {"read", "write", nullptr, nullptr,
-                                    nullptr, nullptr, nullptr, "execute"};
-    const auto kind = rec->ExceptionInformation[0];
-    const char* what = (kind < 8 && kAccess[kind]) ? kAccess[kind] : "?";
-    out << "access  " << what << " of 0x" << rec->ExceptionInformation[1] << "\n";
-  }
-  out << "rip " << ctx->Rip << "  rsp " << ctx->Rsp << "  rbp " << ctx->Rbp << "\n";
-  out << "rax " << ctx->Rax << "  rbx " << ctx->Rbx << "  rcx " << ctx->Rcx << "\n";
-  out << "rdx " << ctx->Rdx << "  rsi " << ctx->Rsi << "  rdi " << ctx->Rdi << "\n";
-  out << "\n";
-  out.flush();
-
-  return EXCEPTION_EXECUTE_HANDLER;
-}
 
 // First-chance exception logger.
 //
@@ -144,7 +178,7 @@ LONG CALLBACK HtVectoredHandler(EXCEPTION_POINTERS* info) {
   switch (code) {
     case EXCEPTION_ACCESS_VIOLATION:    kind = " ACCESS_VIOLATION"; break;
     case 0xE06D7363:                    kind = " C++ exception";    break;
-    case 0xC0000374:                    kind = " HEAP_CORRUPTION";  break;
+    case 0xC0000374:                    kind = " HEAP_CORRUPTION";  ht::crash::Report(info); break;
     case EXCEPTION_STACK_OVERFLOW:      kind = " STACK_OVERFLOW";   break;
     case EXCEPTION_ILLEGAL_INSTRUCTION: kind = " ILLEGAL_INSN";     break;
     default: break;
@@ -224,12 +258,45 @@ LONG CALLBACK HtVectoredHandler(EXCEPTION_POINTERS* info) {
 
 // CPU: a real pause in the game's spin-wait step (see the header).
 #include "ht_spin_backoff.h"
+#include "ht_water.h"
+#include "ht_aspect.h"
+#include "ht_shadow_cover.h"
+#include "ht_boost_can.h"
+#include "ht_draw_distance.h"
+#include "ht_boat_at.h"
+#include "ht_prop_animation.h"
+#include "ht_native_math.h"
+#include "ht_cheats.h"
+#include "ht_shared_memory.h"
+#include "ht_window_icon.h"
+#include "ht_achievement_trace.h"
+#include "ht_reworked.h"
+#include "ht_fx_shaders.h"
+#include "ht_economy.h"
+#include "ht_upgrades_hooks.h"
+#include "ht_spin.h"
+#include "ht_native_menu.h"
 
+REXCVAR_DEFINE_BOOL(ht_auto_hide_cursor, true, "Game",
+                    "Hide the idle mouse pointer during gameplay");
+
+REXCVAR_DEFINE_INT32(ht_button_icons, 0, "Input", "Buttons on screen: 0 automatic, 1 keyboard, 2 PlayStation, 3 Xbox, 4 Nintendo Switch")
+    .range(0, 4);
+REXCVAR_DEFINE_INT32(ht_analyzer, 0, "Game", "Performance analyzer: 0 off, 1 light, 2 detailed (from the next start of the game)").range(0, 2);
+REXCVAR_DEFINE_BOOL(ht_update_check, true, "Game", "The launcher looks for a new version when it opens");
+REXCVAR_DEFINE_BOOL(ht_save_auto_backup, true, "Game", "Keep automatic copies of the saves, made when the game starts");
+REXCVAR_DEFINE_BOOL(ht_achievement_notice, true, "Game", "Show a notice when the game unlocks an achievement");
+REXCVAR_DEFINE_BOOL(ht_achievement_rewards, true, "Game", "Reworked: each achievement pays credits, the hardest also free points for the boats");
+REXCVAR_DEFINE_BOOL(ht_achievement_sound, true, "Game", "Play a short chime with the achievement notice");
+
+REXCVAR_DEFINE_BOOL(ht_show_fps, false, "Game",
+                    "Show the frame rate overlay during play");
 REXCVAR_DEFINE_BOOL(ht_guest_exit_hard, true, "Hydro Thunder",
                     "When the game quits by itself, exit like a window close (skip the crashing teardown)");
 
 // 1.1 BETA: local player names (split screen), set in the launcher.
 #include "ht_player_names.h"
+#include "ht_theme.h"
 REXCVAR_DEFINE_STRING(ht_player_name_1, "Player 1", "Hydro Thunder", "Player 1 name (up to 15 letters)");
 REXCVAR_DEFINE_STRING(ht_player_name_2, "Player 2", "Hydro Thunder", "Player 2 name (up to 15 letters)");
 REXCVAR_DEFINE_STRING(ht_player_name_3, "Player 3", "Hydro Thunder", "Player 3 name (up to 15 letters)");
@@ -242,10 +309,22 @@ class HtPureApp : public HtBaseApp {
   bool SetupEnvironment() override {
 #if defined(_WIN32)
     // Also cover presentation setup, which happens before runtime construction.
-    SetUnhandledExceptionFilter(HtUnhandledExceptionFilter);
     AddVectoredExceptionHandler(1,HtVectoredHandler);
 #endif
+    auto crash_file=ht::session::NewCrashFile(ht::SettingsDirectory());
+#if defined(HT_DIAG_BUILD) && HT_DIAG_BUILD
+    // In the folder the player sends.
+    {std::error_code ec;const auto sent=ht::AnalysesFolder(ht::SettingsDirectory());if(std::filesystem::create_directories(sent,ec);!ec)crash_file=sent/crash_file.filename();}
+#endif
+    ht::crash::Install(crash_file);
     return HtBaseApp::SetupEnvironment();
+  }
+
+  // A screen mode nobody confirmed, from a start that never reached the menu: the old one comes back.
+  void BeforePlay() override {
+    try {
+      if (ht::options::Model::CheckStart(config_path_, config_path_.parent_path())) spdlog::warn("[ht-menu] the old screen mode is back");
+    } catch (const std::exception& error) { spdlog::warn("[ht-menu] {}", error.what()); }
   }
 
   std::string_view GetBuildTitle() const override {
@@ -256,6 +335,8 @@ class HtPureApp : public HtBaseApp {
     return HT_BUILD_STAMP;
   }
 
+  std::filesystem::path ConfigFile() const override { return config_path_; }
+
   static std::unique_ptr<rex::ui::WindowedApp> Create(
       rex::ui::WindowedAppContext& ctx) {
     return std::unique_ptr<HtPureApp>(
@@ -264,40 +345,28 @@ class HtPureApp : public HtBaseApp {
 
  protected:
   void OnConfigureFonts(ImFontAtlas* atlas) override {
-    ImFontConfig config;
-    config.SizePixels = 18.0f;
-    // Roboto Medium (as in the UFC3MONS launcher) has every Portuguese/Spanish accent;
-    // the Karla subset shipped before lacks "ç". Karla stays as the fallback.
-    const auto ui = rex::filesystem::GetExecutableFolder() / "ui";
-    const auto path = std::filesystem::exists(ui / "Roboto-Medium.ttf") ? ui / "Roboto-Medium.ttf"
-                                                                          : ui / "Karla-Regular.ttf";
-    ImFont* font = std::filesystem::exists(path)
-        ? atlas->AddFontFromFileTTF(path.string().c_str(), 18.0f, &config)
-        : atlas->AddFontDefault(&config);
-    if (font) ImGui::GetIO().FontDefault = font;
+    ht::theme::LoadFonts(atlas, rex::filesystem::GetExecutableFolder() / "ui");
   }
 
-  void OnConfigureStyle(ImGuiStyle& style, rex::ui::Style&) override {
-    ImGui::StyleColorsDark(&style);
-    style.WindowPadding = ImVec2(22, 18);
-    style.FramePadding = ImVec2(12, 8);
-    style.ItemSpacing = ImVec2(10, 10);
-    style.WindowRounding = 6;
-    style.FrameRounding = 4;
-    style.Colors[ImGuiCol_WindowBg] = ImVec4(.059f,.098f,.153f,1);
-    style.Colors[ImGuiCol_TitleBgActive] = ImVec4(.05f,.24f,.37f,1);
-    style.Colors[ImGuiCol_Button] = ImVec4(.13f,.22f,.30f,1);
-    style.Colors[ImGuiCol_ButtonHovered] = ImVec4(.18f,.34f,.45f,1);
-    style.Colors[ImGuiCol_Tab] = ImVec4(.059f,.098f,.153f,1);
-    style.Colors[ImGuiCol_TabSelected] = ImVec4(.09f,.16f,.23f,1);
-    style.Colors[ImGuiCol_TabHovered] = ImVec4(.12f,.24f,.32f,1);
-    style.Colors[ImGuiCol_CheckMark] = ImVec4(.3f,.78f,.96f,1);
-    style.Colors[ImGuiCol_ButtonActive] = ImVec4(.05f,.55f,.76f,1);
-    style.Colors[ImGuiCol_CheckMark] = ImVec4(.25f,.78f,1,1);
+  void OnConfigureStyle(ImGuiStyle& style, rex::ui::Style& sdk_style) override {
+    ht::theme::Apply(style);
+    sdk_style.toast.text = ht::theme::kText;
+    sdk_style.toast.title = ht::theme::kAccent;
+    sdk_style.toast.rounding = style.WindowRounding;
   }
 
   void OnPreSetup(rex::RuntimeConfig& config) override {
-    config.gpu_plugin = "xenos";
+#if defined(HT_DIAG_BUILD) && HT_DIAG_BUILD
+    // From the launcher on: its log, the downloads and the shaders' preparation are recorded too.
+    ht::diag::Telemetry::Get().Start();
+#endif
+    ht::update::fetch_note = [](const std::string& line) { REXLOG_INFO("[ht-net] {}", line); };
+    // Vulkan Native is the only renderer offered. A development test can still start the SDK's path to compare.
+    const char* test = std::getenv("HT_BOOT_TEST");
+    if (config.gpu_plugin.empty() || !test || *test != '1') {
+      config.gpu_plugin = "native";
+    }
+    rex::cvar::SetFlagByName("gpu_plugin", config.gpu_plugin);
 #if defined(_WIN32)
     // Raise the process timer resolution to 1 ms.
     //
@@ -319,11 +388,6 @@ class HtPureApp : public HtBaseApp {
     // Needed to turn a faulting RIP back into a guest function via the PDB.
     REXLOG_DEBUG("[ht] host image base = {}", fmt::ptr(::GetModuleHandleW(nullptr)));
 #endif
-#if defined(HT_DIAG_BUILD) && HT_DIAG_BUILD
-    // Diagnostic build: the 2 s GPU/CPU reports are the per-track data source.
-    // Set before the GPU starts (PerfInitialize reads it once).
-    ht::diag::ConfigureCvars();
-#endif
     HtBaseApp::OnPreSetup(config);
   }
 
@@ -331,6 +395,11 @@ class HtPureApp : public HtBaseApp {
   // right before the SDK loads it; the game then compiles everything for this GPU (progress screen).
   void OnPreLaunchModule() override {
     HtBaseApp::OnPreLaunchModule();
+    ht::ReleaseMemoryNames();
+    if (runtime() && !runtime()->cache_root().empty() && ht::fx::On()) ht::fx::Store::Get().Open(runtime()->cache_root() / "native_x_renderer", rex::filesystem::GetExecutableFolder() / ht::fx::Store::kFile);
+    if (rex::cvar::GetFlagByName("gpu_plugin") == "native") {
+      return;
+    }
     if (rex::cvar::GetFlagByName("ht_shader_precompile") == "false" || !runtime() ||
         runtime()->cache_root().empty()) {
       return;
@@ -346,8 +415,13 @@ class HtPureApp : public HtBaseApp {
 
   void OnPostLaunchModule(rex::system::XThread* thread) override {
     HtBaseApp::OnPostLaunchModule(thread);
-#if defined(HT_DIAG_BUILD) && HT_DIAG_BUILD
-    ht::diag::Telemetry::Get().Start();
+    ht::crash::InstallFaults();
+    ht::crash::TestCrash();
+#if HT_D3D_OBSERVER_PROBE
+    ht::AttachD3dObserverProbe(runtime()->graphics_system());
+#endif
+#if HT_NXR_TRACE
+    ht::InitializeNxrTrace(*runtime(), window());
 #endif
 
     // The release window title.
@@ -362,18 +436,7 @@ class HtPureApp : public HtBaseApp {
     }
 
     // Player names: given to the four local profiles before the guest starts.
-    {
-      auto* kernel = runtime()->kernel_state();
-      const std::string settings[ht::players::kCount] = {
-          REXCVAR_GET(ht_player_name_1), REXCVAR_GET(ht_player_name_2),
-          REXCVAR_GET(ht_player_name_3), REXCVAR_GET(ht_player_name_4)};
-      for (int i = 0; i < ht::players::kCount; ++i) {
-        if (auto* profile = kernel->user_profile(uint32_t(i))) {
-          profile->set_name(ht::players::Effective(i, settings[i]));
-          REXLOG_INFO("[ht-players] player {}: \"{}\"", i + 1, profile->name());
-        }
-      }
-    }
+    GivePlayerNames();
 
     // Suspend mouse-and-keyboard controller emulation while the settings panel
     // is open.
@@ -402,12 +465,20 @@ class HtPureApp : public HtBaseApp {
       REXLOG_WARN("[ht-content] {} header={:08X} open={:08X} license={:08X}",
                   package.file_name(), uint32_t(header_result), uint32_t(open_result), license);
       installed_content_owned &= header_result == 0 && open_result == 0 && license == 0xFFFFFFFFu;
+      // A folder without the archive still counts as installed content here, and the game then shows no DLC track.
+      std::error_code missing;
+      if (package.file_name() == "Pack01" &&
+          !std::filesystem::is_regular_file(user_data_root_ / "0000000000000000/5841096A/00000002/Pack01/Pack01.apf", missing)) {
+        REXLOG_ERROR("[ht-content] Pack01 is incomplete: Pack01.apf is missing, the DLC tracks will not appear");
+        installed_content_owned = false;
+      }
       if (open_result == 0) content->CloseContent("ht-installed-content-check");
     }
     const auto content_root=library_root_;
     bool content_caption_active=false;
     // pt-BR texts apply whether or not the DLC is owned; the "purchased" caption only when it is.
     if(ht::ReadyForLaunch(content_root))
+      ht::language::Folder()=content_root/"content_ui";
       content_caption_active=ht::InstallOwnedContentLabels(runtime(),content_root,installed_content_owned) &&
                              installed_content_owned;
 
@@ -457,11 +528,16 @@ class HtPureApp : public HtBaseApp {
 
     auto* input = dynamic_cast<rex::input::InputSystem*>(runtime()->input_system());
     if (input) {
-      input->SetActiveCallback([] { return !HtSettingsPanelOpen(); });
       const char* boot_test = std::getenv("HT_BOOT_TEST");
       if (boot_test && std::strcmp(boot_test, "1") == 0) {
-        input->AddDriver(std::make_unique<rex::input::HtBootTestDriver>(0));
-        input->AddDriver(std::make_unique<rex::input::HtBootTestDriver>(1));
+        const char* players = std::getenv("HT_TEST_PLAYERS");
+        uint32_t count = 2;
+        if (players && (std::strcmp(players, "3") == 0 || std::strcmp(players, "4") == 0)) {
+          count = static_cast<uint32_t>(players[0] - '0');
+        }
+        for (uint32_t player = 0; player < count; ++player) {
+          input->AddDriver(std::make_unique<rex::input::HtBootTestDriver>(player));
+        }
         auto* kernel = runtime()->kernel_state();
         auto* content = kernel->content_manager();
         for (uint32_t i = 0; i < 4; ++i) {
@@ -498,22 +574,64 @@ class HtPureApp : public HtBaseApp {
     HtBaseApp::OnShutdown();
   }
 
-  // The game quitting by itself (XamLoaderTerminateTitle) makes the SDK leave the
-  // message loop and run the full teardown in ReXApp::OnDestroy, which destroys
-  // the window before the runtime; ~MnkInputDriver then detaches from the freed
-  // window and the heap check aborts (0xC0000374, seen in every crash dump since
-  // revision 2). Closing the window never reaches that path: ReXApp::OnClosing
-  // flushes the log and hard-exits. Do the same here (ht_guest_exit_hard).
-  void OnGuestThreadExit(rex::system::XThread* thread) override {
-    HtBaseApp::OnGuestThreadExit(thread);
-    if (!REXCVAR_GET(ht_guest_exit_hard)) return;
-    REXLOG_WARN("[ht-exit] game exited by itself; hard-exiting like a window close");
+  // Match the SDK window-close policy: end the title cooperatively and flush logs
+  // before leaving the host. On Windows even std::_Exit runs DLL detach callbacks.
+  // Releasing live Vulkan queries there can re-enter an already unloaded layer.
+  [[noreturn]] void FinishHostExit() {
+    ht::diag::Telemetry::Get().Finish();
+    ht::disk::Files().Flush(std::chrono::seconds(5));
+    ht::session::Current().Closed();
+    if (restarting_) {
+      REXLOG_INFO("[ht-exit] Starting the game again");
+      rex::FlushLogging();
+      ht::Relaunch();
+    }
     rex::FlushLogging();
+#if defined(_WIN32)
+    ::TerminateProcess(::GetCurrentProcess(), 0);
+#endif
     std::_Exit(0);
   }
 
+  void OnClosing(rex::ui::UIEvent&) override {
+    if (closing_.exchange(true)) return;
+    REXLOG_INFO("[ht-exit] Window closing, shutting down...");
+    ht::session::Current().Closed();
+    // A driver or a thread that does not answer can't keep the window on screen.
+    std::thread([] {
+      std::this_thread::sleep_for(std::chrono::seconds(5));
+      ht::disk::Files().Flush(std::chrono::seconds(5));
+#if defined(_WIN32)
+      ::TerminateProcess(::GetCurrentProcess(), 0);
+#endif
+      std::_Exit(0);
+    }).detach();
+    if (runtime() && runtime()->kernel_state()) {
+      runtime()->kernel_state()->TerminateTitle();
+    }
+    REXLOG_INFO("[ht-exit] Title terminated, closing host");
+    FinishHostExit();
+  }
+
+  void OnGuestThreadExit(rex::system::XThread* thread) override {
+    HtBaseApp::OnGuestThreadExit(thread);
+    // Let OnClosing finish TerminateTitle when it woke this thread.
+    if (closing_.load() || !REXCVAR_GET(ht_guest_exit_hard)) return;
+    REXLOG_WARN("[ht-exit] game exited by itself; closing host");
+    FinishHostExit();
+  }
+
   void OnConfigurePaths(rex::PathConfig& paths) override {
+    const char* test = std::getenv("HT_BOOT_TEST");
+    if (rex::cvar::GetFlagByName("gpu_plugin").empty() || !test || *test != '1') {
+      rex::cvar::SetFlagByName("gpu_plugin", "native");
+    }
     HtBaseApp::OnConfigurePaths(paths);
+    if (rex::cvar::GetFlagByName("gpu_plugin") == "native") {
+      if (!paths.cache_root.empty()) {
+        paths.cache_root += "-native";
+      }
+    }
     config_path_ = paths.config_path;
     user_data_root_ = paths.user_data_root;
   }
@@ -532,27 +650,65 @@ class HtPureApp : public HtBaseApp {
   // without patching the SDK. Guest input is unaffected: it arrives through the
   // MnK driver's own listener, not this one.
   void OnKeyDown(rex::ui::KeyEvent& e) override {
+    // The SDK resolves bindings by virtual key alone. Keep Alt+F4 out of the F4 binding.
+    if (e.virtual_key() == rex::ui::VirtualKey::kF4 && e.is_alt_pressed()) {
+      e.set_handled(true);
+      if (!e.prev_state()) RequestGameClose();
+      return;
+    }
     if (e.prev_state()) {
       return;
     }
+    if (ht::garage::Typing()) {  // the name of a boat, on the keyboard
+      const int key = int(e.virtual_key());
+      bool capital = e.is_shift_pressed();
+#ifdef _WIN32
+      if (GetKeyState(VK_CAPITAL) & 1) capital = !capital;
+#endif
+      if ((key >= 'A' && key <= 'Z') || (key >= '0' && key <= '9') || key == 0x20 || key == 0x08 || key == 0x0D) { ht::garage::Type(key >= 'A' && key <= 'Z' && !capital ? key + 0x20 : key); e.set_handled(true); return; }
+    }
+    // The native menu waits for the new key of an action.
+    if (auto& menu = ht::options::Menu(); menu.Capturing()) {
+      if (e.virtual_key() == rex::ui::VirtualKey::kEscape) menu.Key("");
+      for (const auto& [unused, name] : ht::keys::kCapturable)
+        if (rex::ui::ParseVirtualKey(name) == e.virtual_key()) { menu.Key(name); break; }
+      e.set_handled(true);
+      return;
+    }
+    if (ht::photo::Active()) ht::photo::Key(int(e.virtual_key()), true);
     // ReXApp::OnKeyDown is private, so call what it calls. Overriding a private
     // virtual is fine; only invoking the base version is not.
     rex::ui::ProcessKeyEvent(e);
   }
 
-  // Player-facing settings panel, on F5. The SDK's own dialog stays on F4 as
-  // the advanced view - it lists every registered cvar by raw name, which is
-  // the right tool for debugging and the wrong one for playing.
-  //
-  // This hangs off the SDK's documented extension point rather than patching
-  // the SDK, so it survives an SDK upgrade untouched. See SDK_PATCHES.md.
+  // The camera of the photo mode, from the keyboard and the mouse.
+  void OnKeyUp(rex::ui::KeyEvent& e) override { ht::photo::Key(int(e.virtual_key()), false); }
+  void OnMouseDown(rex::ui::MouseEvent& e) override { if (ht::photo::Active()) ht::photo::Button(true, e.x(), e.y()); }
+  void OnMouseUp(rex::ui::MouseEvent& e) override { ht::photo::Button(false, e.x(), e.y()); }
+  void OnMouseMove(rex::ui::MouseEvent& e) override { if (ht::photo::Active()) ht::photo::Moved(e.x(), e.y()); }
+  void OnMouseWheel(rex::ui::MouseEvent& e) override { if (ht::photo::Active()) ht::photo::Wheel(float(e.scroll_y()) / 120.0f); }
+
+  std::unique_ptr<rex::ui::AchievementNotificationDialog> CreateAchievementNotificationDialog() override {
+    if (!imgui_drawer() || !runtime()) return nullptr;
+    return std::make_unique<ht::AchievementNotice>(imgui_drawer(), runtime());
+  }
+
   void OnCreateDialogs(rex::ui::ImGuiDrawer* drawer) override {
+#if !defined(_WIN32)
+    ht::SetWindowIcons(rex::filesystem::GetExecutableFolder() / "steam_art" / "icon.png");
+#endif
     if (const char* test = std::getenv("HT_BOOT_TEST"); test && std::string_view(test) == "1") {
       rex::ui::RegisterBind("bind_ht_portal_test", "F9", "Toggle portal depth test (validation)", [] {
         const auto previous = rex::cvar::GetFlagByName("force_additive_depth_test");
         const bool enabled = previous != "true" && previous != "1";
         rex::cvar::SetFlagByName("force_additive_depth_test", enabled ? "true" : "false");
         REXLOG_WARN("[ht-portal-ab] depth workaround={}", enabled);
+      });
+      // Draws the notice of the first achievement without unlocking anything.
+      rex::ui::RegisterBind("bind_ht_notice_test", "F12", "Show an achievement notice (validation)", [this] {
+        if (!runtime() || !runtime()->kernel_state()) return;
+        const auto list = achievements().ListAchievements();
+        if (!list.empty()) achievements().ShowAchievementNotification(list.front().id);
       });
     }
     auto toggle_fps = [this, drawer](bool on) {
@@ -563,16 +719,52 @@ class HtPureApp : public HtBaseApp {
       }
     };
 
-    rex::ui::RegisterBind("bind_ht_settings", "F5", "Toggle Hydro Thunder settings",
-                          [this, drawer, toggle_fps] {
-                            if (ht_settings_) {
-                              ht_settings_.reset();
-                            } else {
-                              ht_settings_ = std::make_unique<HtSettingsDialog>(
-                                  drawer, config_path_, user_data_root_, toggle_fps);
-                            }
-                          });
-
+    ApplyCursorPolicy();
+    {
+      auto& host = ht::options::Menu().host;
+      host.config = config_path_;
+      host.settings = config_path_.parent_path();
+      host.changed = [this, toggle_fps](const std::string& name) {
+        if (name == "ht_button_icons" || name.starts_with("keybind_")) {
+          app_context().CallInUIThreadDeferred([] { HtDrawButtonIcons(true); });
+          return;
+        }
+        if (name.starts_with("ht_player_name_")) { GivePlayerNames(); return; }  // on the thread of the game, which reads them
+        if (name.starts_with("ht_fx_")) { ht::fx::Apply(); return; }
+        if (name != "ht_show_fps" && name != "ht_auto_hide_cursor") return;
+        app_context().CallInUIThreadDeferred([this, toggle_fps] {
+          if (closing_.load()) return;
+          toggle_fps(rex::cvar::GetFlagByName("ht_show_fps") == "true");
+          ApplyCursorPolicy();
+        });
+      };
+      host.window = [this] {
+        app_context().CallInUIThreadDeferred([this] {
+          if (closing_.load()) return;
+          ApplyGameWindow();
+          ht::options::Menu().WindowReady();
+        });
+      };
+      app_context().CallInUIThreadDeferred([] {
+        int count = 0;
+        SDL_Window** windows = SDL_GetWindows(&count);
+        if (windows && count) KeepDisplayRate(windows[0]);
+        SDL_free(windows);
+      });
+      host.picture = [] { return ht::image::Apply(true); };
+      host.boats = [this, drawer](bool on) {
+        app_context().CallInUIThreadDeferred([this, drawer, on] {
+          if (closing_.load()) return;
+          if (on && !ht_boats_) ht_boats_ = std::make_unique<ht::mods_tab::Frame>(drawer);
+          else if (!on) ht_boats_.reset();
+        });
+      };
+      host.restart = [this] { app_context().CallInUIThreadDeferred([this] { restarting_ = true; RequestGameClose(); }); };
+      auto& trophies = ht::menu_screens::Achievements();
+      trophies.xex = ht::GameDirectory(library_root_) / "default.xex";
+      trophies.user_data = ht::UserDataRoot(library_root_);
+      ht::options::Menu().Open();
+    }
     rex::ui::RegisterBind("bind_ht_fps", "F6", "Toggle frame rate overlay", [this, toggle_fps] {
       const bool on = !ht_fps_;
       rex::cvar::SetFlagByName("ht_show_fps", on ? "true" : "false");
@@ -580,22 +772,50 @@ class HtPureApp : public HtBaseApp {
     });
 
     // Restore the overlay if it was on when the config was written.
-    if (rex::cvar::GetFlagByName("ht_show_fps") == "true" || ht::lossless::session_status.requested) {
+    if (rex::cvar::GetFlagByName("ht_show_fps") == "true") {
       toggle_fps(true);
     }
 
     // "Preparando shaders… N de M" while the cached pipelines are created before the game starts.
     ht_shader_progress_ = std::make_unique<HtShaderProgress>(drawer);
-
+    ht_effects_progress_ = std::make_unique<HtEffectsProgress>(drawer, +[]() -> HtEffectsProgressNow {
+      const auto& ahead = ht::fx::Ahead::Get();
+      if (ahead.held || !ht::fx::Wanted()) return {};
+      return {ahead.done, ahead.total};
+    });
     HtBaseApp::OnCreateDialogs(drawer);
   }
 
  private:
+  void GivePlayerNames() {
+    auto* kernel = runtime()->kernel_state();
+    for (int i = 0; i < ht::players::kCount; ++i) {
+      auto* profile = kernel->user_profile(uint32_t(i));
+      const auto name = ht::players::Effective(i, rex::cvar::GetFlagByName(ht::players::Cvar(i)));
+      if (!profile || profile->name() == name) continue;
+      profile->set_name(name);
+      REXLOG_INFO("[ht-players] player {}: \"{}\"", i + 1, name);
+    }
+  }
+  void RequestGameClose() {
+    if (window() && OnWindowCloseRequested()) window()->RequestClose();
+  }
+
+  void ApplyCursorPolicy() {
+    if (!window()) return;
+    using Visibility = rex::ui::Window::CursorVisibility;
+    const bool hide = rex::cvar::GetFlagByName("ht_auto_hide_cursor") == "true";
+    window()->SetCursorVisibility(hide ? Visibility::kAutoHidden : Visibility::kVisible);
+  }
+
+  std::atomic<bool> closing_{false};
+  std::atomic<bool> restarting_{false};
   std::filesystem::path config_path_;
   std::filesystem::path user_data_root_;
   std::unique_ptr<HtShaderProgress> ht_shader_progress_;
-  std::unique_ptr<HtSettingsDialog> ht_settings_;
+  std::unique_ptr<HtEffectsProgress> ht_effects_progress_;
   std::unique_ptr<HtFpsOverlay> ht_fps_;
+  std::unique_ptr<ht::mods_tab::Frame> ht_boats_;
 };
 
 REX_DEFINE_APP(hydrothunder, HtPureApp::Create)

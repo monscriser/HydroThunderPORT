@@ -1,0 +1,24 @@
+--- a/nxr/src/renderer.cpp
++++ b/nxr/src/renderer.cpp
+@@ -2905,10 +2905,17 @@
+     if (generation == "double" || generation == "half") {
+       g_half_rate = generation == "half";
+       const uint32_t refresh = device->RefreshRate();
+-      if (!g_half_rate && refresh < 118 && !REXCVAR_GET(native_x_renderer_frame_generation_unsynced)) {
++      const long limit = std::strtol(rex::cvar::GetFlagByName("fps_limit").c_str(), nullptr, 10);
++      // Match the output cadence. Integer display queries can truncate 59.94 and 119.88 Hz.
++      const auto compatible = [](long fps, uint32_t hz) {
++        if (fps <= 0 || fps > 240 || !hz) return false;
++        const uint32_t period = uint32_t(fps) * 2;
++        const uint32_t remainder = hz % period;
++        return remainder == 0 || remainder == period - 1;
++      };
++      if (!g_half_rate && !compatible(limit, refresh) && !REXCVAR_GET(native_x_renderer_frame_generation_unsynced)) {
+-        // Two refreshes a frame on a slower display would slow the game itself down.
+-        REXLOG_WARN("[native_x_renderer] frame generation: off, \"double\" needs a display of 120 Hz or more (this one: "
+-                    "{} Hz)", refresh);
++        REXLOG_WARN("[native_x_renderer] frame generation: off, \"double\" needs a fixed FPS limit and a display "
++                    "at a multiple of twice that limit (limit: {}, display: {} Hz)", limit, refresh);
+       } else {
+         nvidia_generation = REXCVAR_GET(native_x_renderer_frame_generation_by) == "dlss" &&
+                             g_framegen.Load(device->device(), true);

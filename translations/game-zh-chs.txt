@@ -1,0 +1,1105 @@
+# Texts of the game in a language it never had: key<TAB>value. Made by tools/languages/make_game.py.
+Common_Accept	确定
+Common_Back	返回
+Common_Next	下一步
+Common_ChangeBoat	更换船只
+Common_ChangeTrack	更换赛道
+Common_Select	选择
+Common_ShowGamerCard	玩家资料
+Common_KickPlayer	踢出玩家
+Common_InviteParty	邀请 XBOX LIVE 派对
+Common_InviteFriends	邀请好友
+Common_Loading	正在加载内容...\n请不要关闭游戏。
+Common_Saving	正在保存...
+Common_Ready	已准备
+Common_NotReady	未准备
+Common_Spectator	观战者
+Common_Waiting	等待中
+Common_Playing	游戏中
+Common_Unknown_Boat	DLC 船只
+Common_Unknown_Track	DLC 赛道
+Common_Unknown_Class	DLC 级别
+Common_AToJoin	{(A)} 加入
+Common_BToLeave	{(B)} 离开
+Common_Refresh	刷新
+Common_SignInChange	登录状态已更改，正在返回标题画面。
+Common_PlayAgain	再玩一次
+Common_Play	开始
+Common_SwitchBoat	切换船只
+Common_ToggleResults	切换成绩
+Common_Continue	继续
+Common_Unlock	解锁完整版
+Common_Restart	确定要重新开始吗？未保存的进度将会丢失。
+Common_Quit	确定要退出游戏吗？未保存的进度将会丢失。
+Common_NoResults	没有符合条件的游戏。
+Common_Pause	暂停
+Common_DifficultyA	专家
+Common_DifficultyB	专业
+Common_DifficultyC	新手
+Common_PageUp	上一页
+Common_PageDown	下一页
+Common_RankedHostName	排位
+Common_New	新！
+Common_BackToStart	确定要返回标题画面吗？所有进度都将丢失。
+Common_DeviceNotAvailable	所选存储设备不可用。要选择其他存储设备吗？
+Common_DeviceNotSelected	您尚未选择存储设备。需要选择存储设备才能保存游戏进度。现在要选择吗？
+Common_DeviceFull	所选存储设备空间不足。要释放空间还是选择其他存储设备？
+Common_SaveOverwrite	确定要覆盖此存档吗？之前的存档数据将会丢失。
+Common_SaveGameLoadFail	读取存档失败。
+Common_SaveGameStoreFail	无法保存游戏。要再试一次吗？
+Common_SaveGameCorrupt	存档文件似乎已损坏，无法读取。要用新存档覆盖它吗？
+Common_SaveGameLoadNoFiles	所选设备上没有存档。要新建一个吗？
+Common_CorruptDLC	下载内容已损坏，无法加载。请重新下载。
+Common_ProfileDeviceNotAvailable	存储设备不可用，无法访问玩家资料。
+Common_AchievementDeviceNotAvailable	存储设备不可用，无法保存成就。
+Common_AwardDeviceNotAvailable	存储设备不可用，无法保存奖励。
+Common_PurchaseInfo	此内容仅在完整版中提供。
+Common_ReadError	包含所需内容的存储设备已被移除。请重新插入。
+Common_ReadErrorOnline	包含所需内容的存储设备已被移除。
+Common_Label_OK	确定
+Common_Label_Cancel	取消
+Common_Label_Yes	是
+Common_Label_No	否
+Common_Label_Continue	继续
+Common_Label_Back	返回
+Common_Label_Unlock	解锁
+Common_Label_NoThanks	不，谢谢
+Common_Label_Retry	重试
+Common_Label_Abort	中止
+Common_Numeric_Separator	,
+Heading_Warning	警告
+Heading_Error	错误
+Heading_Saving	正在保存
+Heading_Loading	正在加载
+Heading_Unlocked	已解锁
+Heading_Purchase	解锁
+Heading_Confirm	确认
+Heading_SignedOut	已登出
+Heading_Required	必需
+Start_000	按 START 开始
+MainMenu_000	主菜单
+MainMenu_010	单人游戏
+MainMenu_011	多人游戏
+MainMenu_012	排行榜
+MainMenu_013	成就
+MainMenu_014a	解锁完整版
+MainMenu_014b	已购买内容
+MainMenu_015	帮助与选项
+MainMenu_016	退出游戏
+MainMenu_InfoSP	欢迎来到 Hydro Thunder 竞速联盟！参加竞速和锦标赛，在障碍挑战和过门大师中创造最佳时间。
+MainMenu_InfoMP	并肩作战：分屏模式最多支持四名玩家。
+MainMenu_InfoLeader	将您的最佳成绩与其他人比较。
+MainMenu_InfoAchievements	完成成就。当朋友问您是怎么做到的，请装作若无其事。
+MainMenu_InfoPurchase	通往名望与荣耀的旅程始于第一步。按下此按钮就是那一步。
+MainMenu_InfoDLC	游戏的附加内容。
+MainMenu_InfoHO	更改游戏设置，查看操作方式，在“玩法说明”中学习策略与技巧。
+MainMenu_InfoReturn	离开飓风，回到陆地。
+SinglePlayer_000	单人游戏
+SinglePlayer_010	竞速
+SinglePlayer_011	锦标赛
+SinglePlayer_012	过门大师
+SinglePlayer_013	障碍挑战
+SinglePlayer_020	奖杯
+SinglePlayer_InfoRace	在世界各地的单场竞速中劈波斩浪。
+SinglePlayer_InfoChamp	在由多项赛事组成的锦标赛中更进一步。
+SinglePlayer_InfoSlalom	在越来越难的回转赛道中穿梭跳跃。连续过门可获得加速。每漏一门都会增加时间，还有羞耻感。
+SinglePlayer_InfoTT	纯粹的技术考验。只有您、海浪和滴答作响的时钟。哦，还有一堆会爆炸的桶。
+SinglePlayer_190	您之前保存的锦标赛仍在进行中。要从上次的进度继续吗？
+SinglePlayer_191	您即将开始新的锦标赛。之前保存的锦标赛将被覆盖。
+SinglePlayer_192	至少需要两名玩家加入才能进行分屏游戏。
+Staging_000	登录
+Staging_001	本地玩家
+Staging_002	每位本地玩家请在自己的手柄上按 A 键登录。
+Staging_003	每位本地玩家请在自己的手柄上按 A 键登录。
+Staging_004	最多可有 4 名本地玩家登录。
+Local_000	分屏
+MultiPlayer_000	多人游戏
+MultiPlayer_010	快速匹配
+MultiPlayer_011	搜索比赛
+MultiPlayer_012	创建比赛
+MultiPlayer_013	本地分屏
+MultiPlayer_InfoLocal	在同一屏幕上最多 4 名玩家竞速。
+Leaderboard_000	排行榜
+Leaderboard_002	玩家
+Leaderboard_003	船只
+Leaderboard_004	时间
+HelpOptions_000	帮助与选项
+HelpOptions_010	玩法说明
+HelpOptions_011	操作方式
+HelpOptions_012	设置
+HelpOptions_013	制作人员
+HelpOptions_InfoHow	学习如何在世界各地的非法赛道上以疯狂的速度驾驶高科技超级快艇。
+HelpOptions_InfoControls	查看或更改按键布局和振动设置。
+HelpOptions_InfoSettings	调整声音和速度表设置。
+HelpOptions_InfoCredits	开发这款游戏的人员名单，短得出人意料。
+CheatOptions_000	作弊
+CheatOptions_010	全部解锁
+CheatOptions_011	完成
+HowToPlay_000	玩法说明
+HowToPlay_010	基础知识
+HowToPlay_011	解锁内容
+HowToPlay_012	船只
+HowToPlay_013	单人游戏
+HowToPlay_014	多人游戏
+HowToPlay_015	其他
+HowToPlay_Info010	Hydro Thunder 入门课。现在开始上课。
+HowToPlay_Info011	哇！我解锁的船不够多！哇！别吵了，往下读就是。
+HowToPlay_Info012	在 Hydro Thunder 里学会开快艇并不能让您拿到船舶驾照。不过也许可以装一装。（其实不行……我们的律师要我们告诉您，不能装。）
+HowToPlay_Info013	Hydro Thunder 可不只是在竞速模式里溅着水花冲向第一。
+HowToPlay_Info014	坐在您沙发上的人——要是能把他们聚到一场火、水与速度的野蛮较量中就好了。哦，等等，真的可以！
+HowToPlay_Info015	其他玩法说明画面放不下的非常重要的信息。
+HowToPlayBasics_000	基础知识
+HowToPlayBasics_001	加速。驶过加速道具可填充加速槽，并让船只引擎变形。变形后，按住加速键即可猛然提速，或在空中改变方向。\n\t\n加速跳跃。船只处于加速模式时，按 X 可进行加速跳跃，跃过低矮障碍物和其他船只。\n\t\n尾流。不要小看尾流的力量。驶入前方船只泛着泡沫的尾流中，跟得越近，速度越快。\n\t\n捷径。每条赛道都有捷径和其他路线。有些入口是隐藏的，有些只能通过加速跳跃到达。
+HowToPlayUnlocking_000	解锁内容
+HowToPlayUnlocking_001	点数与壮举。赚取点数即可解锁新船只和赛事；点数显示在屏幕左下角。某些项目（例如船只涂装）只能通过完成特殊壮举来解锁。屏幕底部会说明每个锁定项目的解锁方法。\n\t\n赚取点数。在赛事中赢得奖杯即可获得点数。即使是已经完成的赛事也会给予点数，所以尽管按您喜欢的方式和顺序来玩。\n\t\n风险越大，回报越高。使用更快级别的船只可获得更多点数，但也更难。有得必有失嘛。\n\t
+HowToPlayBoats_000	船只
+HowToPlayBoats_001	船只级别。新手船速度不算快，但更容易操控。专业船在速度与操控之间取得良好平衡。专家船速度惊人，但如果不想变成水上残骸，最好稳稳握住舵柄。\n\t\n难度。单人游戏的难度取决于您选择的船只级别。难以完成竞速？试试选择较低级别的船只。\n\t\n船只类型。像 Banshee 这样的平底船能在弯道中漂移，像 Thresher 这样的多体船能紧贴水面，而像 Razorback 这样的 V 型船体则兼顾动力与操控。多多尝试吧。正如一位智者所说：每艘船都有适合它的赛事，每场赛事都有适合它的船。
+HowToPlaySP_000	单人游戏
+HowToPlaySP_001	竞速。在 15 艘对手船只中一路领先。获得第 3 名或更好名次即可赢得奖杯和点数。\n\t\n过门大师。每通过一道门都会增加加速槽。每漏掉一道门会清空加速槽并增加罚时。奖杯和点数取决于完成时间。\n\t\n障碍挑战。就是普通的计时赛……外加会爆炸的桶。奖杯和点数取决于完成时间。\n\t\n锦标赛。在一系列混合赛事中与另外 15 名车手较量。每场赛事按名次获得积分，最终总分决定您的奖金。
+HowToPlayMP_000	多人游戏
+HowToPlayMP_001	竞速。最多 4 名玩家参加的自由竞速系列赛。根据每场名次获得积分（以及吹嘘的资格）。每场获得第 3 名或更好名次即可赚取点数。\n\t\n橡皮鸭。玩家分为红队和蓝队。每队选出一名玩家驾驶橡皮鸭。目标是让本队的鸭子抢在对方之前冲过终点。不择手段。\n\t\n分屏。最多 4 名玩家在同一屏幕上游戏，每人使用一个手柄。
+HowToPlayExtras_000	其他
+HowToPlayExtras_001	隐藏包裹。每个场景都有 10 个旋转的 Hydro Thunder 标志藏在隐蔽处。集齐一个赛道的全部 10 个可解锁特别奖励。在游戏中收集 80 个可获得一项成就。\n\t\n排行榜对手。在单人赛事中与最佳时间较量。屏幕上方的分段时间显示您领先或落后多少。击败他们没有任何奖励，但您心里明白，自己比他们更强。
+Controls_000	操作方式
+Controls_001	刹车
+Controls_002	向后看
+Controls_003	切换视角
+Controls_004	转向
+Controls_005	切换音乐
+Controls_006	油门
+Controls_007	重置船只
+Controls_008	加速跳跃
+Controls_009	加速
+Controls_010	暂停
+Controls_011	未使用
+Controls_Info	可在设置画面更改油门和刹车的操作方式。
+Settings_000	设置
+Settings_011	音效音量
+Settings_012	音乐音量
+Settings_013	单位
+Settings_014	油门
+Settings_015	刹车
+Settings_016	振动
+Settings_017	字幕
+Settings_Default	恢复默认
+Settings_Units_Metric	公里/时
+Settings_Units_Imperial	英里/时
+Settings_Control_Trigger	扳机
+Settings_Control_Button	按键
+Settings_On	开
+Settings_Off	关
+Credits_000	点数
+BoatConfig_000	选择船只
+BoatConfig_020	操控性
+BoatConfig_021	加速度
+BoatConfig_022	最高速度
+BoatConfig_023	空中控制
+GameConfigRace_000	选择赛道
+GameConfigRace_001	竞速
+GameConfigChampionship_000	选择
+GameConfigSlalom_000	选择路线
+GameConfigSlalom_001	过门大师
+GameConfigTimeTrial_000	选择赛道
+GameConfigTimeTrial_001	障碍挑战
+JoinGame_001	玩家
+JoinGame_002	赛道
+Lobby_001	玩家
+Lobby_002	船只
+Lobby_004	积分
+Championship_000	锦标赛
+Championship_001	积分榜
+Championship_LoadingInfo	点数将在最后一场赛事后发放。
+Loading_000	正在加载...
+Loading_001	金牌
+Loading_002	银牌
+Loading_003	铜牌
+Loading_004	赛事
+Loading_005	赛道
+Loading_006	点数
+Loading_Slalom	漏门罚时
+Loading_Slalom_Penalty1	1 秒
+Loading_Slalom_Penalty2	2 秒
+Loading_Slalom_Penalty3	3 秒
+Loading_Slalom_Penalty4	4 秒
+Loading_Slalom_Penalty5	5 秒
+Place_000	第 1
+Place_001	第 2
+Place_002	第 3
+Place_003	第 4
+Place_004	第 5
+Place_005	第 6
+Place_006	第 7
+Place_007	第 8
+Place_008	第 9
+Place_009	第 10
+Place_010	第 11
+Place_011	第 12
+Place_012	第 13
+Place_013	第 14
+Place_014	第 15
+Place_015	第 16
+Team_000	蓝队
+Team_001	红队
+WinningTeam	获胜队伍
+TeamLoad	不择手段，帮助本队的橡皮鸭率先冲过终点！
+Win_000	胜
+Lose_000	负
+RaceResults_000	竞速成绩
+RaceResults_002	车手
+RaceResults_003	船只
+RaceResults_004	最快圈
+RaceResults_005	完成
+RaceResults_006	未完赛
+RaceResults_007	积分
+TeamResults_000	队伍成绩
+PauseMenu_000	暂停
+PauseMenu_010	继续游戏
+PauseMenu_011	重新开始
+PauseMenu_012	帮助与选项
+PauseMenu_013	排行榜
+PauseMenu_014	成就
+PauseMenu_015	退出赛事
+ProTip_000	专家提示
+ProTip_001	专家提示：\n蓝色和红色的加速道具会填充速度表旁的加速槽。
+ProTip_002	专家提示：\n加速道具会让船只引擎变形。变形后按住加速键即可猛然提速。
+ProTip_003	专家提示：\n在空中使用加速可改变船只方向。
+ProTip_004	专家提示：\n船只处于加速模式时，按 X 可进行加速跳跃。
+ProTip_005	专家提示：\n驶入其他船只后方的白色尾流可获得额外速度。跟得越近，速度越快。
+ProTip_006	专家提示：\n每条赛道都有隐藏的捷径和其他路线。留意缺口以及可以加速跳跃越过的障碍。
+ProTip_007	专家提示：\n难以完成竞速或障碍挑战？试试新手船。点数会少一些，但更容易获胜。
+ProTip_008	专家提示：\n使用专业和专家船可赚取更多点数，但竞争也更激烈。
+ProTip_009	专家提示：\n每艘船都有优缺点。多多尝试，找到适合赛事的风格。
+ProTip_010	专家提示：\n打转了？搁浅了？爆炸了？按 BACK 键可将船只重置到正确方向。
+ProTip_011	专家提示：\n在赛事中赢得奖杯即可获得点数，已经赢过的赛事也算。
+ProTip_012	专家提示：\n赶时间？试着在倒计时后的 GO! 瞬间起步，会有小小的惊喜。
+ProTip_013	专家提示：\nHydro Thunder 不再只是竞速。在过门大师和障碍挑战中测试您的技术，或尝试锦标赛的多项挑战。
+ProTip_014	专家提示：\n每条赛道都藏有 10 枚 Hydro Thunder 奖章。收集它们可解锁新涂装并获得成就。
+ProTip_015	专家提示：\n想换首音乐摇头晃脑？在游戏中按方向键左或右即可切换。
+Tutorial_001	教学 1/4
+Tutorial_002	教学 2/4
+Tutorial_003	教学 3/4
+Tutorial_004	教学 4/4
+Tutorial_Boost	拾取加速道具，填充速度表旁的加速槽，让引擎变形。
+Tutorial_BoostButton	引擎变形后，按住 A 键使用加速，猛然提速。
+Tutorial_BoostTrigger	引擎变形后，按住右扳机使用加速，猛然提速。
+Tutorial_BoostPaddle	引擎变形后，按住右拨片使用加速，猛然提速。
+Tutorial_BoostJumpX	拥有加速时，按 X 可加速跳跃，越过低矮障碍物和其他船只。
+Tutorial_BoostJumpPaddle	拥有加速时，按左拨片可加速跳跃，越过低矮障碍物和其他船只。
+Tutorial_Drafting	最后一个提示：驶入前方船只的白色尾流，可获得额外速度。
+PauseMenu_InfoResume	从离开的地方继续赛事。
+PauseMenu_InfoRestart	从头重新开始赛事。
+PauseMenu_InfoQuit	退出赛事并返回主菜单。您不会获得该赛事的任何点数。
+BoatBody_Vector_Info	入门的可靠之选。这艘 V 型船体比其他新手船起步更快、更稳定，但空中控制略有不足。
+BoatBody_Banshee_Info	Banshee 的经典水上飞艇设计让漂移灵活自如。不易操控，但掌握弯道的人会得到回报。
+BoatBody_TidalBlade_Info	Tidal Blade 加速出色、设计灵巧，破浪无人能及。纤薄的外形和修长的船体需要娴熟的操控。
+BoatBody_Razorback_Info	联盟中最快的极速让 Razorback 极具吸引力。但要预判好跳跃，这艘船的空中控制实在糟糕。
+BoatBody_Dam_Info	均衡的入门水上飞艇，采用独特的双体设计。转弯时会侧滑，但拥有同级最高的极速。
+BoatBody_MissB_Info	Miss Behave 由回收的二战飞机零件打造，在空中不输联盟中的任何船只。在水面上，她就踏实多了。
+BoatBody_Thresher_Info	Thresher 庞大的体积降低了速度，但换来的稳定性很值得。操控如梦似幻，加速启动时间也是联盟中最短的。
+BoatBody_RadHazard_Info	短小、宽大、滑溜又快速，这艘奇特的小混血很难驾驭。转弯时稳住双手，便能在空中收获回报。
+BoatBody_Cutthroat_Info	出色的抓水力和惊人的数据，让 Cutthroat 成为顶级船只中最容易上手的一艘。
+BoatBody_RubberDucky	橡皮鸭
+BoatBody_RubberDucky_Info	它不快，不灵活，也不酷。但如果您能开着橡皮鸭击败别人，就可以嘲笑他们一辈子了。
+BoatSkin_RedTeam	红队
+BoatSkin_BlueTeam	蓝队
+HUD_Position	名次
+HUD_TotalTime	时间
+HUD_LapTime	当前
+HUD_LapCount	圈数
+HUD_GatesMissed	漏门数
+HUD_GateHit	命中！
+HUD_GateMissed	漏掉！
+HUD_TimeOut	剩余时间
+HUD_PackageFound	找到包裹！
+HUD_PlayerLeft	玩家离开：
+HUD_WrongWay	方向错误
+HUD_AsyncOpponent	排行榜对手
+HUD_AsyncSuccess	您领先于排行榜对手完成！
+HUD_AsyncFailure	您落后于排行榜对手完成。
+HUD_RespawnHint	按 {(Z)} 恢复！
+HUD_Speedometer_Metric	公里/时
+HUD_Speedometer_Imperial	英里/时
+HUD_SpectatorTitle	观战中
+HUD_SpectatorInstructions	使用 {(DLR)} 切换船只。
+HUD_Place_000	第 1 名！
+HUD_Place_001	第 2 名！
+HUD_Place_002	第 3 名！
+HUD_Place_003	第 4 名！
+HUD_Place_004	第 5 名！
+HUD_Place_005	第 6 名！
+HUD_Place_006	第 7 名！
+HUD_Place_007	第 8 名！
+HUD_Place_008	第 9 名！
+HUD_Place_009	第 10 名！
+HUD_Place_010	第 11 名！
+HUD_Place_011	第 12 名！
+HUD_Place_012	第 13 名！
+HUD_Place_013	第 14 名！
+HUD_Place_014	第 15 名！
+HUD_Place_015	第 16 名！
+HUD_Tier_000	您获得了\n金牌
+HUD_Tier_001	您获得了\n银牌
+HUD_Tier_002	您获得了\n铜牌
+HUD_Tier_Fail	您没有\n赢得奖牌
+Results_Tier_000	金牌
+Results_Tier_001	银牌
+Results_Tier_002	铜牌
+Option_Track	赛道
+Option_Track_Hydroelectric_Info	鲍威尔湖湛蓝的湖水和曲折的峡谷，构成了一条快速而激烈的天然赛道。
+Option_Track_Tropical_Info	这座热带岛屿位于百慕大三角的中心，以美丽的海滩、古老的遗迹和神秘的失踪事件闻名。不过应该很安全吧。
+Option_Track_Stadium_Info	日本人用这座定制的水上乐园体育场，把快艇竞速提升到了全新境界。留意可触发的造浪机和捷径！
+Option_Track_Asgard_Info	斯堪的纳维亚的峡湾以高耸的岩壁、壮观的冰川和变幻莫测的风暴闻名。
+Option_Track_Area51_Info	这座位于内华达州的绝密军事研究基地出事了。安保人员手忙脚乱，外围防线已经失守。换句话说，正是在禁区飙船的绝佳机会。
+Option_Track_Sewers_Info	探索光之城地下古老的工业下水道，在塞纳河的开阔水域躲避作业船只，征服这条紧凑的小赛道。
+Option_Track_Babylon_Info	一支考古队发现了一座古城的入口——这会是失落的巴比伦城吗？
+Option_Track_City_Info	韩国首都将水道改造成公共公园，却无意间造就了一处非法竞速场地，不亲自开一趟绝对难以置信。
+Option_Championship	锦标赛
+Option_Championship_ChampC1_Info	仅限新手船只。共 2 场赛事。
+Option_Championship_ChampC2_Info	仅限新手船只。共 3 场赛事。
+Option_Championship_ChampB1_Info	仅限专业船只。共 3 场赛事。
+Option_Championship_ChampB2_Info	仅限专业船只。共 4 场赛事。
+Option_Championship_ChampB3_Info	仅限专业船只。共 4 场赛事。
+Option_Championship_ChampA1_Info	仅限专家船只。共 5 场赛事。
+Option_Championship_ChampA2_Info	仅限专家船只。共 6 场赛事。
+Option_Championship_ChampA3_Info	仅限专家船只。共 8 场赛事，全部为竞速。
+Option_Championship_ChampA4_Info	仅限专家船只。共 8 场赛事，全部为过门大师。
+Option_Championship_ChampA5_Info	仅限专家船只。共 8 场赛事，全部为障碍挑战。
+Option_Course	路线
+Option_Course_SlalomA	专家
+Option_Course_SlalomB	专业
+Option_Course_SlalomC	新手
+Option_Mode	模式
+Option_Mode_Race	竞速
+Option_Mode_Slalom	过门大师
+Option_Mode_TimeTrial	障碍挑战
+Option_Mode_RubberDucky	橡皮鸭
+Option_MatchType	比赛类型
+Option_MatchType_Player	玩家
+Option_MatchType_Ranked	排位
+Option_MatchType_Private	私人
+Option_Body	船只
+Option_Skin	涂装
+Champ_Completed	已完成
+ChampC1_Done_Info	恭喜，您已完成 Milk Run 锦标赛！
+ChampC1_Event1	第 1/2 轮\nLake Powell\n过门大师
+ChampC1_Event2	第 2/2 轮\nStorming Asgard\n竞速
+ChampC2_Done_Info	恭喜，您已完成 Crunchy Mouse 锦标赛！
+ChampC2_Event1	第 1/3 轮\nStorming Asgard\n过门大师
+ChampC2_Event2	第 2/3 轮\nLake Powell\n障碍挑战
+ChampC2_Event3	第 3/3 轮\nMonster Island\n竞速
+ChampB1_Done_Info	恭喜，您已完成 Supatomic GP 锦标赛！
+ChampB1_Event1	第 1/3 轮\nMonster Island\n过门大师
+ChampB1_Event2	第 2/3 轮\nStorming Asgard\n障碍挑战
+ChampB1_Event3	第 3/3 轮\nTsunami Bowl\n竞速
+ChampB2_Done_Info	恭喜，您已完成 Hammer 锦标赛！
+ChampB2_Event1	第 1/4 轮\nMonster Island\n障碍挑战
+ChampB2_Event2	第 2/4 轮\nLake Powell\n竞速
+ChampB2_Event3	第 3/4 轮\nStorming Asgard\n过门大师
+ChampB2_Event4	第 4/4 轮\nLost Babylon\n竞速
+ChampB3_Done_Info	恭喜，您已完成 Vector Unit GP 锦标赛！
+ChampB3_Event1	第 1/4 轮\nLost Babylon\n障碍挑战
+ChampB3_Event2	第 2/4 轮\nTsunami Bowl\n过门大师
+ChampB3_Event3	第 3/4 轮\nMonster Island\n竞速
+ChampB3_Event4	第 4/4 轮\nParis Sewers\n竞速
+ChampA1_Done_Info	恭喜，您已完成 Experts Only 锦标赛！
+ChampA1_Event1	第 1/5 轮\nLost Babylon\n竞速
+ChampA1_Event2	第 2/5 轮\nLake Powell\n过门大师
+ChampA1_Event3	第 3/5 轮\nParis Sewers\n障碍挑战
+ChampA1_Event4	第 4/5 轮\nMonster Island\n过门大师
+ChampA1_Event5	第 5/5 轮\nTsunami Bowl\n竞速
+ChampA2_Done_Info	恭喜，您已完成 Bull Man 锦标赛！
+ChampA2_Event1	第 1/6 轮\nParis Sewers\n竞速
+ChampA2_Event2	第 2/6 轮\nSeoul Stream\n竞速
+ChampA2_Event3	第 3/6 轮\nLost Babylon\n过门大师
+ChampA2_Event4	第 4/6 轮\nTsunami Bowl\n障碍挑战
+ChampA2_Event5	第 5/6 轮\nStorming Asgard\n竞速
+ChampA2_Event6	第 6/6 轮\nArea 51\n竞速
+ChampA3_Done_Info	恭喜，您已完成 Hurricane GP 锦标赛！
+ChampA3_Event1	第 1/8 轮\nLake Powell\n竞速
+ChampA3_Event2	第 2/8 轮\nStorming Asgard\n竞速
+ChampA3_Event3	第 3/8 轮\nMonster Island\n竞速
+ChampA3_Event4	第 4/8 轮\nTsunami Bowl\n竞速
+ChampA3_Event5	第 5/8 轮\nLost Babylon\n竞速
+ChampA3_Event6	第 6/8 轮\nParis Sewers\n竞速
+ChampA3_Event7	第 7/8 轮\nSeoul Stream\n竞速
+ChampA3_Event8	第 8/8 轮\nArea 51\n竞速
+ChampA4_Done_Info	恭喜，您已完成 Needle GP 锦标赛！
+ChampA4_Event1	第 1/8 轮\nLake Powell\n过门大师
+ChampA4_Event2	第 2/8 轮\nStorming Asgard\n过门大师
+ChampA4_Event3	第 3/8 轮\nMonster Island\n过门大师
+ChampA4_Event4	第 4/8 轮\nTsunami Bowl\n过门大师
+ChampA4_Event5	第 5/8 轮\nLost Babylon\n过门大师
+ChampA4_Event6	第 6/8 轮\nParis Sewers\n过门大师
+ChampA4_Event7	第 7/8 轮\nSeoul Stream\n过门大师
+ChampA4_Event8	第 8/8 轮\nArea 51\n过门大师
+ChampA5_Done_Info	恭喜，您已完成 Boom Boom GP 锦标赛！
+ChampA5_Event1	第 1/8 轮\nLake Powell\n障碍挑战
+ChampA5_Event2	第 2/8 轮\nStorming Asgard\n障碍挑战
+ChampA5_Event3	第 3/8 轮\nMonster Island\n障碍挑战
+ChampA5_Event4	第 4/8 轮\nTsunami Bowl\n障碍挑战
+ChampA5_Event5	第 5/8 轮\nLost Babylon\n障碍挑战
+ChampA5_Event6	第 6/8 轮\nParis Sewers\n障碍挑战
+ChampA5_Event7	第 7/8 轮\nSeoul Stream\n障碍挑战
+ChampA5_Event8	第 8/8 轮\nArea 51\n障碍挑战
+Leaderboard_Enumerating	正在读取……
+Leaderboard_NoOneRanked	此排行榜暂无记录
+Leaderboard_YoureNotRanked	您尚未登上此排行榜
+Leaderboard_TotalEntries	总记录数：
+Leaderboard_Filter_Friends	好友
+Leaderboard_Filter_MyScore	我的成绩
+Leaderboard_Filter_Overall	总榜
+Leaderboard_Filter_Personal	个人最佳
+Leaderboard_Mode_Race	竞速
+Leaderboard_Mode_SlalomC	过门大师 新手
+Leaderboard_Mode_SlalomB	过门大师 专业
+Leaderboard_Mode_SlalomA	过门大师 专家
+Leaderboard_Mode_TimeTrial	障碍挑战
+Award_Title	获得点数
+Award_NoviceGold	您赢得了新手金杯！
+Award_NoviceSilver	您赢得了新手银杯！
+Award_NoviceBronze	您赢得了新手铜杯！
+Award_ProGold	您赢得了专业金杯！
+Award_ProSilver	您赢得了专业银杯！
+Award_ProBronze	您赢得了专业铜杯！
+Award_ExpertGold	您赢得了专家金杯！
+Award_ExpertSilver	您赢得了专家银杯！
+Award_ExpertBronze	您赢得了专家铜杯！
+Award_SpecialGold	您赢得了特别金杯！
+Award_SpecialSilver	您赢得了特别银杯！
+Award_SpecialBronze	您赢得了特别铜杯！
+Award_TeamWin	您赢得了一座奖杯！
+Award_TeamLose	您输了！
+Unlock_Body	您解锁了一艘新船！
+Unlock_Skin	您解锁了新的涂装！
+Unlock_Race	您解锁了新的竞速赛事！
+Unlock_TimeTrial	您解锁了新的障碍挑战赛事！
+Unlock_Slalom	您解锁了新的过门大师赛事！
+Unlock_Championship	您解锁了新的锦标赛！
+Unlock_AvatarAward	您解锁了新的虚拟形象奖励！
+Unlock_GamerPic	您解锁了新的玩家图片！
+Unlock_Dam_Info	赚取 300 点数即可解锁。
+Unlock_Dam_Info_Short	300\n点数
+Unlock_MissB_Info	赚取 1,250 点数即可解锁。
+Unlock_MissB_Info_Short	1,250\n点数
+Unlock_Banshee_Info	赚取 6,000 点数即可解锁。
+Unlock_Banshee_Info_Short	6,000\n点数
+Unlock_Thresher	Thresher 是专业级船只。\n专业赛事更难，但可赚取更多点数。
+Unlock_Thresher_Info	赚取 3,000 点数即可解锁。
+Unlock_Thresher_Info_Short	3,000\n点数
+Unlock_TidalBlade_Info	赚取 4,000 点数即可解锁。
+Unlock_TidalBlade_Info_Short	4,000\n点数
+Unlock_RadHazard_Info	赚取 24,000 点数即可解锁。
+Unlock_RadHazard_Info_Short	24,000\n点数
+Unlock_Razorback_Info	赚取 18,000 点数即可解锁。
+Unlock_Razorback_Info_Short	18,000\n点数
+Unlock_Cutthroat	Cutthroat 是专家级船只。\n专家竞速很难，但奖励丰厚！
+Unlock_Cutthroat_Info	赚取 15,000 点数即可解锁。
+Unlock_Cutthroat_Info_Short	15,000\n点数
+Unlock_VectorSkin02	您解锁了新的涂装：\nVector！
+Unlock_VectorSkin02_Info	使用此船在 Tsunami Bowl 过门大师中赢得金牌即可解锁。
+Unlock_VectorSkin02_Info_Short	特别
+Unlock_VectorSkin03	您解锁了新的涂装：\nVector！
+Unlock_VectorSkin03_Info	找到 Lake Powell 的所有隐藏包裹即可解锁。
+Unlock_VectorSkin03_Info_Short	特别
+Unlock_DamSkin02	您解锁了新的涂装：\nDamn the Torpedoes！
+Unlock_DamSkin02_Info	使用此船在 Lake Powell 竞速中赢得金牌即可解锁。
+Unlock_DamSkin02_Info_Short	特别
+Unlock_DamSkin03	您解锁了新的涂装：\nDamn the Torpedoes！
+Unlock_DamSkin03_Info	找到 Tsunami Bowl 的所有隐藏包裹即可解锁。
+Unlock_DamSkin03_Info_Short	特别
+Unlock_MissBSkin02	您解锁了新的涂装：\nMiss Behave！
+Unlock_MissBSkin02_Info	使用此船在 Storming Asgard 障碍挑战中赢得金牌即可解锁。
+Unlock_MissBSkin02_Info_Short	特别
+Unlock_MissBSkin03	您解锁了新的涂装：\nMiss Behave！
+Unlock_MissBSkin03_Info	找到 Storming Asgard 的所有隐藏包裹即可解锁。
+Unlock_MissBSkin03_Info_Short	特别
+Unlock_ThresherSkin02	您解锁了新的涂装：\nThresher！
+Unlock_ThresherSkin02_Info	使用此船在 Storming Asgard 竞速中赢得金牌即可解锁。
+Unlock_ThresherSkin02_Info_Short	特别
+Unlock_ThresherSkin03	您解锁了新的涂装：\nThresher！
+Unlock_ThresherSkin03_Info	使用此船在 Tsunami Bowl 障碍挑战中赢得金牌即可解锁。
+Unlock_ThresherSkin03_Info_Short	特别
+Unlock_TidalBladeSkin02	您解锁了新的涂装：\nTidal Blade！
+Unlock_TidalBladeSkin02_Info	使用此船在 Seoul Stream 过门大师（专业）中赢得金牌即可解锁。
+Unlock_TidalBladeSkin02_Info_Short	特别
+Unlock_TidalBladeSkin03	您解锁了新的涂装：\nTidal Blade！
+Unlock_TidalBladeSkin03_Info	找到 Paris Sewers 的所有隐藏包裹即可解锁。
+Unlock_TidalBladeSkin03_Info_Short	特别
+Unlock_BansheeSkin02	您解锁了新的涂装：\nBanshee！
+Unlock_BansheeSkin02_Info	使用此船在 Paris Sewers 障碍挑战中赢得金牌即可解锁。
+Unlock_BansheeSkin02_Info_Short	特别
+Unlock_BansheeSkin03	您解锁了新的涂装：\nBanshee！
+Unlock_BansheeSkin03_Info	找到 Seoul Stream 的所有隐藏包裹即可解锁。
+Unlock_BansheeSkin03_Info_Short	特别
+Unlock_CutthroatSkin02	您解锁了新的涂装：\nCutthroat！
+Unlock_CutthroatSkin02_Info	使用此船在 Paris Sewers 多人竞速中赢得金牌即可解锁。
+Unlock_CutthroatSkin02_Info_Short	特别
+Unlock_CutthroatSkin03	您解锁了新的涂装：\nCutthroat！
+Unlock_CutthroatSkin03_Info	使用此船在 Storming Asgard 过门大师（专家）中赢得金牌即可解锁。
+Unlock_CutthroatSkin03_Info_Short	特别
+Unlock_CutthroatSkin04	您解锁了新的涂装：\nCutthroat！
+Unlock_CutthroatSkin04_Info	找到 Monster Island 的所有隐藏包裹即可解锁。
+Unlock_CutthroatSkin04_Info_Short	特别
+Unlock_RazorbackSkin02	您解锁了新的涂装：\nRazorback！
+Unlock_RazorbackSkin02_Info	使用此船在 Area 51 多人竞速中赢得金牌即可解锁。
+Unlock_RazorbackSkin02_Info_Short	特别
+Unlock_RazorbackSkin03	您解锁了新的涂装：\nRazorback！
+Unlock_RazorbackSkin03_Info	使用此船在 Lake Powell 过门大师（专家）中赢得金牌即可解锁。
+Unlock_RazorbackSkin03_Info_Short	特别
+Unlock_RazorbackSkin04	您解锁了新的涂装：\nRazorback！
+Unlock_RazorbackSkin04_Info	找到 Lost Babylon 的所有隐藏包裹即可解锁。
+Unlock_RazorbackSkin04_Info_Short	特别
+Unlock_RadHazardSkin02	您解锁了新的涂装：\nRad Hazard！
+Unlock_RadHazardSkin02_Info	使用此船在 Seoul Stream 多人竞速中赢得金牌即可解锁。
+Unlock_RadHazardSkin02_Info_Short	特别
+Unlock_RadHazardSkin03	您解锁了新的涂装：\nRad Hazard！
+Unlock_RadHazardSkin03_Info	使用此船在 Lost Babylon 过门大师（专家）中赢得金牌即可解锁。
+Unlock_RadHazardSkin03_Info_Short	特别
+Unlock_RadHazardSkin04	您解锁了新的涂装：\nRad Hazard！
+Unlock_RadHazardSkin04_Info	找到 Area 51 的所有隐藏包裹即可解锁。
+Unlock_RadHazardSkin04_Info_Short	特别
+Unlock_Race_Area51	Area 51\n现已在竞速模式中开放。
+Unlock_Race_Area51_Info	赚取 23,000 点数即可解锁。
+Unlock_Race_Area51_Info_Short	23,000\n点数
+Unlock_Race_Asgard	Storming Asgard\n现已在竞速模式中开放。
+Unlock_Race_Tropical_Info	赚取 1,750 点数即可解锁。
+Unlock_Race_Tropical_Info_Short	1,750\n点数
+Unlock_Race_Babylon	Lost Babylon\n现已在竞速模式中开放。
+Unlock_Race_City_Info	赚取 16,000 点数即可解锁。
+Unlock_Race_City_Info_Short	16,000\n点数
+Unlock_Race_City	Seoul Stream\n现已在竞速模式中开放。
+Unlock_Race_Babylon_Info	赚取 8,000 点数即可解锁。
+Unlock_Race_Babylon_Info_Short	8,000\n点数
+Unlock_Race_Sewers	Paris Sewers\n现已在竞速模式中开放。
+Unlock_Race_Stadium_Info	赚取 5,000 点数即可解锁。
+Unlock_Race_Stadium_Info_Short	5,000\n点数
+Unlock_Race_Stadium	Tsunami Bowl\n现已在竞速模式中开放。
+Unlock_Race_Asgard_Info	赚取 500 点数即可解锁。
+Unlock_Race_Asgard_Info_Short	500\n点数
+Unlock_Race_Tropical	Monster Island\n现已在竞速模式中开放。
+Unlock_Race_Sewers_Info	赚取 10,500 点数即可解锁。
+Unlock_Race_Sewers_Info_Short	10,500\n点数
+Unlock_TimeTrial_Area51	Area 51\n现已在障碍挑战模式中开放。
+Unlock_TimeTrial_Area51_Info	赚取 36,000 点数即可解锁。
+Unlock_TimeTrial_Area51_Info_Short	36,000\n点数
+Unlock_TimeTrial_Asgard	Storming Asgard\n现已在障碍挑战模式中开放。
+Unlock_TimeTrial_Tropical_Info	赚取 6,500 点数即可解锁。
+Unlock_TimeTrial_Tropical_Info_Short	6,500\n点数
+Unlock_TimeTrial_Babylon	Lost Babylon\n现已在障碍挑战模式中开放。
+Unlock_TimeTrial_City_Info	赚取 26,000 点数即可解锁。
+Unlock_TimeTrial_City_Info_Short	26,000\n点数
+Unlock_TimeTrial_City	Seoul Stream\n现已在障碍挑战模式中开放。
+Unlock_TimeTrial_Babylon_Info	赚取 11,500 点数即可解锁。
+Unlock_TimeTrial_Babylon_Info_Short	11,500\n点数
+Unlock_TimeTrial_Hydroelectric	Lake Powell\n现已在障碍挑战模式中开放。
+Unlock_TimeTrial_Hydroelectric_Info	赚取 600 点数即可解锁。
+Unlock_TimeTrial_Hydroelectric_Info_Short	600\n点数
+Unlock_TimeTrial_Sewers	Paris Sewers\n现已在障碍挑战模式中开放。
+Unlock_TimeTrial_Stadium_Info	赚取 9,000 点数即可解锁。
+Unlock_TimeTrial_Stadium_Info_Short	9,000\n点数
+Unlock_TimeTrial_Stadium	Tsunami Bowl\n现已在障碍挑战模式中开放。
+Unlock_TimeTrial_Asgard_Info	赚取 2,250 点数即可解锁。
+Unlock_TimeTrial_Asgard_Info_Short	2,250\n点数
+Unlock_TimeTrial_Tropical	Monster Island\n现已在障碍挑战模式中开放。
+Unlock_TimeTrial_Sewers_Info	赚取 17,000 点数即可解锁。
+Unlock_TimeTrial_Sewers_Info_Short	17,000\n点数
+Unlock_Slalom_CourseA_Area51	Area 51（专家）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseA_Area51_Info	赚取 55,000 点数即可解锁。
+Unlock_Slalom_CourseA_Area51_Info_Short	55,000\n点数
+Unlock_Slalom_CourseA_Asgard	Storming Asgard（专家）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseA_Tropical_Info	赚取 22,000 点数即可解锁。
+Unlock_Slalom_CourseA_Tropical_Info_Short	22,000\n点数
+Unlock_Slalom_CourseA_Babylon	Lost Babylon（专家）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseA_City_Info	赚取 46,000 点数即可解锁。
+Unlock_Slalom_CourseA_City_Info_Short	46,000\n点数
+Unlock_Slalom_CourseA_City	Seoul Stream（专家）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseA_Babylon_Info	赚取 30,000 点数即可解锁。
+Unlock_Slalom_CourseA_Babylon_Info_Short	30,000\n点数
+Unlock_Slalom_CourseA_Hydroelectric	Lake Powell（专家）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseA_Hydroelectric_Info	赚取 15,500 点数即可解锁。
+Unlock_Slalom_CourseA_Hydroelectric_Info_Short	15,500\n点数
+Unlock_Slalom_CourseA_Sewers	Paris Sewers（专家）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseA_Stadium_Info	赚取 27,000 点数即可解锁。
+Unlock_Slalom_CourseA_Stadium_Info_Short	27,000\n点数
+Unlock_Slalom_CourseA_Stadium	Tsunami Bowl（专家）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseA_Asgard_Info	赚取 19,000 点数即可解锁。
+Unlock_Slalom_CourseA_Asgard_Info_Short	19,000\n点数
+Unlock_Slalom_CourseA_Tropical	Monster Island（专家）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseA_Sewers_Info	赚取 34,000 点数即可解锁。
+Unlock_Slalom_CourseA_Sewers_Info_Short	34,000\n点数
+Unlock_Slalom_CourseB_Area51	Area 51（专业）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseB_Area51_Info	赚取 42,000 点数即可解锁。
+Unlock_Slalom_CourseB_Area51_Info_Short	42,000\n点数
+Unlock_Slalom_CourseB_Asgard	Storming Asgard（专业）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseB_Tropical_Info	赚取 7,500 点数即可解锁。
+Unlock_Slalom_CourseB_Tropical_Info_Short	7,500\n点数
+Unlock_Slalom_CourseB_Babylon	Lost Babylon（专业）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseB_City_Info	赚取 28,000 点数即可解锁。
+Unlock_Slalom_CourseB_City_Info_Short	28,000\n点数
+Unlock_Slalom_CourseB_City	Seoul Stream（专业）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseB_Babylon_Info	赚取 12,000 点数即可解锁。
+Unlock_Slalom_CourseB_Babylon_Info_Short	12,000\n点数
+Unlock_Slalom_CourseB_Hydroelectric	Lake Powell（专业）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseB_Hydroelectric_Info	赚取 3,500 点数即可解锁。
+Unlock_Slalom_CourseB_Hydroelectric_Info_Short	3,500\n点数
+Unlock_Slalom_CourseB_Sewers	Paris Sewers（专业）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseB_Stadium_Info	赚取 9,500 点数即可解锁。
+Unlock_Slalom_CourseB_Stadium_Info_Short	9,500\n点数
+Unlock_Slalom_CourseB_Stadium	Tsunami Bowl（专业）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseB_Asgard_Info	赚取 4,500 点数即可解锁。
+Unlock_Slalom_CourseB_Asgard_Info_Short	4,500\n点数
+Unlock_Slalom_CourseB_Tropical	Monster Island（专业）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseB_Sewers_Info	赚取 17,500 点数即可解锁。
+Unlock_Slalom_CourseB_Sewers_Info_Short	17,500\n点数
+Unlock_Slalom_CourseC_Area51	Area 51（新手）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseC_Area51_Info	赚取 31,000 点数即可解锁。
+Unlock_Slalom_CourseC_Area51_Info_Short	31,000\n点数
+Unlock_Slalom_CourseC_Asgard	Storming Asgard（新手）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseC_Tropical_Info	赚取 5,500 点数即可解锁。
+Unlock_Slalom_CourseC_Tropical_Info_Short	5,500\n点数
+Unlock_Slalom_CourseC_Babylon	Lost Babylon（新手）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseC_City_Info	赚取 25,000 点数即可解锁。
+Unlock_Slalom_CourseC_City_Info_Short	25,000\n点数
+Unlock_Slalom_CourseC_City	Seoul Stream（新手）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseC_Babylon_Info	赚取 11,000 点数即可解锁。
+Unlock_Slalom_CourseC_Babylon_Info_Short	11,000\n点数
+Unlock_Slalom_CourseC_Hydroelectric	Lake Powell（新手）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseC_Hydroelectric_Info	赚取 200 点数即可解锁。
+Unlock_Slalom_CourseC_Hydroelectric_Info_Short	200\n点数
+Unlock_Slalom_CourseC_Sewers	Paris Sewers（新手）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseC_Stadium_Info	赚取 8,500 点数即可解锁。
+Unlock_Slalom_CourseC_Stadium_Info_Short	8,500\n点数
+Unlock_Slalom_CourseC_Stadium	Tsunami Bowl（新手）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseC_Asgard_Info	赚取 2,000 点数即可解锁。
+Unlock_Slalom_CourseC_Asgard_Info_Short	2,000\n点数
+Unlock_Slalom_CourseC_Tropical	Monster Island（新手）\n现已在过门大师模式中开放。
+Unlock_Slalom_CourseC_Sewers_Info	赚取 16,500 点数即可解锁。
+Unlock_Slalom_CourseC_Sewers_Info_Short	16,500\n点数
+Unlock_ChampC1	Milk Run 锦标赛\n现已开放。
+Unlock_ChampC1_Info	赚取 1,000 点数即可解锁。
+Unlock_ChampC1_Info_Short	1,000\n点数
+Unlock_ChampC2	Crunchy Mouse 锦标赛\n现已开放。
+Unlock_ChampC2_Info	赚取 2,500 点数即可解锁。
+Unlock_ChampC2_Info_Short	2,500\n点数
+Unlock_ChampB1	Supatomic GP 锦标赛\n现已开放。
+Unlock_ChampB1_Info	赚取 7,000 点数即可解锁。
+Unlock_ChampB1_Info_Short	7,000\n点数
+Unlock_ChampB2	Hammer 锦标赛\n现已开放。
+Unlock_ChampB2_Info	赚取 10,000 点数即可解锁。
+Unlock_ChampB2_Info_Short	10,000\n点数
+Unlock_ChampB3	Vector Unit GP 锦标赛\n现已开放。
+Unlock_ChampB3_Info	赚取 13,000 点数即可解锁。
+Unlock_ChampB3_Info_Short	13,000\n点数
+Unlock_ChampA1	Experts Only 锦标赛\n现已开放。
+Unlock_ChampA1_Info	赚取 20,000 点数即可解锁。
+Unlock_ChampA1_Info_Short	20,000\n点数
+Unlock_ChampA2	Bull Man 锦标赛\n现已开放。
+Unlock_ChampA2_Info	赚取 32,000 点数即可解锁。
+Unlock_ChampA2_Info_Short	32,000\n点数
+Unlock_ChampA3	Hurricane GP 锦标赛\n现已开放。
+Unlock_ChampA3_Info	赚取 40,000 点数即可解锁。
+Unlock_ChampA3_Info_Short	40,000\n点数
+Unlock_ChampA4	Needle GP 锦标赛\n现已开放。
+Unlock_ChampA4_Info	赚取 50,000 点数即可解锁。
+Unlock_ChampA4_Info_Short	50,000\n点数
+Unlock_ChampA5	Boom Boom GP 锦标赛\n现已开放。
+Unlock_ChampA5_Info	赚取 60,000 点数即可解锁。
+Unlock_ChampA5_Info_Short	60,000\n点数
+Copilot_000	这里可不是游艇俱乐部。
+Copilot_001	加速快用完了！
+Copilot_002	总还有下一次，对吧？
+Copilot_003	加速启动。
+Copilot_004	加速启动。
+Copilot_005	加速启动。
+Copilot_006	加速制胜！
+Copilot_007	加速制胜！
+Copilot_008	加速快用完了！
+Copilot_009	加速启动。
+Copilot_010	差不多就行了。
+Copilot_011	听说游轮正在招人。
+Copilot_012	你随时可以去游轮上找份工作。
+Copilot_013	哈欠……哦，哦……我们跑完了吗？
+Copilot_014	我不喜欢这个样子！
+Copilot_015	我不喜欢这个样子！
+Copilot_016	门开了。
+Copilot_017	门开了。
+Copilot_018	干得漂亮！
+Copilot_019	干得漂亮！
+Copilot_020	我的天哪！
+Copilot_021	我的天哪！
+Copilot_022	我的天哪！
+Copilot_023	好吧，我接受。
+Copilot_024	我喜欢！
+Copilot_025	我喜欢！
+Copilot_026	我就知道不该在阿尔伯克基左转。
+Copilot_027	尾流跟得漂亮。
+Copilot_028	尾流跟得漂亮。
+Copilot_029	尾流跟得漂亮。
+Copilot_030	开得不错。
+Copilot_031	开得不错。
+Copilot_032	不错，不错。
+Copilot_033	不错，不错。
+Copilot_034	前面有跳台。
+Copilot_035	前面有跳台。
+Copilot_036	跳台升起来了。
+Copilot_037	跳台升起来了。
+Copilot_038	跳台升起来了。
+Copilot_039	绝对还有进步空间。
+Copilot_040	加速快用完了！
+Copilot_041	加速快用完了！
+Copilot_042	天啊，好险！
+Copilot_043	天啊，好险！
+Copilot_044	哦，这下要疼了！
+Copilot_045	哦，这下要疼了！
+Copilot_046	哦，这下要疼了！
+Copilot_047	哦，这下要疼了！
+Copilot_048	造浪机启动。
+Copilot_049	造浪机启动。
+Copilot_050	造浪机启动。
+Copilot_051	造浪机启动。
+Copilot_052	造浪机启动。
+Copilot_053	差一点就追上了。
+Copilot_054	加速准备就绪。
+Copilot_055	加速准备就绪。
+Copilot_056	加速快用完了！
+Copilot_057	加速快用完了！
+Copilot_058	好，进入尾流了。
+Copilot_059	多么精彩的冲线！
+Copilot_060	多么精彩的冲线！
+Copilot_061	哇呼！
+Copilot_062	哇呼！
+Copilot_063	耶！
+Copilot_064	耶！
+Copilot_065	门开了。
+Copilot_066	你打开了一道门。
+Copilot_067	你启动了造浪机。
+Copilot_068	你启动了造浪机。
+Copilot_069	你赢了！
+Copilot_070	哈哈！你赢了！
+Copilot_071	哈哈！你赢了！
+Copilot_072	得先有加速才能跳。
+Copilot_073	没有加速就不能跳。
+Copilot_074	没有加速就不能跳。
+Copilot_075	没有加速就不能跳。
+Copilot_076	得先有加速才能跳。
+Copilot_077	没有加速就不能跳。
+Copilot_078	加速跳跃就能够到那里。
+Copilot_079	加速跳跃就能够到那里。
+Copilot_080	加速跳跃就能够到那里。
+Copilot_081	我们得捡个加速道具。
+Copilot_082	我们得捡个加速道具。
+Copilot_083	我们得捡个加速道具。
+Copilot_084	先找到加速道具才行。
+Copilot_085	先找到加速道具才行。
+Copilot_086	用加速跳跃本来能拿到的。
+Copilot_087	先找到加速道具才行。
+Copilot_088	你打开了一道门。
+Copilot_089	呀——呼！
+Copilot_090	呀——呼！
+Copilot_091	呀——哈！
+Copilot_092	呀——哈！
+Copilot_093	嗯……不知道那是干什么用的。
+Copilot_094	嗯……不知道那是干什么用的。
+Copilot_095	嘿嘿……谁是第一？哦……不是你。
+Copilot_096	嘿嘿……谁是第一？哦……不是你。
+Copilot_097	哇！
+Copilot_098	哇！
+Copilot_099	哇！
+Copilot_100	哇！
+Copilot_101	那****是什么？
+Copilot_102	什么……
+Copilot_103	啊！什么……
+Copilot_104	什么……
+Copilot_105	知道你刚才捡的是什么吗？
+Copilot_106	嘿嘿，我们赢……呃，输了。
+Copilot_107	呵呵，不错，我们赢了……呃，没有。
+Copilot_108	嘿，我们赢了！……呃，并没有。
+Copilot_109	天啊，我们烂透了。
+Copilot_110	你，呃，要来点爆米花吗？
+Copilot_111	胜利！
+Copilot_112	胜利！
+Copilot_113	再来一次。不过这次要用上加速。
+Copilot_114	再来一次。不过这次要用上加速。
+Copilot_115	哦……我还以为你赢定了！
+Copilot_116	这太疯狂了！
+Copilot_117	这太疯狂了！
+Copilot_118	这太疯狂了！
+Copilot_119	疯了，疯了，疯了，疯了！
+Copilot_120	这太疯了！
+Copilot_121	这太疯了！
+Copilot_122	这太疯了！
+Copilot_123	刚才太疯狂了！
+Copilot_124	太棒了！
+Copilot_125	太神奇了。
+Copilot_126	没事，没事。肯定是“船”的问题。
+Copilot_127	这下面可真深。
+Copilot_128	这下面可真深。
+Copilot_129	这下面可真深。
+Copilot_130	太神奇了。
+Copilot_131	啊……美妙的金牌。
+Copilot_132	我们还在前三名。
+Copilot_133	好吧，至少我们还健康。
+Copilot_134	好吧，至少我们还健康。
+Copilot_135	闪闪发光，肯定很重要。
+Copilot_136	闪闪发光，肯定很重要。
+Copilot_137	闪闪发光，肯定很重要。
+Copilot_138	哦……闪亮亮的。
+Copilot_139	哦……闪亮亮的。
+Copilot_140	好吧，给我一个不用加速的好理由。
+Copilot_141	你打开了一道门。
+Copilot_142	这一场可以载入史册了。
+Copilot_143	天啊，天啊，天啊，天啊！
+Copilot_144	天啊，天啊，天啊，天啊！
+Copilot_145	不——天哪！
+Copilot_146	这下我什么都见识过了。
+Copilot_147	这下我什么都见识过了。
+Copilot_148	这下我什么都见识过了。
+Copilot_149	干得好。
+Copilot_150	恭喜。第一轮我请客。
+Copilot_151	出个主意：下次用一下加速吧。
+Copilot_152	没关系，我有个计划：下次少输一点。
+Copilot_153	下次我来开。
+Copilot_154	出个主意：下次用一下加速吧。
+Copilot_155	嗯……第一名……我喜欢。
+Copilot_156	嗯……漂亮的闪亮玩意儿。
+Copilot_157	你登上领奖台了。
+Copilot_158	你知道吗，我就爱金色。
+Copilot_159	那东西看起来很重要，捡起来吧。
+Copilot_160	那东西看起来很重要，捡起来吧。
+Copilot_161	看，有一枚奖章。
+Copilot_162	看，有一枚奖章。
+Copilot_163	去拿那枚奖章。
+Copilot_164	嗯……第一名……我喜欢。
+Copilot_165	我可没答应干这个！
+Copilot_166	我可没答应干这个！
+Copilot_167	我可没答应干这个！
+Copilot_168	嘿，从这儿能看到我家。
+Copilot_169	嘿，从这儿能看到我家。
+Copilot_170	哈哈……我们真烂。
+Copilot_171	是啊……我们……输了。
+Copilot_172	是啊……我们……输了。
+Copilot_173	出个主意：下次用一下加速吧。
+Copilot_174	出个主意：下次用一下加速吧。
+Copilot_175	呼……总算结束了。
+Copilot_176	好了，把钥匙给我。我来开。
+Copilot_177	去拿那枚奖章。
+Copilot_178	酷，你找到了一个秘密……东西。
+Copilot_179	酷，你找到了一个秘密……东西。
+Copilot_180	别难过，肯定是船的错。
+Copilot_181	别难过，肯定是船的错。
+Copilot_182	你要是真用加速，我们会表现更好。
+Copilot_183	恭喜。第一轮我请客。
+Copilot_184	能回去一趟吗？好像还有几面墙没撞到。
+Copilot_185	能回去一趟吗？好像还有几面墙没撞到。
+Copilot_186	能回去一趟吗？好像还有几面墙没撞到。
+Copilot_187	能回去吗？我好像把钱包掉了。
+Copilot_188	能回去吗？我好像把钥匙掉了。
+Copilot_189	能回去吗？我好像把钥匙掉了。
+Copilot_190	下次能让我开吗？
+Copilot_191	下次能让我开吗？
+Copilot_192	如果你用了加速，我们的成绩会好得多。
+Copilot_193	太棒了，简直太棒了。
+Copilot_194	太棒了，简直太棒了。
+Copilot_195	你是收破烂的吗？你知道那东西是干什么用的吗？
+Copilot_196	你是收破烂的吗？你知道那东西是干什么用的吗？
+Copilot_197	你是收破烂的吗？你知道那东西是干什么用的吗？
+Copilot_198	女士们先生们，这太精彩了！
+Copilot_199	女士们先生们，这太精彩了！
+Copilot_200	女士们先生们，这太精彩了！
+Copilot_201	收集的加速只有用了才有意义。
+Copilot_202	收集的加速只有用了才有意义。
+Copilot_203	哎呀，妈呀！
+Copilot_204	哎呀，妈呀！
+Copilot_205	好吧，胜利不是一切。
+Copilot_206	第三名。那也算有奖杯。
+Copilot_207	第三名。好吧，我们登上了领奖台。
+Copilot_208	第二名！我还以为你赢定了。
+Copilot_209	第二名！我还以为你赢定了。
+Copilot_210	第二名，还不赖……
+Copilot_211	嗯，这可不是天天能见到的。
+Copilot_212	嘿，我的声音怎么了？
+Copilot_213	嘿，我的声音怎么了？
+Copilot_214	嘿，我的声音怎么了？
+Copilot_215	嘿，我的声音怎么了？
+Copilot_216	托托，我们已经不在堪萨斯了。
+Copilot_217	呃……这很奇怪。
+Copilot_218	呃……这很奇怪。
+Copilot_219	呃……这很奇怪。
+Copilot_220	嘿，我的声音怎么了？
+Copilot_221	托托，我们已经不在堪萨斯了。
+Copilot_222	嘿，我的声音怎么了？
+Copilot_223	与此同时，回到地球……
+Copilot_224	啊，恢复正常了。
+Copilot_225	啊，恢复正常了。
+Copilot_226	有加速了，用起来吧。
+Copilot_227	我们有加速了。
+Copilot_228	加速准备就绪。
+Copilot_229	有加速了，用起来吧。
+Copilot_230	加速准备就绪。
+Copilot_231	加速准备就绪。
+Copilot_232	加速启动。
+Copilot_233	加速准备就绪。
+Copilot_234	加速准备就绪。
+Copilot_235	加速准备就绪。
+Option_Track_Pack01Track01_Info	想知道那些失踪的船和飞机都去哪儿了吗？您马上就会知道。
+Unlock_Race_Pack01Track01	Bermuda Triangle：仅限 Tempest Pack 完整版用户！
+Unlock_Race_Pack01Track01_Info	赚取 48,000 点数即可解锁。
+Unlock_Race_Pack01Track01_Info_Short	48,000\n点数
+Unlock_Slalom_CourseC_Pack01Track01	Bermuda Triangle：仅限 Tempest Pack 完整版用户！
+Unlock_Slalom_CourseC_Pack01Track01_Info	赚取 52,000 点数即可解锁。
+Unlock_Slalom_CourseC_Pack01Track01_Info_Short	52,000\n点数
+Unlock_Slalom_CourseB_Pack01Track01	Bermuda Triangle：仅限 Tempest Pack 完整版用户！
+Unlock_Slalom_CourseB_Pack01Track01_Info	赚取 53,000 点数即可解锁。
+Unlock_Slalom_CourseB_Pack01Track01_Info_Short	53,000\n点数
+Unlock_Slalom_CourseA_Pack01Track01	Bermuda Triangle：仅限 Tempest Pack 完整版用户！
+Unlock_Slalom_CourseA_Pack01Track01_Info	赚取 58,000 点数即可解锁。
+Unlock_Slalom_CourseA_Pack01Track01_Info_Short	58,000\n点数
+Unlock_TimeTrial_Pack01Track01	Bermuda Triangle：仅限 Tempest Pack 完整版用户！
+Unlock_TimeTrial_Pack01Track01_Info	赚取 56,000 点数即可解锁。
+Unlock_TimeTrial_Pack01Track01_Info_Short	56,000\n点数
+Option_Track_Pack01Track02_Info	把城堡、风车、海浪、大炮、爆炸水雷和迎头相撞混在一起会得到什么？没错，得到的就是酷。
+Unlock_Race_Pack01Track02	Castle Von Boom：仅限 Tempest Pack 完整版用户！
+Unlock_Race_Pack01Track02_Info	赚取 37,000 点数即可解锁。
+Unlock_Race_Pack01Track02_Info_Short	37,000\n点数
+Unlock_Slalom_CourseC_Pack01Track02	Castle Von Boom：仅限 Tempest Pack 完整版用户！
+Unlock_Slalom_CourseC_Pack01Track02_Info	赚取 43,000 点数即可解锁。
+Unlock_Slalom_CourseC_Pack01Track02_Info_Short	43,000\n点数
+Unlock_Slalom_CourseB_Pack01Track02	Castle Von Boom：仅限 Tempest Pack 完整版用户！
+Unlock_Slalom_CourseB_Pack01Track02_Info	赚取 45,000 点数即可解锁。
+Unlock_Slalom_CourseB_Pack01Track02_Info_Short	45,000\n点数
+Unlock_Slalom_CourseA_Pack01Track02	Castle Von Boom：仅限 Tempest Pack 完整版用户！
+Unlock_Slalom_CourseA_Pack01Track02_Info	赚取 49,000 点数即可解锁。
+Unlock_Slalom_CourseA_Pack01Track02_Info_Short	49,000\n点数
+Unlock_TimeTrial_Pack01Track02	Castle Von Boom：仅限 Tempest Pack 完整版用户！
+Unlock_TimeTrial_Pack01Track02_Info	赚取 44,000 点数即可解锁。
+Unlock_TimeTrial_Pack01Track02_Info_Short	44,000\n点数
+Option_Track_Pack01Track03_Info	火山地震将失落之城亚特兰蒂斯从爱琴海幽暗的深处抬升而起。请小心，该区域仍极不稳定。
+Unlock_Race_Pack01Track03	Atlantis：仅限 Tempest Pack 完整版用户！
+Unlock_Race_Pack01Track03_Info	赚取 29,000 点数即可解锁。
+Unlock_Race_Pack01Track03_Info_Short	29,000\n点数
+Unlock_Slalom_CourseC_Pack01Track03	Atlantis：仅限 Tempest Pack 完整版用户！
+Unlock_Slalom_CourseC_Pack01Track03_Info	赚取 32,500 点数即可解锁。
+Unlock_Slalom_CourseC_Pack01Track03_Info_Short	32,500\n点数
+Unlock_Slalom_CourseB_Pack01Track03	Atlantis：仅限 Tempest Pack 完整版用户！
+Unlock_Slalom_CourseB_Pack01Track03_Info	赚取 35,000 点数即可解锁。
+Unlock_Slalom_CourseB_Pack01Track03_Info_Short	35,000\n点数
+Unlock_Slalom_CourseA_Pack01Track03	Atlantis：仅限 Tempest Pack 完整版用户！
+Unlock_Slalom_CourseA_Pack01Track03_Info	赚取 41,000 点数即可解锁。
+Unlock_Slalom_CourseA_Pack01Track03_Info_Short	41,000\n点数
+Unlock_TimeTrial_Pack01Track03	Atlantis：仅限 Tempest Pack 完整版用户！
+Unlock_TimeTrial_Pack01Track03_Info	赚取 39,000 点数即可解锁。
+Unlock_TimeTrial_Pack01Track03_Info_Short	39,000\n点数
+Unlock_Pack01Boat01Skin02	您解锁了新的涂装：\nWhiplash！
+Unlock_Pack01Boat01Skin02_Info	使用此船在 Castle Von Boom 障碍挑战中赢得金牌即可解锁。
+Unlock_Pack01Boat01Skin02_Info_Short	特别
+Unlock_Pack01Boat01Skin03	您解锁了新的涂装：\nWhiplash！
+Unlock_Pack01Boat01Skin03_Info	使用此船在 Atlantis 多人竞速中赢得金牌即可解锁。
+Unlock_Pack01Boat01Skin03_Info_Short	特别
+Unlock_Pack01Boat01Skin04	您解锁了新的涂装：\nWhiplash！
+Unlock_Pack01Boat01Skin04_Info	找到 Bermuda Triangle 的所有隐藏包裹即可解锁。
+Unlock_Pack01Boat01Skin04_Info_Short	特别
+Unlock_Pack01Boat02Skin02	您解锁了新的涂装：\nPsyclone！
+Unlock_Pack01Boat02Skin02_Info	使用此船在 Bermuda Triangle 竞速中赢得金牌即可解锁。
+Unlock_Pack01Boat02Skin02_Info_Short	特别
+Unlock_Pack01Boat02Skin03	您解锁了新的涂装：\nPsyclone！
+Unlock_Pack01Boat02Skin03_Info	使用此船在 Castle Von Boom 多人竞速中赢得金牌即可解锁。
+Unlock_Pack01Boat02Skin03_Info_Short	特别
+Unlock_Pack01Boat02Skin04	您解锁了新的涂装：\nPsyclone！
+Unlock_Pack01Boat02Skin04_Info	找到 Atlantis 的所有隐藏包裹即可解锁。
+Unlock_Pack01Boat02Skin04_Info_Short	特别
+Unlock_VectorSkin04	您解锁了新的涂装：\nVector！
+Unlock_VectorSkin04_Info	使用此船在 Atlantis 过门大师（新手）中赢得金牌即可解锁。
+Unlock_VectorSkin04_Info_Short	特别
+Unlock_DamSkin04	您解锁了新的涂装：\nDamn the Torpedoes！
+Unlock_DamSkin04_Info	使用此船在 Castle Von Boom 过门大师（新手）中赢得金牌即可解锁。
+Unlock_DamSkin04_Info_Short	特别
+Unlock_MissBSkin04	您解锁了新的涂装：\nMiss Behave！
+Unlock_MissBSkin04_Info	使用此船在 Bermuda Triangle 过门大师（新手）中赢得金牌即可解锁。
+Unlock_MissBSkin04_Info_Short	特别
+Unlock_ThresherSkin04	您解锁了新的涂装：\nThresher！
+Unlock_ThresherSkin04_Info	使用此船在 Castle Von Boom 过门大师（专业）中赢得金牌即可解锁。
+Unlock_ThresherSkin04_Info_Short	特别
+Unlock_TidalBladeSkin04	您解锁了新的涂装：\nTidal Blade！
+Unlock_TidalBladeSkin04_Info	使用此船在 Bermuda Triangle 过门大师（专业）中赢得金牌即可解锁。
+Unlock_TidalBladeSkin04_Info_Short	特别
+Unlock_BansheeSkin04	您解锁了新的涂装：\nBanshee！
+Unlock_BansheeSkin04_Info	使用此船在 Atlantis 过门大师（专业）中赢得金牌即可解锁。
+Unlock_BansheeSkin04_Info_Short	特别
+Unlock_CutthroatSkin05	您解锁了新的涂装：\nCutthroat！
+Unlock_CutthroatSkin05_Info	使用此船在 Atlantis 竞速中赢得金牌即可解锁。
+Unlock_CutthroatSkin05_Info_Short	特别
+Unlock_RazorbackSkin05	您解锁了新的涂装：\nRazorback！
+Unlock_RazorbackSkin05_Info	使用此船在 Bermuda Triangle 障碍挑战中赢得金牌即可解锁。
+Unlock_RazorbackSkin05_Info_Short	特别
+Unlock_RadHazardSkin05	您解锁了新的涂装：\nRad Hazard！
+Unlock_RadHazardSkin05_Info	找到 Castle Von Boom 的所有隐藏包裹即可解锁。
+Unlock_RadHazardSkin05_Info_Short	特别
+BoatBody_Pack01Boat01_Info	您可能会问：“这东西怎么浮得起来？！”那不重要。您只需知道它又快又灵活，弯道对它来说是小菜一碟。
+Unlock_Pack01Boat01	Whiplash：仅限 Tempest Pack 完整版用户！
+Unlock_Pack01Boat01_Info	赚取 27,500 点数即可解锁。
+Unlock_Pack01Boat01_Info_Short	27,500\n点数
+BoatBody_Pack01Boat02_Info	Psyclone 从旧时的私酒贩运中打捞而来，8000 马力的风扇让您掌控龙卷风的力量。无论水面还是空中都快得疯狂……前提是您能驾驭它。
+Unlock_Pack01Boat02	Psyclone：仅限 Tempest Pack 完整版用户！
+Unlock_Pack01Boat02_Info	赚取 33,000 点数即可解锁。
+Unlock_Pack01Boat02_Info_Short	33,000\n点数
+BoatBody_VectorX_Info	Vector 的深度改装版。
+Unlock_VectorX	Vector X：仅限 Tempest Pack 完整版用户！
+Unlock_VectorX_Info	赚取 100,000 点数即可解锁。
+Unlock_VectorX_Info_Short	100,000\n点数
+BoatBody_DamX_Info	Damn the Torpedoes 的深度改装版。
+Unlock_DamX	DT X：仅限 Tempest Pack 完整版用户！
+Unlock_DamX_Info	赚取 120,000 点数即可解锁。
+Unlock_DamX_Info_Short	120,000\n点数
+BoatBody_MissBX_Info	Miss Behave 的深度改装版。
+Unlock_MissBX	Miss Behave X：仅限 Tempest Pack 完整版用户！
+Unlock_MissBX_Info	赚取 140,000 点数即可解锁。
+Unlock_MissBX_Info_Short	140,000\n点数
+BoatBody_ThresherX_Info	Thresher 的深度改装版。
+Unlock_ThresherX	Thresher X：仅限 Tempest Pack 完整版用户！
+Unlock_ThresherX_Info	赚取 160,000 点数即可解锁。
+Unlock_ThresherX_Info_Short	160,000\n点数
+BoatBody_TidalBladeX_Info	Tidal Blade 的深度改装版。
+Unlock_TidalBladeX	Tidal Blade X：仅限 Tempest Pack 完整版用户！
+Unlock_TidalBladeX_Info	赚取 180,000 点数即可解锁。
+Unlock_TidalBladeX_Info_Short	180,000\n点数
+BoatBody_BansheeX_Info	Banshee 的深度改装版。
+Unlock_BansheeX	Banshee X：仅限 Tempest Pack 完整版用户！
+Unlock_BansheeX_Info	赚取 200,000 点数即可解锁。
+Unlock_BansheeX_Info_Short	200,000\n点数
+Option_Championship_Pack01ChampA1_Info	仅限专家船只。共 5 场赛事，全部为环形赛道。
+Pack01ChampA1_Done_Info	恭喜，您已完成 Lap It Up 锦标赛！
+Pack01ChampA1_Event1	第 1/5 轮\nCastle Von Boom\n障碍挑战
+Pack01ChampA1_Event2	第 2/5 轮\nTsunami Bowl\n过门大师
+Pack01ChampA1_Event3	第 3/5 轮\nMonster Island\n竞速
+Pack01ChampA1_Event4	第 4/5 轮\nParis Sewers\n过门大师
+Pack01ChampA1_Event5	第 5/5 轮\nAtlantis\n竞速
+Unlock_Pack01ChampA1	Lap It Up 锦标赛\n现已开放。
+Unlock_Pack01ChampA1_Info	使用 Psyclone 在 Castle Von Boom 竞速中赢得金牌即可解锁此锦标赛。
+Unlock_Pack01ChampA1_Info_Short	特别
+Option_Championship_Pack01ChampA2_Info	仅限专家船只。共 6 场赛事，全部为点对点赛道。
+Pack01ChampA2_Done_Info	恭喜，您已完成 Mad Dash 锦标赛！
+Pack01ChampA2_Event1	第 1/6 轮\nLost Babylon\n竞速
+Pack01ChampA2_Event2	第 2/6 轮\nStorming Asgard\n障碍挑战
+Pack01ChampA2_Event3	第 3/6 轮\nSeoul Stream\n过门大师
+Pack01ChampA2_Event4	第 4/6 轮\nArea 51\n竞速
+Pack01ChampA2_Event5	第 5/6 轮\nLake Powell\n障碍挑战
+Pack01ChampA2_Event6	第 6/6 轮\nBermuda Triangle\n竞速
+Unlock_Pack01ChampA2	Mad Dash 锦标赛\n现已开放。
+Unlock_Pack01ChampA2_Info	使用 Whiplash 在 Bermuda Triangle 竞速中赢得金牌即可解锁此锦标赛。
+Unlock_Pack01ChampA2_Info_Short	特别
+Option_Championship_Pack01ChampA3_Info	仅限专家船只。共 11 场赛事，全部为竞速。
+Pack01ChampA3_Done_Info	恭喜，您已完成 Tempest 锦标赛！
+Pack01ChampA3_Event1	第 1/11 轮\nAtlantis\n竞速
+Pack01ChampA3_Event2	第 2/11 轮\nSeoul Stream\n竞速
+Pack01ChampA3_Event3	第 3/11 轮\nStorming Asgard\n竞速
+Pack01ChampA3_Event4	第 4/11 轮\nLost Babylon\n竞速
+Pack01ChampA3_Event5	第 5/11 轮\nBermuda Triangle\n竞速
+Pack01ChampA3_Event6	第 6/11 轮\nMonster Island\n竞速
+Pack01ChampA3_Event7	第 7/11 轮\nArea 51\n竞速
+Pack01ChampA3_Event8	第 8/11 轮\nParis Sewers\n竞速
+Pack01ChampA3_Event9	第 9/11 轮\nTsunami Bowl\n竞速
+Pack01ChampA3_Event10	第 10/11 轮\nLake Powell\n竞速
+Pack01ChampA3_Event11	第 11/11 轮\nCastle Von Boom\n竞速
+Unlock_Pack01ChampA3	Tempest 锦标赛\n现已开放。
+Unlock_Pack01ChampA3_Info	解锁 Lap It Up 和 Mad Dash 锦标赛即可解锁此锦标赛。
+Unlock_Pack01ChampA3_Info_Short	特别

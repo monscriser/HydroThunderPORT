@@ -1,0 +1,34 @@
+# Texts of Reworked: key<TAB>value. Made by tools/reworked/make_texts.py.
+Option_Difficulty	DIFFICOLTÀ
+Common_DifficultyI	FOLLE
+Option_Championship_ChampC1_Info	Livello: Esordiente. Qualsiasi imbarcazione. Eventi: 2.
+Option_Championship_ChampC2_Info	Livello: Esordiente. Qualsiasi imbarcazione. Eventi: 3.
+Option_Championship_ChampB1_Info	Livello: Pro. Qualsiasi imbarcazione. Eventi: 3.
+Option_Championship_ChampB2_Info	Livello: Pro. Qualsiasi imbarcazione. Eventi: 4.
+Option_Championship_ChampB3_Info	Livello: Pro. Qualsiasi imbarcazione. Eventi: 4.
+Option_Championship_ChampA1_Info	Livello: Esperto. Qualsiasi imbarcazione. Eventi: 5.
+Option_Championship_ChampA2_Info	Livello: Esperto. Qualsiasi imbarcazione. Eventi: 6.
+Option_Championship_ChampA3_Info	Livello: Esperto. Qualsiasi imbarcazione. Eventi: 8, tutti Gara.
+Option_Championship_ChampA4_Info	Livello: Esperto. Qualsiasi imbarcazione. Eventi: 8, tutti Superslalom.
+Option_Championship_ChampA5_Info	Livello: Esperto. Qualsiasi imbarcazione. Eventi: 8, tutti Sfida.
+HowToPlayBoats_001	IMBARCAZIONI. Ogni imbarcazione ha accelerazione, velocità massima, manovrabilità e controllo in aria propri. Ogni imbarcazione può partecipare a qualsiasi evento.\n\nDIFFICOLTÀ. Scegli il livello subito sotto l'imbarcazione: Esordiente, Pro o Esperto. Determina la velocità dei rivali e i crediti che puoi vincere. Hai difficoltà a finire una Gara? Prova un livello inferiore con la stessa imbarcazione. Folle ha i rivali di Esperto, ma la tua imbarcazione esplode se tocca una parete.\n\nTIPI DI IMBARCAZIONI. Le imbarcazioni a fondo piatto, come la Banshee, sono ideali per le virate in dérapage; i multiscafo come il Thresher assicurano un'aderenza maggiore sull'acqua, mentre le imbarcazioni con lo scafo a V come la Razorback offrono un buon equilibrio tra potenza e controllo. Procedi per tentativi: come disse un saggio, c'è un'imbarcazione per ogni evento e un evento per ogni imbarcazione.
+ProTip_007	Trucco da pro:\nHai problemi a finire un evento Gara o Sfida? Prova il livello Esordiente. Guadagnerai meno crediti, ma ti sarà più semplice vincere.
+ProTip_008	Trucco da pro:\nI livelli Pro ed Esperto ti fanno guadagnare più crediti, ma la competizione è più agguerrita.
+BoatBody_Vector_Info	Una buona scelta per iniziare: questo scafo a V parte veloce ed è molto stabile, ma il controllo in aria lascia a desiderare.
+BoatBody_Dam_Info	Un idroplano ben equilibrato con un esclusivo doppio scafo. Va di traverso in curva, ma si rifà sui rettilinei.
+BoatBody_Cutthroat_Info	L'ottima tenuta e le statistiche impressionanti fanno di Cutthroat una delle imbarcazioni veloci più accessibili.
+Unlock_Thresher	La Thresher è ora disponibile.\nIl livello Pro è più difficile ma fa guadagnare più crediti.
+Unlock_Cutthroat	La Cutthroat è ora disponibile.\nIl livello Esperto è difficile ma molto remunerativo!
+HowToPlayUnlocking_001	CREDITI. I crediti sono il tuo denaro. Scegli un'imbarcazione, un tracciato o un campionato bloccato e premi il pulsante di conferma per acquistarlo; il prezzo è sul lucchetto e il tuo saldo nell'angolo inferiore sinistro. Niente si sblocca da solo: decidi tu cosa viene prima. Le skin speciali del gioco si ottengono con prove speciali; alcune imbarcazioni dei mod vendono le loro.\n\t\nGUADAGNARE CREDITI. Nelle Gare solo i primi 3 ricevono crediti. Gli altri eventi e i campionati pagano in base ai trofei. Gli eventi già vinti pagano di nuovo: gioca come preferisci, nell'ordine che preferisci.\n\t\nPIÙ RISCHI, PIÙ GUADAGNI. I livelli Pro ed Esperto pagano di più, ma sono più difficili. Ma si sa, bisogna trovare un compromesso.\n\t
+HowToPlaySP_001	GARA. Sfreccia in mezzo ad altre 15 imbarcazioni. I trofei e i crediti vanno ai primi 3.\n\t\nSUPERSLALOM. Ogni volta che attraversi una porta il tuo indicatore Turbo sale; ogni volta che la salti, invece, l'indicatore si svuota e subisci una penalità di tempo. Trofei e crediti vengono assegnati sulla base del tempo al traguardo.\n\t\nSFIDA. Essenzialmente è una prova a tempo... con qualche barile di esplosivo in più. Trofei e crediti vengono assegnati sulla base del tempo al traguardo.\n\t\nCAMPIONATO. Gareggia contro altri 15 piloti in una serie di eventi di vario tipo. In ciascun evento potrai guadagnare dei punti in base al piazzamento ottenuto, mentre ciò che vincerai dipenderà dal tuo punteggio finale. 
+HowToPlayMP_001	GARA. Una serie non strutturata di eventi per un massimo di 4 giocatori. Al termine di ciascuna gara, guadagnerai dei punti (e il diritto di vantarti) in base al tuo piazzamento. I trofei e i crediti vanno ai primi 3.\n\t\nANATRA DI GOMMA. I giocatori si dividono in due team (Squadra rossa e Squadra blu) e scelgono il giocatore che piloterà l'Anatra di gomma. L'obiettivo è tagliare il traguardo prima degli avversari, con ogni mezzo necessario.\n\t\nSCHERMO SUDDIVISO. Fino a 4 giocatori possono giocare sullo stesso schermo, ognuno con un controller.\n\t
+ProTip_011	Trucco da pro:\nI crediti sono fatti per essere spesi. Scegli un'imbarcazione o un tracciato bloccato per vedere il prezzo e acquistarlo. Gli eventi già vinti pagano di nuovo.
+BoatBody_RubberDucky_Info	Non è veloce, e neanche maneggevole o elegante. Ma se riesci a battere un avversario pilotando l'Anatra di gomma, beh... potrai sbeffeggiarlo vita natural durante.
+Reworked_Word_1_Title	Modalità Reworked (1/3)
+Reworked_Word_1	Progressi separati da Original e da zero, obiettivi compresi.\nSolo il podio dà crediti per tracciati, imbarcazioni e potenziamenti.
+Reworked_Word_2_Title	Modalità Reworked (2/3)
+Reworked_Word_2	Nel garage dipingi le imbarcazioni, dai loro un nome e le potenzi fino al limite.\nGareggia anche l'anatra di gomma. Nel launcher: imbarcazioni della comunità.
+Reworked_Word_3_Title	Modalità Reworked (3/3)
+Reworked_Word_3	Con Folle, toccare una parete fa esplodere l'imbarcazione. Modalità foto: nel menu di pausa.\nGrafica, comandi e trucchi: in Reworked. Texture HD: nel launcher.
+Reworked_Try_Title	PROVA REWORKED
+Reworked_Try	Reworked è la nuova versione del gioco: garage, potenziamenti, vernici e il livello Folle.\nI tuoi progressi qui non cambiano. Per provarla, scegli Reworked nel launcher.

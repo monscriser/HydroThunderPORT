@@ -1,0 +1,50 @@
+# Builds the open parts of HydroThunderPORT from this repository alone: the launcher, the importer, the renderer and the runtime.
+# The game itself is left out: its code is made from a player's own copy (docs/BUILDING.md).
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.system }} x86_64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [windows, linux]
+    env:
+      JOBS: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq $(cat tools/wsl/packages.txt)
+      - name: SDK, DiligentCore and compiler, at fixed versions
+        run: bash tools/wsl/setup_lab.sh
+      - name: Compile
+        run: bash tools/wsl/build_lab.sh ${{ matrix.system }}
+      - name: Collect
+        run: |
+          mkdir out
+          if [ ${{ matrix.system }} = windows ]; then
+            cp ~/hth-lab/windows/{ht-launcher,ht-game,ht-import}.exe ~/hth-lab/windows/rexgpu-native.dll ~/hth-lab/sdk/out/win-amd64/{librexruntime,rexgpu-xenos}.dll out/
+          else
+            cp ~/hth-lab/linux/{ht-launcher,ht-import,librexgpu-native.so} ~/hth-lab/sdk/out/linux-amd64/{librexruntime,librexgpu-xenos}.so out/
+          fi
+          cp -r licenses out/ && cd out && find . -type f ! -name SHA256.txt -exec sha256sum {} + > SHA256.txt && cat SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hydrothunderport-${{ matrix.system }}-${{ github.sha }}
+          path: out
+      - name: Log
+        if: failure()
+        run: tail -100 ~/hth-lab/${{ matrix.system }}.log || true

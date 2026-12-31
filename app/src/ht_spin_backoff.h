@@ -29,6 +29,7 @@
 
 #include <rex/cvar.h>
 #include <rex/hook.h>
+#include <rex/platform.h>
 #include <rex/thread.h>
 
 #include "hydrothunder_init.h"
@@ -37,6 +38,13 @@ REXCVAR_DEFINE_BOOL(ht_spin_backoff, true, "Hydro Thunder",
                     "Pause between the game's spin-wait steps instead of spinning a full core");
 REXCVAR_DEFINE_INT32(ht_spin_backoff_sleep_us, 200, "Hydro Thunder",
                      "Sleep step (microseconds) of a long spin wait");
+
+#if REX_PLATFORM_LINUX
+// Off, as ht_wait_asleep of the SDK is: with the two on, the sound was heard in slow motion on the ROG Ally (30/12). Not seen on
+// the test bench, so the cause is not known.
+REXCVAR_DEFINE_BOOL(ht_wait_gpu_asleep, false, "Hydro Thunder",
+                    "A long spin wait sleeps until the emulated GPU has written something");
+#endif
 
 namespace ht {
 
@@ -47,6 +55,9 @@ inline void SpinBackoffStep() {
   constexpr uint32_t kYieldSteps = 128;
   thread_local uint32_t steps = 0;
   thread_local int64_t last_ns = 0;
+#if REX_PLATFORM_LINUX
+  thread_local uint32_t seen = 0;
+#endif
   const int64_t now = std::chrono::duration_cast<std::chrono::nanoseconds>(
                           std::chrono::steady_clock::now().time_since_epoch())
                           .count();
@@ -61,11 +72,21 @@ inline void SpinBackoffStep() {
   } else if (steps <= kYieldSteps) {
     std::this_thread::yield();
   } else {
+#if REX_PLATFORM_LINUX
+    // Asleep until the emulated GPU has written something, up to a millisecond: every 200 microseconds was two to three thousand
+    // wake-ups a second, all race long.
+    if (REXCVAR_GET(ht_wait_gpu_asleep)) {
+      rex::thread::WaitGuestProgress(seen, std::chrono::milliseconds(1));
+    } else
+#endif
     rex::thread::NanoSleep(int64_t(REXCVAR_GET(ht_spin_backoff_sleep_us)) * 1000);
   }
   last_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
                 std::chrono::steady_clock::now().time_since_epoch())
                 .count();
+#if REX_PLATFORM_LINUX
+  seen = rex::thread::GuestProgress();  // before the game looks: what comes after it ends the next sleep
+#endif
 }
 
 }  // namespace ht

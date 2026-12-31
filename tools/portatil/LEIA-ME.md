@@ -1,17 +1,23 @@
-# Kit de medição — ROG Ally / Steam Deck
+# Medição do Reworked no ROG Ally, no Steam Deck e em PCs com Linux
 
-Mede o desempenho da revisão 8.6 (ou mais nova) numa corrida de verdade. Não altera o jogo nem os saves: liga o registro de desempenho só durante a medição e depois devolve a configuração como estava.
+O AppImage de medição é o Reworked com um gravador. Ele grava desde o launcher: quadros, placa, processador, memória por região, espera de cada thread, downloads e preparo dos shaders. Você joga cada pista uma vez e ele anota tudo sozinho, separado por pista. Nada é enviado pela internet e as suas opções não mudam. Ele não é uma versão para distribuir.
 
-## ROG Ally (Windows)
-1. Instale a revisão 8.6 no Ally (zip `Hydro-Thunder-Windows-revisao-8.6-preview.zip`) e abra o jogo uma vez pelo launcher para ele ficar configurado.
-2. Copie esta pasta para o Ally e clique duas vezes em `medir-desempenho.cmd`.
-3. Siga o que aparece na janela: abra o jogo pelo launcher, jogue **uma corrida inteira em Asgard** acelerando e virando, feche o jogo e aperte Enter na janela.
-4. Na Área de Trabalho aparece a pasta `hydro-medicao` (resumo + log). Mande essa pasta para o Claude.
+1. Copie o AppImage de medição para o aparelho, abra e prepare o jogo pelo launcher, como sempre. O nome do arquivo tem "MEDICAO".
+2. No Modo Jogo da Steam, desligue o limite de quadros da Steam e deixe a tela em 120 Hz. No launcher, deixe a geração de quadros desligada e o limite em 120 FPS.
+3. Faça duas rodadas. Em cada uma, corra as mesmas pistas uma vez, em qualquer ordem, até a chegada. Quanto mais pistas, melhor; Área 51 e uma leve já servem.
 
-Dica: meça duas vezes, uma com "Qualidade da imagem" = Qualidade e outra com Nativa (no launcher, aba Vídeo).
+   | Rodada | Resolução | Energia | Efeitos |
+   |---|---|---|---|
+   | 1 | 1920x1080 | 20 W | os de costume, sem mexer |
+   | 2 | 1920x1080 | 25 W | Cinemático |
 
-## Steam Deck / CachyOS (Linux)
-1. Abra o jogo (AppImage da 8.6) uma vez e feche.
-2. No modo Área de Trabalho, abra o Konsole nesta pasta e rode: `bash medir-desempenho.sh`
-3. Jogue uma corrida inteira em Asgard (pode ser no Modo Jogo), feche o jogo, volte ao Konsole e aperte Enter.
-4. Mande a pasta `~/hydro-medicao` para o Claude.
+4. Mude os watts e os efeitos só entre uma rodada e outra, com o jogo fechado. Cada abertura cria uma pasta nova.
+5. Depois de cada chegada, espere uns 12 segundos antes de apertar qualquer botão. Nesse tempo o gravador desliga um efeito de cada vez para medir quanto cada um custa, e a imagem pode mudar um pouco. É de propósito, e volta ao normal sozinho.
+6. Se o jogo fechar no meio, abra de novo e faça só as pistas que faltaram.
+7. Compacte a pasta `hydro-medicao`, que fica na sua pasta pessoal, e mande para o Claude. O arquivo `resumo.txt` lista as pistas que já foram gravadas.
+
+O gravador anota sozinho a resolução, os efeitos e os limites de watts de cada corrida. Ele pesa um pouco, então o FPS real é igual ou melhor que o medido.
+
+Para ler o resultado: `python3 tools/diag/analyze_200.py <pasta da sessão> --bins <programas da mesma build>`.
+
+Os outros arquivos desta pasta (`medir-desempenho`, `medir-ally-*`, `diagnostico-gpu`) são das versões até a 1.3.0 e não servem para a 2.0.

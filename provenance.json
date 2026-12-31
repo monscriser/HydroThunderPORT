@@ -14,8 +14,8 @@
   },
   "referenceXeniaEdge": "b2741d1baf00a4d7a7d6248c4f0a3da2c14a6982",
   "gameVersion": "0.0.2.1",
-  "buildStatus": "Revision 9.1.0 packaged (9.0.0 + ht_async_submit). Final Windows exact proofs (scales 1/2, direct resolve and RTT runs, Vulkan validation incl. threading), positive controls and Linux llvmpipe smoke passed with the final binaries. Cais-scene A/B recorded. Real AMD/Ally, watts, audio/finish/keyboard pending.",
-  "localPreview": "revision-9.1.0",
+  "buildStatus": "2.0.0 REWORKED: native Vulkan renderer (native/nxr), Reworked mode, graphics effects, mods and a new launcher. Built with tools/wsl/build_lab.sh and packaged with tools/wsl/build_200.sh. The records below are of older revisions.",
+  "localPreview": "2.0.0",
   "validation893": {
     "status": "candidate tested; not a packaged release",
     "windows_binaries": {

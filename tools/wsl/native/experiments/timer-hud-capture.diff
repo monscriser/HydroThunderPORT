@@ -1,0 +1,55 @@
+--- a/src/renderer.cpp
++++ b/src/renderer.cpp
+@@ -105,6 +105,8 @@
+                       "(AMD's where it cannot start)");
+ REXCVAR_DEFINE_BOOL(native_x_renderer_frame_generation_unsynced, false, "NativeXRenderer",
+                     "Tests: \"double\" on any display, without V-Sync (the pictures tear, but are all made and shown)");
++REXCVAR_DEFINE_STRING(native_x_renderer_test_capture_dir, "", "NativeXRenderer",
++                     "QA only: save requested front buffers while HT_BOOT_TEST=1.");
+ REXCVAR_DEFINE_STRING(native_x_renderer_dump_generated, "", "NativeXRenderer",
+                       "Tests: a folder for generated, drawn and HUD-less images (also renders offscreen when minimized), four in a row every 300");
+ REXCVAR_DEFINE_STRING(native_x_renderer_frame_rates, "", "NativeXRenderer",
+@@ -2398,7 +2400,43 @@
+   FinishPresent();
+ }
+ 
++void RequestTestCapture() {
++  const auto& dir = REXCVAR_GET(native_x_renderer_test_capture_dir);
++  if (dir.empty()) return;
++
++  static const bool boot_test = [] {
++    const char* env = std::getenv("HT_BOOT_TEST");
++    return env && std::string_view(env) == "1";
++  }();
++  if (!boot_test) return;
++
++  using Clock = std::chrono::steady_clock;
++  static uint32_t last_request = 0;
++  static Clock::time_point previous{};
++  static std::vector<double> intervals;
++  const auto now = Clock::now();
++  if (last_request == 1) {
++    intervals.push_back(std::chrono::duration<double, std::milli>(now - previous).count());
++    previous = now;
++  }
++  if (g_frames_presented % 8 != 0) return;
++
++  std::ifstream request("ht_test_capture.txt");
++  uint32_t index;
++  if (!(request >> index) || index != last_request + 1 || index > 2) return;
++  if (!RequestCapture(fmt::format("{}/qa-{:03d}.ppm", dir, index), 1)) return;
++  last_request = index;
++  previous = now;
++  if (index == 2) {
++    std::ofstream csv(fmt::format("{}/render-intervals.csv", dir));
++    csv << "interval_ms\n";
++    // The first interval includes the staging readback for the first screenshot.
++    for (size_t i = 1; i < intervals.size(); ++i) csv << intervals[i] << '\n';
++  }
++}
++
+ void ExecutePresent(const Command& c) {
++  RequestTestCapture();
+   g_split_aa_resolves.fill(0);
+   g_last_present.has_texture = c.has_texture;
+   std::copy(std::begin(c.fetch), std::end(c.fetch), std::begin(g_last_present.fetch));

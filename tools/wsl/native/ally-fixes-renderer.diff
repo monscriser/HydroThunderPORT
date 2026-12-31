@@ -1,0 +1,838 @@
+diff -ruN a/device.cpp b/device.cpp
+--- a/device.cpp	2026-12-19 19:47:37.858133146 -0300
++++ b/device.cpp	2026-12-19 20:11:31.169066377 -0300
+@@ -10,6 +10,8 @@
+ #include <rex/ui/window.h>
+ #ifdef __linux__
+ #include <rex/ui/surface_gnulinux.h>
++#include <SDL3/SDL_init.h>
++#include <SDL3/SDL_video.h>
+ #endif
+ 
+ #include <algorithm>
+@@ -474,15 +476,18 @@
+   return true;
+ }
+ 
+-bool SampleRateShadingEnabled(IRenderDevice* device) {
++static VkPhysicalDeviceFeatures DeviceFeaturesOf(IRenderDevice* device) {
+   RefCntAutoPtr<IRenderDeviceVk> vk(device, IID_RenderDeviceVk);
+   auto get_features = reinterpret_cast<PFN_vkGetPhysicalDeviceFeatures>(VulkanFunction("vkGetPhysicalDeviceFeatures"));
+-  if (!vk || !get_features) return false;
+   VkPhysicalDeviceFeatures features{};
+-  get_features(vk->GetVkPhysicalDevice(), &features);
+-  return features.sampleRateShading == VK_TRUE;
++  if (vk && get_features) get_features(vk->GetVkPhysicalDevice(), &features);
++  return features;
+ }
+ 
++bool SampleRateShadingEnabled(IRenderDevice* device) { return DeviceFeaturesOf(device).sampleRateShading == VK_TRUE; }
++
++bool ClipDistanceEnabled(IRenderDevice* device) { return DeviceFeaturesOf(device).shaderClipDistance == VK_TRUE; }
++
+ std::string Device::DriverIdentity() const {
+   RefCntAutoPtr<IRenderDeviceVk> vk(device_, IID_RenderDeviceVk);
+   auto get_properties =
+@@ -511,9 +516,35 @@
+       EnumDisplaySettingsW(monitor.szDevice, ENUM_CURRENT_SETTINGS, &mode)) {
+     return mode.dmDisplayFrequency;
+   }
+-#else
+-  // The launcher knows the display (SDL).
+-  if (const char* rate = std::getenv("UFC3MONS_DISPLAY_HZ")) return uint32_t(std::max(std::atoi(rate), 0));
++#elif defined(__linux__)
++  // Use the SDL window backing this swap chain, including secondary monitors.
++  // An unknown refresh must leave synchronized generation off.
++  if (!surface_ || !SDL_IsMainThread()) return 0;
++  int count = 0;
++  SDL_Window** windows = SDL_GetWindows(&count);
++  if (!windows) return 0;
++  uint32_t hz = 0;
++  for (int i = 0; i < count; ++i) {
++    const SDL_PropertiesID props = SDL_GetWindowProperties(windows[i]);
++    if (!props) continue;
++    if (surface_->GetType() == rex::ui::Surface::kTypeIndex_WaylandSurface) {
++      const auto& wayland = static_cast<const rex::ui::WaylandSurface&>(*surface_);
++      if (SDL_GetPointerProperty(props, SDL_PROP_WINDOW_WAYLAND_SURFACE_POINTER, nullptr) != wayland.surface())
++        continue;
++    } else if (surface_->GetType() == rex::ui::Surface::kTypeIndex_XcbWindow) {
++      const auto& xcb = static_cast<const rex::ui::XcbWindowSurface&>(*surface_);
++      if (SDL_GetNumberProperty(props, SDL_PROP_WINDOW_X11_WINDOW_NUMBER, 0) != xcb.window()) continue;
++    } else {
++      break;
++    }
++    const SDL_DisplayID display = SDL_GetDisplayForWindow(windows[i]);
++    const SDL_DisplayMode* mode = display ? SDL_GetCurrentDisplayMode(display) : nullptr;
++    if (mode && mode->refresh_rate >= 1.0f && mode->refresh_rate <= 10000.0f)
++      hz = static_cast<uint32_t>(mode->refresh_rate + 0.5f);
++    break;
++  }
++  SDL_free(windows);
++  return hz;
+ #endif
+   return 0;
+ }
+diff -ruN a/device.h b/device.h
+--- a/device.h	2026-12-19 19:47:37.674489498 -0300
++++ b/device.h	2026-12-19 20:11:31.168590229 -0300
+@@ -29,6 +29,8 @@
+ // Whether the Vulkan device has sample rate shading enabled (DiligentCore enables it where the GPU has it,
+ // diligent_patches/0012): translated shaders then write a sample mask, which alpha to coverage needs (D138).
+ bool SampleRateShadingEnabled(Diligent::IRenderDevice* device);
++// Whether vertex shaders may write clip distances (the guest's user clip planes), the same way.
++bool ClipDistanceEnabled(Diligent::IRenderDevice* device);
+ 
+ class Device {
+  public:
+diff -ruN a/draw.cpp b/draw.cpp
+--- a/draw.cpp	2026-12-19 19:47:37.875194905 -0300
++++ b/draw.cpp	2026-12-19 20:11:50.766899988 -0300
+@@ -76,6 +76,8 @@
+ }
+ }  // namespace native_x_renderer
+ 
++REXCVAR_DEFINE_BOOL(native_x_renderer_clip_planes, true, "NativeXRenderer",
++                    "Cut draws at the game's user clip planes (reflections at the water level)");
+ REXCVAR_DEFINE_INT32(native_x_renderer_draw_log, 0, "NativeXRenderer",
+                      "Bring-up: log the first N draws NativeXRenderer processes (primitive, indices, shaders)");
+ REXCVAR_DEFINE_STRING(native_x_renderer_alpha_to_coverage, "auto", "NativeXRenderer",
+@@ -861,8 +863,8 @@
+       return false;
+   }
+ 
+-  // Shader modifications (VulkanPipelineCache::GetCurrent*ShaderModification, for a device without clip
+-  // and cull distances).
++  // Shader modifications (VulkanPipelineCache::GetCurrent*ShaderModification, for a device without cull
++  // distances).
+   Translator& translator = shaders_->translator();
+   auto program_cntl = regs.Get<reg::SQ_PROGRAM_CNTL>();
+   auto clip_cntl = regs.Get<reg::PA_CL_CLIP_CNTL>();
+@@ -871,8 +873,14 @@
+       vertex_shader->GetDynamicAddressableRegisterCount(program_cntl.vs_num_reg), primitives.host_vertex_shader_type));
+   vertex_modification.vertex.interpolator_mask = interpolator_mask;
+   vertex_modification.vertex.tessellation_mode = 0;
+-  vertex_modification.vertex.user_clip_plane_count = 0;
++  // The planes themselves go with the system constants (FillSystemConstants), packed in the same order.
++  const uint32_t clip_planes = !clip_cntl.clip_disable && shaders_->clip_distance() &&
++                                       REXCVAR_GET(native_x_renderer_clip_planes)
++                                   ? uint32_t(clip_cntl.ucp_ena)
++                                   : 0;
++  vertex_modification.vertex.user_clip_plane_count = rex::bit_count(clip_planes);
+   vertex_modification.vertex.user_clip_plane_cull = 0;
++  if (clip_planes) NATIVE_X_RENDERER_WARN_ONCE("[native_x_renderer] user clip planes in use: {:06b}", clip_planes);
+   vertex_modification.vertex.point_ps_ucp_mode = clip_cntl.ps_ucp_mode;
+   if (primitives.host_vertex_shader_type == rg::Shader::HostVertexShaderType::kPointListAsTriangleStrip) {
+     vertex_modification.vertex.output_point_parameters = uint32_t(param_gen_position != UINT32_MAX);
+@@ -1820,7 +1828,7 @@
+     const uint32_t ranges_at = uint32_t(ranges.size());
+     ranges.insert(ranges.end(), vertex_ranges_.begin(), vertex_ranges_.end());
+     previous_ranges_ = UINT32_MAX;
+-    const uint8_t* previous = object_motion_.Match(XXH3_64bits(&key, sizeof(key)), vertex_constants_.data(),
++    const uint8_t* previous = object_motion_.Match(XXH3_64bits_withSeed(&key, sizeof(key), motion_view_), vertex_constants_.data(),
+                                                    vertex_registers_.data(), count, &matched, ranges_at,
+                                                    &previous_ranges_);
+     const std::vector<VertexRange>& last_ranges = vertex_range_log_[vertex_history_current_ ^ 1];
+@@ -2050,6 +2058,14 @@
+       flags |= Translator::kSysFlag_ComputeOrPrimitiveVertexIndexReset;
+     }
+   }
++  if (!clip_cntl.clip_disable && clip_cntl.ucp_ena) {
++    float* plane = c.user_clip_planes[0];
++    for (uint32_t i = 0; i < 6; ++i) {
++      if (!(clip_cntl.ucp_ena & (1u << i))) continue;
++      std::memcpy(plane, &regs[rg::XE_GPU_REG_PA_CL_UCP_0_X + i * 4], 4 * sizeof(float));
++      plane += 4;
++    }
++  }
+   if (vte_cntl.vtx_xy_fmt) flags |= Translator::kSysFlag_XYDividedByW;
+   if (vte_cntl.vtx_z_fmt) flags |= Translator::kSysFlag_ZDividedByW;
+   if (vte_cntl.vtx_w0_fmt) flags |= Translator::kSysFlag_WNotReciprocal;
+diff -ruN a/draw.h b/draw.h
+--- a/draw.h	2026-12-19 19:47:37.689928375 -0300
++++ b/draw.h	2026-12-19 19:47:38.011717844 -0300
+@@ -131,6 +131,7 @@
+   }
+   // The motion of objects that move on their own (D48, motion.h): the jittered draws that write depth are
+   // matched with the last frame's, and those that moved are kept for DrawObjectMotion.
++  void SetMotionView(uint32_t view) { motion_view_ = view; }
+   void SetObjectMotion(bool on) { object_motion_on_ = on; }
+   // The camera's reprojection by a vote of the same draws (D118, camera_vote.h): each offers the matrix its
+   // world-view-projection gives from this frame's clip space to the last frame's.
+@@ -325,6 +326,7 @@
+   struct {
+     bool msaa = true, one = false;
+   } alpha_to_coverage_blend_;
++  uint32_t motion_view_ = 0;
+   ObjectMotion object_motion_;
+   Diligent::RefCntAutoPtr<Diligent::IShader> motion_pixel_shader_;  // created on first use
+   bool motion_pixel_shader_failed_ = false;
+diff -ruN a/framegen.cpp b/framegen.cpp
+--- a/framegen.cpp	2026-12-19 19:47:37.697647814 -0300
++++ b/framegen.cpp	2026-12-19 19:47:38.036653571 -0300
+@@ -17,6 +17,8 @@
+ #define NOMINMAX
+ #endif
+ #include <windows.h>
++#elif defined(__linux__)
++#include <dlfcn.h>
+ #endif
+ // DiligentCore's Vulkan interfaces need the Vulkan types first.
+ #include <vulkan/vulkan.h>
+@@ -127,6 +129,21 @@
+                 "point");
+     return false;
+   }
++#ifdef __linux__
++  // The upscaling-only Linux runtime also exports all five API functions.
++  ffxQueryDescGetVersions versions{};
++  versions.header.type = FFX_API_QUERY_DESC_TYPE_GET_VERSIONS;
++  versions.createDescType = FFX_API_CREATE_CONTEXT_DESC_TYPE_FRAMEGENERATION;
++  uint64_t count = 0;
++  versions.outputCount = &count;
++  const auto status = reinterpret_cast<PfnFfxQuery>(query_)(nullptr, &versions.header);
++  if (status != FFX_API_RETURN_OK || !count) {
++    REXLOG_WARN("[native_x_renderer] frame generation: off, no Linux FidelityFX frame generation provider "
++                "(query status {}, count {})", status, count);
++    dlclose(module);
++    return false;
++  }
++#endif
+   module_ = module;
+   return true;
+ #else
+@@ -230,7 +247,7 @@
+   RefCntAutoPtr<IDeviceContextVk> context_vk(context, IID_DeviceContextVk);
+   if (!context_vk) return;
+ 
+-  static std::chrono::steady_clock::time_point last;
++  auto& last = last_prepare_;
+   auto now = std::chrono::steady_clock::now();
+   float frame_ms = last == std::chrono::steady_clock::time_point{}
+                        ? 16.7f
+diff -ruN a/framegen.h b/framegen.h
+--- a/framegen.h	2026-12-19 19:47:37.705367253 -0300
++++ b/framegen.h	2026-12-19 19:47:38.023649212 -0300
+@@ -11,6 +11,7 @@
+ #pragma once
+ 
+ #include <array>
++#include <chrono>
+ #include <cstdint>
+ #include <memory>
+ 
+@@ -88,6 +89,7 @@
+   std::unique_ptr<DlssGeneration> dlss_;  // in place of AMD's
+   View view_;                             // the one prepared, for it
+ 
++  std::chrono::steady_clock::time_point last_prepare_{};
+   uint64_t frame_id_ = 1;
+   bool prepared_ = false;          // this frame's view went through the prepare pass
+   bool reset_ = false;             // and its history starts again
+diff -ruN a/renderer.cpp b/renderer.cpp
+--- a/renderer.cpp	2026-12-19 19:47:37.882914344 -0300
++++ b/renderer.cpp	2026-12-19 19:47:38.022708744 -0300
+@@ -806,6 +806,10 @@
+ 
+ // Frame generation: the picture before the HUD. The game draws its post-processing over the finished scene with one
+ // vertex shader; the first draw on the screen with another one starts the HUD.
++void FillHalfPixelOffsetGap(HostTarget* source, Blitter::Source kind, const Blitter::Rect& from,
++                            Diligent::ITextureView* target_view, const Blitter::Rect& to,
++                            const Blitter::Options& options, bool scaled);
++
+ void KeepHudless(const Command& c, HostTarget* target, bool after_draw = false) {
+   if (!g_hudless_open || !target || !c.programs[0] || !IsOutputSize(Tiled(c.surfaces[0]))) return;
+   if (!after_draw) {
+@@ -839,6 +843,9 @@
+   g_blit.Copy(g_device->context(), target->srv,
+               desc.SampleCount > 1 ? Blitter::Source::kColorMsaa : Blitter::Source::kColor, all,
+               g_hudless_copy->GetDefaultView(TEXTURE_VIEW_RENDER_TARGET), all, options);
++  // As the resolve to the front buffer: frame generation dragged the undrawn left column and top row into the picture.
++  FillHalfPixelOffsetGap(target, desc.SampleCount > 1 ? Blitter::Source::kColorMsaa : Blitter::Source::kColor, all,
++                         g_hudless_copy->GetDefaultView(TEXTURE_VIEW_RENDER_TARGET), all, options, false);
+   g_draw->TargetsChanged();
+   g_hudless_this_frame = true;
+ }
+@@ -853,6 +860,90 @@
+   return IsSceneSize(Tiled(c.surfaces[4])) || IsOutputSize(Tiled(c.surfaces[4]));
+ }
+ 
++// Hydro split-screen: the depth clear starts each player's main geometry pass.
++// Keep different contexts for two-player and quarter-screen views, even across layout changes.
++struct SplitView {
++  Upscaler aa;
++  FrameGeneration fg;
++  FrameImage picture, hudless;
++  bool generator = false;
++  bool started = false;
++  std::array<float, 16> camera{};
++  uint32_t depth_object = 0;
++  bool tried = false, ready = false;
++  uint32_t applied = 0, voted = 0, motion = 0;
++};
++std::array<SplitView, 6> g_split_views;
++bool g_split_native = false;
++SplitView* g_split_current = nullptr;
++GuestSurface g_split_depth{};
++uint32_t g_split_slot = 0;
++uint32_t g_split_composed = 0, g_split_count = 0, g_split_generated = 0;
++bool g_split_invalid = false;
++FrameImage g_split_result;
++std::array<uint32_t, 4> g_split_filtered{};
++
++void BeginSplitView(GuestSurface depth) {
++  if (!g_split_native || !depth || !depth.depth || depth.msaa() != 2 ||
++      depth.height * 2 != g_profile->scene_height ||
++      (depth.width != g_profile->scene_width && depth.width * 2 != g_profile->scene_width)) return;
++  g_split_current = nullptr;
++  const bool wide = depth.width == g_profile->scene_width;
++  if (g_split_slot >= (wide ? 2u : 4u)) return;
++  auto& view = g_split_views[(wide ? 4 : 0) + g_split_slot++];
++  if (!view.tried) {
++    view.tried = true;
++    view.generator = g_frame_generation && !g_half_rate && g_framegen.UsesFidelityFx() &&
++                     view.fg.Load(g_device->device());
++    view.aa.SetFrameGenerationInputs(view.generator);
++    view.ready = view.aa.Initialize(g_device->device(), g_scene_scale.HostWidth(depth.width),
++                                    g_scene_scale.HostHeight(depth.height), Upscaler::Mode::kDlaa,
++                                    Upscaler::Provider::kFsr);
++  }
++  if (!view.ready || !g_draw) return;
++  if (view.depth_object != depth.object) {
++    view.aa.NextFrame();  // a gap invalidates the history of the previous owner
++    view.depth_object = depth.object;
++  }
++  view.started = false;
++  g_split_current = &view;
++  g_split_depth = depth;
++  Mat4d ignored{};
++  uint32_t votes = 0, offers = 0;
++  g_draw->TakeCameraVote(ignored, votes, offers);
++  g_draw->DrawObjectMotion(nullptr, nullptr);
++}
++
++void FinishSplitView(const Command& c, GuestSurface surface, HostTarget* color) {
++  if (!g_split_current || c.caller != 0x821349f4 || surface.depth || surface.msaa() != 2 ||
++      surface.width != g_split_depth.width || surface.height != g_split_depth.height) return;
++  auto& view = *std::exchange(g_split_current, nullptr);
++  Mat4d vote{};
++  uint32_t votes = 0, offers = 0;
++  const bool voted = g_draw->TakeCameraVote(vote, votes, offers);
++  auto* depth = TargetFor(g_split_depth);
++  if (view.started && color && depth && depth->srv && !(g_queries_on && g_queries.open())) {
++    std::string sample;
++    if (g_frame_log && !REXCVAR_GET(native_x_renderer_dump_upscale).empty()) {
++      sample = fmt::format("{}/split-{}-{}", REXCVAR_GET(native_x_renderer_dump_upscale), g_frames_presented, g_split_slot);
++      DumpTexture(color->texture, 0, 0, sample + "-input.ppm", false);
++    }
++    const bool ok = view.aa.Apply(g_device->context(), color->texture, depth->texture, depth->srv,
++                                  color->texture, view.camera, g_draw->jittered_z_min(), g_draw->jittered_z_max(),
++                                  [&](ITextureView* motion) {
++                                    view.motion += g_draw->DrawObjectMotion(motion, depth->view);
++                                  }, voted ? &vote : nullptr);
++    g_draw->TargetsChanged();
++    if (ok) {
++      if (!sample.empty()) DumpTexture(color->texture, 0, 0, sample + "-output.ppm", false);
++      ++view.applied;
++      view.voted += voted;
++      g_split_filtered[g_split_slot - 1] = GpuAddress(c.fetch[1] & 0xFFFFF000u);
++    }
++  }
++  g_draw->DrawObjectMotion(nullptr, nullptr);
++}
++
+ // Hydro composites a resolved scene texture into each viewport before drawing the HUD.
+ void ApplySplitAntialiasing(const Command& c) {
+   if (g_split_aa.mode() == Antialiasing::Mode::kOff || !c.programs[1] ||
+@@ -868,6 +959,21 @@
+       (scene->guest_width != g_profile->scene_width && scene->guest_width != g_profile->scene_width / 2)) {
+     return;
+   }
++  for (uint32_t address : g_split_filtered) {
++    if (address && scene->address == address) {
++      if (g_split_composed >= g_split_slot || g_split_filtered[g_split_composed] != address) {
++        g_split_invalid = true;
++      } else {
++        ++g_split_composed;
++        if (!g_split_invalid && g_split_composed == g_split_slot && g_split_slot >= 2 &&
++            (scene->guest_width == g_profile->scene_width) == (g_split_slot == 2) &&
++            g_split_views[g_split_slot == 2 ? 4 : 0].generator) {
++          g_hudless_open = true;
++        }
++      }
++      return;
++    }
++  }
+   for (uint64_t& resolve : g_split_aa_resolves) {
+     if (resolve == scene->last_resolve) return;
+     if (resolve) continue;
+@@ -958,8 +1064,18 @@
+   bool jitter = scene && (!g_auto_views || g_auto_upscaled_last_frame);
+   const uint32_t scene_w = g_profile->scene_width ? g_profile->scene_width : g_profile->output_width;
+   const uint32_t scene_h = g_profile->scene_height ? g_profile->scene_height : g_profile->output_height;
+-  g_draw->SetJitter(jitter, g_upscaler.jitter_x(), g_upscaler.jitter_y(), scene_w, scene_h);
+-  g_draw->SetSceneStart(g_auto_views && !g_skip_frame && !g_scene_view && !g_auto_view_done, g_auto_upscaled_last_frame);
++  g_draw->SetMotionView(g_split_current ? g_split_depth.object : 0);
++  if (g_split_current) {
++    g_draw->SetJitter(g_split_current->started, g_split_current->aa.jitter_x(), g_split_current->aa.jitter_y(),
++                      g_split_depth.width, g_split_depth.height);
++  } else {
++    g_draw->SetJitter(jitter, g_upscaler.jitter_x(), g_upscaler.jitter_y(), scene_w, scene_h);
++  }
++  if (g_split_current) {
++    g_draw->SetSceneStart(!g_split_current->started, true);
++  } else {
++    g_draw->SetSceneStart(g_auto_views && !g_skip_frame && !g_scene_view && !g_auto_view_done, g_auto_upscaled_last_frame);
++  }
+   g_draw->SetObjectMotion(g_object_motion);
+   g_draw->SetCameraVote(g_camera_vote);
+   std::array<DrawPath::Copy, 2> copies;
+@@ -1094,7 +1210,13 @@
+                            count);
+     }
+   }
+-  if (g_auto_views && g_draw->TakeSceneStarted()) {  // D119: this draw started the main 3D view
++  if (g_split_current && g_draw->TakeSceneStarted()) {
++    g_split_current->started = true;
++    const auto& m = g_draw->scene_start_matrix();
++    for (int r = 0; r < 4; ++r) {
++      for (int col = 0; col < 4; ++col) g_split_current->camera[r * 4 + col] = float(m[col * 4 + r]);
++    }
++  } else if (g_auto_views && g_draw->TakeSceneStarted()) {  // D119: this draw started the main 3D view
+     g_scene_view = scene = true;
+     g_scene_color = g_scene_depth = nullptr;
+   }
+@@ -1162,6 +1284,7 @@
+   RendererTime time;
+   if (SkipCommand(c)) return;
+   uint32_t flags = c.r[1], stencil = c.r[5];
++  if (flags == 0x10 && !c.has_rect) BeginSplitView(Tiled(c.surfaces[4]));
+   if (g_frame_log) {
+     REXLOG_INFO("[nxr-frame] clear flags {:#x} rect {} color {} {} {} {} | rt0={} ds={}", flags,
+                 c.has_rect ? fmt::format("{} {} {} {}", c.rect[0], c.rect[1], c.rect[2], c.rect[3]) : "-",
+@@ -1494,6 +1617,7 @@
+     g_split_view_height = surface.height;
+   }
+   HostTarget* source = TargetFor(surface);
++  FinishSplitView(c, surface, source);
+   if (g_frame_log) {
+     REXLOG_INFO("[nxr-frame] resolve flags {:#x} caller {:#x} from {} rect {} -> fetch {:08x} {:08x} {:08x} {:08x} "
+                 "{:08x} {:08x} level {} slice {} point {} dest_info {:#x}",
+@@ -2265,6 +2389,73 @@
+   g_last_shown = std::chrono::steady_clock::now();
+ }
+ 
++// Generate each viewport with its own depth, motion, optical flow and HUD.
++// Publish only a complete set. Preserve any unused quadrant from the real picture.
++bool GenerateSplitFrame(IDeviceContext* context, uint32_t width, uint32_t height, TEXTURE_FORMAT format) {
++  static uint32_t last_count = 0;
++  const bool reset = last_count != g_split_count;
++  last_count = 0;
++  if (g_split_count < 2 || g_split_count > 4 || !g_hudless_this_frame ||
++      format != TEX_FORMAT_RGBA8_UNORM || width % 2 || height % 2 ||
++      g_present_area[0] || g_present_area[1] || g_present_area[2] != int32_t(width) ||
++      g_present_area[3] != int32_t(height)) return false;
++  const uint32_t w = g_split_count == 2 ? width : width / 2, h = height / 2;
++  const uint32_t first = g_split_count == 2 ? 4 : 0;
++  for (uint32_t i = 0; i < g_split_count; ++i) {
++    auto& v = g_split_views[first + i];
++    if (!v.generator || !v.aa.frame_inputs().depth || !v.aa.frame_inputs().motion ||
++        !EnsureFrameImage(v.picture, w, h, format) || !EnsureFrameImage(v.hudless, w, h, format)) return false;
++  }
++  if (!EnsureFrameImage(g_split_result, width, height, format)) return false;
++  g_device->WaitForLastSubmittedFrame();
++  bool complete = true;
++  const int32_t area[4] = {0, 0, int32_t(w), int32_t(h)};
++  if (g_split_count == 3) {
++    CopyTextureAttribs base{g_frame_generation_image.texture, RESOURCE_STATE_TRANSITION_MODE_TRANSITION,
++                            g_split_result.texture, RESOURCE_STATE_TRANSITION_MODE_TRANSITION};
++    context->CopyTexture(base);
++  }
++  for (uint32_t i = 0; i < g_split_count; ++i) {
++    auto& v = g_split_views[first + i];
++    const auto& in = v.aa.frame_inputs();
++    FrameGeneration::View view;
++    view.depth = in.generation_depth ? in.generation_depth : in.depth;
++    view.motion = in.motion;
++    view.jitter_x = in.jitter_x;
++    view.jitter_y = in.jitter_y;
++    view.camera_near = in.camera_near;
++    view.camera_far = in.camera_far;
++    view.fov_y = in.fov_y;
++    view.reprojection = in.reprojection;
++    view.reset = reset || in.reset;
++    const uint32_t x = g_split_count == 2 ? 0 : (i % 2) * w;
++    const uint32_t y = (g_split_count == 2 ? i : i / 2) * h;
++    Box box{x, x + w, y, y + h};
++    auto crop = [&](FrameImage& source, FrameImage& dest) {
++      CopyTextureAttribs copy{source.texture, RESOURCE_STATE_TRANSITION_MODE_TRANSITION,
++                              dest.texture, RESOURCE_STATE_TRANSITION_MODE_TRANSITION};
++      copy.pSrcBox = &box;
++      context->CopyTexture(copy);
++    };
++    crop(g_frame_generation_image, v.picture);
++    crop(g_hudless_image, v.hudless);
++    v.fg.Prepare(context, view, w, h);
++    if (v.fg.Generate(context, v.picture.texture, v.hudless.texture, area)) {
++      CopyTextureAttribs put{v.fg.output_srv()->GetTexture(), RESOURCE_STATE_TRANSITION_MODE_TRANSITION,
++                             g_split_result.texture, RESOURCE_STATE_TRANSITION_MODE_TRANSITION};
++      put.DstX = x;
++      put.DstY = y;
++      context->CopyTexture(put);
++    } else {
++      complete = false;
++    }
++    v.fg.EndFrame();
++  }
++  last_count = g_split_count;
++  if (complete) ++g_split_generated;
++  return complete;
++}
++
+ // Frame generation (D123): the frame composed into g_frame_generation_image, a frame generated between the last
+ // one and it, both copied into the swap chain's back buffer and presented, the generated one first: with V-Sync,
+ // which frame generation turns on, the swap chain shows them a refresh apart. False when there is no image to
+@@ -2274,7 +2465,9 @@
+   // A minimized window can have a 1x1 swap chain. QA composes at the configured render scale.
+   const uint32_t width = offscreen ? g_scale.HostWidth(g_profile->output_width) : swap_desc.Width;
+   const uint32_t height = offscreen ? g_scale.HostHeight(g_profile->output_height) : swap_desc.Height;
+-  const auto format = offscreen ? TEX_FORMAT_RGBA8_UNORM : swap_desc.ColorBufferFormat;
++  // FidelityFX keeps its history as RGBA8. A BGRA window must only swap channels at ShowFrame.
++  const auto format = offscreen || swap_desc.ColorBufferFormat == TEX_FORMAT_BGRA8_UNORM
++                          ? TEX_FORMAT_RGBA8_UNORM : swap_desc.ColorBufferFormat;
+   if (!EnsureFrameImage(g_frame_generation_image, width, height, format)) return false;
+   auto* context = g_device->context();
+   if (offscreen && g_frame_inputs_valid) {
+@@ -2291,7 +2484,10 @@
+                             g_profile->output_width, g_profile->output_height, g_profile->overlay_motion_adjust);
+     }
+     FrameGeneration::View view;
+-    view.depth = g_frame_inputs.depth;
++    // Not with the 2D layer's motion, which is drawn over `depth`.
++    const bool last_depth =
++        g_framegen.UsesFidelityFx() && !g_profile->overlay_motion && g_frame_inputs.generation_depth;
++    view.depth = last_depth ? g_frame_inputs.generation_depth : g_frame_inputs.depth;
+     view.motion = g_frame_inputs.motion;
+     view.jitter_x = g_frame_inputs.jitter_x;
+     view.jitter_y = g_frame_inputs.jitter_y;
+@@ -2310,6 +2506,10 @@
+   }
+   g_frame_inputs_valid = false;
+   PresentFrontBuffer(c, g_frame_generation_image.rtv);
++  if (g_frame_log && (g_split_views[0].ready || g_split_views[4].ready) && !REXCVAR_GET(native_x_renderer_dump_upscale).empty()) {
++    const auto path = fmt::format("{}/split-{}-picture.ppm", REXCVAR_GET(native_x_renderer_dump_upscale), g_frames_presented);
++    DumpTexture(g_frame_generation_image.texture, 0, 0, path, false);
++  }
+   auto now = std::chrono::steady_clock::now();
+   if (g_last_game_frame != std::chrono::steady_clock::time_point{}) {
+     double ms = std::chrono::duration<double, std::milli>(now - g_last_game_frame).count();
+@@ -2323,8 +2523,15 @@
+   bool generated = g_framegen.Generate(context, picture,
+                                        g_hudless_this_frame ? g_hudless_image.texture.RawPtr() : nullptr,
+                                        g_present_area);
++  const bool split_generated = g_split_native && GenerateSplitFrame(context, width, height, format);
++  generated |= split_generated;
++  if (split_generated && g_frame_log && !REXCVAR_GET(native_x_renderer_dump_upscale).empty()) {
++    const auto path = fmt::format("{}/split-{}", REXCVAR_GET(native_x_renderer_dump_upscale), g_frames_presented);
++    DumpTexture(g_split_result.texture, 0, 0, path + "-generated.ppm", false);
++    DumpTexture(g_hudless_image.texture, 0, 0, path + "-hudless.ppm", false);
++  }
+   g_hudless_this_frame = false;
+-  if (generated && !REXCVAR_GET(native_x_renderer_dump_generated).empty() && g_generated_in_a_row % 300 >= 296) {
++  if (generated && !split_generated && !REXCVAR_GET(native_x_renderer_dump_generated).empty() && g_generated_in_a_row % 300 >= 296) {
+     const std::string path = REXCVAR_GET(native_x_renderer_dump_generated) + "/" + std::to_string(g_frames_presented);
+     DumpTexture(g_framegen.output_srv()->GetTexture(), 0, 0, path + "-generated.ppm", false);
+     DumpTexture(g_frame_generation_image.texture, 0, 0, path + "-drawn.ppm", false);
+@@ -2338,7 +2545,7 @@
+   }
+   g_skip_frame = g_half_rate && g_generated_in_a_row >= kSteadyGeneration;
+   const bool show_generated = generated && (!g_half_rate || g_skip_frame);
+-  if (show_generated) ShowFrame(g_framegen.output_srv());
++  if (show_generated) ShowFrame(split_generated ? g_split_result.srv : g_framegen.output_srv());
+   if (!g_skip_frame) {
+     if (show_generated && REXCVAR_GET(native_x_renderer_frame_generation_unsynced)) {
+       ShowHeldFrame();
+@@ -2435,6 +2642,16 @@
+ }
+ 
+ void ExecutePresent(const Command& c) {
++  if (g_split_native) {
++    g_split_count = !g_split_invalid && g_split_composed == g_split_slot && g_hudless_this_frame
++                        ? g_split_slot : 0;
++    g_split_composed = 0;
++    g_split_invalid = false;
++    g_split_slot = 0;
++    g_split_current = nullptr;
++    g_split_filtered.fill(0);
++    for (auto& view : g_split_views) if (view.ready) view.aa.NextFrame();
++  }
+   g_split_aa_resolves.fill(0);
+   g_last_present.has_texture = c.has_texture;
+   std::copy(std::begin(c.fetch), std::end(c.fetch), std::begin(g_last_present.fetch));
+@@ -2905,10 +3122,17 @@
+     if (generation == "double" || generation == "half") {
+       g_half_rate = generation == "half";
+       const uint32_t refresh = device->RefreshRate();
+-      if (!g_half_rate && refresh < 118 && !REXCVAR_GET(native_x_renderer_frame_generation_unsynced)) {
+-        // Two refreshes a frame on a slower display would slow the game itself down.
+-        REXLOG_WARN("[native_x_renderer] frame generation: off, \"double\" needs a display of 120 Hz or more (this one: "
+-                    "{} Hz)", refresh);
++      const long limit = std::strtol(rex::cvar::GetFlagByName("fps_limit").c_str(), nullptr, 10);
++      // Match the output cadence. Integer display queries can truncate 59.94 and 119.88 Hz.
++      const auto compatible = [](long fps, uint32_t hz) {
++        if (fps <= 0 || fps > 240 || !hz) return false;
++        const uint32_t period = uint32_t(fps) * 2;
++        const uint32_t remainder = hz % period;
++        return remainder == 0 || remainder == period - 1;
++      };
++      if (!g_half_rate && !compatible(limit, refresh) && !REXCVAR_GET(native_x_renderer_frame_generation_unsynced)) {
++        REXLOG_WARN("[native_x_renderer] frame generation: off, \"double\" needs a fixed FPS limit and a display "
++                    "at a multiple of twice that limit (limit: {}, display: {} Hz)", limit, refresh);
+       } else {
+         nvidia_generation = REXCVAR_GET(native_x_renderer_frame_generation_by) == "dlss" &&
+                             g_framegen.Load(device->device(), true);
+@@ -2973,6 +3197,8 @@
+       uint32_t width = g_scene_scale.HostWidth(guest_width), height = g_scene_scale.HostHeight(guest_height);
+       g_upscaler.SetFrameGenerationInputs(g_frame_generation);
+       g_temporal = g_upscaler.Initialize(device->device(), width, height, entry.mode, entry.provider);
++      g_split_native = g_temporal && profile.title_id == 0x5841096A && entry.provider == Provider::kFsr &&
++                       entry.mode == Upscaler::Mode::kDlaa;
+       const char* provider = Upscaler::ProviderName(entry.provider);
+       name = g_temporal ? "off" : "smaa";
+       g_object_motion = g_temporal && REXCVAR_GET(native_x_renderer_object_motion);
+@@ -3328,6 +3554,12 @@
+                   frame, g_scaling.TakeApplied(), g_uploads.frames);
+     }
+     if (g_temporal) {
++      for (auto& view : g_split_views) {
++        if (!view.tried) continue;
++        REXLOG_INFO("[native_x_renderer] renderer: frame {}: split Native AA slot {} applied {} votes {} motion {} in {}",
++                    frame, &view - g_split_views.data(), view.applied, view.voted, view.motion, g_uploads.frames);
++        view.applied = view.voted = view.motion = 0;
++      }
+       uint32_t applied = g_upscaler.TakeApplied();
+       double n = std::max(double(applied), 1.0);
+       REXLOG_INFO("[native_x_renderer] renderer: frame {}: {} applied {} times in {} frames; object motion (D48), "
+@@ -3338,6 +3570,12 @@
+       g_motion = {};
+       if (g_frame_generation) {
+         FrameGeneration::Stats generation = g_framegen.TakeStats();
++        if (g_split_generated) {
++          REXLOG_INFO("[native_x_renderer] renderer: frame {}: complete split frames generated {}", frame, g_split_generated);
++          generation.generated += g_split_generated;
++          generation.skipped -= std::min(g_split_generated, generation.skipped);
++          g_split_generated = 0;
++        }
+         OverlayMotion::Stats overlay = g_overlay_motion.TakeStats();
+         REXLOG_INFO("[native_x_renderer] renderer: frame {}: frame generation (D123): {} frames generated, {} game "
+                     "frames without one; the game's frames {:.2f} ms apart; the 2D layer's motion (D124): {} draws, "
+diff -ruN a/shaders.cpp b/shaders.cpp
+--- a/shaders.cpp	2026-12-19 19:47:37.808548195 -0300
++++ b/shaders.cpp	2026-12-19 20:11:31.169175186 -0300
+@@ -66,8 +66,7 @@
+   device_ = device;
+   scale_ = scale;
+   scale_in_constants_ = scale_in_constants;
+-  // What the device created by device.cpp has. DiligentCore enables neither clip and cull distances nor
+-  // sample rate shading, and NativeXRenderer sets texture swizzles in the shader (system constants) rather
++  // What the device created by device.cpp has. DiligentCore enables no cull distances, and NativeXRenderer sets texture swizzles in the shader (system constants) rather
+   // than in image views. Memory export (vertex and pixel stores) is not used by POTCAWE; off for now.
+   features_ = rg::SpirvShaderTranslator::Features(false);
+   const auto& info = device->GetDeviceInfo();
+@@ -85,6 +84,9 @@
+   // Alpha to coverage on targets with one sample: the translator applies its 2x2 dither through the shader's sample
+   // mask, which it writes only with sample rate shading (D138).
+   features_.sample_rate_shading = SampleRateShadingEnabled(device);
++  // User clip planes: the game cuts what it draws for a reflection at the water level.
++  features_.clip_distance = ClipDistanceEnabled(device);
++  REXLOG_INFO("[native_x_renderer] user clip planes {}", features_.clip_distance ? "on" : "off: the device has no clip distances");
+   REXLOG_INFO("[native_x_renderer] sample rate shading {}: alpha to coverage on 1x targets {}",
+               features_.sample_rate_shading ? "on" : "off",
+               features_.sample_rate_shading ? "dithers in 2x2 as on the console (D138)" : "is off");
+diff -ruN a/shaders.h b/shaders.h
+--- a/shaders.h	2026-12-19 19:47:37.810416530 -0300
++++ b/shaders.h	2026-12-19 20:11:50.766478483 -0300
+@@ -53,6 +53,7 @@
+ 
+   // The render thread's translator, for the default modifications (it translates nothing).
+   rex::graphics::SpirvShaderTranslator& translator() { return *translator_; }
++  bool clip_distance() const { return features_.clip_distance; }
+   const rex::graphics::SpirvShaderTranslator::Features& features() const { return features_; }
+ 
+   // The guest shader with this microcode (big-endian dwords, as in guest memory), analyzed. Created on
+diff -ruN a/upscaler.cpp b/upscaler.cpp
+--- a/upscaler.cpp	2026-12-19 19:47:37.878816338 -0300
++++ b/upscaler.cpp	2026-12-19 19:47:37.990986486 -0300
+@@ -140,6 +140,36 @@
+ }
+ )";
+ 
++// Frame generation's depth. FidelityFX moves every pixel to the generated frame and keeps the nearest by this frame's
++// depth: water rushing under the camera is by then nearer than the boat it had not yet passed, and took the pixels of
++// the boat's stern. So what stood still in the world gets its depth in the last frame; what moved on its own (its motion
++// is not the camera's) keeps its own.
++constexpr const char* kGenerationDepthPS = R"(#version 450
++layout(set = 0, binding = 0) uniform MotionConstants {
++  mat4 reprojection;
++  vec4 size;
++  vec4 jitter;
++  vec4 depth_range;
++};
++layout(set = 0, binding = 1) uniform sampler2D depthTex;
++layout(set = 0, binding = 2) uniform sampler2D motionTex;
++layout(location = 0) out float out_depth;
++void main() {
++  ivec2 pixel = ivec2(gl_FragCoord.xy);
++  float depth = (texelFetch(depthTex, pixel, 0).r - depth_range.x) / (depth_range.y - depth_range.x);
++  out_depth = depth;
++  vec2 uv = (vec2(pixel) + 0.5 - jitter.xy) * size.zw;
++  vec4 last = reprojection * vec4(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, depth, 1.0);
++  if (last.w <= 0.0 || depth >= 1.0) return;  // behind the last camera, or the sky
++  vec2 last_uv = vec2(last.x / last.w * 0.5 + 0.5, 0.5 - last.y / last.w * 0.5);
++  vec2 camera = (last_uv - uv) * size.xy;
++  vec2 off = texelFetch(motionTex, pixel, 0).rg - camera;
++  // A pixel, and 1 % of a long motion (RG16F's precision).
++  if (dot(off, off) > 1.0 + 0.0001 * dot(camera, camera)) return;
++  out_depth = clamp(last.z / last.w, 0.0, 1.0);
++}
++)";
++
+ struct MotionConstants {
+   float reprojection[16];
+   float size[4];
+@@ -326,7 +356,7 @@
+   RefCntAutoPtr<IShader> vs = CreateShader(device, SHADER_TYPE_VERTEX, kMotionVS, "NativeXRenderer motion vectors VS");
+   RefCntAutoPtr<IShader> ps = CreateShader(device, SHADER_TYPE_PIXEL, kMotionPS, "NativeXRenderer motion vectors PS");
+   auto depth_pass = [&](RefCntAutoPtr<IPipelineState>& pso, RefCntAutoPtr<IShaderResourceBinding>& srb,
+-                        const char* name, IShader* pixel, TEXTURE_FORMAT format) {
++                        const char* name, IShader* pixel, TEXTURE_FORMAT format, uint32_t textures = 1) {
+     if (!constants_ || !vs || !pixel) return;
+     GraphicsPipelineStateCreateInfo info;
+     info.PSODesc.Name = name;
+@@ -339,16 +369,19 @@
+     info.GraphicsPipeline.DepthStencilDesc.DepthEnable = False;
+     info.pVS = vs;
+     info.pPS = pixel;
+-    ShaderResourceVariableDesc variable{SHADER_TYPE_PIXEL, "depthTex", SHADER_RESOURCE_VARIABLE_TYPE_DYNAMIC};
++    ShaderResourceVariableDesc variables[] = {
++        {SHADER_TYPE_PIXEL, "depthTex", SHADER_RESOURCE_VARIABLE_TYPE_DYNAMIC},
++        {SHADER_TYPE_PIXEL, "motionTex", SHADER_RESOURCE_VARIABLE_TYPE_DYNAMIC}};
+     SamplerDesc point;
+     point.MinFilter = point.MagFilter = point.MipFilter = FILTER_TYPE_POINT;
+     point.AddressU = point.AddressV = point.AddressW = TEXTURE_ADDRESS_CLAMP;
+-    ImmutableSamplerDesc sampler{SHADER_TYPE_PIXEL, "depthTex", point};
++    ImmutableSamplerDesc samplers[] = {{SHADER_TYPE_PIXEL, "depthTex", point},
++                                       {SHADER_TYPE_PIXEL, "motionTex", point}};
+     info.PSODesc.ResourceLayout.DefaultVariableType = SHADER_RESOURCE_VARIABLE_TYPE_STATIC;
+-    info.PSODesc.ResourceLayout.Variables = &variable;
+-    info.PSODesc.ResourceLayout.NumVariables = 1;
+-    info.PSODesc.ResourceLayout.ImmutableSamplers = &sampler;
+-    info.PSODesc.ResourceLayout.NumImmutableSamplers = 1;
++    info.PSODesc.ResourceLayout.Variables = variables;
++    info.PSODesc.ResourceLayout.NumVariables = textures;
++    info.PSODesc.ResourceLayout.ImmutableSamplers = samplers;
++    info.PSODesc.ResourceLayout.NumImmutableSamplers = textures;
+     device->CreateGraphicsPipelineState(info, &pso);
+     if (pso) {
+       pso->GetStaticVariableByName(SHADER_TYPE_PIXEL, "MotionConstants")->Set(constants_);
+@@ -367,6 +400,15 @@
+     REXLOG_ERROR("[native_x_renderer] {}: the depth copy pass could not be set up", Name());
+     return false;
+   }
++  if (frame_inputs_on_) {
++    RefCntAutoPtr<IShader> generation_ps =
++        CreateShader(device, SHADER_TYPE_PIXEL, kGenerationDepthPS, "NativeXRenderer generation depth PS");
++    depth_pass(generation_depth_pso_, generation_depth_srb_, "NativeXRenderer generation depth", generation_ps,
++               TEX_FORMAT_R32_FLOAT, 2);
++    if (!generation_depth_srb_) {
++      REXLOG_WARN("[native_x_renderer] {}: frame generation uses this frame's depth only", Name());
++    }
++  }
+   available_ = true;
+   NextFrame();
+   return true;
+@@ -393,6 +435,11 @@
+                           BIND_SHADER_RESOURCE | BIND_RENDER_TARGET);
+   depth_copy_ = CreateTexture(device_, "NativeXRenderer upscaler depth", color_desc.Width, color_desc.Height,
+                               TEX_FORMAT_R32_FLOAT, BIND_SHADER_RESOURCE | BIND_RENDER_TARGET);
++  generation_depth_.Release();
++  if (generation_depth_srb_) {
++    generation_depth_ = CreateTexture(device_, "NativeXRenderer generation depth", color_desc.Width, color_desc.Height,
++                                      TEX_FORMAT_R32_FLOAT, BIND_SHADER_RESOURCE | BIND_RENDER_TARGET);
++  }
+   output_ = CreateTexture(device_, "NativeXRenderer upscaler output", output_desc.Width, output_desc.Height,
+                           output_desc.Format, BIND_SHADER_RESOURCE | BIND_UNORDERED_ACCESS);
+   bool ok = motion_ && depth_copy_ && output_;
+@@ -423,6 +470,25 @@
+   context->SetRenderTargets(0, nullptr, nullptr, RESOURCE_STATE_TRANSITION_MODE_NONE);
+ }
+ 
++void Upscaler::DrawGenerationDepth(IDeviceContext* context, ITextureView* depth_srv) {
++  ITextureView* rtv = generation_depth_->GetDefaultView(TEXTURE_VIEW_RENDER_TARGET);
++  context->SetRenderTargets(1, &rtv, nullptr, RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
++  Viewport viewport;
++  viewport.Width = float(generation_depth_->GetDesc().Width);
++  viewport.Height = float(generation_depth_->GetDesc().Height);
++  viewport.MaxDepth = 1.0f;
++  context->SetViewports(1, &viewport, 0, 0);
++  context->SetPipelineState(generation_depth_pso_);
++  generation_depth_srb_->GetVariableByName(SHADER_TYPE_PIXEL, "depthTex")->Set(depth_srv);
++  generation_depth_srb_->GetVariableByName(SHADER_TYPE_PIXEL, "motionTex")
++      ->Set(motion_->GetDefaultView(TEXTURE_VIEW_SHADER_RESOURCE));
++  context->CommitShaderResources(generation_depth_srb_, RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
++  DrawAttribs draw;
++  draw.NumVertices = 3;
++  context->Draw(draw);
++  context->SetRenderTargets(0, nullptr, nullptr, RESOURCE_STATE_TRANSITION_MODE_NONE);
++}
++
+ bool Upscaler::Apply(IDeviceContext* context, ITexture* color, ITexture* depth, ITextureView* depth_srv,
+                      ITexture* output, const std::array<float, 16>& view_projection, float z_min, float z_max,
+                      const std::function<void(ITextureView*)>& object_motion, const Mat4d* camera_reprojection) {
+@@ -513,6 +579,7 @@
+ 
+   frame_inputs_ = {};
+   CopyDepth(context, depth_srv);
++  if (generation_depth_) DrawGenerationDepth(context, depth_srv);
+   g_pass_timestamps.Mark(device_, context, 3);
+   UpscaleInputs in;
+   in.color = color;
+@@ -546,6 +613,7 @@
+   if (frame_inputs_on_ && depth_copy_) {
+     frame_inputs_.depth = depth_copy_;
+     frame_inputs_.motion = motion_;
++    frame_inputs_.generation_depth = generation_depth_;
+     frame_inputs_.jitter_x = jitter_[0];
+     frame_inputs_.jitter_y = jitter_[1];
+     CameraFromViewProjection(view_projection, frame_inputs_.camera_near, frame_inputs_.camera_far, frame_inputs_.fov_y);
+diff -ruN a/upscaler.h b/upscaler.h
+--- a/upscaler.h	2026-12-19 19:47:37.871335186 -0300
++++ b/upscaler.h	2026-12-19 19:47:37.991951772 -0300
+@@ -93,6 +93,8 @@
+   struct FrameInputs {
+     Diligent::ITexture* depth = nullptr;
+     Diligent::ITexture* motion = nullptr;
++    // FidelityFX frame generation's: `depth`, but with what stood still in the world where it was in the last frame.
++    Diligent::ITexture* generation_depth = nullptr;
+     float jitter_x = 0.0f, jitter_y = 0.0f;
+     float camera_near = 0.1f, camera_far = 1000.0f, fov_y = 1.0f;
+     std::array<float, 16> reprojection{};  // the camera's, rows for a row vector: last clip = this clip x it
+@@ -110,6 +112,8 @@
+ 
+  private:
+   bool EnsureResources(Diligent::ITexture* color, Diligent::ITexture* depth, Diligent::ITexture* output);
++  // Into generation_depth_ (FrameInputs' generation_depth), from the motion vector pass's constants and result.
++  void DrawGenerationDepth(Diligent::IDeviceContext* context, Diligent::ITextureView* depth_srv);
+   // The view's depth copied as R32_FLOAT into depth_copy_, 0 at the near plane (FSR 3.1 and frame generation's).
+   void CopyDepth(Diligent::IDeviceContext* context, Diligent::ITextureView* depth_srv);
+ 
+@@ -123,6 +127,10 @@
+   Diligent::RefCntAutoPtr<Diligent::IPipelineState> depth_copy_pso_;
+   Diligent::RefCntAutoPtr<Diligent::IShaderResourceBinding> depth_copy_srb_;
+   Diligent::RefCntAutoPtr<Diligent::ITexture> depth_copy_;
++  // Frame generation's depth (R32_FLOAT at the input size), only with frame_inputs_on_.
++  Diligent::RefCntAutoPtr<Diligent::IPipelineState> generation_depth_pso_;
++  Diligent::RefCntAutoPtr<Diligent::IShaderResourceBinding> generation_depth_srb_;
++  Diligent::RefCntAutoPtr<Diligent::ITexture> generation_depth_;
+   uint32_t input_size_[2] = {}, output_size_[2] = {};
+ 
+   // The motion vector pass: a full-screen triangle into motion_ (RG16F, host pixels).

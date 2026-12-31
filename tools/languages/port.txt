@@ -1,0 +1,624 @@
+# English text of the menus of the port|ru|pl|tr|zh-Hans. Without a line here a text is shown in English.
+Cheats|Читы|Kody|Hileler|作弊
+Infinite boost|Бесконечное турбо|Nieskończone turbo|Sınırsız turbo|无限加速
+The boost tank never empties. Works at once, even during a race.|Турбо никогда не кончается. Действует сразу, даже в гонке.|Turbo nigdy się nie kończy. Działa od razu, nawet w trakcie wyścigu.|Turbo hiç bitmez. Yarış sırasında bile hemen çalışır.|加速槽永不耗尽。立即生效，比赛中也可用。
+Your boost tank stays full.|Шкала турбо всегда полна.|Zbiornik turbo zawsze pełny.|Turbo deposu hep dolu kalır.|加速槽始终是满的。
+Opens every skin of every boat.|Открывает все раскраски всех лодок.|Odblokowuje wszystkie malowania łodzi.|Tüm teknelerin tüm boyalarını açar.|开放所有船只的全部涂装。
+Skins from feats can be bought with credits.|Раскраски за подвиги можно купить за кредиты.|Malowania za wyczyny można kupić za kredyty.|Marifet boyaları krediyle alınabilir.|壮举涂装可用点数购买。
+Every credit prize pays twice.|Все призы в кредитах удваиваются.|Każda nagroda w kredytach jest podwójna.|Her kredi ödülü iki katı öder.|所有点数奖励翻倍。
+Opens at the title, without the logos.|Сразу титульный экран, без логотипов.|Od razu ekran tytułowy, bez logo.|Logolar olmadan başlık ekranında açılır.|直接进入标题画面，跳过标志。
+Double credits|Двойные кредиты|Podwójne kredyty|Çift kredi|双倍点数
+Every prize in credits pays twice. Works from the next race on.|Все призы в кредитах удваиваются. Со следующей гонки.|Każda nagroda w kredytach jest podwójna. Od następnego wyścigu.|Her kredi ödülü iki katı öder. Sonraki yarıştan itibaren geçerlidir.|所有点数奖励翻倍。从下一场比赛起生效。
+Skip the intro|Пропускать заставку|Pomiń wstęp|Girişi atla|跳过开场
+The game opens straight at the title, without the logos of the companies.|Игра начинается сразу с титульного экрана, без логотипов компаний.|Gra zaczyna się od ekranu tytułowego, bez logo firm.|Oyun, şirket logoları olmadan doğrudan başlık ekranında açılır.|游戏直接进入标题画面，不显示公司标志。
+Buy the special skins|Покупка особых раскрасок|Kupuj specjalne malowania|Özel boyaları satın al|购买特别涂装
+Skins that need a special feat can also be bought with credits. They cost more than the common ones.|Раскраски за особые подвиги можно купить за кредиты. Они дороже обычных.|Malowania za specjalne wyczyny można też kupić za kredyty. Są droższe od zwykłych.|Özel marifet isteyen boyalar krediyle de alınabilir. Sıradanlardan daha pahalıdır.|需要特殊壮举的涂装也可用点数购买，价格高于普通涂装。
+All boat skins|Все раскраски лодок|Wszystkie malowania łodzi|Tüm tekne boyaları|全部船只涂装
+Every skin of every boat can be picked. Turn it on before opening the boat screen.|Можно выбрать любую раскраску любой лодки. Включите до экрана лодок.|Można wybrać każde malowanie każdej łodzi. Włącz przed ekranem łodzi.|Her teknenin her boyası seçilebilir. Tekne ekranını açmadan önce açın.|可选择任意船只的任意涂装。请在打开选船画面前启用。
+Diagnostics|Диагностика|Diagnostyka|Tanılama|诊断
+Graphics|Графика|Grafika|Grafik|画面
+Audio|Звук|Dźwięk|Ses|声音
+Input|Управление|Sterowanie|Kontroller|操作
+Game|Игра|Gra|Oyun|游戏
+Trophies|Достижения|Osiągnięcia|Başarımlar|成就
+Custom|Свой вариант|Własne|Özel|自定义
+restart|после перезапуска|po restarcie|yeniden başlatınca|重启后生效
+Windows only|только Windows|tylko Windows|yalnızca Windows|仅限 Windows
+not included in this version|нет в этой версии|brak w tej wersji|bu sürümde yok|此版本不包含
+needs Microsoft Visual C++ 2015-2022 (x64)|нужен Microsoft Visual C++ 2015-2022 (x64)|wymaga Microsoft Visual C++ 2015-2022 (x64)|Microsoft Visual C++ 2015-2022 (x64) gerekir|需要 Microsoft Visual C++ 2015-2022 (x64)
+Size of the picture and of the window. Applies the next time the game starts.|Размер картинки и окна. Применится при следующем запуске.|Rozmiar obrazu i okna. Zadziała przy następnym uruchomieniu.|Görüntünün ve pencerenin boyutu. Oyun yeniden açılınca geçerli olur.|画面和窗口的大小。下次启动游戏时生效。
+Output resolution|Разрешение вывода|Rozdzielczość wyjściowa|Çıkış çözünürlüğü|输出分辨率
+Aspect ratio|Соотношение сторон|Proporcje obrazu|En boy oranı|画面比例
+Automatic follows the screen. A wider picture shows more to the sides, a taller one more above and below. Applies the next time the game starts.|Авто: как у экрана. Широкая картинка показывает больше по бокам, высокая - сверху и снизу. Применится при следующем запуске.|Automatyczne dopasowuje się do ekranu. Szerszy obraz pokazuje więcej po bokach, wyższy u góry i u dołu. Zadziała przy następnym uruchomieniu.|Otomatik, ekrana uyar. Geniş görüntü yanlardan, uzun görüntü üstten ve alttan daha çok gösterir. Oyun yeniden açılınca geçerli olur.|自动跟随屏幕。更宽的画面显示更多两侧内容，更高的画面显示更多上下内容。下次启动时生效。
+Display mode|Режим экрана|Tryb wyświetlania|Görüntü modu|显示模式
+Windowed|В окне|W oknie|Pencere|窗口
+Borderless|Без рамки|Bez ramek|Kenarlıksız|无边框
+Fullscreen|Полный экран|Pełny ekran|Tam ekran|全屏
+Borderless switches to other windows faster. Applies the next time the game starts.|Без рамки быстрее переключаться на другие окна. Применится при следующем запуске.|Bez ramek szybciej przełącza się do innych okien. Zadziała przy następnym uruchomieniu.|Kenarlıksız modda diğer pencerelere daha hızlı geçilir. Oyun yeniden açılınca geçerli olur.|无边框模式切换窗口更快。下次启动时生效。
+FPS limit|Лимит FPS|Limit FPS|FPS sınırı|帧率上限
+Without a limit the game goes up to the Hz of the screen, or past them with V-Sync off. Race speed does not change. Applies the next time the game starts.|Без лимита FPS доходит до частоты экрана, а без V-Sync и выше. Скорость гонки не меняется. Применится при следующем запуске.|Bez limitu gra dochodzi do Hz ekranu, a bez V-Sync wyżej. Tempo wyścigu się nie zmienia. Zadziała przy następnym uruchomieniu.|Sınırsızken oyun ekranın Hz değerine, V-Sync kapalıysa üstüne çıkar. Yarış hızı değişmez. Oyun yeniden açılınca geçerli olur.|无上限时可达屏幕刷新率，关闭垂直同步则可超过。比赛速度不变。下次启动时生效。
+Other value|Другое значение|Inna wartość|Başka değer|其他数值
+Buttons on screen|Кнопки на экране|Przyciski na ekranie|Ekrandaki düğmeler|屏幕按键图标
+Automatic follows the controller or the keyboard in use.|Авто: по используемому геймпаду или клавиатуре.|Automatyczne dopasowuje się do używanego pada lub klawiatury.|Otomatik, kullanılan kumandaya ya da klavyeye uyar.|自动跟随正在使用的手柄或键盘。
+Automatic|Авто|Automatyczne|Otomatik|自动
+Keyboard|Клавиатура|Klawiatura|Klavye|键盘
+Keyboard keys|Клавиши|Klawisze|Klavye tuşları|键盘按键
+Monitor|Монитор|Monitor|Monitör|显示器
+0 lets the OS decide. 1 is the primary display.|0: выбирает система. 1: основной экран.|0 zostawia wybór systemowi. 1 to główny ekran.|0 seçimi sisteme bırakır. 1 ana ekrandır.|0 由系统决定，1 为主显示器。
+Profile|Профиль|Profil|Profil|配置
+Sets the resolution, the anti-aliasing and the filter at once. Applies the next time the game starts.|Сразу задаёт разрешение, сглаживание и фильтр. Применится при следующем запуске.|Ustawia naraz rozdzielczość, wygładzanie i filtr. Zadziała przy następnym uruchomieniu.|Çözünürlüğü, kenar yumuşatmayı ve filtreyi birlikte ayarlar. Oyun yeniden açılınca geçerli olur.|一次设定分辨率、抗锯齿和过滤。下次启动时生效。
+Maximum quality|Максимальное качество|Najwyższa jakość|En yüksek kalite|最高画质
+Balanced (default)|Баланс (по умолчанию)|Wyważony (domyślny)|Dengeli (varsayılan)|均衡（默认）
+Balanced|Баланс|Wyważony|Dengeli|均衡
+Performance (Deck, Ally, weak GPU)|Производительность (Deck, Ally, слабая видеокарта)|Wydajność (Deck, Ally, słaba karta)|Performans (Deck, Ally, zayıf GPU)|性能（Deck、Ally、入门显卡）
+Performance|Производительность|Wydajność|Performans|性能
+Quality|Качество|Jakość|Kalite|质量
+Frame generation|Генерация кадров|Generowanie klatek|Kare üretimi|帧生成
+Makes a new frame between each two of the game's. The game draws at most half of the screen's Hz: on 120 Hz, 60 drawn become 120.|Создаёт новый кадр между каждыми двумя. Игра рисует не больше половины частоты экрана: на 120 Гц из 60 кадров получается 120.|Tworzy nową klatkę między każdymi dwiema. Gra rysuje najwyżej połowę Hz ekranu: przy 120 Hz z 60 robi się 120.|Oyunun her iki karesi arasına yeni bir kare ekler. Oyun, ekran Hz'inin en çok yarısını çizer: 120 Hz'de 60 kare 120 olur.|在游戏每两帧之间生成一帧。游戏最多绘制屏幕刷新率的一半：120 Hz 时，60 帧变为 120 帧。
+Same as the output|Как у вывода|Jak wyjściowa|Çıkışla aynı|与输出相同
+Internal resolution|Внутреннее разрешение|Rozdzielczość wewnętrzna|İç çözünürlük|内部分辨率
+Size the 3D scene is drawn at.|Размер, в котором рисуется 3D-сцена.|Rozmiar, w którym rysowana jest scena 3D.|3B sahnenin çizildiği boyut.|3D 场景的绘制尺寸。
+Off|Выкл.|Wył.|Kapalı|关
+On|Вкл.|Wł.|Açık|开
+No|Нет|Nie|Hayır|否
+Yes|Да|Tak|Evet|是
+Open|Открыть|Otwórz|Aç|打开
+Native|Родное|Natywna|Doğal|原生
+Anything but the native size draws the scene smaller.|Всё, кроме родного размера, рисует сцену меньше.|Każdy rozmiar poza natywnym rysuje mniejszą scenę.|Doğal boyut dışındakiler sahneyi daha küçük çizer.|除原生尺寸外，场景会以更小尺寸绘制。
+Anti-aliasing|Сглаживание|Wygładzanie krawędzi|Kenar yumuşatma|抗锯齿
+0 leaves the picture as drawn.|0 оставляет картинку как есть.|0 zostawia obraz bez zmian.|0, görüntüyü olduğu gibi bırakır.|0 表示保持原画面。
+Shadows|Тени|Cienie|Gölgeler|阴影
+Light is the Xbox 360's size. High has sharper edges and uses more video memory.|«Лёгкие»: размер как на Xbox 360. «Высокие» чётче, но требуют больше видеопамяти.|Lekkie mają rozmiar z Xbox 360. Wysokie są ostrzejsze i zużywają więcej pamięci karty.|Hafif, Xbox 360 boyutudur. Yüksek daha keskin kenarlıdır ve daha çok ekran belleği kullanır.|“轻量”为 Xbox 360 的尺寸。“高”边缘更清晰，占用更多显存。
+Original|Оригинал|Oryginalne|Orijinal|原版
+Intermediate|Средняя|Średnia|Orta|中等
+Maximum|Максимум|Maksimum|En yüksek|最高
+Same as the internal resolution|Как внутреннее разрешение|Jak rozdzielczość wewnętrzna|İç çözünürlükle aynı|与内部分辨率相同
+Light|Лёгкие|Lekkie|Hafif|轻量
+High|Высокое|Wysokie|Yüksek|高
+HD textures|HD-текстуры|Tekstury HD|HD dokular|高清贴图
+Anisotropic filtering|Анизотропная фильтрация|Filtrowanie anizotropowe|Anizotropik filtreleme|各向异性过滤
+Sharpens the track surface ahead of you. Nearly free, and the best value here.|Делает трассу впереди чётче. Почти ничего не стоит.|Wyostrza powierzchnię trasy przed tobą. Prawie nic nie kosztuje.|Önünüzdeki parkur yüzeyini netleştirir. Neredeyse bedavadır.|让前方赛道表面更清晰，几乎不耗性能。
+Game default (no override)|Как в игре|Domyślne gry|Oyunun varsayılanı|游戏默认
+Hide idle cursor|Скрывать курсор|Ukryj nieużywany kursor|Boştaki imleci gizle|隐藏闲置光标
+Lets the game see the Guide button of the controller.|Игра видит кнопку Guide геймпада.|Gra widzi przycisk Guide pada.|Oyunun kumandadaki Guide düğmesini görmesini sağlar.|让游戏识别手柄的 Guide 键。
+Mouse & keyboard mode|Мышь и клавиатура|Mysz i klawiatura|Fare ve klavye modu|键鼠模式
+Keyboard and mouse as a controller. Steering is all-or-nothing, so harsh for driving.|Клавиатура и мышь вместо геймпада. Руль только до упора, поэтому управлять резковато.|Klawiatura i mysz jako pad. Skręt jest zero-jedynkowy, więc prowadzi się ostro.|Klavye ve fare kumanda yerine geçer. Dümen ya tam ya hiçtir, sürüş serttir.|键鼠模拟手柄。转向只有全开或全关，驾驶手感较生硬。
+Mouse sensitivity|Чувствительность мыши|Czułość myszy|Fare hassasiyeti|鼠标灵敏度
+Scales mouse movement into right-stick travel.|Переводит движение мыши в правый стик.|Zamienia ruch myszy na prawą gałkę.|Fare hareketini sağ çubuğa çevirir.|将鼠标移动换算为右摇杆幅度。
+Controller slot|Номер геймпада|Numer pada|Kumanda yuvası|手柄位置
+Which of the four pad slots the keyboard occupies.|Какой из четырёх геймпадов заменяет клавиатура.|Który z czterech padów zastępuje klawiatura.|Klavyenin dört kumanda yuvasından hangisini kullandığı.|键盘占用四个手柄位置中的哪一个。
+Achievement notices|Уведомления о достижениях|Powiadomienia o osiągnięciach|Başarım bildirimleri|成就通知
+Shown during play when the game unlocks one.|Появляются в игре при получении.|Pokazywane w grze po zdobyciu.|Oyunda bir başarım açılınca gösterilir.|游戏中解锁成就时显示。
+Career bonus!|Бонус карьеры!|Bonus za karierę!|Kariyer bonusu!|生涯奖励！
+Career bonus|Бонус карьеры|Bonus za karierę|Kariyer bonusu|生涯奖励
+Achievement prizes|Призы за достижения|Nagrody za osiągnięcia|Başarım ödülleri|成就奖励
+Each achievement pays credits, the hardest also boat points. Those already done are paid when the game opens.|Каждое достижение даёт кредиты, а трудные ещё и очки. За уже полученные платят при запуске.|Każde osiągnięcie daje kredyty, a najtrudniejsze także punkty. Zdobyte wcześniej są wypłacane przy starcie gry.|Her başarım kredi, en zorları puan da verir. Önceden kazanılanlar oyun açılınca ödenir.|每个成就奖励点数，最难的还有升级点。已完成的会在游戏启动时发放。
+Each achievement pays credits; the hardest, upgrade points too.|Каждое достижение даёт кредиты, а самые трудные ещё и очки улучшений.|Każde osiągnięcie daje kredyty, a najtrudniejsze także punkty ulepszeń.|Her başarım kredi verir; en zorları yükseltme puanı da.|每个成就奖励点数，最难的还奖励升级点。
+Achievement sound|Звук достижения|Dźwięk osiągnięcia|Başarım sesi|成就音效
+A short chime with the notice.|Короткий сигнал вместе с уведомлением.|Krótki dźwięk razem z powiadomieniem.|Bildirimle birlikte kısa bir ses.|通知出现时播放短音。
+Language|Язык|Język|Dil|语言
+60 FPS (original)|60 FPS (оригинал)|60 FPS (oryginał)|60 FPS (orijinal)|60 FPS（原版）
+30 FPS (maximum GPU savings)|30 FPS (максимум экономии)|30 FPS (największa oszczędność)|30 FPS (en çok GPU tasarrufu)|30 FPS（最省显卡）
+40 FPS (Steam Deck / 40 Hz screen)|40 FPS (Steam Deck / экран 40 Гц)|40 FPS (Steam Deck / ekran 40 Hz)|40 FPS (Steam Deck / 40 Hz ekran)|40 FPS（Steam Deck / 40 Hz 屏幕）
+Unlimited (experimental)|Без лимита (эксперимент)|Bez limitu (eksperymentalne)|Sınırsız (deneysel)|无上限（实验性）
+MSAA does not work together with frame generation. The game is using SMAA.|MSAA не работает вместе с генерацией кадров. Сейчас используется SMAA.|MSAA nie działa z generowaniem klatek. Gra używa SMAA.|MSAA, kare üretimiyle birlikte çalışmaz. Oyun SMAA kullanıyor.|MSAA 不能与帧生成同时使用。游戏正在使用 SMAA。
+MSAA is on. The first time, the scenery may come in little by little for a few seconds.|MSAA включено. В первый раз окружение может появляться постепенно несколько секунд.|MSAA włączone. Za pierwszym razem otoczenie może przez kilka sekund pojawiać się stopniowo.|MSAA açık. İlk seferde manzara birkaç saniye boyunca yavaş yavaş gelebilir.|MSAA 已开启。首次使用时，场景可能在几秒内逐渐出现。
+On. In use now.|Включено и работает.|Włączone, już działa.|Açık. Şu an kullanılıyor.|已开启，正在使用。
+This screen has too few Hz for the FPS limit in use. Use the 30 FPS limit.|Частоты экрана мало для этого лимита. Выберите лимит 30 FPS.|Ekran ma za mało Hz dla tego limitu. Wybierz limit 30 FPS.|Ekranın Hz değeri bu FPS sınırı için az. 30 FPS sınırını kullanın.|屏幕刷新率不足以使用当前帧率上限。请使用 30 FPS 上限。
+It could not start on this graphics card. The game goes on without it.|Не запустилось на этой видеокарте. Игра продолжается без него.|Nie udało się uruchomić na tej karcie. Gra działa bez tego.|Bu ekran kartında başlatılamadı. Oyun onsuz devam ediyor.|无法在此显卡上启动。游戏将在不使用它的情况下继续。
+needs an NVIDIA RTX card|нужна видеокарта NVIDIA RTX|wymaga karty NVIDIA RTX|NVIDIA RTX kart gerekir|需要 NVIDIA RTX 显卡
+needs an NVIDIA RTX 40 card or newer|нужна NVIDIA RTX 40 или новее|wymaga NVIDIA RTX 40 lub nowszej|NVIDIA RTX 40 veya yenisi gerekir|需要 NVIDIA RTX 40 或更新的显卡
+Video and graphics|Видео и графика|Obraz i grafika|Video ve grafik|视频与画面
+Screen, resolution, frames per second, textures and graphics effects.|Экран, разрешение, кадры в секунду, текстуры и эффекты.|Ekran, rozdzielczość, klatki, tekstury i efekty graficzne.|Ekran, çözünürlük, kare hızı, dokular ve grafik efektleri.|屏幕、分辨率、帧率、贴图和画面特效。
+Unlimited|Без лимита|Bez limitu|Sınırsız|无上限
+Whole pictures, at the pace of the screen. Off, the controls answer a little sooner, but the picture may tear. With frame generation it is always on.|Кадры целиком, в темпе экрана. Без неё управление чуть быстрее, но картинка может рваться. С генерацией кадров всегда включена.|Pełne obrazy w tempie ekranu. Po wyłączeniu sterowanie reaguje nieco szybciej, ale obraz może się rozrywać. Przy generowaniu klatek zawsze włączone.|Ekranın hızında, bütün kareler. Kapalıyken kontroller biraz daha çabuk yanıt verir ama görüntü yırtılabilir. Kare üretiminde hep açıktır.|按屏幕节奏显示完整画面。关闭后操作响应稍快，但画面可能撕裂。使用帧生成时始终开启。
+FPS counter|Счётчик FPS|Licznik FPS|FPS sayacı|帧率显示
+Shows the frames per second and the time of each frame in the corner.|Показывает в углу кадры в секунду и время кадра.|Pokazuje w rogu liczbę klatek i czas każdej z nich.|Köşede kare hızını ve her karenin süresini gösterir.|在角落显示每秒帧数和每帧时间。
+Video|Видео|Obraz|Video|视频
+Upscaling|Масштабирование|Skalowanie obrazu|Ölçek yükseltme|超采样放大
+Combines several frames: smooth edges and, below the native size, more FPS. Its quality is picked in the line below.|Объединяет несколько кадров: гладкие края, а ниже родного размера ещё и больше FPS. Качество выбирается строкой ниже.|Łączy kilka klatek: gładkie krawędzie, a poniżej natywnego rozmiaru także więcej FPS. Jakość wybierasz w wierszu niżej.|Birkaç kareyi birleştirir: yumuşak kenarlar ve doğal boyutun altında daha çok FPS. Kalitesi alttaki satırdan seçilir.|合成多帧：边缘平滑，低于原生尺寸时帧率更高。质量在下一行选择。
+Upscaling quality|Качество масштабирования|Jakość skalowania|Yükseltme kalitesi|放大质量
+No upscaling|Без масштабирования|Bez skalowania|Yükseltme yok|不放大
+SMAA is nearly free. MSAA draws every edge with more samples. With FSR, DLSS or XeSS on, that one smooths the edges.|SMAA почти бесплатно. MSAA рисует края с большим числом выборок. С FSR, DLSS или XeSS края сглаживают они.|SMAA prawie nic nie kosztuje. MSAA rysuje krawędzie większą liczbą próbek. Przy FSR, DLSS lub XeSS to one je wygładzają.|SMAA neredeyse bedavadır. MSAA her kenarı daha çok örnekle çizer. FSR, DLSS ya da XeSS açıksa kenarları o yumuşatır.|SMAA 几乎不耗性能。MSAA 用更多采样绘制边缘。开启 FSR、DLSS 或 XeSS 时由其平滑边缘。
+By the upscaling|Через масштабирование|Przez skalowanie|Yükseltme ile|由放大处理
+Sharpness|Резкость|Ostrość|Keskinlik|锐度
+Draw distance|Дальность прорисовки|Zasięg rysowania|Çizim mesafesi|绘制距离
+From how far the scenery and its details appear. Intermediate and Maximum use the GPU more.|С какого расстояния видно окружение и детали. «Средняя» и «Максимум» сильнее нагружают видеокарту.|Z jakiej odległości widać otoczenie i szczegóły. Średnia i Maksimum bardziej obciążają kartę.|Manzara ve ayrıntıların ne kadar uzaktan göründüğü. Orta ve En yüksek GPU'yu daha çok kullanır.|场景和细节的可见距离。中等和最高更耗显卡。
+They are downloaded once, in the launcher.|Скачиваются один раз, в лаунчере.|Pobiera się je raz, w launcherze.|Başlatıcıdan bir kez indirilir.|在启动器中下载一次即可。
+Graphics effects: image|Эффекты: изображение|Efekty: obraz|Efektler: görüntü|画面特效：图像
+Graphics effects: scene|Эффекты: сцена|Efekty: scena|Efektler: sahne|画面特效：场景
+Graphics effects: camera|Эффекты: камера|Efekty: kamera|Efektler: kamera|画面特效：镜头
+Effects, one by one|Эффекты по отдельности|Efekty pojedynczo|Efektler, tek tek|逐项特效
+What the groups above put together, apart.|То, что объединяют группы выше, по отдельности.|To, co łączą grupy powyżej, osobno.|Yukarıdaki grupların birleştirdikleri, ayrı ayrı.|将上面各组合并的内容分开设置。
+Scene|Сцена|Scena|Sahne|场景
+Camera|Камера|Kamera|Kamera|镜头
+Preset for each track|Набор для каждой трассы|Zestaw dla każdej trasy|Her parkura ayrı ayar|每条赛道的预设
+A heavier track can have a preset of its own.|У тяжёлой трассы может быть свой набор.|Cięższa trasa może mieć własny zestaw.|Ağır bir parkurun kendi ayarı olabilir.|较耗性能的赛道可单独设定。
+Tracks of the game|Трассы игры|Trasy z gry|Oyunun parkurları|游戏赛道
+Tracks of the DLC|Трассы DLC|Trasy z DLC|DLC parkurları|DLC 赛道
+Graphics effects: details|Эффекты: подробно|Efekty: szczegóły|Efektler: ayrıntılar|画面特效：细节
+Sound and languages|Звук и языки|Dźwięk i języki|Ses ve diller|声音与语言
+Language of the game, volumes, subtitles and units.|Язык игры, громкость, субтитры и единицы.|Język gry, głośność, napisy i jednostki.|Oyunun dili, ses düzeyleri, altyazılar ve birimler.|游戏语言、音量、字幕和单位。
+For the whole game: texts, subtitles, menus and launcher.|Для всей игры: тексты, субтитры и меню. Меняется сразу.|Dla całej gry: teksty, napisy i menu. Zmienia się od razu.|Tüm oyun için: metinler, altyazılar ve menüler. Hemen değişir.|适用于整个游戏：文本、字幕和菜单。立即切换。
+Buttons on screen, keys, mouse and the commands of the game.|Кнопки на экране, клавиши, мышь и команды игры.|Przyciski na ekranie, klawisze, mysz i sterowanie gry.|Ekrandaki düğmeler, tuşlar, fare ve oyunun komutları.|屏幕图标、按键、鼠标和游戏指令。
+Move the mouse to show it again.|Двиньте мышь, чтобы показать его снова.|Porusz myszą, aby go pokazać.|Yeniden göstermek için fareyi oynatın.|移动鼠标即可再次显示。
+Guide button in game|Кнопка Guide в игре|Przycisk Guide w grze|Oyunda Guide düğmesi|游戏内 Guide 键
+Pick the keyboard key of each action.|Выберите клавишу для каждого действия.|Wybierz klawisz dla każdej czynności.|Her eylemin klavye tuşunu seçin.|为每个操作选择按键。
+Controller commands|Команды геймпада|Przyciski pada|Kumanda komutları|手柄指令
+See what each button of the controller does.|Что делает каждая кнопка геймпада.|Zobacz, co robi każdy przycisk pada.|Kumandadaki her düğmenin ne yaptığını görün.|查看手柄每个按键的作用。
+Press accept and then the new key. Esc cancels. If another action used it, the two swap.|Нажмите «принять», затем новую клавишу. Esc отменяет. Если она уже занята, действия поменяются.|Naciśnij akceptację, a potem nowy klawisz. Esc anuluje. Jeśli jest zajęty, czynności zamienią się miejscami.|Kabul'e, sonra yeni tuşa basın. Esc iptal eder. Tuş başka eylemdeyse ikisi yer değiştirir.|按确定，然后按新按键。Esc 取消。若已被占用，则两者互换。
+Driving|Вождение|Jazda|Sürüş|驾驶
+Buttons|Кнопки|Przyciski|Düğmeler|按键
+Game and cheats|Игра и читы|Gra i kody|Oyun ve hileler|游戏与作弊
+Achievement notices, boost, skins, credits and intro.|Уведомления, турбо, раскраски, кредиты и заставка.|Powiadomienia, turbo, malowania, kredyty i wstęp.|Başarım bildirimleri, turbo, boyalar, kredi ve giriş.|成就通知、加速、涂装、点数和开场。
+First turn on FSR, DLSS or XeSS in Upscaling, in the line above.|Сначала включите FSR, DLSS или XeSS строкой выше.|Najpierw włącz FSR, DLSS lub XeSS w wierszu wyżej.|Önce üst satırdan FSR, DLSS ya da XeSS'i açın.|请先在上一行开启 FSR、DLSS 或 XeSS。
+Press the key...|Нажмите клавишу...|Naciśnij klawisz...|Tuşa basın...|请按键……
+none|нет|brak|yok|无
+minimal|минимум|minimalny|çok az|极低
+low|низкая|niski|düşük|低
+medium|средняя|średni|orta|中
+high|высокая|wysoki|yüksek|高
+very high|очень высокая|bardzo wysoki|çok yüksek|很高
+. Appears on the next track that opens.|. Появится на следующей трассе.|. Pojawi się na następnej trasie.|. Açılan sonraki parkurda görünür.|。在下一条打开的赛道上生效。
+Handheld|Портативный|Przenośny|Taşınabilir|掌机
+Low|Низкое|Niskie|Düşük|低
+Medium|Среднее|Średnie|Orta|中
+Cinematic|Кинематограф|Kinowe|Sinematik|电影级
+Ultra|Ультра|Ultra|Ultra|极致
+The game's|Как в игре|Jak w grze|Oyununki|游戏原有
+Strong|Сильно|Mocne|Güçlü|强
+Effects preset|Набор эффектов|Zestaw efektów|Efekt ayarı|特效预设
+Sets all the effects at once. Original is the picture of the game, with no change at all.|Задаёт все эффекты сразу. «Оригинал» - картинка игры без изменений.|Ustawia wszystkie efekty naraz. Oryginalne to obraz gry bez żadnych zmian.|Tüm efektleri birden ayarlar. Orijinal, oyunun hiç değişmemiş görüntüsüdür.|一次设定所有特效。“原版”即游戏原始画面，毫无改动。
+Colours|Цвета|Kolory|Renkler|色彩
+The game's keeps the original saturation with any preset. Livelier makes the colours stronger, also the same with all of them.|«Как в игре» сохраняет исходную насыщенность. «Ярче» усиливает цвета при любом наборе.|Jak w grze zachowuje oryginalne nasycenie. Żywsze wzmacnia kolory w każdym zestawie.|Oyununki, her ayarda özgün doygunluğu korur. Daha canlı, renkleri güçlendirir.|“游戏原有”在任何预设下保持原饱和度。“更鲜艳”增强色彩。
+Livelier|Ярче|Żywsze|Daha canlı|更鲜艳
+Lighting and materials|Свет и материалы|Światło i materiały|Işık ve malzemeler|光照与材质
+Medium: highlights and reflections by angle. High: also relief, wet rock, varnish on the boats and stronger lamps.|Среднее: блики и отражения под углом. Высокое: ещё рельеф, мокрый камень, лак на лодках и яркие лампы.|Średnie: połyski i odbicia zależne od kąta. Wysokie: także wypukłości, mokra skała, lakier łodzi i mocniejsze lampy.|Orta: açıya göre parlama ve yansımalar. Yüksek: ayrıca kabartma, ıslak kaya, tekne verniği ve güçlü lambalar.|中：随角度变化的高光与反射。高：另有凹凸、湿岩石、船体清漆和更强的灯光。
+Shadow softness|Мягкость теней|Miękkość cieni|Gölge yumuşaklığı|阴影柔和度
+Shadows of the sun with a soft edge, without steps.|Тени от солнца с мягким краем, без ступенек.|Cienie słońca z miękką krawędzią, bez schodków.|Güneş gölgeleri yumuşak kenarlı, basamaksız.|太阳阴影边缘柔和，无锯齿。
+Ambient occlusion|Фоновое затенение|Okluzja otoczenia|Ortam örtmesi|环境光遮蔽
+Darkens corners and where surfaces meet, in place of the game's own.|Затемняет углы и стыки поверхностей вместо эффекта игры.|Przyciemnia kąty i styki powierzchni zamiast efektu gry.|Oyununkinin yerine köşeleri ve yüzey birleşimlerini koyulaştırır.|加深角落和表面交界处，取代游戏自带效果。
+Water|Вода|Woda|Su|水面
+Ripples, glint of the sun, light through the waves, dancing reflections and wet shores.|Рябь, блеск солнца, свет сквозь волны, игра отражений и мокрые берега.|Zmarszczki, blask słońca, światło w falach, tańczące odbicia i mokre brzegi.|Dalgacıklar, güneş parıltısı, dalgalardan geçen ışık, oynaşan yansımalar ve ıslak kıyılar.|涟漪、阳光闪烁、透过波浪的光、摇曳的反射和潮湿的岸边。
+Fog and sun shafts|Туман и лучи солнца|Mgła i promienie słońca|Sis ve güneş huzmeleri|雾与阳光光束
+Fog that follows height and the sun, and shafts of light when it is in view.|Туман зависит от высоты и солнца; лучи, когда оно в кадре.|Mgła zależna od wysokości i słońca oraz promienie, gdy je widać.|Yüksekliğe ve güneşe uyan sis; güneş görününce ışık huzmeleri.|随高度和太阳变化的雾，太阳可见时有光束。
+Post-processing|Постобработка|Efekty końcowe|Son işleme|后期处理
+Light that spills from what is bright, film contrast and automatic exposure.|Свечение ярких мест, киношный контраст и автоэкспозиция.|Poświata jasnych miejsc, filmowy kontrast i automatyczna ekspozycja.|Parlak yerlerden taşan ışık, film kontrastı ve otomatik pozlama.|亮处泛光、电影对比度和自动曝光。
+Motion blur|Размытие в движении|Rozmycie ruchu|Hareket bulanıklığı|动态模糊
+Blurs what goes by fast. The boat stays sharp.|Размывает то, что быстро мелькает. Лодка остаётся чёткой.|Rozmywa to, co szybko mija. Łódź pozostaje ostra.|Hızla geçenleri bulanıklaştırır. Tekne net kalır.|模糊快速掠过的景物，船只保持清晰。
+Vignette|Виньетка|Winieta|Vinyet|暗角
+Darkens the corners of the picture a little.|Слегка затемняет углы картинки.|Lekko przyciemnia rogi obrazu.|Görüntünün köşelerini biraz koyulaştırır.|略微加深画面四角。
+Film grain|Зерно плёнки|Ziarno filmowe|Film greni|胶片颗粒
+A fine texture, as in a film.|Мелкая фактура, как в кино.|Drobna faktura jak w filmie.|Filmdeki gibi ince bir doku.|如电影般的细微颗粒。
+Chromatic aberration|Хроматическая аберрация|Aberracja chromatyczna|Renk sapması|色差
+Splits the colours near the edges, as an old lens does.|Разводит цвета у краёв, как старый объектив.|Rozdziela kolory przy krawędziach jak stary obiektyw.|Eski bir mercek gibi kenarlarda renkleri ayırır.|边缘处色彩分离，如老式镜头。
+Water surface|Поверхность воды|Powierzchnia wody|Su yüzeyi|水体表面
+Fine ripples, glint and light through the waves. High: more waves, sky reflected by angle and foam with volume.|Мелкая рябь, блеск и свет сквозь волны. Высокое: больше волн, отражение неба и объёмная пена.|Drobne zmarszczki, blask i światło w falach. Wysokie: więcej fal, odbicie nieba i pełniejsza piana.|İnce dalgacıklar, parıltı ve dalgadan geçen ışık. Yüksek: daha çok dalga, açıya göre gök yansıması ve hacimli köpük.|细腻涟漪、闪光和透过波浪的光。高：更多波浪、随角度反射天空和立体泡沫。
+Water light on rocks|Свет воды на скалах|Światło wody na skałach|Kayalarda su ışığı|岩石上的水光
+The light of the waves dances on what is near the water.|Блики волн играют на том, что рядом с водой.|Światło fal tańczy na tym, co jest blisko wody.|Dalgaların ışığı suya yakın yüzeylerde oynaşır.|波光在水边物体上摇曳。
+Wet shore|Мокрый берег|Mokry brzeg|Islak kıyı|潮湿岸边
+Darker, shinier ground and rock beside the water.|Земля и камни у воды темнее и блестят.|Ciemniejszy, błyszczący grunt i skały przy wodzie.|Su kenarında daha koyu, parlak zemin ve kaya.|水边的地面和岩石更深、更有光泽。
+Fog|Туман|Mgła|Sis|雾
+Fog that follows height and brightens towards the sun.|Туман зависит от высоты и светлеет к солнцу.|Mgła zależna od wysokości, jaśniejsza w stronę słońca.|Yüksekliğe uyan, güneşe doğru aydınlanan sis.|随高度变化，朝太阳方向变亮的雾。
+Sun shafts|Лучи солнца|Promienie słońca|Güneş huzmeleri|阳光光束
+Shafts of light between the rocks when the sun is ahead.|Лучи между скалами, когда солнце впереди.|Snopy światła między skałami, gdy słońce jest z przodu.|Güneş öndeyken kayaların arasında ışık huzmeleri.|太阳在前方时，岩石间出现光束。
+Bloom|Свечение|Poświata|Işık taşması|泛光
+Light spills from what is very bright.|Очень яркое светится вокруг.|Światło rozlewa się z bardzo jasnych miejsc.|Çok parlak yerlerden ışık taşar.|非常亮的地方溢出光芒。
+Film contrast|Киношный контраст|Filmowy kontrast|Film kontrastı|电影对比度
+Deeper darks and stronger lights, without changing the colours.|Глубже тени и сильнее свет, без изменения цветов.|Głębsze cienie i mocniejsze światła bez zmiany kolorów.|Renkleri değiştirmeden daha derin karanlıklar, daha güçlü ışıklar.|暗部更深、亮部更强，不改变色彩。
+Automatic exposure|Автоэкспозиция|Automatyczna ekspozycja|Otomatik pozlama|自动曝光
+Brightens dark places and holds back very bright ones, as the eye does.|Осветляет тёмные места и сдерживает яркие, как глаз.|Rozjaśnia ciemne miejsca i tłumi bardzo jasne, jak oko.|Göz gibi, karanlık yerleri aydınlatır, çok parlakları kısar.|如人眼般提亮暗处，压制过亮处。
+A preset for this track alone. Used when it opens.|Набор только для этой трассы. Применяется при её открытии.|Zestaw tylko dla tej trasy. Używany przy jej otwarciu.|Yalnızca bu parkur için ayar. Parkur açılınca kullanılır.|仅用于此赛道的预设，打开时生效。
+Same as the others|Как у остальных|Jak pozostałe|Diğerleriyle aynı|与其他相同
+Throttle|Газ|Gaz|Hızlan|加速行驶
+Brake|Тормоз|Hamulec|Fren|刹车
+Boost / confirm|Турбо / принять|Turbo / akceptuj|Turbo / onayla|加速 / 确定
+Jump|Прыжок|Skok|Zıpla|跳跃
+Steer left|Влево|W lewo|Sola dön|左转
+Steer right|Вправо|W prawo|Sağa dön|右转
+Up (menus)|Вверх (меню)|W górę (menu)|Yukarı (menüler)|上（菜单）
+Down (menus)|Вниз (меню)|W dół (menu)|Aşağı (menüler)|下（菜单）
+Back|Назад|Wstecz|Geri|返回
+Y button|Кнопка Y|Przycisk Y|Y düğmesi|Y 键
+Start / pause|Старт / пауза|Start / pauza|Başlat / duraklat|开始 / 暂停
+Applies the next time the game starts.|Применится при следующем запуске.|Zadziała przy następnym uruchomieniu.|Oyun yeniden açılınca geçerli olur.|下次启动游戏时生效。
+Chosen: it applies when the game restarts.|Выбрано: применится после перезапуска.|Wybrano: zadziała po restarcie gry.|Seçildi: oyun yeniden başlayınca geçerli olur.|已选择：重启游戏后生效。
+Needs a restart.|Нужен перезапуск.|Wymaga restartu.|Yeniden başlatma gerekir.|需要重启。
+1 more option below|ещё 1 пункт ниже|jeszcze 1 opcja niżej|aşağıda 1 seçenek daha|下方还有 1 个选项
+more options below|пунктов ниже|opcji niżej|seçenek daha aşağıda|个选项在下方
+CREDITS|КРЕДИТЫ|KREDYTY|KREDİ|点数
+Price:|Цена:|Cena:|Fiyat:|价格：
+credits.|кр.|kr.|kredi.|点数。
+You need|Не хватает|Brakuje|Eksik:|还差
+more.|кр.|kr.|kredi.|点数。
+Press ACCEPT to buy it.|Нажмите «ПРИНЯТЬ», чтобы купить.|Naciśnij AKCEPTUJ, aby kupić.|Satın almak için KABUL'e basın.|按确定键购买。
+(unsupported)|(не поддерживается)|(nieobsługiwane)|(desteklenmiyor)|（不支持）
+Secret achievement|Секретное достижение|Tajne osiągnięcie|Gizli başarım|隐藏成就
+Keep playing to find out.|Играйте дальше, чтобы узнать.|Graj dalej, aby się dowiedzieć.|Öğrenmek için oynamaya devam edin.|继续游戏即可揭晓。
+Race with up to 4 players on this device, in split screen.|До 4 игроков на одном экране.|Do 4 graczy na podzielonym ekranie.|Bölünmüş ekranda 4 oyuncuya kadar yarışın.|在本机分屏，最多 4 名玩家。
+Garage|Гараж|Garaż|Garaj|车库
+GARAGE|ГАРАЖ|GARAŻ|GARAJ|车库
+Pick a boat|Выберите лодку|Wybierz łódź|Tekne seçin|选择船只
+See your boats, change their paint and upgrade each one.|Смотрите свои лодки, меняйте раскраску и улучшайте их.|Oglądaj swoje łodzie, zmieniaj malowanie i ulepszaj je.|Teknelerinizi görün, boyasını değiştirin ve yükseltin.|查看您的船只，更换涂装并进行升级。
+Upgrades|Улучшения|Ulepszenia|Yükseltmeler|升级
+GAIN|ПРИРОСТ|ZYSK|KAZANÇ|提升
+COST|ЦЕНА|KOSZT|BEDEL|花费
+NOTICE|ВНИМАНИЕ|UWAGA|BİLDİRİM|提示
+UPGRADE|УЛУЧШИТЬ|ULEPSZ|YÜKSELT|升级
+All the options|Все настройки|Wszystkie opcje|Tüm seçenekler|全部选项
+Video, graphics, sound, controls, language, cheats and help.|Видео, графика, звук, управление, язык, читы и помощь.|Obraz, grafika, dźwięk, sterowanie, język, kody i pomoc.|Video, grafik, ses, kontroller, dil, hileler ve yardım.|视频、画面、声音、操作、语言、作弊和帮助。
+CHANGE THE KEY|СМЕНИТЬ КЛАВИШУ|ZMIEŃ KLAWISZ|TUŞU DEĞİŞTİR|更改按键
+Restart needed|Нужен перезапуск|Potrzebny restart|Yeniden başlatma gerekli|需要重启
+Restart the game|Перезапустить игру|Uruchom grę ponownie|Oyunu yeniden başlat|重启游戏
+Waiting for a restart:|Ждут перезапуска:|Czekają na restart:|Yeniden başlatmayı bekleyenler:|等待重启：
+No option is waiting for a restart.|Ничто не ждёт перезапуска.|Żadna opcja nie czeka na restart.|Yeniden başlatma bekleyen seçenek yok.|没有等待重启的选项。
+DEFAULTS|СБРОС|DOMYŚLNE|VARSAYILAN|默认
+Could not save. Check that the settings folder can be written to.|Не удалось сохранить. Проверьте доступ к папке настроек.|Nie udało się zapisać. Sprawdź, czy folder ustawień pozwala na zapis.|Kaydedilemedi. Ayar klasörüne yazılabildiğini denetleyin.|无法保存。请检查设置文件夹是否可写。
+Everything on this screen is back to the default.|Всё на этом экране сброшено.|Wszystko na tym ekranie ma wartości domyślne.|Bu ekrandaki her şey varsayılana döndü.|此画面的所有设置已恢复默认。
+PRIZES|ПРИЗЫ|NAGRODY|ÖDÜLLER|奖励
+See the achievements still to do and those you have done.|Полученные и ещё не полученные достижения.|Zobacz osiągnięcia zdobyte i te do zdobycia.|Kazandığınız ve kalan başarımları görün.|查看未完成和已完成的成就。
+DLC installed|DLC установлено|DLC zainstalowane|DLC yüklü|DLC 已安装
+DLC not installed|DLC не установлено|DLC niezainstalowane|DLC yüklü değil|DLC 未安装
+The Tempest Pack is active. It adds new tracks, boats, skins and achievements to the game. Everything is already in the races.|Tempest Pack активен. Он добавляет трассы, лодки, раскраски и достижения. Всё уже в игре.|Tempest Pack jest aktywny. Dodaje trasy, łodzie, malowania i osiągnięcia. Wszystko jest już w grze.|Tempest Pack etkin. Oyuna yeni parkur, tekne, boya ve başarım ekler. Hepsi yarışlarda hazır.|Tempest Pack 已启用，新增赛道、船只、涂装和成就，均已可用。
+We recommend installing the Tempest Pack DLC: it adds new tracks, boats, skins and achievements. Use the launcher, in Extra content (DLC).|Советуем установить DLC Tempest Pack: новые трассы, лодки, раскраски и достижения. В лаунчере: Extra content (DLC).|Polecamy DLC Tempest Pack: nowe trasy, łodzie, malowania i osiągnięcia. W launcherze: Extra content (DLC).|Tempest Pack DLC'sini öneririz: yeni parkur, tekne, boya ve başarımlar. Başlatıcıda: Extra content (DLC).|建议安装 Tempest Pack DLC：新增赛道、船只、涂装和成就。请在启动器的 Extra content (DLC) 中安装。
+Not enough credits|Не хватает кредитов|Za mało kredytów|Yetersiz kredi|点数不足
+. Your balance:|. На счету:|. Masz:|. Bakiyeniz:|。您的余额：
+. You need|. Не хватает|. Brakuje|. Eksik:|。还差
+more. Race on the tracks you own to earn more.|кр. Участвуйте в гонках, чтобы заработать.|kr. Ścigaj się, aby zarobić więcej.|kredi. Daha çok kazanmak için yarışın.|点数。在已有赛道比赛即可赚取。
+Buy|Купить|Kupić|Satın alınsın mı:|购买
+for|за|za|, bedeli|，价格
+credits?|кр.?|kr.?|kredi?|点数？
+Balance:|На счету:|Stan konta:|Bakiye:|余额：
+. After buying:|. После покупки:|. Po zakupie:|. Alımdan sonra:|。购买后：
+The boats and tracks already open stay open.|Открытые лодки и трассы останутся открытыми.|Odblokowane łodzie i trasy pozostaną odblokowane.|Açılmış tekne ve parkurlar açık kalır.|已解锁的船只和赛道保持解锁。
+and others|и другие|i inne|ve diğerleri|等
+Restart the game now?|Перезапустить игру сейчас?|Uruchomić grę ponownie teraz?|Oyun şimdi yeniden başlatılsın mı?|现在重启游戏？
+If not, it is already saved and applies the next time you open it.|Если нет, всё уже сохранено и применится при следующем запуске.|Jeśli nie, zmiany są zapisane i zadziałają przy następnym uruchomieniu.|Hayır derseniz de kaydedildi; oyunu bir sonraki açışınızda geçerli olur.|否则设置已保存，下次启动时生效。
+The game closes and opens again with the new options. A race in progress is lost. Restart now?|Игра закроется и откроется с новыми настройками. Текущая гонка пропадёт. Перезапустить?|Gra zamknie się i otworzy z nowymi opcjami. Trwający wyścig przepadnie. Uruchomić ponownie?|Oyun kapanıp yeni seçeneklerle açılır. Süren yarış kaybolur. Yeniden başlatılsın mı?|游戏将关闭并以新选项重新打开，正在进行的比赛会丢失。现在重启？
+The old screen mode is back.|Вернулся прежний режим экрана.|Wrócił poprzedni tryb ekranu.|Eski ekran moduna dönüldü.|已恢复原显示模式。
+Keep this screen mode? Without an answer the old one returns in|Оставить этот режим экрана? Без ответа прежний вернётся через|Zachować ten tryb ekranu? Bez odpowiedzi poprzedni wróci za|Bu ekran modu kalsın mı? Yanıt gelmezse eskisine dönülür:|保留此显示模式？若无响应将恢复原模式，剩余
+Saved|Сохранено|Zapisano|Kaydedildi|已保存
+The options were saved.|Настройки сохранены.|Opcje zapisane.|Seçenekler kaydedildi.|选项已保存。
+Prizes off: the achievements pay nothing.|Призы выключены: достижения ничего не дают.|Nagrody wyłączone: osiągnięcia nic nie dają.|Ödüller kapalı: başarımlar ödeme yapmaz.|奖励已关闭：成就不发放奖励。
+Prizes on.|Призы включены.|Nagrody włączone.|Ödüller açık.|奖励已开启。
+Buy this boat to open its garage.|Купите лодку, чтобы открыть её гараж.|Kup tę łódź, aby otworzyć jej garaż.|Garajını açmak için bu tekneyi alın.|购买此船即可打开其车库。
+English|Английский|Angielski|İngilizce|英语
+Japanese|Японский|Japoński|Japonca|日语
+Korean|Корейский|Koreański|Korece|韩语
+Chinese (Traditional)|Китайский (традиц.)|Chiński (tradycyjny)|Çince (Geleneksel)|繁体中文
+Russian|Русский|Rosyjski|Rusça|俄语
+Chinese (Simplified)|Китайский (упрощ.)|Chiński (uproszczony)|Çince (Basitleştirilmiş)|简体中文
+Top speed|Скорость|Prędkość|Azami hız|最高速度
+Acceleration|Ускорение|Przyspieszenie|Hızlanma|加速度
+Handling|Управляемость|Sterowność|Kontrol|操控
+Stability|Устойчивость|Stabilność|Denge|稳定性
+Speed limit|Предел скорости|Limit prędkości|Hız sınırı|速度上限
+Engine thrust|Тяга двигателя|Ciąg silnika|Motor itişi|引擎推力
+Turning speed|Скорость поворота|Szybkość skrętu|Dönüş hızı|转向速度
+Steadiness on waves and jumps|Устойчивость на волнах и в прыжках|Stabilność na falach i w skokach|Dalga ve atlayışlarda denge|在波浪和跳跃中的稳定性
+Boost strength|Сила турбо|Siła turbo|Turbo gücü|加速强度
+MAX|МАКС.|MAKS.|EN ÇOK|已满
+1 point|1 очко|1 punkt|1 puan|1 点
+points|очков|pkt|puan|点
+Use the upgrades|С улучшениями|Użyj ulepszeń|Yükseltmeleri kullan|使用升级
+Use it as factory|Заводской вариант|Wersja fabryczna|Fabrika hâliyle kullan|使用原厂状态
+The boat races as it left the factory. The upgrades are kept.|Лодка едет в заводском виде. Улучшения сохраняются.|Łódź ściga się w wersji fabrycznej. Ulepszenia zostają.|Tekne fabrikadan çıktığı gibi yarışır. Yükseltmeler saklanır.|船只以原厂状态参赛，升级会保留。
+Races with the factory boat without losing what you bought.|Заводская лодка без потери купленного.|Ścigasz się fabryczną łodzią, nie tracąc zakupów.|Satın aldıklarınızı kaybetmeden fabrika teknesiyle yarışır.|以原厂船只参赛，已购内容不会丢失。
+Already at its best.|Уже на максимуме.|Już na maksimum.|Zaten en iyi hâlinde.|已达最佳。
+This is the limit of this boat: it is not one of its strengths.|Это предел этой лодки: не её сильная сторона.|To limit tej łodzi: nie jest to jej mocna strona.|Bu teknenin sınırı bu: güçlü yanlarından değil.|这是此船的上限：并非其强项。
+Free points:|Свободные очки:|Wolne punkty:|Boş puan:|可用点数：
+Costs|Стоит|Kosztuje|Bedeli:|花费
+Statistics|Статистика|Statystyki|İstatistikler|统计
+Races, wins, distance and credits of this boat.|Гонки, победы, расстояние и кредиты этой лодки.|Wyścigi, wygrane, dystans i kredyty tej łodzi.|Bu teknenin yarışları, zaferleri, mesafesi ve kredisi.|此船的比赛、胜场、里程和点数。
+Use 1 free point? You have|Потратить 1 очко? У вас|Użyć 1 punktu? Masz|1 boş puan kullanılsın mı? Elinizde:|使用 1 个可用点数？您有
+Upgrade for|Улучшить за|Ulepszyć za|Yükseltme bedeli:|升级价格
+. After:|. Останется:|. Zostanie:|. Sonra:|。之后：
+more. Race to earn more.|кр. Участвуйте в гонках.|kr. Ścigaj się, aby zarobić.|kredi. Kazanmak için yarışın.|点数。比赛可赚取更多。
+Bars|Столбцы|Słupki|Çubuklar|条形
+Lines|Линии|Linie|Çizgiler|线形
+This skin already has 2 paints of yours.\nPick one of them on the list of skins to change it, or give one its original look to make room.|У этой раскраски уже есть 2 ваших варианта.\nВыберите один из них в списке или верните одному исходный вид.|To malowanie ma już 2 twoje wersje.\nWybierz jedną z listy, aby ją zmienić, lub przywróć jednej oryginalny wygląd.|Bu boyanın zaten 2 sürümü sizin.\nDeğiştirmek için listeden birini seçin ya da birini özgün hâline döndürün.|此涂装已有 2 个您的版本。\n请在涂装列表中选择一个修改，或将其中一个恢复原样以腾出位置。
+My paint|Моя раскраска|Moje malowanie|Benim boyam|我的涂装
+It could not be saved.\nCheck the free space on the disk.|Не удалось сохранить.\nПроверьте место на диске.|Nie udało się zapisać.\nSprawdź wolne miejsce na dysku.|Kaydedilemedi.\nDiskteki boş alanı denetleyin.|无法保存。\n请检查磁盘可用空间。
+Main|Основной|Główny|Ana|主色
+Secondary|Второй|Drugi|İkincil|副色
+Details|Детали|Detale|Ayrıntılar|细节
+Effects|Эффекты|Efekty|Efektler|效果
+Tattoos|Тату|Tatuaże|Dövmeler|纹身
+Symbols|Символы|Symbole|Simgeler|符号
+Flags|Флаги|Flagi|Bayraklar|旗帜
+Letters|Буквы|Litery|Harfler|字母
+My pictures|Мои картинки|Moje obrazki|Resimlerim|我的图片
+None|Нет|Brak|Yok|无
+Hull|Корпус|Kadłub|Gövde|船体
+Plain|Однотонный|Gładki|Düz|纯色
+Original keeps the drawing of the skin. Plain paints it all in the main colour, for stickers.|«Оригинал» сохраняет рисунок. «Однотонный» красит всё основным цветом, под наклейки.|Oryginalne zachowuje wzór. Gładki maluje całość głównym kolorem, pod naklejki.|Orijinal, boyanın desenini korur. Düz, çıkartmalar için hepsini ana renge boyar.|“原版”保留涂装图案。“纯色”全部涂成主色，便于贴纸。
+Part|Часть|Część|Bölüm|部位
+Which of the three colours of the paint changes.|Какой из трёх цветов меняется.|Który z trzech kolorów się zmienia.|Boyanın üç renginden hangisinin değişeceği.|更改涂装三种颜色中的哪一种。
+Colour|Цвет|Kolor|Renk|颜色
+Ready colours. The original one is before white.|Готовые цвета. Исходный стоит перед белым.|Gotowe kolory. Oryginalny jest przed białym.|Hazır renkler. Özgün renk beyazdan önce.|预设颜色。原色在白色之前。
+Recent|Недавние|Ostatnie|Son kullanılan|最近使用
+The last colours you saved.|Последние сохранённые цвета.|Ostatnio zapisane kolory.|Son kaydettiğiniz renkler.|您最近保存的颜色。
+Hue|Оттенок|Odcień|Ton|色相
+Turns the colour around the rainbow.|Проводит цвет по всей радуге.|Przesuwa kolor po całej tęczy.|Rengi gökkuşağı boyunca değiştirir.|在色环上改变颜色。
+Saturation|Насыщенность|Nasycenie|Doygunluk|饱和度
+From grey to vivid.|От серого до яркого.|Od szarego do żywego.|Griden canlıya.|从灰到鲜艳。
+Brightness|Яркость|Jasność|Parlaklık|亮度
+From dark to light.|От тёмного до светлого.|Od ciemnego do jasnego.|Koyudan açığa.|从暗到亮。
+Sticker|Наклейка|Naklejka|Çıkartma|贴纸
+Picks which sticker of the hull you change.|Какую наклейку на корпусе менять.|Którą naklejkę na kadłubie zmieniasz.|Gövdedeki hangi çıkartmanın değişeceğini seçer.|选择要修改的船体贴纸。
+Kind|Вид|Rodzaj|Tür|类型
+Your pictures: PNG with a clear background in the ADESIVOS folder, beside the game.|Ваши картинки: PNG с прозрачным фоном в папке ADESIVOS рядом с игрой.|Twoje obrazki: PNG z przezroczystym tłem w folderze ADESIVOS obok gry.|Resimleriniz: oyunun yanındaki ADESIVOS klasöründe saydam arka planlı PNG.|您的图片：放在游戏旁 ADESIVOS 文件夹中的透明背景 PNG。
+Picture|Картинка|Obrazek|Resim|图片
+Changes the picture, shown on the boat at once.|Меняет картинку, сразу видно на лодке.|Zmienia obrazek, od razu widać go na łodzi.|Resmi değiştirir; teknede hemen görünür.|更换图片，立即显示在船上。
+Tints the picture. White ones take the whole colour.|Окрашивает картинку. Белые принимают цвет полностью.|Barwi obrazek. Białe przyjmują cały kolor.|Resmi boyar. Beyaz olanlar rengi tam alır.|为图片着色。白色图片会完全呈现该颜色。
+Size|Размер|Rozmiar|Boyut|大小
+Width of the sticker.|Ширина наклейки.|Szerokość naklejki.|Çıkartmanın genişliği.|贴纸宽度。
+Turn|Поворот|Obrót|Döndür|旋转
+Turns 5 degrees at a time.|Поворачивает на 5 градусов.|Obraca co 5 stopni.|Her seferinde 5 derece döndürür.|每次旋转 5 度。
+Opacity|Непрозрачность|Krycie|Opaklık|不透明度
+Less opacity lets the paint show through.|Меньше - сквозь неё видна краска.|Mniejsze krycie odsłania malowanie.|Azaldıkça altındaki boya görünür.|越低越能透出底色。
+Mirror|Отразить|Odbicie|Aynala|镜像
+Turns the picture the other way.|Разворачивает картинку в другую сторону.|Odwraca obrazek w drugą stronę.|Resmi ters yöne çevirir.|将图片左右翻转。
+Layer|Слой|Warstwa|Katman|图层
+To the right, the sticker goes over the others.|Вправо: наклейка поверх других.|W prawo: naklejka nad innymi.|Sağa doğru, çıkartma diğerlerinin üstüne çıkar.|向右则贴纸位于其他贴纸之上。
+Paint|Раскраска|Malowanie|Boya|涂装
+On the boat|На лодке|Na łodzi|Teknedeki|船上的
+None kept yet. Use Save as.|Пока ничего нет. Нажмите «Сохранить как».|Jeszcze nic. Użyj Zapisz jako.|Henüz kayıt yok. Farklı kaydet'i kullanın.|尚未保存。请使用“另存为”。
+Pick one and see it on the boat. It only counts after SAVE.|Выберите и посмотрите на лодке. Действует только после «СОХРАНИТЬ».|Wybierz i zobacz na łodzi. Liczy się dopiero po ZAPISZ.|Birini seçip teknede görün. KAYDET'e basınca geçerli olur.|选择后可在船上预览，保存后才生效。
+Your pictures|Ваши картинки|Twoje obrazki|Resimleriniz|您的图片
+Go along|Приложить|Dołącz|Birlikte gitsin|一并导出
+Name only|Только имя|Tylko nazwa|Yalnızca adı|仅名称
+When exporting: send along only pictures you may share.|При экспорте: только те, которыми можно делиться.|Przy eksporcie: dołączaj tylko obrazki, które możesz udostępnić.|Dışa aktarırken: yalnızca paylaşabileceğiniz resimleri ekleyin.|导出时：仅附带您有权分享的图片。
+Boat name|Имя лодки|Nazwa łodzi|Tekne adı|船名
+Goes along|Приложить|Dołączona|Birlikte gider|一并导出
+Left out|Не прилагать|Pominięta|Eklenmez|不附带
+When exporting: the name you gave the boat may go or not.|При экспорте: прикладывать ли имя лодки.|Przy eksporcie: nazwa łodzi może zostać dołączona.|Dışa aktarırken: tekneye verdiğiniz ad eklenebilir.|导出时：可选择是否附带船名。
+SPACE|ПРОБЕЛ|SPACJA|BOŞLUK|空格
+DELETE|УДАЛИТЬ|USUŃ|SİL|删除
+Your boat|Ваша лодка|Twoja łódź|Tekneniz|您的船
+The colours of the boat, ready made or your own.|Цвета лодки: готовые или свои.|Kolory łodzi, gotowe lub własne.|Teknenin renkleri: hazır ya da size özel.|船只颜色：预设或自定义。
+Stickers|Наклейки|Naklejki|Çıkartmalar|贴纸
+Tattoos, effects, flags, letters and your own pictures.|Тату, эффекты, флаги, буквы и свои картинки.|Tatuaże, efekty, flagi, litery i własne obrazki.|Dövmeler, efektler, bayraklar, harfler ve kendi resimleriniz.|纹身、效果、旗帜、字母和您的图片。
+Speed, acceleration, handling, stability and nitro.|Скорость, ускорение, управляемость, устойчивость и турбо.|Prędkość, przyspieszenie, sterowność, stabilność i turbo.|Hız, hızlanma, kontrol, denge ve turbo.|速度、加速度、操控、稳定性和加速。
+The name shown in the lists, in the race and in the results.|Имя в списках, в гонке и в итогах.|Nazwa na listach, w wyścigu i w wynikach.|Listelerde, yarışta ve sonuçlarda görünen ad.|显示在列表、比赛和结果中的名称。
+Paint name|Название раскраски|Nazwa malowania|Boya adı|涂装名称
+The name of your paint on the list of skins.|Название вашей раскраски в списке.|Nazwa twojego malowania na liście.|Boyanızın listedeki adı.|您的涂装在列表中的名称。
+Name on the hull|Имя на корпусе|Nazwa na kadłubie|Gövdede ad|船体上的名称
+Writes the name on both sides. Then move it like any sticker.|Пишет имя на обоих бортах. Двигается как наклейка.|Pisze nazwę na obu burtach. Przesuwasz ją jak naklejkę.|Adı iki yana yazar. Sonra çıkartma gibi taşıyın.|在两侧写上名称，之后可像贴纸一样移动。
+See the boat|Осмотреть лодку|Obejrzyj łódź|Tekneyi gör|查看船只
+Turn it, zoom in and see the turbo open.|Поверните, приблизьте, посмотрите турбо.|Obróć, przybliż i zobacz otwarte turbo.|Döndürün, yaklaşın, turbonun açılışını görün.|旋转、放大并查看加速器展开。
+New sticker|Новая наклейка|Nowa naklejka|Yeni çıkartma|新贴纸
+Puts a sticker on the side of the boat in view.|Клеит на видимый борт.|Nakleja na widoczną burtę.|Teknenin görünen yanına çıkartma koyar.|在当前可见的一侧贴上贴纸。
+Write|Надпись|Napis|Yaz|文字
+A sticker with any words you like.|Наклейка с любыми словами.|Naklejka z dowolnym tekstem.|İstediğiniz sözlerle bir çıkartma.|包含任意文字的贴纸。
+Move it|Переместить|Przesuń|Taşı|移动
+Drag it over the hull with the stick. LB and RB turn it, LT and RT change the size.|Двигайте стиком. LB и RB поворачивают, LT и RT меняют размер.|Przesuwaj gałką. LB i RB obracają, LT i RT zmieniają rozmiar.|Çubukla gövdede sürükleyin. LB ve RB döndürür, LT ve RT boyutu değiştirir.|用摇杆在船体上拖动。LB/RB 旋转，LT/RT 调整大小。
+Picture and settings|Картинка и настройки|Obrazek i ustawienia|Resim ve ayarlar|图片与设置
+Picture, colour, size, turn, opacity and layer.|Картинка, цвет, размер, поворот, прозрачность, слой.|Obrazek, kolor, rozmiar, obrót, krycie i warstwa.|Resim, renk, boyut, açı, opaklık ve katman.|图片、颜色、大小、旋转、不透明度和图层。
+Duplicate|Дублировать|Powiel|Çoğalt|复制
+Another one like it, a little to the side.|Ещё одна такая же, чуть в стороне.|Druga taka sama, trochę obok.|Aynısından biraz yana bir tane daha.|在旁边再放一个相同的。
+Copy to the other side|Копия на другой борт|Kopiuj na drugą burtę|Öbür yana kopyala|复制到另一侧
+The same sticker on the other side of the hull. Words can still be read.|Та же наклейка на другом борту. Надпись читается.|Ta sama naklejka po drugiej stronie. Napis pozostaje czytelny.|Aynı çıkartma öbür yanda. Yazı okunur kalır.|船体另一侧的相同贴纸，文字仍可阅读。
+Delete|Удалить|Usuń|Sil|删除
+Takes this sticker off. Undo brings it back.|Снимает наклейку. «Отмена» вернёт её.|Zdejmuje naklejkę. Cofnij ją przywraca.|Bu çıkartmayı kaldırır. Geri al geri getirir.|移除此贴纸，可撤销。
+My paints|Мои раскраски|Moje malowania|Boyalarım|我的涂装
+Keep several paints, switch between them, send and receive.|Храните, переключайте, отправляйте и получайте раскраски.|Przechowuj malowania, przełączaj, wysyłaj i odbieraj.|Birkaç boya saklayın, değiştirin, gönderin ve alın.|保存多个涂装，切换、发送和接收。
+Save as|Сохранить как|Zapisz jako|Farklı kaydet|另存为
+Keeps the paint on the boat under a new name.|Сохраняет раскраску под новым именем.|Zapisuje malowanie łodzi pod nową nazwą.|Teknedeki boyayı yeni adla saklar.|以新名称保存当前涂装。
+Update this one|Обновить эту|Aktualizuj to|Bunu güncelle|更新此涂装
+Replaces the picked paint with the one the boat had.|Заменяет выбранную раскраску той, что на лодке.|Zastępuje wybrane malowanie tym z łodzi.|Seçilen boyayı teknedekiyle değiştirir.|用船上的涂装替换所选涂装。
+Replace the kept paint|Заменить раскраску|Zastąpić malowanie|Saklanan boya değişsin mi:|替换已保存的涂装
+with the one the boat had?|той, что на лодке?|tym z łodzi?|(teknedekiyle)?|为船上的涂装？
+Export paint|Экспорт раскраски|Eksportuj malowanie|Boyayı dışa aktar|导出涂装
+Makes a ZIP in the PINTURAS folder, beside the game. Nothing is published.|Создаёт ZIP в папке PINTURAS рядом с игрой. Ничего не публикуется.|Tworzy ZIP w folderze PINTURAS obok gry. Nic nie jest publikowane.|Oyunun yanındaki PINTURAS klasöründe ZIP oluşturur. Hiçbir şey yayımlanmaz.|在游戏旁的 PINTURAS 文件夹生成 ZIP，不会发布任何内容。
+Import paint|Импорт раскраски|Importuj malowanie|Boya içe aktar|导入涂装
+Takes in the paint ZIPs that are in the PINTURAS folder, beside the game.|Загружает ZIP из папки PINTURAS рядом с игрой.|Wczytuje pliki ZIP z folderu PINTURAS obok gry.|Oyunun yanındaki PINTURAS klasöründeki ZIP'leri alır.|导入游戏旁 PINTURAS 文件夹中的涂装 ZIP。
+Take off the list|Убрать из списка|Usuń z listy|Listeden çıkar|从列表移除
+Takes the picked paint off the list. The boat stays the same.|Убирает раскраску из списка. Лодка не меняется.|Usuwa malowanie z listy. Łódź się nie zmienia.|Seçilen boyayı listeden çıkarır. Tekne aynı kalır.|从列表移除所选涂装，船只不变。
+Take off the kept paint|Убрать раскраску|Usunąć malowanie|Listeden çıkarılsın mı:|移除已保存的涂装
+Pick a kept paint first.|Сначала выберите сохранённую раскраску.|Najpierw wybierz zapisane malowanie.|Önce saklanan bir boya seçin.|请先选择已保存的涂装。
+Undo|Отмена|Cofnij|Geri al|撤销
+Redo|Повтор|Ponów|Yinele|重做
+Goes one change back.|Отменяет последнее изменение.|Cofa jedną zmianę.|Bir değişikliği geri alır.|撤销一步更改。
+Does the undone change again.|Возвращает отменённое.|Przywraca cofniętą zmianę.|Geri alınan değişikliği yineler.|重做已撤销的更改。
+Original look|Исходный вид|Oryginalny wygląd|Özgün görünüm|原始外观
+Takes the colours and stickers off this skin. The upgrades stay.|Убирает цвета и наклейки. Улучшения остаются.|Usuwa kolory i naklejki. Ulepszenia zostają.|Bu boyadaki renk ve çıkartmaları kaldırır. Yükseltmeler kalır.|移除此涂装的颜色和贴纸，升级保留。
+SAVE|СОХРАНИТЬ|ZAPISZ|KAYDET|保存
+UNDO|ОТМЕНА|COFNIJ|GERİ AL|撤销
+Original skin back.|Исходная раскраска возвращена.|Przywrócono oryginalne malowanie.|Özgün boyaya dönüldü.|已恢复原涂装。
+Saved on the list of skins:|Сохранено в списке:|Zapisano na liście:|Boya listesine kaydedildi:|已保存到涂装列表：
+Pick or make a sticker first.|Сначала выберите или создайте наклейку.|Najpierw wybierz lub zrób naklejkę.|Önce bir çıkartma seçin ya da yapın.|请先选择或创建贴纸。
+The hull already has 24 stickers, the limit.|На корпусе уже 24 наклейки, это предел.|Na kadłubie są już 24 naklejki, to limit.|Gövdede sınır olan 24 çıkartma var.|船体已有 24 个贴纸，达到上限。
+You changed the paint. Save it?|Раскраска изменена. Сохранить?|Malowanie zmienione. Zapisać?|Boyayı değiştirdiniz. Kaydedilsin mi?|涂装已更改，是否保存？
+Up to 20 letters.|До 20 букв.|Do 20 liter.|En çok 20 harf.|最多 20 个字母。
+Up to 20 letters. Empty goes back to the original name.|До 20 букв. Пусто: исходное имя.|Do 20 liter. Puste przywraca oryginalną nazwę.|En çok 20 harf. Boş bırakılırsa özgün ada döner.|最多 20 个字母。留空则恢复原名。
+MIRROR|ОТРАЗИТЬ|ODBICIE|AYNALA|镜像
+NEXT PICTURE|ДАЛЕЕ|NASTĘPNY|SONRAKİ RESİM|下一张
+Grid|Сетка|Siatka|Izgara|网格
+White|Белый|Biały|Beyaz|白色
+Silver|Серебристый|Srebrny|Gümüş|银色
+Graphite|Графитовый|Grafitowy|Grafit|石墨色
+Black|Чёрный|Czarny|Siyah|黑色
+Red|Красный|Czerwony|Kırmızı|红色
+Wine|Винный|Bordowy|Bordo|酒红
+Orange|Оранжевый|Pomarańczowy|Turuncu|橙色
+Amber|Янтарный|Bursztynowy|Kehribar|琥珀色
+Yellow|Жёлтый|Żółty|Sarı|黄色
+Gold|Золотой|Złoty|Altın|金色
+Lime|Лаймовый|Limonkowy|Misket limonu|青柠色
+Green|Зелёный|Zielony|Yeşil|绿色
+Dark green|Тёмно-зелёный|Ciemnozielony|Koyu yeşil|深绿
+Turquoise|Бирюзовый|Turkusowy|Turkuaz|青绿
+Light blue|Голубой|Błękitny|Açık mavi|浅蓝
+Blue|Синий|Niebieski|Mavi|蓝色
+Navy|Тёмно-синий|Granatowy|Lacivert|藏蓝
+Purple|Фиолетовый|Fioletowy|Mor|紫色
+Pink|Розовый|Różowy|Pembe|粉色
+Brown|Коричневый|Brązowy|Kahverengi|棕色
+The name could not be saved.|Не удалось сохранить имя.|Nie udało się zapisać nazwy.|Ad kaydedilemedi.|无法保存名称。
+Paint kept:|Раскраска сохранена:|Zapisano malowanie:|Boya saklandı:|涂装已保存：
+Paint updated:|Раскраска обновлена:|Zaktualizowano malowanie:|Boya güncellendi:|涂装已更新：
+Paint taken off the list:|Раскраска убрана из списка:|Usunięto z listy:|Listeden çıkarıldı:|已从列表移除：
+Could not write in the PINTURAS folder.|Нет доступа к папке PINTURAS.|Nie można zapisać w folderze PINTURAS.|PINTURAS klasörüne yazılamadı.|无法写入 PINTURAS 文件夹。
+Ready in PINTURAS:|Готово, в PINTURAS:|Gotowe w PINTURAS:|PINTURAS içinde hazır:|已保存至 PINTURAS：
+No paint in the PINTURAS folder, beside the game.|В папке PINTURAS рядом с игрой нет раскрасок.|Brak malowań w folderze PINTURAS obok gry.|Oyunun yanındaki PINTURAS klasöründe boya yok.|游戏旁的 PINTURAS 文件夹中没有涂装。
+Paints:|Раскраски:|Malowania:|Boyalar:|涂装：
+This is a skin of the game, and its name stays.\nChange the colours or add stickers and save: your paint goes on the list of skins under the name you give it.|Это раскраска игры, её имя не меняется.\nИзмените цвета или добавьте наклейки и сохраните: ваша версия появится в списке под своим именем.|To malowanie z gry i jego nazwa zostaje.\nZmień kolory lub dodaj naklejki i zapisz: twoje malowanie trafi na listę pod własną nazwą.|Bu oyunun kendi boyasıdır, adı değişmez.\nRenkleri değiştirin ya da çıkartma ekleyip kaydedin: boyanız verdiğiniz adla listeye girer.|这是游戏自带涂装，名称不可更改。\n更改颜色或添加贴纸并保存，您的涂装会以您起的名称出现在列表中。
+Paint saved|Раскраска сохранена|Malowanie zapisane|Boya kaydedildi|涂装已保存
+Field of view|Угол обзора|Pole widzenia|Görüş alanı|视野
+Fewer degrees bring it closer, more show more of the scene.|Меньше градусов - ближе, больше - шире.|Mniej stopni przybliża, więcej pokazuje większą scenę.|Az derece yaklaştırır, çok derece daha geniş gösterir.|角度小则更近，角度大则看到更多场景。
+Exposure|Экспозиция|Ekspozycja|Pozlama|曝光
+Makes only the picture brighter or darker.|Меняет яркость только снимка.|Rozjaśnia lub przyciemnia tylko zdjęcie.|Yalnızca fotoğrafı aydınlatır ya da karartır.|仅调整照片的明暗。
+Blur|Размытие|Rozmycie|Bulanıklık|虚化
+Puts out of focus what is far from the chosen point.|Размывает всё, что далеко от выбранной точки.|Rozmywa to, co daleko od wybranego punktu.|Seçilen noktadan uzaktakileri bulanıklaştırır.|虚化远离所选点的景物。
+Focus|Фокус|Ostrość|Odak|对焦
+The boat|Лодка|Łódź|Tekne|船只
+The distance that stays sharp when the blur is on.|Расстояние, на котором при размытии остаётся чётко.|Odległość, która pozostaje ostra przy rozmyciu.|Bulanıklık açıkken net kalan mesafe.|开启虚化时保持清晰的距离。
+Of the screen|Как у экрана|Jak ekran|Ekranınki|屏幕尺寸
+Photo mode|Фоторежим|Tryb foto|Fotoğraf modu|拍照模式
+Walk the camera around the paused race and keep pictures.|Двигайте камеру по гонке на паузе и делайте снимки.|Poruszaj kamerą po zatrzymanym wyścigu i rób zdjęcia.|Duraklatılmış yarışta kamerayı gezdirip fotoğraf çekin.|在暂停的比赛中移动镜头并拍照。
+Take the picture|Сделать снимок|Zrób zdjęcie|Fotoğraf çek|拍照
+Keeps a PNG in the FOTOS folder, beside the game.|Сохраняет PNG в папке FOTOS рядом с игрой.|Zapisuje PNG w folderze FOTOS obok gry.|Oyunun yanındaki FOTOS klasörüne PNG kaydeder.|在游戏旁的 FOTOS 文件夹保存 PNG。
+Reset the camera|Сбросить камеру|Resetuj kamerę|Kamerayı sıfırla|重置镜头
+Puts the camera back where the race stopped.|Возвращает камеру на место остановки.|Przywraca kamerę tam, gdzie zatrzymał się wyścig.|Kamerayı yarışın durduğu yere döndürür.|将镜头恢复到比赛暂停处。
+Open the folder|Открыть папку|Otwórz folder|Klasörü aç|打开文件夹
+Shows the FOTOS folder on the computer.|Показывает папку FOTOS на компьютере.|Pokazuje folder FOTOS na komputerze.|Bilgisayardaki FOTOS klasörünü gösterir.|在电脑上显示 FOTOS 文件夹。
+PHOTO|СНИМОК|ZDJĘCIE|FOTOĞRAF|拍照
+HIDE|СКРЫТЬ|UKRYJ|GİZLE|隐藏
+Boat|Лодка|Łódź|Tekne|船只
+of|из|z|/|/
+Left and right change the boat.|Влево и вправо: другая лодка.|Lewo i prawo zmienia łódź.|Sol ve sağ tekneyi değiştirir.|左右切换船只。
+Get boats in Community boats or install a ZIP.|Скачайте лодки сообщества или установите ZIP.|Pobierz łodzie społeczności lub zainstaluj ZIP.|Topluluk teknelerinden indirin ya da ZIP kurun.|从社区船只下载或安装 ZIP。
+No boat in this list.|В списке нет лодок.|Brak łodzi na liście.|Bu listede tekne yok.|列表中没有船只。
+Category|Категория|Kategoria|Kategori|类别
+All|Все|Wszystkie|Tümü|全部
+What inspired the boat. Only the ones with a boat are here.|Чем вдохновлена лодка. Только категории с лодками.|Co zainspirowało łódź. Tylko kategorie z łodziami.|Tekneye ilham veren şey. Yalnızca teknesi olanlar.|船只的灵感来源，仅列出有船只的类别。
+Best rated|По рейтингу|Najlepiej oceniane|En beğenilenler|评分最高
+Yes: best rated first. No: newest first.|Да: сначала лучшие. Нет: сначала новые.|Tak: najlepsze najpierw. Nie: najnowsze najpierw.|Evet: en beğenilenler önce. Hayır: en yeniler önce.|是：评分最高优先。否：最新优先。
+File|Файл|Plik|Dosya|文件
+Looking...|Поиск...|Szukam...|Aranıyor...|正在查找……
+Put the ZIP in Downloads, on the desktop or beside the game.|Положите ZIP в «Загрузки», на рабочий стол или рядом с игрой.|Umieść ZIP w Pobranych, na pulpicie lub obok gry.|ZIP'i İndirilenler'e, masaüstüne ya da oyunun yanına koyun.|将 ZIP 放在下载文件夹、桌面或游戏旁。
+The newest come first.|Сначала новые.|Najnowsze najpierw.|En yeniler önce gelir.|最新的在前。
+The boats you take out of the selection stay in this list.|Лодки, убранные из выбора, остаются здесь.|Łodzie usunięte z wyboru zostają na tej liście.|Seçimden çıkardığınız tekneler bu listede kalır.|从选择中移除的船只保留在此列表。
+Model|Модель|Model|Model|模型
+This ZIP brings more than one model.|В этом ZIP несколько моделей.|Ten ZIP zawiera kilka modeli.|Bu ZIP birden çok model içeriyor.|此 ZIP 含多个模型。
+Name, paint, upgrades and points of this boat go to the new version.|Имя, раскраска, улучшения и очки перейдут к новой версии.|Nazwa, malowanie, ulepszenia i punkty przejdą na nową wersję.|Bu teknenin adı, boyası, yükseltmeleri ve puanları yeni sürüme geçer.|此船的名称、涂装、升级和点数将转移到新版本。
+Front|Перёд|Przód|Ön|前方
+Length|Длина|Długość|Uzunluk|长度
+Height on water|Посадка на воде|Wysokość na wodzie|Su üstü yüksekliği|水面高度
+View|Вид|Widok|Görünüm|视角
+Stern|Корма|Rufa|Kıç|船尾
+Bow|Нос|Dziób|Pruva|船首
+Side|Борт|Bok|Yan|侧面
+Top|Сверху|Z góry|Üst|顶部
+The right stick turns it. RT comes closer and LT goes away.|Правый стик вращает. RT ближе, LT дальше.|Prawa gałka obraca. RT przybliża, LT oddala.|Sağ çubuk döndürür. RT yaklaştırır, LT uzaklaştırır.|右摇杆旋转，RT 拉近，LT 拉远。
+Shows the water in the picture.|Показывает воду.|Pokazuje wodę na obrazie.|Resimde suyu gösterir.|在画面中显示水面。
+1 m grid|Сетка 1 м|Siatka 1 m|1 m ızgara|1 米网格
+Shows squares of 1 metre, to compare the size.|Клетки по 1 метру для сравнения размера.|Pokazuje kwadraty 1 m do porównania rozmiaru.|Boyutu karşılaştırmak için 1 metrelik kareler gösterir.|显示 1 米方格以比较大小。
+Turbo opening|Раскрытие турбо|Otwarcie turbo|Turbo açılışı|加速器展开
+Nozzle|Сопло|Dysza|Meme|喷口
+Pick one|Выберите|Wybierz|Birini seçin|请选择
+Height|Высота|Wysokość|Yükseklik|高度
+Tilt|Наклон|Nachylenie|Eğim|倾斜
+Ready, with your corrections|Готова, с вашими правками|Gotowa, z twoimi poprawkami|Hazır, düzeltmelerinizle|就绪（含您的修正）
+Ready|Готово|Gotowe|Hazır|就绪
+It works, but check the thrusters in Set up|Работает, но проверьте сопла в настройке|Działa, ale sprawdź dysze w Ustawieniach|Çalışıyor ama iticileri denetleyin|可用，但请在设置中检查推进器
+Turned off|Выключена|Wyłączona|Kapalı|已关闭
+Another version of this boat is in use|Используется другая версия этой лодки|Używana jest inna wersja tej łodzi|Bu teknenin başka sürümü kullanılıyor|正在使用此船的另一版本
+It cannot be used|Нельзя использовать|Nie można użyć|Kullanılamaz|无法使用
+Version|Версия|Wersja|Sürüm|版本
+There is a new version on the site:|На сайте есть новая версия:|Na stronie jest nowa wersja:|Sitede yeni sürüm var:|网站上有新版本：
+From the site|С сайта|Ze strony|Siteden|来自网站
+Looking for boats on the site...|Ищем лодки на сайте...|Szukam łodzi na stronie...|Sitede tekneler aranıyor...|正在网站上查找船只……
+No connection to the site. The installed boats keep working.|Нет связи с сайтом. Установленные лодки работают.|Brak połączenia ze stroną. Zainstalowane łodzie działają.|Siteye bağlanılamadı. Yüklü tekneler çalışmaya devam eder.|无法连接网站，已安装的船只仍可使用。
+The site sent only part of the list.|Сайт прислал только часть списка.|Strona wysłała tylko część listy.|Site listenin yalnızca bir kısmını gönderdi.|网站仅返回了部分列表。
+The changes apply after a restart of the game.|Изменения вступят в силу после перезапуска.|Zmiany zadziałają po restarcie gry.|Değişiklikler oyun yeniden başlayınca geçerli olur.|更改在重启游戏后生效。
+Install, update and set up new boats, all with the pad.|Установка, обновление и настройка лодок прямо с геймпада.|Instaluj, aktualizuj i ustawiaj łodzie samym padem.|Yeni tekneleri kumandayla kurun, güncelleyin ve ayarlayın.|用手柄即可安装、更新和设置新船只。
+Installed boats|Установленные лодки|Zainstalowane łodzie|Yüklü tekneler|已安装的船只
+Turn on, update, set up or remove the boats you have.|Включайте, обновляйте, настраивайте и удаляйте лодки.|Włączaj, aktualizuj, ustawiaj lub usuwaj łodzie.|Teknelerinizi açın, güncelleyin, ayarlayın ya da kaldırın.|启用、更新、设置或移除您的船只。
+Community boats|Лодки сообщества|Łodzie społeczności|Topluluk tekneleri|社区船只
+See and install the boats published on the site.|Смотрите и ставьте лодки с сайта.|Oglądaj i instaluj łodzie ze strony.|Sitede yayımlanan tekneleri görün ve kurun.|查看并安装网站上发布的船只。
+Install a ZIP|Установить ZIP|Zainstaluj ZIP|ZIP kur|安装 ZIP
+Boats and paints in ZIPs that are on your device.|Лодки и раскраски из ZIP на вашем устройстве.|Łodzie i malowania z plików ZIP na urządzeniu.|Cihazınızdaki ZIP'lerdeki tekne ve boyalar.|您设备上 ZIP 中的船只和涂装。
+Removed|Убранные|Usunięte|Kaldırılanlar|已移除
+The list of the boats you took out of the selection.|Список лодок, убранных из выбора.|Lista łodzi usuniętych z wyboru.|Seçimden çıkardığınız teknelerin listesi.|您从选择中移除的船只列表。
+Open the MODS folder|Открыть папку MODS|Otwórz folder MODS|MODS klasörünü aç|打开 MODS 文件夹
+You can also copy a ZIP into it; the game notices by itself.|Можно скопировать туда ZIP: игра заметит сама.|Możesz też skopiować tam ZIP; gra sama go zauważy.|İçine ZIP de kopyalayabilirsiniz; oyun kendisi fark eder.|也可将 ZIP 复制到其中，游戏会自动识别。
+The boats changed: restart to race with them.|Лодки изменились: перезапустите игру.|Łodzie się zmieniły: uruchom grę ponownie.|Tekneler değişti: yarışmak için yeniden başlatın.|船只已更改：重启后即可使用。
+Nothing waits for a restart now.|Ничто не ждёт перезапуска.|Nic nie czeka na restart.|Yeniden başlatma bekleyen bir şey yok.|目前无需重启。
+The boats changed and come up after a restart of the game.|Лодки изменились и появятся после перезапуска.|Łodzie się zmieniły i pojawią się po restarcie gry.|Tekneler değişti, oyun yeniden başlayınca görünür.|船只已更改，重启游戏后出现。
+The race in progress is lost.|Текущая гонка пропадёт.|Trwający wyścig przepadnie.|Süren yarış kaybolur.|正在进行的比赛将丢失。
+Restart now?|Перезапустить сейчас?|Uruchomić ponownie teraz?|Şimdi yeniden başlatılsın mı?|现在重启？
+A download is under way. Cancel it and leave?|Идёт загрузка. Отменить и выйти?|Trwa pobieranie. Anulować i wyjść?|İndirme sürüyor. İptal edip çıkılsın mı?|正在下载。取消并离开？
+Your mod boats|Ваши лодки из модов|Twoje łodzie z modów|Mod tekneleriniz|您的模组船只
+in use|используется|w użyciu|kullanımda|使用中
+with a problem|с ошибкой|z problemem|sorunlu|有问题
+with a new version on the site|с новой версией на сайте|z nową wersją na stronie|sitede yeni sürümü var|网站上有新版本
+boats on the site|лодок на сайте|łodzi na stronie|tekne sitede|艘船在网站上
+OPTIONS|ОПЦИИ|OPCJE|SEÇENEKLER|选项
+No boat installed|Нет установленных лодок|Brak zainstalowanych łodzi|Yüklü tekne yok|未安装船只
+Get ready boats in Community boats or install a ZIP.|Скачайте готовые лодки или установите ZIP.|Pobierz gotowe łodzie lub zainstaluj ZIP.|Hazır tekneleri topluluktan alın ya da ZIP kurun.|从社区船只获取或安装 ZIP。
+Update to|Обновить до|Aktualizuj do|Güncelle:|更新至
+Downloads the new version from the site. This one is kept.|Скачивает новую версию с сайта. Эта сохранится.|Pobiera nową wersję ze strony. Ta zostaje.|Yeni sürümü siteden indirir. Bu da saklanır.|从网站下载新版本，保留当前版本。
+Choose the model|Выбрать модель|Wybierz model|Modeli seçin|选择模型
+Set up in 3D|Настроить в 3D|Ustaw w 3D|3B ayarla|3D 设置
+Correct the front, the size, the height on the water and the thrusters.|Поправьте перёд, размер, посадку на воде и сопла.|Popraw przód, rozmiar, wysokość na wodzie i dysze.|Önü, boyutu, su yüksekliğini ve iticileri düzeltin.|修正朝向、大小、水面高度和推进器。
+Turn on|Включить|Włącz|Aç|启用
+Turn off|Выключить|Wyłącz|Kapat|停用
+Turned off, it stays in the folder but is not in the selection.|Выключенная лодка остаётся в папке, но не в выборе.|Wyłączona zostaje w folderze, ale nie w wyborze.|Kapatılınca klasörde kalır ama seçimde görünmez.|停用后保留在文件夹中，但不出现在选择中。
+Go back a version|Вернуть прошлую версию|Wróć do poprzedniej wersji|Önceki sürüme dön|返回上一版本
+Brings back the version from before the last change.|Возвращает версию до последнего изменения.|Przywraca wersję sprzed ostatniej zmiany.|Son değişiklikten önceki sürümü geri getirir.|恢复最近一次更改前的版本。
+Remove|Убрать|Usuń|Kaldır|移除
+Takes the boat out of the selection or deletes all of it. You choose.|Убирает из выбора или удаляет полностью. Решаете вы.|Usuwa łódź z wyboru lub całkowicie. Ty decydujesz.|Tekneyi seçimden çıkarır ya da tümüyle siler. Karar sizin.|从选择中移除或彻底删除，由您决定。
+Delete the file|Удалить файл|Usunąć plik|Dosya silinsin mi:|删除文件
+Remove the boat|Убрать лодку|Usuń łódź|Tekneyi kaldır|移除船只
+Only from the selection|Только из выбора|Tylko z wyboru|Yalnızca seçimden|仅从选择中移除
+Deletes the ZIP. Paint, upgrades and settings wait for its return.|Удаляет ZIP. Раскраска, улучшения и настройки сохранятся.|Usuwa ZIP. Malowanie, ulepszenia i ustawienia czekają na jej powrót.|ZIP'i siler. Boya, yükseltmeler ve ayarlar dönüşünü bekler.|删除 ZIP。涂装、升级和设置会保留以备恢复。
+Remove for good|Удалить навсегда|Usuń na stałe|Tümüyle kaldır|彻底删除
+Deletes all of the boat: ZIP, paint, upgrades, settings, statistics.|Удаляет всё: ZIP, раскраску, улучшения, настройки, статистику.|Usuwa wszystko: ZIP, malowanie, ulepszenia, ustawienia, statystyki.|Her şeyi siler: ZIP, boya, yükseltmeler, ayarlar, istatistikler.|删除该船的一切：ZIP、涂装、升级、设置和统计。
+Delete all of|Удалить полностью|Usunąć całkowicie|Tümü silinsin mi:|彻底删除
+Paint, upgrades and statistics do not come back, nor the credits spent on it.|Раскраска, улучшения, статистика и потраченные кредиты не вернутся.|Malowanie, ulepszenia, statystyki i wydane kredyty nie wrócą.|Boya, yükseltmeler, istatistikler ve harcanan krediler geri gelmez.|涂装、升级、统计以及花费的点数都无法恢复。
+Use this model|Взять эту модель|Użyj tego modelu|Bu modeli kullan|使用此模型
+No boat in this list|В списке нет лодок|Brak łodzi na liście|Bu listede tekne yok|列表中没有船只
+Not installed yet|Не установлена|Jeszcze niezainstalowana|Henüz yüklü değil|尚未安装
+Installed, with a new version|Установлена, есть новая версия|Zainstalowana, jest nowa wersja|Yüklü, yeni sürümü var|已安装，有新版本
+Installed|Установлена|Zainstalowana|Yüklü|已安装
+Cancel the download|Отменить загрузку|Anuluj pobieranie|İndirmeyi iptal et|取消下载
+Install|Установить|Zainstaluj|Kur|安装
+Update|Обновить|Aktualizuj|Güncelle|更新
+Downloads and makes the boat ready. You can go on looking at the others.|Скачает и подготовит лодку. Можно смотреть остальные.|Pobiera i przygotowuje łódź. Możesz dalej oglądać inne.|Tekneyi indirip hazırlar. Diğerlerine bakmaya devam edebilirsiniz.|下载并准备船只，您可以继续浏览其他船只。
+See in 3D|Посмотреть в 3D|Zobacz w 3D|3B gör|3D 查看
+Turn the boat and see it with and without the turbo.|Вращайте лодку, с турбо и без.|Obracaj łódź, z turbo i bez.|Tekneyi turbolu ve turbosuz döndürüp görün.|旋转船只，查看加速开启和关闭的样子。
+VIEW|ВИД|WIDOK|GÖRÜNÜM|视角
+Search by name|Поиск по имени|Szukaj po nazwie|Ada göre ara|按名称搜索
+Searching:|Поиск:|Szukane:|Aranan:|正在搜索：
+Search a boat|Найти лодку|Szukaj łodzi|Tekne ara|搜索船只
+Open on the site|Открыть на сайте|Otwórz na stronie|Sitede aç|在网站上打开
+Opens the browser at the boat, with all there is about it.|Открывает страницу лодки в браузере.|Otwiera stronę łodzi w przeglądarce.|Teknenin sayfasını tarayıcıda açar.|在浏览器中打开此船的页面。
+No ZIP found|ZIP не найден|Nie znaleziono ZIP|ZIP bulunamadı|未找到 ZIP
+Install this one|Установить этот|Zainstaluj ten|Bunu kur|安装此文件
+Look again|Искать снова|Szukaj ponownie|Yeniden ara|重新查找
+Download again|Скачать снова|Pobierz ponownie|Yeniden indir|重新下载
+Thrusters|Сопла|Dysze|İticiler|推进器
+Restore detection|Вернуть автонастройку|Przywróć wykrywanie|Algılamayı geri yükle|恢复自动检测
+Save|Сохранить|Zapisz|Kaydet|保存
+Add|Добавить|Dodaj|Ekle|添加
+You changed the boat. Save it?|Лодка изменена. Сохранить?|Łódź zmieniona. Zapisać?|Tekneyi değiştirdiniz. Kaydedilsin mi?|船只已更改，是否保存？
+No flame|Без пламени|Bez płomienia|Alev yok|无火焰
+Nothing to undo.|Нечего отменять.|Nie ma czego cofać.|Geri alınacak bir şey yok.|没有可撤销的操作。
+Nothing changed.|Ничего не изменилось.|Nic się nie zmieniło.|Hiçbir şey değişmedi.|没有更改。
+No picture|Нет картинки|Brak obrazka|Resim yok|无图片
+Loading...|Загрузка...|Wczytywanie...|Yükleniyor...|正在加载……
+No boat|Нет лодки|Brak łodzi|Tekne yok|无船只
+Preparing the picture...|Готовим картинку...|Przygotowuję obraz...|Resim hazırlanıyor...|正在准备图片……
+Analysing...|Проверка...|Analizuję...|İnceleniyor...|正在分析……
+turbo nozzle|сопло турбо|dysza turbo|turbo memesi|个加速喷口
+turbo nozzles|сопел турбо|dysz turbo|turbo memesi|个加速喷口
+Player names, boost, skins, credits and intro.|Имена игроков, турбо, раскраски, кредиты и заставка.|Imiona graczy, turbo, malowania, kredyty i wstęp.|Oyuncu adları, turbo, boyalar, krediler ve giriş.|玩家名称、加速、涂装、点数和开场。
+Player names|Имена игроков|Imiona graczy|Oyuncu adları|玩家名称
+Player|Игрок|Gracz|Oyuncu|玩家
+Press ACCEPT to type the name shown in split screen.|Нажмите ПРИНЯТЬ, чтобы ввести имя для разделённого экрана.|Naciśnij AKCEPTUJ, aby wpisać imię na podzielony ekran.|Bölünmüş ekranda görünen adı yazmak için KABUL tuşuna basın.|按“接受”输入分屏时显示的名称。
+Name of player|Имя игрока|Imię gracza|Oyuncu adı|玩家名称
+Up to 15 letters. Empty goes back to the factory name.|До 15 букв. Пусто: исходное имя.|Do 15 liter. Puste przywraca domyślne imię.|En çok 15 harf. Boş bırakılırsa ilk ada döner.|最多 15 个字母。留空则恢复默认名称。
+Your name|Ваше имя|Twoje imię|Adın|名称
+Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.|Выбрать имя игрока 1 сейчас? Его можно изменить позже: Reworked, «Игра и читы».|Wybrać teraz imię gracza 1? Możesz je zmienić później w Reworked, Gra i kody.|1. oyuncunun adını şimdi seçmek ister misin? Sonra Reworked, Oyun ve hileler bölümünden değiştirebilirsin.|现在输入玩家 1 的名称？以后可在 Reworked 的游戏与作弊中更改。

@@ -1,0 +1,624 @@
+# Menus of the port: English<TAB>text. Made by tools/languages/make_game.py.
+Cheats	作弊
+Infinite boost	无限加速
+The boost tank never empties. Works at once, even during a race.	加速槽永不耗尽。立即生效，比赛中也可用。
+Your boost tank stays full.	加速槽始终是满的。
+Opens every skin of every boat.	开放所有船只的全部涂装。
+Skins from feats can be bought with credits.	壮举涂装可用点数购买。
+Every credit prize pays twice.	所有点数奖励翻倍。
+Opens at the title, without the logos.	直接进入标题画面，跳过标志。
+Double credits	双倍点数
+Every prize in credits pays twice. Works from the next race on.	所有点数奖励翻倍。从下一场比赛起生效。
+Skip the intro	跳过开场
+The game opens straight at the title, without the logos of the companies.	游戏直接进入标题画面，不显示公司标志。
+Buy the special skins	购买特别涂装
+Skins that need a special feat can also be bought with credits. They cost more than the common ones.	需要特殊壮举的涂装也可用点数购买，价格高于普通涂装。
+All boat skins	全部船只涂装
+Every skin of every boat can be picked. Turn it on before opening the boat screen.	可选择任意船只的任意涂装。请在打开选船画面前启用。
+Diagnostics	诊断
+Graphics	画面
+Audio	声音
+Input	操作
+Game	游戏
+Trophies	成就
+Custom	自定义
+restart	重启后生效
+Windows only	仅限 Windows
+not included in this version	此版本不包含
+needs Microsoft Visual C++ 2015-2022 (x64)	需要 Microsoft Visual C++ 2015-2022 (x64)
+Size of the picture and of the window. Applies the next time the game starts.	画面和窗口的大小。下次启动游戏时生效。
+Output resolution	输出分辨率
+Aspect ratio	画面比例
+Automatic follows the screen. A wider picture shows more to the sides, a taller one more above and below. Applies the next time the game starts.	自动跟随屏幕。更宽的画面显示更多两侧内容，更高的画面显示更多上下内容。下次启动时生效。
+Display mode	显示模式
+Windowed	窗口
+Borderless	无边框
+Fullscreen	全屏
+Borderless switches to other windows faster. Applies the next time the game starts.	无边框模式切换窗口更快。下次启动时生效。
+FPS limit	帧率上限
+Without a limit the game goes up to the Hz of the screen, or past them with V-Sync off. Race speed does not change. Applies the next time the game starts.	无上限时可达屏幕刷新率，关闭垂直同步则可超过。比赛速度不变。下次启动时生效。
+Other value	其他数值
+Buttons on screen	屏幕按键图标
+Automatic follows the controller or the keyboard in use.	自动跟随正在使用的手柄或键盘。
+Automatic	自动
+Keyboard	键盘
+Keyboard keys	键盘按键
+Monitor	显示器
+0 lets the OS decide. 1 is the primary display.	0 由系统决定，1 为主显示器。
+Profile	配置
+Sets the resolution, the anti-aliasing and the filter at once. Applies the next time the game starts.	一次设定分辨率、抗锯齿和过滤。下次启动时生效。
+Maximum quality	最高画质
+Balanced (default)	均衡（默认）
+Balanced	均衡
+Performance (Deck, Ally, weak GPU)	性能（Deck、Ally、入门显卡）
+Performance	性能
+Quality	质量
+Frame generation	帧生成
+Makes a new frame between each two of the game's. The game draws at most half of the screen's Hz: on 120 Hz, 60 drawn become 120.	在游戏每两帧之间生成一帧。游戏最多绘制屏幕刷新率的一半：120 Hz 时，60 帧变为 120 帧。
+Same as the output	与输出相同
+Internal resolution	内部分辨率
+Size the 3D scene is drawn at.	3D 场景的绘制尺寸。
+Off	关
+On	开
+No	否
+Yes	是
+Open	打开
+Native	原生
+Anything but the native size draws the scene smaller.	除原生尺寸外，场景会以更小尺寸绘制。
+Anti-aliasing	抗锯齿
+0 leaves the picture as drawn.	0 表示保持原画面。
+Shadows	阴影
+Light is the Xbox 360's size. High has sharper edges and uses more video memory.	“轻量”为 Xbox 360 的尺寸。“高”边缘更清晰，占用更多显存。
+Original	原版
+Intermediate	中等
+Maximum	最高
+Same as the internal resolution	与内部分辨率相同
+Light	轻量
+High	高
+HD textures	高清贴图
+Anisotropic filtering	各向异性过滤
+Sharpens the track surface ahead of you. Nearly free, and the best value here.	让前方赛道表面更清晰，几乎不耗性能。
+Game default (no override)	游戏默认
+Hide idle cursor	隐藏闲置光标
+Lets the game see the Guide button of the controller.	让游戏识别手柄的 Guide 键。
+Mouse & keyboard mode	键鼠模式
+Keyboard and mouse as a controller. Steering is all-or-nothing, so harsh for driving.	键鼠模拟手柄。转向只有全开或全关，驾驶手感较生硬。
+Mouse sensitivity	鼠标灵敏度
+Scales mouse movement into right-stick travel.	将鼠标移动换算为右摇杆幅度。
+Controller slot	手柄位置
+Which of the four pad slots the keyboard occupies.	键盘占用四个手柄位置中的哪一个。
+Achievement notices	成就通知
+Shown during play when the game unlocks one.	游戏中解锁成就时显示。
+Career bonus!	生涯奖励！
+Career bonus	生涯奖励
+Achievement prizes	成就奖励
+Each achievement pays credits, the hardest also boat points. Those already done are paid when the game opens.	每个成就奖励点数，最难的还有升级点。已完成的会在游戏启动时发放。
+Each achievement pays credits; the hardest, upgrade points too.	每个成就奖励点数，最难的还奖励升级点。
+Achievement sound	成就音效
+A short chime with the notice.	通知出现时播放短音。
+Language	语言
+60 FPS (original)	60 FPS（原版）
+30 FPS (maximum GPU savings)	30 FPS（最省显卡）
+40 FPS (Steam Deck / 40 Hz screen)	40 FPS（Steam Deck / 40 Hz 屏幕）
+Unlimited (experimental)	无上限（实验性）
+MSAA does not work together with frame generation. The game is using SMAA.	MSAA 不能与帧生成同时使用。游戏正在使用 SMAA。
+MSAA is on. The first time, the scenery may come in little by little for a few seconds.	MSAA 已开启。首次使用时，场景可能在几秒内逐渐出现。
+On. In use now.	已开启，正在使用。
+This screen has too few Hz for the FPS limit in use. Use the 30 FPS limit.	屏幕刷新率不足以使用当前帧率上限。请使用 30 FPS 上限。
+It could not start on this graphics card. The game goes on without it.	无法在此显卡上启动。游戏将在不使用它的情况下继续。
+needs an NVIDIA RTX card	需要 NVIDIA RTX 显卡
+needs an NVIDIA RTX 40 card or newer	需要 NVIDIA RTX 40 或更新的显卡
+Video and graphics	视频与画面
+Screen, resolution, frames per second, textures and graphics effects.	屏幕、分辨率、帧率、贴图和画面特效。
+Unlimited	无上限
+Whole pictures, at the pace of the screen. Off, the controls answer a little sooner, but the picture may tear. With frame generation it is always on.	按屏幕节奏显示完整画面。关闭后操作响应稍快，但画面可能撕裂。使用帧生成时始终开启。
+FPS counter	帧率显示
+Shows the frames per second and the time of each frame in the corner.	在角落显示每秒帧数和每帧时间。
+Video	视频
+Upscaling	超采样放大
+Combines several frames: smooth edges and, below the native size, more FPS. Its quality is picked in the line below.	合成多帧：边缘平滑，低于原生尺寸时帧率更高。质量在下一行选择。
+Upscaling quality	放大质量
+No upscaling	不放大
+SMAA is nearly free. MSAA draws every edge with more samples. With FSR, DLSS or XeSS on, that one smooths the edges.	SMAA 几乎不耗性能。MSAA 用更多采样绘制边缘。开启 FSR、DLSS 或 XeSS 时由其平滑边缘。
+By the upscaling	由放大处理
+Sharpness	锐度
+Draw distance	绘制距离
+From how far the scenery and its details appear. Intermediate and Maximum use the GPU more.	场景和细节的可见距离。中等和最高更耗显卡。
+They are downloaded once, in the launcher.	在启动器中下载一次即可。
+Graphics effects: image	画面特效：图像
+Graphics effects: scene	画面特效：场景
+Graphics effects: camera	画面特效：镜头
+Effects, one by one	逐项特效
+What the groups above put together, apart.	将上面各组合并的内容分开设置。
+Scene	场景
+Camera	镜头
+Preset for each track	每条赛道的预设
+A heavier track can have a preset of its own.	较耗性能的赛道可单独设定。
+Tracks of the game	游戏赛道
+Tracks of the DLC	DLC 赛道
+Graphics effects: details	画面特效：细节
+Sound and languages	声音与语言
+Language of the game, volumes, subtitles and units.	游戏语言、音量、字幕和单位。
+For the whole game: texts, subtitles, menus and launcher.	适用于整个游戏：文本、字幕和菜单。立即切换。
+Buttons on screen, keys, mouse and the commands of the game.	屏幕图标、按键、鼠标和游戏指令。
+Move the mouse to show it again.	移动鼠标即可再次显示。
+Guide button in game	游戏内 Guide 键
+Pick the keyboard key of each action.	为每个操作选择按键。
+Controller commands	手柄指令
+See what each button of the controller does.	查看手柄每个按键的作用。
+Press accept and then the new key. Esc cancels. If another action used it, the two swap.	按确定，然后按新按键。Esc 取消。若已被占用，则两者互换。
+Driving	驾驶
+Buttons	按键
+Game and cheats	游戏与作弊
+Achievement notices, boost, skins, credits and intro.	成就通知、加速、涂装、点数和开场。
+First turn on FSR, DLSS or XeSS in Upscaling, in the line above.	请先在上一行开启 FSR、DLSS 或 XeSS。
+Press the key...	请按键……
+none	无
+minimal	极低
+low	低
+medium	中
+high	高
+very high	很高
+. Appears on the next track that opens.	。在下一条打开的赛道上生效。
+Handheld	掌机
+Low	低
+Medium	中
+Cinematic	电影级
+Ultra	极致
+The game's	游戏原有
+Strong	强
+Effects preset	特效预设
+Sets all the effects at once. Original is the picture of the game, with no change at all.	一次设定所有特效。“原版”即游戏原始画面，毫无改动。
+Colours	色彩
+The game's keeps the original saturation with any preset. Livelier makes the colours stronger, also the same with all of them.	“游戏原有”在任何预设下保持原饱和度。“更鲜艳”增强色彩。
+Livelier	更鲜艳
+Lighting and materials	光照与材质
+Medium: highlights and reflections by angle. High: also relief, wet rock, varnish on the boats and stronger lamps.	中：随角度变化的高光与反射。高：另有凹凸、湿岩石、船体清漆和更强的灯光。
+Shadow softness	阴影柔和度
+Shadows of the sun with a soft edge, without steps.	太阳阴影边缘柔和，无锯齿。
+Ambient occlusion	环境光遮蔽
+Darkens corners and where surfaces meet, in place of the game's own.	加深角落和表面交界处，取代游戏自带效果。
+Water	水面
+Ripples, glint of the sun, light through the waves, dancing reflections and wet shores.	涟漪、阳光闪烁、透过波浪的光、摇曳的反射和潮湿的岸边。
+Fog and sun shafts	雾与阳光光束
+Fog that follows height and the sun, and shafts of light when it is in view.	随高度和太阳变化的雾，太阳可见时有光束。
+Post-processing	后期处理
+Light that spills from what is bright, film contrast and automatic exposure.	亮处泛光、电影对比度和自动曝光。
+Motion blur	动态模糊
+Blurs what goes by fast. The boat stays sharp.	模糊快速掠过的景物，船只保持清晰。
+Vignette	暗角
+Darkens the corners of the picture a little.	略微加深画面四角。
+Film grain	胶片颗粒
+A fine texture, as in a film.	如电影般的细微颗粒。
+Chromatic aberration	色差
+Splits the colours near the edges, as an old lens does.	边缘处色彩分离，如老式镜头。
+Water surface	水体表面
+Fine ripples, glint and light through the waves. High: more waves, sky reflected by angle and foam with volume.	细腻涟漪、闪光和透过波浪的光。高：更多波浪、随角度反射天空和立体泡沫。
+Water light on rocks	岩石上的水光
+The light of the waves dances on what is near the water.	波光在水边物体上摇曳。
+Wet shore	潮湿岸边
+Darker, shinier ground and rock beside the water.	水边的地面和岩石更深、更有光泽。
+Fog	雾
+Fog that follows height and brightens towards the sun.	随高度变化，朝太阳方向变亮的雾。
+Sun shafts	阳光光束
+Shafts of light between the rocks when the sun is ahead.	太阳在前方时，岩石间出现光束。
+Bloom	泛光
+Light spills from what is very bright.	非常亮的地方溢出光芒。
+Film contrast	电影对比度
+Deeper darks and stronger lights, without changing the colours.	暗部更深、亮部更强，不改变色彩。
+Automatic exposure	自动曝光
+Brightens dark places and holds back very bright ones, as the eye does.	如人眼般提亮暗处，压制过亮处。
+A preset for this track alone. Used when it opens.	仅用于此赛道的预设，打开时生效。
+Same as the others	与其他相同
+Throttle	加速行驶
+Brake	刹车
+Boost / confirm	加速 / 确定
+Jump	跳跃
+Steer left	左转
+Steer right	右转
+Up (menus)	上（菜单）
+Down (menus)	下（菜单）
+Back	返回
+Y button	Y 键
+Start / pause	开始 / 暂停
+Applies the next time the game starts.	下次启动游戏时生效。
+Chosen: it applies when the game restarts.	已选择：重启游戏后生效。
+Needs a restart.	需要重启。
+1 more option below	下方还有 1 个选项
+more options below	个选项在下方
+CREDITS	点数
+Price:	价格：
+credits.	点数。
+You need	还差
+more.	点数。
+Press ACCEPT to buy it.	按确定键购买。
+(unsupported)	（不支持）
+Secret achievement	隐藏成就
+Keep playing to find out.	继续游戏即可揭晓。
+Race with up to 4 players on this device, in split screen.	在本机分屏，最多 4 名玩家。
+Garage	车库
+GARAGE	车库
+Pick a boat	选择船只
+See your boats, change their paint and upgrade each one.	查看您的船只，更换涂装并进行升级。
+Upgrades	升级
+GAIN	提升
+COST	花费
+NOTICE	提示
+UPGRADE	升级
+All the options	全部选项
+Video, graphics, sound, controls, language, cheats and help.	视频、画面、声音、操作、语言、作弊和帮助。
+CHANGE THE KEY	更改按键
+Restart needed	需要重启
+Restart the game	重启游戏
+Waiting for a restart:	等待重启：
+No option is waiting for a restart.	没有等待重启的选项。
+DEFAULTS	默认
+Could not save. Check that the settings folder can be written to.	无法保存。请检查设置文件夹是否可写。
+Everything on this screen is back to the default.	此画面的所有设置已恢复默认。
+PRIZES	奖励
+See the achievements still to do and those you have done.	查看未完成和已完成的成就。
+DLC installed	DLC 已安装
+DLC not installed	DLC 未安装
+The Tempest Pack is active. It adds new tracks, boats, skins and achievements to the game. Everything is already in the races.	Tempest Pack 已启用，新增赛道、船只、涂装和成就，均已可用。
+We recommend installing the Tempest Pack DLC: it adds new tracks, boats, skins and achievements. Use the launcher, in Extra content (DLC).	建议安装 Tempest Pack DLC：新增赛道、船只、涂装和成就。请在启动器的 Extra content (DLC) 中安装。
+Not enough credits	点数不足
+. Your balance:	。您的余额：
+. You need	。还差
+more. Race on the tracks you own to earn more.	点数。在已有赛道比赛即可赚取。
+Buy	购买
+for	，价格
+credits?	点数？
+Balance:	余额：
+. After buying:	。购买后：
+The boats and tracks already open stay open.	已解锁的船只和赛道保持解锁。
+and others	等
+Restart the game now?	现在重启游戏？
+If not, it is already saved and applies the next time you open it.	否则设置已保存，下次启动时生效。
+The game closes and opens again with the new options. A race in progress is lost. Restart now?	游戏将关闭并以新选项重新打开，正在进行的比赛会丢失。现在重启？
+The old screen mode is back.	已恢复原显示模式。
+Keep this screen mode? Without an answer the old one returns in	保留此显示模式？若无响应将恢复原模式，剩余
+Saved	已保存
+The options were saved.	选项已保存。
+Prizes off: the achievements pay nothing.	奖励已关闭：成就不发放奖励。
+Prizes on.	奖励已开启。
+Buy this boat to open its garage.	购买此船即可打开其车库。
+English	英语
+Japanese	日语
+Korean	韩语
+Chinese (Traditional)	繁体中文
+Russian	俄语
+Chinese (Simplified)	简体中文
+Top speed	最高速度
+Acceleration	加速度
+Handling	操控
+Stability	稳定性
+Speed limit	速度上限
+Engine thrust	引擎推力
+Turning speed	转向速度
+Steadiness on waves and jumps	在波浪和跳跃中的稳定性
+Boost strength	加速强度
+MAX	已满
+1 point	1 点
+points	点
+Use the upgrades	使用升级
+Use it as factory	使用原厂状态
+The boat races as it left the factory. The upgrades are kept.	船只以原厂状态参赛，升级会保留。
+Races with the factory boat without losing what you bought.	以原厂船只参赛，已购内容不会丢失。
+Already at its best.	已达最佳。
+This is the limit of this boat: it is not one of its strengths.	这是此船的上限：并非其强项。
+Free points:	可用点数：
+Costs	花费
+Statistics	统计
+Races, wins, distance and credits of this boat.	此船的比赛、胜场、里程和点数。
+Use 1 free point? You have	使用 1 个可用点数？您有
+Upgrade for	升级价格
+. After:	。之后：
+more. Race to earn more.	点数。比赛可赚取更多。
+Bars	条形
+Lines	线形
+This skin already has 2 paints of yours.\nPick one of them on the list of skins to change it, or give one its original look to make room.	此涂装已有 2 个您的版本。\n请在涂装列表中选择一个修改，或将其中一个恢复原样以腾出位置。
+My paint	我的涂装
+It could not be saved.\nCheck the free space on the disk.	无法保存。\n请检查磁盘可用空间。
+Main	主色
+Secondary	副色
+Details	细节
+Effects	效果
+Tattoos	纹身
+Symbols	符号
+Flags	旗帜
+Letters	字母
+My pictures	我的图片
+None	无
+Hull	船体
+Plain	纯色
+Original keeps the drawing of the skin. Plain paints it all in the main colour, for stickers.	“原版”保留涂装图案。“纯色”全部涂成主色，便于贴纸。
+Part	部位
+Which of the three colours of the paint changes.	更改涂装三种颜色中的哪一种。
+Colour	颜色
+Ready colours. The original one is before white.	预设颜色。原色在白色之前。
+Recent	最近使用
+The last colours you saved.	您最近保存的颜色。
+Hue	色相
+Turns the colour around the rainbow.	在色环上改变颜色。
+Saturation	饱和度
+From grey to vivid.	从灰到鲜艳。
+Brightness	亮度
+From dark to light.	从暗到亮。
+Sticker	贴纸
+Picks which sticker of the hull you change.	选择要修改的船体贴纸。
+Kind	类型
+Your pictures: PNG with a clear background in the ADESIVOS folder, beside the game.	您的图片：放在游戏旁 ADESIVOS 文件夹中的透明背景 PNG。
+Picture	图片
+Changes the picture, shown on the boat at once.	更换图片，立即显示在船上。
+Tints the picture. White ones take the whole colour.	为图片着色。白色图片会完全呈现该颜色。
+Size	大小
+Width of the sticker.	贴纸宽度。
+Turn	旋转
+Turns 5 degrees at a time.	每次旋转 5 度。
+Opacity	不透明度
+Less opacity lets the paint show through.	越低越能透出底色。
+Mirror	镜像
+Turns the picture the other way.	将图片左右翻转。
+Layer	图层
+To the right, the sticker goes over the others.	向右则贴纸位于其他贴纸之上。
+Paint	涂装
+On the boat	船上的
+None kept yet. Use Save as.	尚未保存。请使用“另存为”。
+Pick one and see it on the boat. It only counts after SAVE.	选择后可在船上预览，保存后才生效。
+Your pictures	您的图片
+Go along	一并导出
+Name only	仅名称
+When exporting: send along only pictures you may share.	导出时：仅附带您有权分享的图片。
+Boat name	船名
+Goes along	一并导出
+Left out	不附带
+When exporting: the name you gave the boat may go or not.	导出时：可选择是否附带船名。
+SPACE	空格
+DELETE	删除
+Your boat	您的船
+The colours of the boat, ready made or your own.	船只颜色：预设或自定义。
+Stickers	贴纸
+Tattoos, effects, flags, letters and your own pictures.	纹身、效果、旗帜、字母和您的图片。
+Speed, acceleration, handling, stability and nitro.	速度、加速度、操控、稳定性和加速。
+The name shown in the lists, in the race and in the results.	显示在列表、比赛和结果中的名称。
+Paint name	涂装名称
+The name of your paint on the list of skins.	您的涂装在列表中的名称。
+Name on the hull	船体上的名称
+Writes the name on both sides. Then move it like any sticker.	在两侧写上名称，之后可像贴纸一样移动。
+See the boat	查看船只
+Turn it, zoom in and see the turbo open.	旋转、放大并查看加速器展开。
+New sticker	新贴纸
+Puts a sticker on the side of the boat in view.	在当前可见的一侧贴上贴纸。
+Write	文字
+A sticker with any words you like.	包含任意文字的贴纸。
+Move it	移动
+Drag it over the hull with the stick. LB and RB turn it, LT and RT change the size.	用摇杆在船体上拖动。LB/RB 旋转，LT/RT 调整大小。
+Picture and settings	图片与设置
+Picture, colour, size, turn, opacity and layer.	图片、颜色、大小、旋转、不透明度和图层。
+Duplicate	复制
+Another one like it, a little to the side.	在旁边再放一个相同的。
+Copy to the other side	复制到另一侧
+The same sticker on the other side of the hull. Words can still be read.	船体另一侧的相同贴纸，文字仍可阅读。
+Delete	删除
+Takes this sticker off. Undo brings it back.	移除此贴纸，可撤销。
+My paints	我的涂装
+Keep several paints, switch between them, send and receive.	保存多个涂装，切换、发送和接收。
+Save as	另存为
+Keeps the paint on the boat under a new name.	以新名称保存当前涂装。
+Update this one	更新此涂装
+Replaces the picked paint with the one the boat had.	用船上的涂装替换所选涂装。
+Replace the kept paint	替换已保存的涂装
+with the one the boat had?	为船上的涂装？
+Export paint	导出涂装
+Makes a ZIP in the PINTURAS folder, beside the game. Nothing is published.	在游戏旁的 PINTURAS 文件夹生成 ZIP，不会发布任何内容。
+Import paint	导入涂装
+Takes in the paint ZIPs that are in the PINTURAS folder, beside the game.	导入游戏旁 PINTURAS 文件夹中的涂装 ZIP。
+Take off the list	从列表移除
+Takes the picked paint off the list. The boat stays the same.	从列表移除所选涂装，船只不变。
+Take off the kept paint	移除已保存的涂装
+Pick a kept paint first.	请先选择已保存的涂装。
+Undo	撤销
+Redo	重做
+Goes one change back.	撤销一步更改。
+Does the undone change again.	重做已撤销的更改。
+Original look	原始外观
+Takes the colours and stickers off this skin. The upgrades stay.	移除此涂装的颜色和贴纸，升级保留。
+SAVE	保存
+UNDO	撤销
+Original skin back.	已恢复原涂装。
+Saved on the list of skins:	已保存到涂装列表：
+Pick or make a sticker first.	请先选择或创建贴纸。
+The hull already has 24 stickers, the limit.	船体已有 24 个贴纸，达到上限。
+You changed the paint. Save it?	涂装已更改，是否保存？
+Up to 20 letters.	最多 20 个字母。
+Up to 20 letters. Empty goes back to the original name.	最多 20 个字母。留空则恢复原名。
+MIRROR	镜像
+NEXT PICTURE	下一张
+Grid	网格
+White	白色
+Silver	银色
+Graphite	石墨色
+Black	黑色
+Red	红色
+Wine	酒红
+Orange	橙色
+Amber	琥珀色
+Yellow	黄色
+Gold	金色
+Lime	青柠色
+Green	绿色
+Dark green	深绿
+Turquoise	青绿
+Light blue	浅蓝
+Blue	蓝色
+Navy	藏蓝
+Purple	紫色
+Pink	粉色
+Brown	棕色
+The name could not be saved.	无法保存名称。
+Paint kept:	涂装已保存：
+Paint updated:	涂装已更新：
+Paint taken off the list:	已从列表移除：
+Could not write in the PINTURAS folder.	无法写入 PINTURAS 文件夹。
+Ready in PINTURAS:	已保存至 PINTURAS：
+No paint in the PINTURAS folder, beside the game.	游戏旁的 PINTURAS 文件夹中没有涂装。
+Paints:	涂装：
+This is a skin of the game, and its name stays.\nChange the colours or add stickers and save: your paint goes on the list of skins under the name you give it.	这是游戏自带涂装，名称不可更改。\n更改颜色或添加贴纸并保存，您的涂装会以您起的名称出现在列表中。
+Paint saved	涂装已保存
+Field of view	视野
+Fewer degrees bring it closer, more show more of the scene.	角度小则更近，角度大则看到更多场景。
+Exposure	曝光
+Makes only the picture brighter or darker.	仅调整照片的明暗。
+Blur	虚化
+Puts out of focus what is far from the chosen point.	虚化远离所选点的景物。
+Focus	对焦
+The boat	船只
+The distance that stays sharp when the blur is on.	开启虚化时保持清晰的距离。
+Of the screen	屏幕尺寸
+Photo mode	拍照模式
+Walk the camera around the paused race and keep pictures.	在暂停的比赛中移动镜头并拍照。
+Take the picture	拍照
+Keeps a PNG in the FOTOS folder, beside the game.	在游戏旁的 FOTOS 文件夹保存 PNG。
+Reset the camera	重置镜头
+Puts the camera back where the race stopped.	将镜头恢复到比赛暂停处。
+Open the folder	打开文件夹
+Shows the FOTOS folder on the computer.	在电脑上显示 FOTOS 文件夹。
+PHOTO	拍照
+HIDE	隐藏
+Boat	船只
+of	/
+Left and right change the boat.	左右切换船只。
+Get boats in Community boats or install a ZIP.	从社区船只下载或安装 ZIP。
+No boat in this list.	列表中没有船只。
+Category	类别
+All	全部
+What inspired the boat. Only the ones with a boat are here.	船只的灵感来源，仅列出有船只的类别。
+Best rated	评分最高
+Yes: best rated first. No: newest first.	是：评分最高优先。否：最新优先。
+File	文件
+Looking...	正在查找……
+Put the ZIP in Downloads, on the desktop or beside the game.	将 ZIP 放在下载文件夹、桌面或游戏旁。
+The newest come first.	最新的在前。
+The boats you take out of the selection stay in this list.	从选择中移除的船只保留在此列表。
+Model	模型
+This ZIP brings more than one model.	此 ZIP 含多个模型。
+Name, paint, upgrades and points of this boat go to the new version.	此船的名称、涂装、升级和点数将转移到新版本。
+Front	前方
+Length	长度
+Height on water	水面高度
+View	视角
+Stern	船尾
+Bow	船首
+Side	侧面
+Top	顶部
+The right stick turns it. RT comes closer and LT goes away.	右摇杆旋转，RT 拉近，LT 拉远。
+Shows the water in the picture.	在画面中显示水面。
+1 m grid	1 米网格
+Shows squares of 1 metre, to compare the size.	显示 1 米方格以比较大小。
+Turbo opening	加速器展开
+Nozzle	喷口
+Pick one	请选择
+Height	高度
+Tilt	倾斜
+Ready, with your corrections	就绪（含您的修正）
+Ready	就绪
+It works, but check the thrusters in Set up	可用，但请在设置中检查推进器
+Turned off	已关闭
+Another version of this boat is in use	正在使用此船的另一版本
+It cannot be used	无法使用
+Version	版本
+There is a new version on the site:	网站上有新版本：
+From the site	来自网站
+Looking for boats on the site...	正在网站上查找船只……
+No connection to the site. The installed boats keep working.	无法连接网站，已安装的船只仍可使用。
+The site sent only part of the list.	网站仅返回了部分列表。
+The changes apply after a restart of the game.	更改在重启游戏后生效。
+Install, update and set up new boats, all with the pad.	用手柄即可安装、更新和设置新船只。
+Installed boats	已安装的船只
+Turn on, update, set up or remove the boats you have.	启用、更新、设置或移除您的船只。
+Community boats	社区船只
+See and install the boats published on the site.	查看并安装网站上发布的船只。
+Install a ZIP	安装 ZIP
+Boats and paints in ZIPs that are on your device.	您设备上 ZIP 中的船只和涂装。
+Removed	已移除
+The list of the boats you took out of the selection.	您从选择中移除的船只列表。
+Open the MODS folder	打开 MODS 文件夹
+You can also copy a ZIP into it; the game notices by itself.	也可将 ZIP 复制到其中，游戏会自动识别。
+The boats changed: restart to race with them.	船只已更改：重启后即可使用。
+Nothing waits for a restart now.	目前无需重启。
+The boats changed and come up after a restart of the game.	船只已更改，重启游戏后出现。
+The race in progress is lost.	正在进行的比赛将丢失。
+Restart now?	现在重启？
+A download is under way. Cancel it and leave?	正在下载。取消并离开？
+Your mod boats	您的模组船只
+in use	使用中
+with a problem	有问题
+with a new version on the site	网站上有新版本
+boats on the site	艘船在网站上
+OPTIONS	选项
+No boat installed	未安装船只
+Get ready boats in Community boats or install a ZIP.	从社区船只获取或安装 ZIP。
+Update to	更新至
+Downloads the new version from the site. This one is kept.	从网站下载新版本，保留当前版本。
+Choose the model	选择模型
+Set up in 3D	3D 设置
+Correct the front, the size, the height on the water and the thrusters.	修正朝向、大小、水面高度和推进器。
+Turn on	启用
+Turn off	停用
+Turned off, it stays in the folder but is not in the selection.	停用后保留在文件夹中，但不出现在选择中。
+Go back a version	返回上一版本
+Brings back the version from before the last change.	恢复最近一次更改前的版本。
+Remove	移除
+Takes the boat out of the selection or deletes all of it. You choose.	从选择中移除或彻底删除，由您决定。
+Delete the file	删除文件
+Remove the boat	移除船只
+Only from the selection	仅从选择中移除
+Deletes the ZIP. Paint, upgrades and settings wait for its return.	删除 ZIP。涂装、升级和设置会保留以备恢复。
+Remove for good	彻底删除
+Deletes all of the boat: ZIP, paint, upgrades, settings, statistics.	删除该船的一切：ZIP、涂装、升级、设置和统计。
+Delete all of	彻底删除
+Paint, upgrades and statistics do not come back, nor the credits spent on it.	涂装、升级、统计以及花费的点数都无法恢复。
+Use this model	使用此模型
+No boat in this list	列表中没有船只
+Not installed yet	尚未安装
+Installed, with a new version	已安装，有新版本
+Installed	已安装
+Cancel the download	取消下载
+Install	安装
+Update	更新
+Downloads and makes the boat ready. You can go on looking at the others.	下载并准备船只，您可以继续浏览其他船只。
+See in 3D	3D 查看
+Turn the boat and see it with and without the turbo.	旋转船只，查看加速开启和关闭的样子。
+VIEW	视角
+Search by name	按名称搜索
+Searching:	正在搜索：
+Search a boat	搜索船只
+Open on the site	在网站上打开
+Opens the browser at the boat, with all there is about it.	在浏览器中打开此船的页面。
+No ZIP found	未找到 ZIP
+Install this one	安装此文件
+Look again	重新查找
+Download again	重新下载
+Thrusters	推进器
+Restore detection	恢复自动检测
+Save	保存
+Add	添加
+You changed the boat. Save it?	船只已更改，是否保存？
+No flame	无火焰
+Nothing to undo.	没有可撤销的操作。
+Nothing changed.	没有更改。
+No picture	无图片
+Loading...	正在加载……
+No boat	无船只
+Preparing the picture...	正在准备图片……
+Analysing...	正在分析……
+turbo nozzle	个加速喷口
+turbo nozzles	个加速喷口
+Player names, boost, skins, credits and intro.	玩家名称、加速、涂装、点数和开场。
+Player names	玩家名称
+Player	玩家
+Press ACCEPT to type the name shown in split screen.	按“接受”输入分屏时显示的名称。
+Name of player	玩家名称
+Up to 15 letters. Empty goes back to the factory name.	最多 15 个字母。留空则恢复默认名称。
+Your name	名称
+Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.	现在输入玩家 1 的名称？以后可在 Reworked 的游戏与作弊中更改。

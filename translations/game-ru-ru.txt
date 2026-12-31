@@ -1,0 +1,1105 @@
+# Texts of the game in a language it never had: key<TAB>value. Made by tools/languages/make_game.py.
+Common_Accept	ПРИНЯТЬ
+Common_Back	НАЗАД
+Common_Next	ДАЛЕЕ
+Common_ChangeBoat	СМЕНИТЬ ЛОДКУ
+Common_ChangeTrack	СМЕНИТЬ ТРАССУ
+Common_Select	ВЫБРАТЬ
+Common_ShowGamerCard	КАРТОЧКА ИГРОКА
+Common_KickPlayer	ИСКЛЮЧИТЬ ИГРОКА
+Common_InviteParty	ПРИГЛАСИТЬ ГРУППУ XBOX LIVE
+Common_InviteFriends	ПРИГЛАСИТЬ ДРУЗЕЙ
+Common_Loading	Загрузка...\nНе выключайте игру.
+Common_Saving	Сохранение...
+Common_Ready	ГОТОВ
+Common_NotReady	НЕ ГОТОВ
+Common_Spectator	ЗРИТЕЛЬ
+Common_Waiting	ОЖИДАНИЕ
+Common_Playing	ИГРАЕТ
+Common_Unknown_Boat	ЛОДКА ИЗ DLC
+Common_Unknown_Track	ТРАССА ИЗ DLC
+Common_Unknown_Class	КЛАСС ИЗ DLC
+Common_AToJoin	{(A)} Войти
+Common_BToLeave	{(B)} Выйти
+Common_Refresh	ОБНОВИТЬ
+Common_SignInChange	Профиль изменился. Вы возвращаетесь на титульный экран.
+Common_PlayAgain	ИГРАТЬ ЕЩЁ
+Common_Play	ИГРАТЬ
+Common_SwitchBoat	ДРУГАЯ ЛОДКА
+Common_ToggleResults	РЕЗУЛЬТАТЫ
+Common_Continue	ПРОДОЛЖИТЬ
+Common_Unlock	ОТКРЫТЬ ПОЛНУЮ ВЕРСИЮ
+Common_Restart	Начать заново? Несохранённый прогресс будет потерян.
+Common_Quit	Выйти из игры? Несохранённый прогресс будет потерян.
+Common_NoResults	Подходящих игр нет.
+Common_Pause	ПАУЗА
+Common_DifficultyA	ЭКСПЕРТ
+Common_DifficultyB	ПРОФИ
+Common_DifficultyC	НОВИЧОК
+Common_PageUp	СТРАНИЦА ВВЕРХ
+Common_PageDown	СТРАНИЦА ВНИЗ
+Common_RankedHostName	Рейтинговая
+Common_New	НОВОЕ!
+Common_BackToStart	Вернуться на титульный экран? Весь прогресс будет потерян.
+Common_DeviceNotAvailable	Выбранное хранилище недоступно. Выбрать другое?
+Common_DeviceNotSelected	Хранилище не выбрано. Без него прогресс не сохранится. Выбрать сейчас?
+Common_DeviceFull	На выбранном хранилище мало места. Освободить место или выбрать другое?
+Common_SaveOverwrite	Перезаписать это сохранение? Прежние данные будут потеряны.
+Common_SaveGameLoadFail	Не удалось загрузить сохранение.
+Common_SaveGameStoreFail	Не удалось сохранить игру. Попробовать ещё раз?
+Common_SaveGameCorrupt	Файл сохранения повреждён и не загружается. Заменить его новым?
+Common_SaveGameLoadNoFiles	На этом хранилище нет сохранений. Создать новое?
+Common_CorruptDLC	Загружаемый контент повреждён и не открывается. Загрузите его заново.
+Common_ProfileDeviceNotAvailable	Профиль игрока недоступен: нет хранилища.
+Common_AchievementDeviceNotAvailable	Достижение не сохранено: нет хранилища.
+Common_AwardDeviceNotAvailable	Награда не сохранена: нет хранилища.
+Common_PurchaseInfo	Доступно только в полной версии игры.
+Common_ReadError	Хранилище с нужными данными отключено. Подключите его снова.
+Common_ReadErrorOnline	Хранилище с нужными данными отключено.
+Common_Label_OK	ОК
+Common_Label_Cancel	ОТМЕНА
+Common_Label_Yes	ДА
+Common_Label_No	НЕТ
+Common_Label_Continue	ПРОДОЛЖИТЬ
+Common_Label_Back	НАЗАД
+Common_Label_Unlock	ОТКРЫТЬ
+Common_Label_NoThanks	НЕТ, СПАСИБО
+Common_Label_Retry	ПОВТОРИТЬ
+Common_Label_Abort	ПРЕРВАТЬ
+Common_Numeric_Separator	 
+Heading_Warning	ВНИМАНИЕ
+Heading_Error	ОШИБКА
+Heading_Saving	СОХРАНЕНИЕ
+Heading_Loading	ЗАГРУЗКА
+Heading_Unlocked	ОТКРЫТО
+Heading_Purchase	ОТКРЫТЬ
+Heading_Confirm	ПОДТВЕРЖДЕНИЕ
+Heading_SignedOut	ВЫХОД ВЫПОЛНЕН
+Heading_Required	ТРЕБУЕТСЯ
+Start_000	НАЖМИТЕ START
+MainMenu_000	ГЛАВНОЕ МЕНЮ
+MainMenu_010	Один игрок
+MainMenu_011	Мультиплеер
+MainMenu_012	Таблицы лидеров
+MainMenu_013	Достижения
+MainMenu_014a	Открыть полную версию
+MainMenu_014b	Купленный контент
+MainMenu_015	Справка и настройки
+MainMenu_016	Выйти из игры
+MainMenu_InfoSP	Добро пожаловать в гоночную лигу Hydro Thunder! Гонки, чемпионаты и рекорды в режимах «Полоса препятствий» и «Мастер ворот».
+MainMenu_InfoMP	Гонки плечом к плечу: до четырёх игроков на одном разделённом экране.
+MainMenu_InfoLeader	Сравните свои рекорды с остальными.
+MainMenu_InfoAchievements	Выполняйте достижения и делайте вид, что это пустяк, когда друзья спросят, как вам удалось.
+MainMenu_InfoPurchase	Любой путь к славе начинается с первого шага. Эта кнопка и есть первый шаг.
+MainMenu_InfoDLC	Дополнительный контент игры.
+MainMenu_InfoHO	Настройки игры, управление и советы в разделе «Как играть».
+MainMenu_InfoReturn	Покинуть ураган и вернуться на сушу.
+SinglePlayer_000	ОДИН ИГРОК
+SinglePlayer_010	Гонка
+SinglePlayer_011	Чемпионат
+SinglePlayer_012	Мастер ворот
+SinglePlayer_013	Полоса препятствий
+SinglePlayer_020	Трофеи
+SinglePlayer_InfoRace	Рассекайте волны в одиночных гонках по всему миру.
+SinglePlayer_InfoChamp	Чемпионаты из нескольких заездов: здесь всё глубже.
+SinglePlayer_InfoSlalom	Проходите всё более сложные слаломные трассы. Ворота подряд дают турбо. Каждые пропущенные ворота добавляют время. И позор.
+SinglePlayer_InfoTT	Чистая проверка мастерства. Только вы, волны и часы. Ах да, и куча взрывающихся бочек.
+SinglePlayer_190	Сохранённый чемпионат ещё не закончен. Продолжить с того же места?
+SinglePlayer_191	Начинается новый чемпионат. Прежнее сохранение чемпионата будет перезаписано.
+SinglePlayer_192	Для разделённого экрана нужны хотя бы два игрока.
+Staging_000	ВХОД
+Staging_001	ИГРОКИ
+Staging_002	Каждый игрок нажимает A на своём геймпаде, чтобы войти.
+Staging_003	Каждый игрок нажимает A на своём геймпаде, чтобы войти.
+Staging_004	Войти могут до 4 игроков.
+Local_000	РАЗДЕЛЁННЫЙ ЭКРАН
+MultiPlayer_000	МУЛЬТИПЛЕЕР
+MultiPlayer_010	Быстрая игра
+MultiPlayer_011	Поиск игры
+MultiPlayer_012	Создать игру
+MultiPlayer_013	Разделённый экран
+MultiPlayer_InfoLocal	Гонка до 4 игроков на одном экране.
+Leaderboard_000	РЕКОРДЫ
+Leaderboard_002	ИГРОК
+Leaderboard_003	ЛОДКА
+Leaderboard_004	ВРЕМЯ
+HelpOptions_000	СПРАВКА И НАСТРОЙКИ
+HelpOptions_010	Как играть
+HelpOptions_011	Управление
+HelpOptions_012	Настройки
+HelpOptions_013	Авторы
+HelpOptions_InfoHow	Научитесь водить суперлодку на безумной скорости по нелегальным трассам всего мира.
+HelpOptions_InfoControls	Раскладка кнопок и вибрация.
+HelpOptions_InfoSettings	Звук и спидометр.
+HelpOptions_InfoCredits	Удивительно короткий список создателей игры.
+CheatOptions_000	ЧИТЫ
+CheatOptions_010	ОТКРЫТЬ ВСЁ
+CheatOptions_011	ФИНИШ
+HowToPlay_000	КАК ИГРАТЬ
+HowToPlay_010	Основы
+HowToPlay_011	Как открывать новое
+HowToPlay_012	Лодки
+HowToPlay_013	Один игрок
+HowToPlay_014	Мультиплеер
+HowToPlay_015	Дополнительно
+HowToPlay_Info010	Hydro Thunder для начинающих. Урок начинается.
+HowToPlay_Info011	А-а-а! У меня мало лодок! А-а-а! Тише. Просто читайте.
+HowToPlay_Info012	Умение водить лодку в Hydro Thunder не даёт прав судоводителя. Но можно притвориться. (Вообще-то нет: наш юрист просил передать, что нельзя.)
+HowToPlay_Info013	Hydro Thunder - это не только брызги на пути к первому месту в гонке.
+HowToPlay_Info014	Люди на вашем диване: вот бы собрать их в свирепой схватке огня, воды и скорости. Ой, погодите, можно!
+HowToPlay_Info015	Очень важные сведения, которые не поместились на других экранах.
+HowToPlayBasics_000	ОСНОВЫ
+HowToPlayBasics_001	ТУРБО. Собирайте бонусы турбо: они заполняют шкалу и преображают двигатели лодки. После этого удерживайте кнопку турбо, чтобы рвануть вперёд или изменить направление в воздухе.\n\t\nТУРБОПРЫЖОК. Когда есть турбо, нажмите X, чтобы перепрыгнуть низкое препятствие или другую лодку.\n\t\nКИЛЬВАТЕР. Не забывайте о нём: встаньте в пенный след лодки впереди. Чем ближе, тем быстрее вы идёте.\n\t\nКОРОТКИЕ ПУТИ. Они есть на каждой трассе. Одни спрятаны, до других можно добраться только турбопрыжком.
+HowToPlayUnlocking_000	КАК ОТКРЫВАТЬ НОВОЕ
+HowToPlayUnlocking_001	КРЕДИТЫ И ПОДВИГИ. Новые лодки и заезды открываются за кредиты; их число видно в левом нижнем углу. Некоторые вещи, например раскраски, открываются только за особые подвиги. Внизу экрана написано, как открыть выбранный предмет.\n\t\nКАК ПОЛУЧИТЬ КРЕДИТЫ. Выигрывайте трофеи. Уже пройденные заезды тоже приносят кредиты, так что играйте как угодно и в любом порядке.\n\t\nБОЛЬШЕ РИСКА - БОЛЬШЕ НАГРАДА. Быстрые классы лодок приносят больше кредитов. Но с ними труднее. Такой вот обмен.\n\t
+HowToPlayBoats_000	ЛОДКИ
+HowToPlayBoats_001	КЛАССЫ. Лодки новичка не так быстры, зато послушны. Лодки профи сочетают скорость и управляемость. Лодки эксперта по-настоящему быстры, но держите штурвал крепче, если не хотите стать обломками.\n\t\nСЛОЖНОСТЬ. В одиночной игре она зависит от класса лодки. Трудно дойти до финиша? Возьмите лодку классом ниже.\n\t\nТИПЫ. Плоскодонки вроде Banshee скользят в поворотах, многокорпусные вроде Thresher цепко держат воду, а корпуса V-образной формы, как у Razorback, сочетают мощь и контроль. Пробуйте. Как сказал один мудрец, у каждой лодки своя трасса, а у каждой трассы своя лодка.
+HowToPlaySP_000	ОДИН ИГРОК
+HowToPlaySP_001	ГОНКА. Прорвитесь сквозь строй из 15 соперников. Трофеи и кредиты дают за места не ниже 3-го.\n\t\nМАСТЕР ВОРОТ. Каждые пройденные ворота добавляют турбо. Каждые пропущенные опустошают шкалу и добавляют штрафное время. Награда зависит от времени.\n\t\nПОЛОСА ПРЕПЯТСТВИЙ. Обычный заезд на время... со взрывающимися бочками. Награда зависит от времени.\n\t\nЧЕМПИОНАТ. Серия разных заездов против 15 соперников. За каждый даются очки, а их сумма определяет выигрыш.
+HowToPlayMP_000	МУЛЬТИПЛЕЕР
+HowToPlayMP_001	ГОНКА. Серия заездов до 4 игроков. Очки (и право похвастаться) зависят от места. Кредиты дают за места не ниже 3-го.\n\t\nРЕЗИНОВАЯ УТОЧКА. Игроки делятся на красных и синих. Каждая команда выбирает, кто поведёт уточку. Задача: провести свою уточку через финиш раньше чужой. Любыми средствами.\n\t\nРАЗДЕЛЁННЫЙ ЭКРАН. До 4 игроков на одном экране, у каждого свой геймпад.
+HowToPlayExtras_000	ДОПОЛНИТЕЛЬНО
+HowToPlayExtras_001	ТАЙНИКИ. На каждой трассе в укромных местах спрятано 10 вращающихся логотипов Hydro Thunder. Соберите все 10, чтобы открыть кое-что особенное. За 80 штук во всей игре дают достижение.\n\t\nСОПЕРНИК ИЗ ТАБЛИЦЫ. Соревнуйтесь с лучшим временем в одиночных заездах. Вверху экрана видно, насколько вы впереди или позади. Наград за это нет, но в глубине души вы знаете, что вы лучше.
+Controls_000	УПРАВЛЕНИЕ
+Controls_001	Тормоз
+Controls_002	Взгляд назад
+Controls_003	Сменить камеру
+Controls_004	Руль
+Controls_005	Сменить музыку
+Controls_006	Газ
+Controls_007	Вернуть лодку
+Controls_008	Турбопрыжок
+Controls_009	Турбо
+Controls_010	Пауза
+Controls_011	Не используется
+Controls_Info	Кнопки газа и тормоза меняются на экране настроек.
+Settings_000	НАСТРОЙКИ
+Settings_011	Громкость эффектов
+Settings_012	Громкость музыки
+Settings_013	Единицы
+Settings_014	Газ
+Settings_015	Тормоз
+Settings_016	Вибрация
+Settings_017	Субтитры
+Settings_Default	СБРОСИТЬ
+Settings_Units_Metric	КМ/Ч
+Settings_Units_Imperial	МИЛИ/Ч
+Settings_Control_Trigger	КУРОК
+Settings_Control_Button	КНОПКА
+Settings_On	ВКЛ.
+Settings_Off	ВЫКЛ.
+Credits_000	КРЕДИТЫ
+BoatConfig_000	ВЫБОР ЛОДКИ
+BoatConfig_020	УПРАВЛЯЕМОСТЬ
+BoatConfig_021	УСКОРЕНИЕ
+BoatConfig_022	МАКС. СКОРОСТЬ
+BoatConfig_023	КОНТРОЛЬ В ВОЗДУХЕ
+GameConfigRace_000	ВЫБОР ТРАССЫ
+GameConfigRace_001	ГОНКА
+GameConfigChampionship_000	Выбрать
+GameConfigSlalom_000	ВЫБОР ТРАССЫ
+GameConfigSlalom_001	МАСТЕР ВОРОТ
+GameConfigTimeTrial_000	ВЫБОР ТРАССЫ
+GameConfigTimeTrial_001	ПОЛОСА ПРЕПЯТСТВИЙ
+JoinGame_001	ИГРОК
+JoinGame_002	ТРАССА
+Lobby_001	ИГРОК
+Lobby_002	ЛОДКА
+Lobby_004	ОЧКИ
+Championship_000	ЧЕМПИОНАТ
+Championship_001	ТАБЛИЦА
+Championship_LoadingInfo	Кредиты начисляются после последнего заезда.
+Loading_000	Загрузка...
+Loading_001	ЗОЛОТО
+Loading_002	СЕРЕБРО
+Loading_003	БРОНЗА
+Loading_004	ЗАЕЗД
+Loading_005	ТРАССА
+Loading_006	КРЕДИТЫ
+Loading_Slalom	ШТРАФ ЗА ВОРОТА
+Loading_Slalom_Penalty1	1 с
+Loading_Slalom_Penalty2	2 с
+Loading_Slalom_Penalty3	3 с
+Loading_Slalom_Penalty4	4 с
+Loading_Slalom_Penalty5	5 с
+Place_000	1-й
+Place_001	2-й
+Place_002	3-й
+Place_003	4-й
+Place_004	5-й
+Place_005	6-й
+Place_006	7-й
+Place_007	8-й
+Place_008	9-й
+Place_009	10-й
+Place_010	11-й
+Place_011	12-й
+Place_012	13-й
+Place_013	14-й
+Place_014	15-й
+Place_015	16-й
+Team_000	Синяя команда
+Team_001	Красная команда
+WinningTeam	Команда-победитель
+TeamLoad	Помогите своей уточке финишировать первой, любыми средствами!
+Win_000	Победы
+Lose_000	Поражения
+RaceResults_000	РЕЗУЛЬТАТЫ ГОНКИ
+RaceResults_002	ГОНЩИК
+RaceResults_003	ЛОДКА
+RaceResults_004	ЛУЧШИЙ КРУГ
+RaceResults_005	ФИНИШ
+RaceResults_006	НЕ ФИН.
+RaceResults_007	ОЧКИ
+TeamResults_000	РЕЗУЛЬТАТЫ КОМАНД
+PauseMenu_000	ПАУЗА
+PauseMenu_010	Продолжить
+PauseMenu_011	Начать заново
+PauseMenu_012	Справка и настройки
+PauseMenu_013	Таблицы лидеров
+PauseMenu_014	Достижения
+PauseMenu_015	Покинуть заезд
+ProTip_000	СОВЕТ
+ProTip_001	Совет:\nСиние и красные бонусы турбо заполняют шкалу рядом со спидометром.
+ProTip_002	Совет:\nБонусы турбо преображают двигатели лодки. После этого удерживайте кнопку турбо, чтобы рвануть вперёд.
+ProTip_003	Совет:\nВключите турбо в воздухе, чтобы изменить направление лодки.
+ProTip_004	Совет:\nКогда есть турбо, нажмите X, чтобы сделать турбопрыжок.
+ProTip_005	Совет:\nВстаньте в пенный след другой лодки, чтобы набрать скорость. Чем ближе, тем быстрее.
+ProTip_006	Совет:\nНа каждой трассе есть тайные короткие пути. Высматривайте проходы и преграды, через которые можно перепрыгнуть.
+ProTip_007	Совет:\nТрудно пройти гонку или полосу препятствий? Возьмите лодку новичка. Кредитов меньше, но выиграть легче.
+ProTip_008	Совет:\nЛодки профи и эксперта приносят больше кредитов, но и соперники сильнее.
+ProTip_009	Совет:\nУ каждой лодки свои сильные и слабые стороны. Подберите подходящую для себя и для заезда.
+ProTip_010	Совет:\nРазвернуло? Сели на мель? Взорвались? Нажмите BACK, чтобы вернуть лодку на трассу.
+ProTip_011	Совет:\nВыигрывайте трофеи, чтобы получать кредиты, даже в уже пройденных заездах.
+ProTip_012	Совет:\nСпешите? Нажмите газ точно на GO! после отсчёта. Вас ждёт маленький подарок.
+ProTip_013	Совет:\nHydro Thunder - это уже не только гонки. Попробуйте «Мастера ворот», «Полосу препятствий» и чемпионаты.
+ProTip_014	Совет:\nНа каждой трассе спрятано 10 медальонов Hydro Thunder. Соберите их, чтобы открыть новые раскраски и получить достижение.
+ProTip_015	Совет:\nХотите другую музыку? Нажмите влево или вправо на крестовине прямо во время заезда.
+Tutorial_001	ОБУЧЕНИЕ 1/4
+Tutorial_002	ОБУЧЕНИЕ 2/4
+Tutorial_003	ОБУЧЕНИЕ 3/4
+Tutorial_004	ОБУЧЕНИЕ 4/4
+Tutorial_Boost	Собирайте бонусы турбо, чтобы заполнить шкалу рядом со спидометром и преобразить двигатели.
+Tutorial_BoostButton	Когда двигатели преобразятся, удерживайте A, чтобы включить турбо.
+Tutorial_BoostTrigger	Когда двигатели преобразятся, удерживайте правый курок, чтобы включить турбо.
+Tutorial_BoostPaddle	Когда двигатели преобразятся, удерживайте правый лепесток, чтобы включить турбо.
+Tutorial_BoostJumpX	Когда есть турбо, нажмите X, чтобы перепрыгнуть низкое препятствие или другую лодку.
+Tutorial_BoostJumpPaddle	Когда есть турбо, нажмите левый лепесток, чтобы перепрыгнуть препятствие или другую лодку.
+Tutorial_Drafting	И последнее: идите в пенном следе лодок впереди, чтобы набрать скорость.
+PauseMenu_InfoResume	Продолжить заезд с того же места.
+PauseMenu_InfoRestart	Начать заезд с самого начала.
+PauseMenu_InfoQuit	Покинуть заезд и вернуться в главное меню. Кредиты за него не начислят.
+BoatBody_Vector_Info	Отличный выбор для начала: этот V-образный корпус стартует быстрее и держится устойчивее других лодок новичка, но в воздухе слушается неважно.
+BoatBody_Banshee_Info	Классический глиссер: ловко входит в занос. Управлять непросто, но тот, кто освоит повороты, будет вознаграждён.
+BoatBody_TidalBlade_Info	Отличное ускорение и ловкость: Tidal Blade режет волны как никто другой. Узкий длинный корпус требует твёрдой руки.
+BoatBody_Razorback_Info	Самая высокая скорость в лиге. Но рассчитывайте прыжки заранее: в воздухе эта лодка почти не слушается.
+BoatBody_Dam_Info	Сбалансированный глиссер с необычным двойным корпусом. В поворотах его заносит, зато скорость лучшая в классе.
+BoatBody_MissB_Info	Miss Behave собрана из деталей самолётов Второй мировой и в воздухе не уступит никому. На воде она куда приземлённее.
+BoatBody_Thresher_Info	Огромная масса снижает скорость, но устойчивость того стоит. Лодка отлично слушается и быстрее всех в лиге включает турбо.
+BoatBody_RadHazard_Info	Короткий, широкий, скользкий и быстрый: этот странный гибрид непросто освоить. Держите его крепко в поворотах и наслаждайтесь полётом.
+BoatBody_Cutthroat_Info	Отличное сцепление и впечатляющие данные: одна из самых дружелюбных лодок высшего класса.
+BoatBody_RubberDucky	РЕЗИНОВАЯ УТОЧКА
+BoatBody_RubberDucky_Info	Она не быстрая. И не ловкая. И не крутая. Но если вы обгоните кого-нибудь на резиновой уточке, можете смеяться над ним до конца жизни.
+BoatSkin_RedTeam	КРАСНАЯ КОМАНДА
+BoatSkin_BlueTeam	СИНЯЯ КОМАНДА
+HUD_Position	Место
+HUD_TotalTime	Время
+HUD_LapTime	Сейчас
+HUD_LapCount	Круг
+HUD_GatesMissed	Пропущено ворот
+HUD_GateHit	Есть!
+HUD_GateMissed	Мимо!
+HUD_TimeOut	Осталось
+HUD_PackageFound	Тайник найден!
+HUD_PlayerLeft	Игрок вышел:
+HUD_WrongWay	Не туда
+HUD_AsyncOpponent	Соперник из таблицы
+HUD_AsyncSuccess	Вы обогнали соперника из таблицы!
+HUD_AsyncFailure	Вы отстали от соперника из таблицы.
+HUD_RespawnHint	Нажмите {(Z)}, чтобы вернуться!
+HUD_Speedometer_Metric	КМ/Ч
+HUD_Speedometer_Imperial	МИЛИ/Ч
+HUD_SpectatorTitle	Просмотр
+HUD_SpectatorInstructions	{(DLR)}: другая лодка.
+HUD_Place_000	1-е место!
+HUD_Place_001	2-е место!
+HUD_Place_002	3-е место!
+HUD_Place_003	4-е место!
+HUD_Place_004	5-е место!
+HUD_Place_005	6-е место!
+HUD_Place_006	7-е место!
+HUD_Place_007	8-е место!
+HUD_Place_008	9-е место!
+HUD_Place_009	10-е место!
+HUD_Place_010	11-е место!
+HUD_Place_011	12-е место!
+HUD_Place_012	13-е место!
+HUD_Place_013	14-е место!
+HUD_Place_014	15-е место!
+HUD_Place_015	16-е место!
+HUD_Tier_000	Вы получили\nзолотую медаль
+HUD_Tier_001	Вы получили\nсеребряную медаль
+HUD_Tier_002	Вы получили\nбронзовую медаль
+HUD_Tier_Fail	Вы остались\nбез медали
+Results_Tier_000	ЗОЛОТО
+Results_Tier_001	СЕРЕБРО
+Results_Tier_002	БРОНЗА
+Option_Track	ТРАССА
+Option_Track_Hydroelectric_Info	Сапфировая вода и извилистые каньоны озера Пауэлл: быстрая и напряжённая природная трасса.
+Option_Track_Tropical_Info	Тропический остров посреди Бермудского треугольника славится пляжами, древними руинами и загадочными исчезновениями. Хотя, наверное, там совершенно безопасно.
+Option_Track_Stadium_Info	Японцы вывели гонки на новый уровень, построив для них целый водный стадион. Ищите волновые машины и короткие пути!
+Option_Track_Asgard_Info	Скандинавские фьорды известны отвесными скалами, огромными ледниками и непредсказуемыми штормами.
+Option_Track_Area51_Info	На сверхсекретной военной базе в Неваде что-то случилось. Охрана в панике, периметр открыт. Отличный случай погонять там, где нельзя.
+Option_Track_Sewers_Info	Старая канализация под Городом огней и открытые воды Сены с рабочими судами: узкая и извилистая кольцевая трасса.
+Option_Track_Babylon_Info	Археологи нашли вход в древний город. Неужели это потерянный Вавилон?
+Option_Track_City_Info	Столица Южной Кореи превратила водные пути в парк и невольно создала нелегальную трассу, которую надо увидеть своими глазами.
+Option_Championship	ЧЕМПИОНАТ
+Option_Championship_ChampC1_Info	Только лодки новичка. Заездов: 2.
+Option_Championship_ChampC2_Info	Только лодки новичка. Заездов: 3.
+Option_Championship_ChampB1_Info	Только лодки профи. Заездов: 3.
+Option_Championship_ChampB2_Info	Только лодки профи. Заездов: 4.
+Option_Championship_ChampB3_Info	Только лодки профи. Заездов: 4.
+Option_Championship_ChampA1_Info	Только лодки эксперта. Заездов: 5.
+Option_Championship_ChampA2_Info	Только лодки эксперта. Заездов: 6.
+Option_Championship_ChampA3_Info	Только лодки эксперта. Заездов: 8, все - гонки.
+Option_Championship_ChampA4_Info	Только лодки эксперта. Заездов: 8, все - «Мастер ворот».
+Option_Championship_ChampA5_Info	Только лодки эксперта. Заездов: 8, все - «Полоса препятствий».
+Option_Course	ТРАССА
+Option_Course_SlalomA	ЭКСПЕРТ
+Option_Course_SlalomB	ПРОФИ
+Option_Course_SlalomC	НОВИЧОК
+Option_Mode	РЕЖИМ
+Option_Mode_Race	ГОНКА
+Option_Mode_Slalom	МАСТЕР ВОРОТ
+Option_Mode_TimeTrial	ПОЛОСА ПРЕПЯТСТВИЙ
+Option_Mode_RubberDucky	РЕЗИНОВАЯ УТОЧКА
+Option_MatchType	ТИП ИГРЫ
+Option_MatchType_Player	ОБЫЧНАЯ
+Option_MatchType_Ranked	РЕЙТИНГОВАЯ
+Option_MatchType_Private	ЧАСТНАЯ
+Option_Body	ЛОДКА
+Option_Skin	РАСКРАСКА
+Champ_Completed	Пройден
+ChampC1_Done_Info	Поздравляем, вы прошли чемпионат Milk Run!
+ChampC1_Event1	Этап 1/2\nLake Powell\nМастер ворот
+ChampC1_Event2	Этап 2/2\nStorming Asgard\nГонка
+ChampC2_Done_Info	Поздравляем, вы прошли чемпионат Crunchy Mouse!
+ChampC2_Event1	Этап 1/3\nStorming Asgard\nМастер ворот
+ChampC2_Event2	Этап 2/3\nLake Powell\nПолоса препятствий
+ChampC2_Event3	Этап 3/3\nMonster Island\nГонка
+ChampB1_Done_Info	Поздравляем, вы прошли чемпионат Supatomic GP!
+ChampB1_Event1	Этап 1/3\nMonster Island\nМастер ворот
+ChampB1_Event2	Этап 2/3\nStorming Asgard\nПолоса препятствий
+ChampB1_Event3	Этап 3/3\nTsunami Bowl\nГонка
+ChampB2_Done_Info	Поздравляем, вы прошли чемпионат Hammer!
+ChampB2_Event1	Этап 1/4\nMonster Island\nПолоса препятствий
+ChampB2_Event2	Этап 2/4\nLake Powell\nГонка
+ChampB2_Event3	Этап 3/4\nStorming Asgard\nМастер ворот
+ChampB2_Event4	Этап 4/4\nLost Babylon\nГонка
+ChampB3_Done_Info	Поздравляем, вы прошли чемпионат Vector Unit GP!
+ChampB3_Event1	Этап 1/4\nLost Babylon\nПолоса препятствий
+ChampB3_Event2	Этап 2/4\nTsunami Bowl\nМастер ворот
+ChampB3_Event3	Этап 3/4\nMonster Island\nГонка
+ChampB3_Event4	Этап 4/4\nParis Sewers\nГонка
+ChampA1_Done_Info	Поздравляем, вы прошли чемпионат Experts Only!
+ChampA1_Event1	Этап 1/5\nLost Babylon\nГонка
+ChampA1_Event2	Этап 2/5\nLake Powell\nМастер ворот
+ChampA1_Event3	Этап 3/5\nParis Sewers\nПолоса препятствий
+ChampA1_Event4	Этап 4/5\nMonster Island\nМастер ворот
+ChampA1_Event5	Этап 5/5\nTsunami Bowl\nГонка
+ChampA2_Done_Info	Поздравляем, вы прошли чемпионат Bull Man!
+ChampA2_Event1	Этап 1/6\nParis Sewers\nГонка
+ChampA2_Event2	Этап 2/6\nSeoul Stream\nГонка
+ChampA2_Event3	Этап 3/6\nLost Babylon\nМастер ворот
+ChampA2_Event4	Этап 4/6\nTsunami Bowl\nПолоса препятствий
+ChampA2_Event5	Этап 5/6\nStorming Asgard\nГонка
+ChampA2_Event6	Этап 6/6\nArea 51\nГонка
+ChampA3_Done_Info	Поздравляем, вы прошли чемпионат Hurricane GP!
+ChampA3_Event1	Этап 1/8\nLake Powell\nГонка
+ChampA3_Event2	Этап 2/8\nStorming Asgard\nГонка
+ChampA3_Event3	Этап 3/8\nMonster Island\nГонка
+ChampA3_Event4	Этап 4/8\nTsunami Bowl\nГонка
+ChampA3_Event5	Этап 5/8\nLost Babylon\nГонка
+ChampA3_Event6	Этап 6/8\nParis Sewers\nГонка
+ChampA3_Event7	Этап 7/8\nSeoul Stream\nГонка
+ChampA3_Event8	Этап 8/8\nArea 51\nГонка
+ChampA4_Done_Info	Поздравляем, вы прошли чемпионат Needle GP!
+ChampA4_Event1	Этап 1/8\nLake Powell\nМастер ворот
+ChampA4_Event2	Этап 2/8\nStorming Asgard\nМастер ворот
+ChampA4_Event3	Этап 3/8\nMonster Island\nМастер ворот
+ChampA4_Event4	Этап 4/8\nTsunami Bowl\nМастер ворот
+ChampA4_Event5	Этап 5/8\nLost Babylon\nМастер ворот
+ChampA4_Event6	Этап 6/8\nParis Sewers\nМастер ворот
+ChampA4_Event7	Этап 7/8\nSeoul Stream\nМастер ворот
+ChampA4_Event8	Этап 8/8\nArea 51\nМастер ворот
+ChampA5_Done_Info	Поздравляем, вы прошли чемпионат Boom Boom GP!
+ChampA5_Event1	Этап 1/8\nLake Powell\nПолоса препятствий
+ChampA5_Event2	Этап 2/8\nStorming Asgard\nПолоса препятствий
+ChampA5_Event3	Этап 3/8\nMonster Island\nПолоса препятствий
+ChampA5_Event4	Этап 4/8\nTsunami Bowl\nПолоса препятствий
+ChampA5_Event5	Этап 5/8\nLost Babylon\nПолоса препятствий
+ChampA5_Event6	Этап 6/8\nParis Sewers\nПолоса препятствий
+ChampA5_Event7	Этап 7/8\nSeoul Stream\nПолоса препятствий
+ChampA5_Event8	Этап 8/8\nArea 51\nПолоса препятствий
+Leaderboard_Enumerating	Загрузка...
+Leaderboard_NoOneRanked	В этой таблице пока никого нет
+Leaderboard_YoureNotRanked	Вас пока нет в этой таблице
+Leaderboard_TotalEntries	Всего записей:
+Leaderboard_Filter_Friends	Друзья
+Leaderboard_Filter_MyScore	Мой результат
+Leaderboard_Filter_Overall	Общий
+Leaderboard_Filter_Personal	Личный рекорд
+Leaderboard_Mode_Race	Гонка
+Leaderboard_Mode_SlalomC	Мастер ворот: новичок
+Leaderboard_Mode_SlalomB	Мастер ворот: профи
+Leaderboard_Mode_SlalomA	Мастер ворот: эксперт
+Leaderboard_Mode_TimeTrial	Полоса препятствий
+Award_Title	ПОЛУЧЕНО КРЕДИТОВ
+Award_NoviceGold	Золотой трофей новичка!
+Award_NoviceSilver	Серебряный трофей новичка!
+Award_NoviceBronze	Бронзовый трофей новичка!
+Award_ProGold	Золотой трофей профи!
+Award_ProSilver	Серебряный трофей профи!
+Award_ProBronze	Бронзовый трофей профи!
+Award_ExpertGold	Золотой трофей эксперта!
+Award_ExpertSilver	Серебряный трофей эксперта!
+Award_ExpertBronze	Бронзовый трофей эксперта!
+Award_SpecialGold	Особый золотой трофей!
+Award_SpecialSilver	Особый серебряный трофей!
+Award_SpecialBronze	Особый бронзовый трофей!
+Award_TeamWin	Вы выиграли трофей!
+Award_TeamLose	Вы проиграли!
+Unlock_Body	Открыта новая лодка!
+Unlock_Skin	Открыта новая раскраска!
+Unlock_Race	Открыта новая гонка!
+Unlock_TimeTrial	Открыта новая полоса препятствий!
+Unlock_Slalom	Открыт новый заезд «Мастер ворот»!
+Unlock_Championship	Открыт новый чемпионат!
+Unlock_AvatarAward	Открыта новая награда для аватара!
+Unlock_GamerPic	Открыта новая картинка игрока!
+Unlock_Dam_Info	Заработайте кредитов: 300, чтобы открыть.
+Unlock_Dam_Info_Short	300\nКРЕДИТОВ
+Unlock_MissB_Info	Заработайте кредитов: 1,250, чтобы открыть.
+Unlock_MissB_Info_Short	1,250\nКРЕДИТОВ
+Unlock_Banshee_Info	Заработайте кредитов: 6,000, чтобы открыть.
+Unlock_Banshee_Info_Short	6,000\nКРЕДИТОВ
+Unlock_Thresher	Thresher - лодка класса «Профи».\nЗаезды профи труднее, но приносят больше кредитов.
+Unlock_Thresher_Info	Заработайте кредитов: 3,000, чтобы открыть.
+Unlock_Thresher_Info_Short	3,000\nКРЕДИТОВ
+Unlock_TidalBlade_Info	Заработайте кредитов: 4,000, чтобы открыть.
+Unlock_TidalBlade_Info_Short	4,000\nКРЕДИТОВ
+Unlock_RadHazard_Info	Заработайте кредитов: 24,000, чтобы открыть.
+Unlock_RadHazard_Info_Short	24,000\nКРЕДИТОВ
+Unlock_Razorback_Info	Заработайте кредитов: 18,000, чтобы открыть.
+Unlock_Razorback_Info_Short	18,000\nКРЕДИТОВ
+Unlock_Cutthroat	Cutthroat - лодка класса «Эксперт».\nГонки экспертов трудны, но награды велики!
+Unlock_Cutthroat_Info	Заработайте кредитов: 15,000, чтобы открыть.
+Unlock_Cutthroat_Info_Short	15,000\nКРЕДИТОВ
+Unlock_VectorSkin02	Открыта новая раскраска для\nVector!
+Unlock_VectorSkin02_Info	Возьмите золото на этой лодке: Tsunami Bowl, «Мастер ворот».
+Unlock_VectorSkin02_Info_Short	ОСОБАЯ
+Unlock_VectorSkin03	Открыта новая раскраска для\nVector!
+Unlock_VectorSkin03_Info	Найдите все тайники на трассе Lake Powell.
+Unlock_VectorSkin03_Info_Short	ОСОБАЯ
+Unlock_DamSkin02	Открыта новая раскраска для\nDamn the Torpedoes!
+Unlock_DamSkin02_Info	Возьмите золото на этой лодке: Lake Powell, «Гонка».
+Unlock_DamSkin02_Info_Short	ОСОБАЯ
+Unlock_DamSkin03	Открыта новая раскраска для\nDamn the Torpedoes!
+Unlock_DamSkin03_Info	Найдите все тайники на трассе Tsunami Bowl.
+Unlock_DamSkin03_Info_Short	ОСОБАЯ
+Unlock_MissBSkin02	Открыта новая раскраска для\nMiss Behave!
+Unlock_MissBSkin02_Info	Возьмите золото на этой лодке: Storming Asgard, «Полоса препятствий».
+Unlock_MissBSkin02_Info_Short	ОСОБАЯ
+Unlock_MissBSkin03	Открыта новая раскраска для\nMiss Behave!
+Unlock_MissBSkin03_Info	Найдите все тайники на трассе Storming Asgard.
+Unlock_MissBSkin03_Info_Short	ОСОБАЯ
+Unlock_ThresherSkin02	Открыта новая раскраска для\nThresher!
+Unlock_ThresherSkin02_Info	Возьмите золото на этой лодке: Storming Asgard, «Гонка».
+Unlock_ThresherSkin02_Info_Short	ОСОБАЯ
+Unlock_ThresherSkin03	Открыта новая раскраска для\nThresher!
+Unlock_ThresherSkin03_Info	Возьмите золото на этой лодке: Tsunami Bowl, «Полоса препятствий».
+Unlock_ThresherSkin03_Info_Short	ОСОБАЯ
+Unlock_TidalBladeSkin02	Открыта новая раскраска для\nTidal Blade!
+Unlock_TidalBladeSkin02_Info	Возьмите золото на этой лодке: Seoul Stream, «Мастер ворот», уровень профи.
+Unlock_TidalBladeSkin02_Info_Short	ОСОБАЯ
+Unlock_TidalBladeSkin03	Открыта новая раскраска для\nTidal Blade!
+Unlock_TidalBladeSkin03_Info	Найдите все тайники на трассе Paris Sewers.
+Unlock_TidalBladeSkin03_Info_Short	ОСОБАЯ
+Unlock_BansheeSkin02	Открыта новая раскраска для\nBanshee!
+Unlock_BansheeSkin02_Info	Возьмите золото на этой лодке: Paris Sewers, «Полоса препятствий».
+Unlock_BansheeSkin02_Info_Short	ОСОБАЯ
+Unlock_BansheeSkin03	Открыта новая раскраска для\nBanshee!
+Unlock_BansheeSkin03_Info	Найдите все тайники на трассе Seoul Stream.
+Unlock_BansheeSkin03_Info_Short	ОСОБАЯ
+Unlock_CutthroatSkin02	Открыта новая раскраска для\nCutthroat!
+Unlock_CutthroatSkin02_Info	Возьмите золото на этой лодке в мультиплеерной гонке: Paris Sewers.
+Unlock_CutthroatSkin02_Info_Short	ОСОБАЯ
+Unlock_CutthroatSkin03	Открыта новая раскраска для\nCutthroat!
+Unlock_CutthroatSkin03_Info	Возьмите золото на этой лодке: Storming Asgard, «Мастер ворот», уровень эксперт.
+Unlock_CutthroatSkin03_Info_Short	ОСОБАЯ
+Unlock_CutthroatSkin04	Открыта новая раскраска для\nCutthroat!
+Unlock_CutthroatSkin04_Info	Найдите все тайники на трассе Monster Island.
+Unlock_CutthroatSkin04_Info_Short	ОСОБАЯ
+Unlock_RazorbackSkin02	Открыта новая раскраска для\nRazorback!
+Unlock_RazorbackSkin02_Info	Возьмите золото на этой лодке в мультиплеерной гонке: Area 51.
+Unlock_RazorbackSkin02_Info_Short	ОСОБАЯ
+Unlock_RazorbackSkin03	Открыта новая раскраска для\nRazorback!
+Unlock_RazorbackSkin03_Info	Возьмите золото на этой лодке: Lake Powell, «Мастер ворот», уровень эксперт.
+Unlock_RazorbackSkin03_Info_Short	ОСОБАЯ
+Unlock_RazorbackSkin04	Открыта новая раскраска для\nRazorback!
+Unlock_RazorbackSkin04_Info	Найдите все тайники на трассе Lost Babylon.
+Unlock_RazorbackSkin04_Info_Short	ОСОБАЯ
+Unlock_RadHazardSkin02	Открыта новая раскраска для\nRad Hazard!
+Unlock_RadHazardSkin02_Info	Возьмите золото на этой лодке в мультиплеерной гонке: Seoul Stream.
+Unlock_RadHazardSkin02_Info_Short	ОСОБАЯ
+Unlock_RadHazardSkin03	Открыта новая раскраска для\nRad Hazard!
+Unlock_RadHazardSkin03_Info	Возьмите золото на этой лодке: Lost Babylon, «Мастер ворот», уровень эксперт.
+Unlock_RadHazardSkin03_Info_Short	ОСОБАЯ
+Unlock_RadHazardSkin04	Открыта новая раскраска для\nRad Hazard!
+Unlock_RadHazardSkin04_Info	Найдите все тайники на трассе Area 51.
+Unlock_RadHazardSkin04_Info_Short	ОСОБАЯ
+Unlock_Race_Area51	Area 51\nоткрыта в режиме «Гонка».
+Unlock_Race_Area51_Info	Заработайте кредитов: 23,000, чтобы открыть.
+Unlock_Race_Area51_Info_Short	23,000\nКРЕДИТОВ
+Unlock_Race_Asgard	Storming Asgard\nоткрыта в режиме «Гонка».
+Unlock_Race_Tropical_Info	Заработайте кредитов: 1,750, чтобы открыть.
+Unlock_Race_Tropical_Info_Short	1,750\nКРЕДИТОВ
+Unlock_Race_Babylon	Lost Babylon\nоткрыта в режиме «Гонка».
+Unlock_Race_City_Info	Заработайте кредитов: 16,000, чтобы открыть.
+Unlock_Race_City_Info_Short	16,000\nКРЕДИТОВ
+Unlock_Race_City	Seoul Stream\nоткрыта в режиме «Гонка».
+Unlock_Race_Babylon_Info	Заработайте кредитов: 8,000, чтобы открыть.
+Unlock_Race_Babylon_Info_Short	8,000\nКРЕДИТОВ
+Unlock_Race_Sewers	Paris Sewers\nоткрыта в режиме «Гонка».
+Unlock_Race_Stadium_Info	Заработайте кредитов: 5,000, чтобы открыть.
+Unlock_Race_Stadium_Info_Short	5,000\nКРЕДИТОВ
+Unlock_Race_Stadium	Tsunami Bowl\nоткрыта в режиме «Гонка».
+Unlock_Race_Asgard_Info	Заработайте кредитов: 500, чтобы открыть.
+Unlock_Race_Asgard_Info_Short	500\nКРЕДИТОВ
+Unlock_Race_Tropical	Monster Island\nоткрыта в режиме «Гонка».
+Unlock_Race_Sewers_Info	Заработайте кредитов: 10,500, чтобы открыть.
+Unlock_Race_Sewers_Info_Short	10,500\nКРЕДИТОВ
+Unlock_TimeTrial_Area51	Area 51\nоткрыта в режиме «Полоса препятствий».
+Unlock_TimeTrial_Area51_Info	Заработайте кредитов: 36,000, чтобы открыть.
+Unlock_TimeTrial_Area51_Info_Short	36,000\nКРЕДИТОВ
+Unlock_TimeTrial_Asgard	Storming Asgard\nоткрыта в режиме «Полоса препятствий».
+Unlock_TimeTrial_Tropical_Info	Заработайте кредитов: 6,500, чтобы открыть.
+Unlock_TimeTrial_Tropical_Info_Short	6,500\nКРЕДИТОВ
+Unlock_TimeTrial_Babylon	Lost Babylon\nоткрыта в режиме «Полоса препятствий».
+Unlock_TimeTrial_City_Info	Заработайте кредитов: 26,000, чтобы открыть.
+Unlock_TimeTrial_City_Info_Short	26,000\nКРЕДИТОВ
+Unlock_TimeTrial_City	Seoul Stream\nоткрыта в режиме «Полоса препятствий».
+Unlock_TimeTrial_Babylon_Info	Заработайте кредитов: 11,500, чтобы открыть.
+Unlock_TimeTrial_Babylon_Info_Short	11,500\nКРЕДИТОВ
+Unlock_TimeTrial_Hydroelectric	Lake Powell\nоткрыта в режиме «Полоса препятствий».
+Unlock_TimeTrial_Hydroelectric_Info	Заработайте кредитов: 600, чтобы открыть.
+Unlock_TimeTrial_Hydroelectric_Info_Short	600\nКРЕДИТОВ
+Unlock_TimeTrial_Sewers	Paris Sewers\nоткрыта в режиме «Полоса препятствий».
+Unlock_TimeTrial_Stadium_Info	Заработайте кредитов: 9,000, чтобы открыть.
+Unlock_TimeTrial_Stadium_Info_Short	9,000\nКРЕДИТОВ
+Unlock_TimeTrial_Stadium	Tsunami Bowl\nоткрыта в режиме «Полоса препятствий».
+Unlock_TimeTrial_Asgard_Info	Заработайте кредитов: 2,250, чтобы открыть.
+Unlock_TimeTrial_Asgard_Info_Short	2,250\nКРЕДИТОВ
+Unlock_TimeTrial_Tropical	Monster Island\nоткрыта в режиме «Полоса препятствий».
+Unlock_TimeTrial_Sewers_Info	Заработайте кредитов: 17,000, чтобы открыть.
+Unlock_TimeTrial_Sewers_Info_Short	17,000\nКРЕДИТОВ
+Unlock_Slalom_CourseA_Area51	Area 51 (эксперт)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseA_Area51_Info	Заработайте кредитов: 55,000, чтобы открыть.
+Unlock_Slalom_CourseA_Area51_Info_Short	55,000\nКРЕДИТОВ
+Unlock_Slalom_CourseA_Asgard	Storming Asgard (эксперт)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseA_Tropical_Info	Заработайте кредитов: 22,000, чтобы открыть.
+Unlock_Slalom_CourseA_Tropical_Info_Short	22,000\nКРЕДИТОВ
+Unlock_Slalom_CourseA_Babylon	Lost Babylon (эксперт)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseA_City_Info	Заработайте кредитов: 46,000, чтобы открыть.
+Unlock_Slalom_CourseA_City_Info_Short	46,000\nКРЕДИТОВ
+Unlock_Slalom_CourseA_City	Seoul Stream (эксперт)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseA_Babylon_Info	Заработайте кредитов: 30,000, чтобы открыть.
+Unlock_Slalom_CourseA_Babylon_Info_Short	30,000\nКРЕДИТОВ
+Unlock_Slalom_CourseA_Hydroelectric	Lake Powell (эксперт)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseA_Hydroelectric_Info	Заработайте кредитов: 15,500, чтобы открыть.
+Unlock_Slalom_CourseA_Hydroelectric_Info_Short	15,500\nКРЕДИТОВ
+Unlock_Slalom_CourseA_Sewers	Paris Sewers (эксперт)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseA_Stadium_Info	Заработайте кредитов: 27,000, чтобы открыть.
+Unlock_Slalom_CourseA_Stadium_Info_Short	27,000\nКРЕДИТОВ
+Unlock_Slalom_CourseA_Stadium	Tsunami Bowl (эксперт)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseA_Asgard_Info	Заработайте кредитов: 19,000, чтобы открыть.
+Unlock_Slalom_CourseA_Asgard_Info_Short	19,000\nКРЕДИТОВ
+Unlock_Slalom_CourseA_Tropical	Monster Island (эксперт)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseA_Sewers_Info	Заработайте кредитов: 34,000, чтобы открыть.
+Unlock_Slalom_CourseA_Sewers_Info_Short	34,000\nКРЕДИТОВ
+Unlock_Slalom_CourseB_Area51	Area 51 (профи)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseB_Area51_Info	Заработайте кредитов: 42,000, чтобы открыть.
+Unlock_Slalom_CourseB_Area51_Info_Short	42,000\nКРЕДИТОВ
+Unlock_Slalom_CourseB_Asgard	Storming Asgard (профи)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseB_Tropical_Info	Заработайте кредитов: 7,500, чтобы открыть.
+Unlock_Slalom_CourseB_Tropical_Info_Short	7,500\nКРЕДИТОВ
+Unlock_Slalom_CourseB_Babylon	Lost Babylon (профи)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseB_City_Info	Заработайте кредитов: 28,000, чтобы открыть.
+Unlock_Slalom_CourseB_City_Info_Short	28,000\nКРЕДИТОВ
+Unlock_Slalom_CourseB_City	Seoul Stream (профи)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseB_Babylon_Info	Заработайте кредитов: 12,000, чтобы открыть.
+Unlock_Slalom_CourseB_Babylon_Info_Short	12,000\nКРЕДИТОВ
+Unlock_Slalom_CourseB_Hydroelectric	Lake Powell (профи)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseB_Hydroelectric_Info	Заработайте кредитов: 3,500, чтобы открыть.
+Unlock_Slalom_CourseB_Hydroelectric_Info_Short	3,500\nКРЕДИТОВ
+Unlock_Slalom_CourseB_Sewers	Paris Sewers (профи)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseB_Stadium_Info	Заработайте кредитов: 9,500, чтобы открыть.
+Unlock_Slalom_CourseB_Stadium_Info_Short	9,500\nКРЕДИТОВ
+Unlock_Slalom_CourseB_Stadium	Tsunami Bowl (профи)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseB_Asgard_Info	Заработайте кредитов: 4,500, чтобы открыть.
+Unlock_Slalom_CourseB_Asgard_Info_Short	4,500\nКРЕДИТОВ
+Unlock_Slalom_CourseB_Tropical	Monster Island (профи)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseB_Sewers_Info	Заработайте кредитов: 17,500, чтобы открыть.
+Unlock_Slalom_CourseB_Sewers_Info_Short	17,500\nКРЕДИТОВ
+Unlock_Slalom_CourseC_Area51	Area 51 (новичок)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseC_Area51_Info	Заработайте кредитов: 31,000, чтобы открыть.
+Unlock_Slalom_CourseC_Area51_Info_Short	31,000\nКРЕДИТОВ
+Unlock_Slalom_CourseC_Asgard	Storming Asgard (новичок)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseC_Tropical_Info	Заработайте кредитов: 5,500, чтобы открыть.
+Unlock_Slalom_CourseC_Tropical_Info_Short	5,500\nКРЕДИТОВ
+Unlock_Slalom_CourseC_Babylon	Lost Babylon (новичок)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseC_City_Info	Заработайте кредитов: 25,000, чтобы открыть.
+Unlock_Slalom_CourseC_City_Info_Short	25,000\nКРЕДИТОВ
+Unlock_Slalom_CourseC_City	Seoul Stream (новичок)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseC_Babylon_Info	Заработайте кредитов: 11,000, чтобы открыть.
+Unlock_Slalom_CourseC_Babylon_Info_Short	11,000\nКРЕДИТОВ
+Unlock_Slalom_CourseC_Hydroelectric	Lake Powell (новичок)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseC_Hydroelectric_Info	Заработайте кредитов: 200, чтобы открыть.
+Unlock_Slalom_CourseC_Hydroelectric_Info_Short	200\nКРЕДИТОВ
+Unlock_Slalom_CourseC_Sewers	Paris Sewers (новичок)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseC_Stadium_Info	Заработайте кредитов: 8,500, чтобы открыть.
+Unlock_Slalom_CourseC_Stadium_Info_Short	8,500\nКРЕДИТОВ
+Unlock_Slalom_CourseC_Stadium	Tsunami Bowl (новичок)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseC_Asgard_Info	Заработайте кредитов: 2,000, чтобы открыть.
+Unlock_Slalom_CourseC_Asgard_Info_Short	2,000\nКРЕДИТОВ
+Unlock_Slalom_CourseC_Tropical	Monster Island (новичок)\nоткрыта в режиме «Мастер ворот».
+Unlock_Slalom_CourseC_Sewers_Info	Заработайте кредитов: 16,500, чтобы открыть.
+Unlock_Slalom_CourseC_Sewers_Info_Short	16,500\nКРЕДИТОВ
+Unlock_ChampC1	Чемпионат Milk Run\nоткрыт.
+Unlock_ChampC1_Info	Заработайте кредитов: 1,000, чтобы открыть.
+Unlock_ChampC1_Info_Short	1,000\nКРЕДИТОВ
+Unlock_ChampC2	Чемпионат Crunchy Mouse\nоткрыт.
+Unlock_ChampC2_Info	Заработайте кредитов: 2,500, чтобы открыть.
+Unlock_ChampC2_Info_Short	2,500\nКРЕДИТОВ
+Unlock_ChampB1	Чемпионат Supatomic GP\nоткрыт.
+Unlock_ChampB1_Info	Заработайте кредитов: 7,000, чтобы открыть.
+Unlock_ChampB1_Info_Short	7,000\nКРЕДИТОВ
+Unlock_ChampB2	Чемпионат Hammer\nоткрыт.
+Unlock_ChampB2_Info	Заработайте кредитов: 10,000, чтобы открыть.
+Unlock_ChampB2_Info_Short	10,000\nКРЕДИТОВ
+Unlock_ChampB3	Чемпионат Vector Unit GP\nоткрыт.
+Unlock_ChampB3_Info	Заработайте кредитов: 13,000, чтобы открыть.
+Unlock_ChampB3_Info_Short	13,000\nКРЕДИТОВ
+Unlock_ChampA1	Чемпионат Experts Only\nоткрыт.
+Unlock_ChampA1_Info	Заработайте кредитов: 20,000, чтобы открыть.
+Unlock_ChampA1_Info_Short	20,000\nКРЕДИТОВ
+Unlock_ChampA2	Чемпионат Bull Man\nоткрыт.
+Unlock_ChampA2_Info	Заработайте кредитов: 32,000, чтобы открыть.
+Unlock_ChampA2_Info_Short	32,000\nКРЕДИТОВ
+Unlock_ChampA3	Чемпионат Hurricane GP\nоткрыт.
+Unlock_ChampA3_Info	Заработайте кредитов: 40,000, чтобы открыть.
+Unlock_ChampA3_Info_Short	40,000\nКРЕДИТОВ
+Unlock_ChampA4	Чемпионат Needle GP\nоткрыт.
+Unlock_ChampA4_Info	Заработайте кредитов: 50,000, чтобы открыть.
+Unlock_ChampA4_Info_Short	50,000\nКРЕДИТОВ
+Unlock_ChampA5	Чемпионат Boom Boom GP\nоткрыт.
+Unlock_ChampA5_Info	Заработайте кредитов: 60,000, чтобы открыть.
+Unlock_ChampA5_Info_Short	60,000\nКРЕДИТОВ
+Copilot_000	Это вам не яхт-клуб.
+Copilot_001	Турбо почти кончилось!
+Copilot_002	Всегда есть следующий раз, правда?
+Copilot_003	Турбо включено.
+Copilot_004	Турбо включено.
+Copilot_005	Турбо включено.
+Copilot_006	Турбо решает!
+Copilot_007	Турбо решает!
+Copilot_008	Турбо почти кончилось!
+Copilot_009	Турбо включено.
+Copilot_010	Сойдёт и так.
+Copilot_011	Говорят, на круизные лайнеры набирают людей.
+Copilot_012	Всегда можно устроиться на круизный лайнер.
+Copilot_013	А-а-ах... ой... мы уже финишировали?
+Copilot_014	Не нравится мне это!
+Copilot_015	Не нравится мне это!
+Copilot_016	Ворота открыты.
+Copilot_017	Ворота открыты.
+Copilot_018	Отлично!
+Copilot_019	Отлично!
+Copilot_020	Ничего себе!
+Copilot_021	Ничего себе!
+Copilot_022	Ничего себе!
+Copilot_023	Ладно, годится.
+Copilot_024	Обожаю!
+Copilot_025	Обожаю!
+Copilot_026	Так и знал, что не надо было сворачивать налево в Альбукерке.
+Copilot_027	Хорошо идёшь в кильватере.
+Copilot_028	Хорошо идёшь в кильватере.
+Copilot_029	Хорошо идёшь в кильватере.
+Copilot_030	Хорошо едешь.
+Copilot_031	Хорошо едешь.
+Copilot_032	Неплохо, неплохо.
+Copilot_033	Неплохо, неплохо.
+Copilot_034	Впереди трамплин.
+Copilot_035	Впереди трамплин.
+Copilot_036	Трамплин поднят.
+Copilot_037	Трамплин поднят.
+Copilot_038	Трамплин поднят.
+Copilot_039	Есть куда расти.
+Copilot_040	Турбо почти кончилось!
+Copilot_041	Турбо почти кончилось!
+Copilot_042	Ух, пронесло!
+Copilot_043	Ух, пронесло!
+Copilot_044	Ой, будет больно!
+Copilot_045	Ой, будет больно!
+Copilot_046	Ой, будет больно!
+Copilot_047	Ой, будет больно!
+Copilot_048	Волны запущены.
+Copilot_049	Волны запущены.
+Copilot_050	Волны запущены.
+Copilot_051	Волны запущены.
+Copilot_052	Волны запущены.
+Copilot_053	Мы почти их догнали.
+Copilot_054	Турбо готово.
+Copilot_055	Турбо готово.
+Copilot_056	Турбо почти кончилось!
+Copilot_057	Турбо почти кончилось!
+Copilot_058	Есть, мы в кильватере.
+Copilot_059	Вот это финиш!
+Copilot_060	Вот это финиш!
+Copilot_061	У-ху!
+Copilot_062	У-ху!
+Copilot_063	Да!
+Copilot_064	Да!
+Copilot_065	Ворота открыты.
+Copilot_066	Ворота открыты.
+Copilot_067	Ты включил волны.
+Copilot_068	Ты включил волны.
+Copilot_069	Победа!
+Copilot_070	Ха-ха! Победа!
+Copilot_071	Ха-ха! Победа!
+Copilot_072	Сначала нужно турбо, потом прыгнем.
+Copilot_073	Нет турбо - нет прыжка.
+Copilot_074	Нет турбо - нет прыжка.
+Copilot_075	Нет турбо - нет прыжка.
+Copilot_076	Сначала нужно турбо, потом прыгнем.
+Copilot_077	Нет турбо - нет прыжка.
+Copilot_078	Туда можно достать турбопрыжком.
+Copilot_079	Туда можно достать турбопрыжком.
+Copilot_080	Туда можно достать турбопрыжком.
+Copilot_081	Нужно подобрать турбо.
+Copilot_082	Нужно подобрать турбо.
+Copilot_083	Нужно подобрать турбо.
+Copilot_084	Без турбо не выйдет. Сначала найдём его.
+Copilot_085	Без турбо не выйдет. Сначала найдём его.
+Copilot_086	Туда можно было достать турбопрыжком.
+Copilot_087	Без турбо не выйдет. Сначала найдём его.
+Copilot_088	Ворота открыты.
+Copilot_089	Йи-ху-у!
+Copilot_090	Йи-ху-у!
+Copilot_091	Йи-ха-а!
+Copilot_092	Йи-ха-а!
+Copilot_093	Хм... интересно, что это делает.
+Copilot_094	Хм... интересно, что это делает.
+Copilot_095	Хе-хей... кто пришёл первым? А... не ты.
+Copilot_096	Хе-хей... кто пришёл первым? А... не ты.
+Copilot_097	Ого!
+Copilot_098	Ого!
+Copilot_099	Ого!
+Copilot_100	Ого!
+Copilot_101	Что это за ****?
+Copilot_102	Что за...
+Copilot_103	А-а! Что за...
+Copilot_104	Что за...
+Copilot_105	Ты хоть знаешь, что сейчас подобрал?
+Copilot_106	Хе-хей, мы выи... э, проиграли.
+Copilot_107	Хе-хе, здорово, победа... э, нет.
+Copilot_108	Эй, победа!.. э, не совсем.
+Copilot_109	Да уж, хуже некуда.
+Copilot_110	Э-э... попкорна хочешь?
+Copilot_111	Победа!
+Copilot_112	Победа!
+Copilot_113	Попробуем ещё раз. Только теперь с турбо.
+Copilot_114	Попробуем ещё раз. Только теперь с турбо.
+Copilot_115	Эх... я думал, ты их сделал!
+Copilot_116	Это безумие!
+Copilot_117	Это безумие!
+Copilot_118	Это безумие!
+Copilot_119	С ума сойти, с ума сойти, с ума сойти!
+Copilot_120	С ума сойти!
+Copilot_121	С ума сойти!
+Copilot_122	С ума сойти!
+Copilot_123	Это было безумие!
+Copilot_124	Это было круто!
+Copilot_125	Это было потрясающе.
+Copilot_126	Нет-нет, ничего. Уверен, это что-то с «лодкой».
+Copilot_127	Высоковато падать.
+Copilot_128	Высоковато падать.
+Copilot_129	Высоковато падать.
+Copilot_130	Это было потрясающе.
+Copilot_131	А-а-ах... золото, милое золото.
+Copilot_132	Мы всё ещё в тройке.
+Copilot_133	Ну, зато живы и здоровы.
+Copilot_134	Ну, зато живы и здоровы.
+Copilot_135	Блестит. Наверное, что-то важное.
+Copilot_136	Блестит. Наверное, что-то важное.
+Copilot_137	Блестит. Наверное, что-то важное.
+Copilot_138	О-о-о... блестит.
+Copilot_139	О-о-о... блестит.
+Copilot_140	Ну-ка, назови хоть одну причину, почему ты не включил турбо.
+Copilot_141	Ворота открыты.
+Copilot_142	А вот это войдёт в историю.
+Copilot_143	Ой-ой-ой-ой-ой!
+Copilot_144	Ой-ой-ой-ой-ой!
+Copilot_145	Не-е-ет!
+Copilot_146	Ну всё, теперь я видел всё.
+Copilot_147	Ну всё, теперь я видел всё.
+Copilot_148	Ну всё, теперь я видел всё.
+Copilot_149	Хорошая работа.
+Copilot_150	Молодец. Первый круг за мой счёт.
+Copilot_151	Есть идея: в следующий раз включи турбо.
+Copilot_152	Ничего, у меня есть план: в следующий раз проиграть не так сильно.
+Copilot_153	В следующий раз поведу я.
+Copilot_154	Есть идея: в следующий раз включи турбо.
+Copilot_155	М-м-м... первое место... обожаю.
+Copilot_156	М-м-м... красивая блестяшка.
+Copilot_157	Ты на подиуме.
+Copilot_158	Знаешь, обожаю цвет золота.
+Copilot_159	Похоже, важная штука. Давай подберём.
+Copilot_160	Похоже, важная штука. Давай подберём.
+Copilot_161	Смотри, медальон.
+Copilot_162	Смотри, медальон.
+Copilot_163	Возьмём этот медальон.
+Copilot_164	М-м-м... первое место... обожаю.
+Copilot_165	Я на такое не подписывался!
+Copilot_166	Я на такое не подписывался!
+Copilot_167	Я на такое не подписывался!
+Copilot_168	О, отсюда виден мой дом.
+Copilot_169	О, отсюда виден мой дом.
+Copilot_170	Ха-ха... мы ужасны.
+Copilot_171	Да-а... мы... проиграли.
+Copilot_172	Да-а... мы... проиграли.
+Copilot_173	Есть идея: в следующий раз включи турбо.
+Copilot_174	Есть идея: в следующий раз включи турбо.
+Copilot_175	Уф... хорошо, что всё закончилось.
+Copilot_176	Так, давай ключи. Я поведу.
+Copilot_177	Возьмём этот медальон.
+Copilot_178	Здорово, ты нашёл секретную... штуку.
+Copilot_179	Здорово, ты нашёл секретную... штуку.
+Copilot_180	Не расстраивайся, это наверняка лодка виновата.
+Copilot_181	Не расстраивайся, это наверняка лодка виновата.
+Copilot_182	Было бы лучше, если бы ты включал турбо.
+Copilot_183	Молодец. Первый круг за мой счёт.
+Copilot_184	Может, вернёмся? Кажется, мы врезались ещё не во все стены.
+Copilot_185	Может, вернёмся? Кажется, мы врезались ещё не во все стены.
+Copilot_186	Может, вернёмся? Кажется, мы врезались ещё не во все стены.
+Copilot_187	Может, вернёмся? Я, кажется, уронил бумажник.
+Copilot_188	Может, вернёмся? Я, кажется, уронил ключи.
+Copilot_189	Может, вернёмся? Я, кажется, уронил ключи.
+Copilot_190	Можно в следующий раз поведу я?
+Copilot_191	Можно в следующий раз поведу я?
+Copilot_192	С турбо время было бы гораздо лучше.
+Copilot_193	Круто. Просто круто.
+Copilot_194	Круто. Просто круто.
+Copilot_195	Ты что, барахольщик? Хоть знаешь, что это такое?
+Copilot_196	Ты что, барахольщик? Хоть знаешь, что это такое?
+Copilot_197	Ты что, барахольщик? Хоть знаешь, что это такое?
+Copilot_198	Дамы и господа, это было великолепно!
+Copilot_199	Дамы и господа, это было великолепно!
+Copilot_200	Дамы и господа, это было великолепно!
+Copilot_201	Турбо помогает, только если его включать.
+Copilot_202	Турбо помогает, только если его включать.
+Copilot_203	Ай, мамочки!
+Copilot_204	Ай, мамочки!
+Copilot_205	Ну что ж, победа - не главное.
+Copilot_206	Третье место. Всё равно трофей.
+Copilot_207	Третье место. Ну, мы на подиуме.
+Copilot_208	Второе место! А я думал, ты их сделал.
+Copilot_209	Второе место! А я думал, ты их сделал.
+Copilot_210	Второе место, неплохо...
+Copilot_211	Такое увидишь не каждый день.
+Copilot_212	Эй, что с моим голосом?
+Copilot_213	Эй, что с моим голосом?
+Copilot_214	Эй, что с моим голосом?
+Copilot_215	Эй, что с моим голосом?
+Copilot_216	Тотошка, кажется, мы уже не в Канзасе.
+Copilot_217	Э-э... как-то странно.
+Copilot_218	Э-э... как-то странно.
+Copilot_219	Э-э... как-то странно.
+Copilot_220	Эй, что с моим голосом?
+Copilot_221	Тотошка, кажется, мы уже не в Канзасе.
+Copilot_222	Эй, что с моим голосом?
+Copilot_223	А тем временем на Земле...
+Copilot_224	О, всё снова как обычно.
+Copilot_225	О, всё снова как обычно.
+Copilot_226	Турбо есть, включай.
+Copilot_227	У нас есть турбо.
+Copilot_228	Турбо готово.
+Copilot_229	Турбо есть, включай.
+Copilot_230	Турбо готово.
+Copilot_231	Турбо готово.
+Copilot_232	Турбо включено.
+Copilot_233	Турбо готово.
+Copilot_234	Турбо готово.
+Copilot_235	Турбо готово.
+Option_Track_Pack01Track01_Info	Гадали, куда пропали все те корабли и самолёты? Сейчас узнаете.
+Unlock_Race_Pack01Track01	Bermuda Triangle: только для владельцев полной версии Tempest Pack!
+Unlock_Race_Pack01Track01_Info	Заработайте кредитов: 48,000, чтобы открыть.
+Unlock_Race_Pack01Track01_Info_Short	48,000\nКРЕДИТОВ
+Unlock_Slalom_CourseC_Pack01Track01	Bermuda Triangle: только для владельцев полной версии Tempest Pack!
+Unlock_Slalom_CourseC_Pack01Track01_Info	Заработайте кредитов: 52,000, чтобы открыть.
+Unlock_Slalom_CourseC_Pack01Track01_Info_Short	52,000\nКРЕДИТОВ
+Unlock_Slalom_CourseB_Pack01Track01	Bermuda Triangle: только для владельцев полной версии Tempest Pack!
+Unlock_Slalom_CourseB_Pack01Track01_Info	Заработайте кредитов: 53,000, чтобы открыть.
+Unlock_Slalom_CourseB_Pack01Track01_Info_Short	53,000\nКРЕДИТОВ
+Unlock_Slalom_CourseA_Pack01Track01	Bermuda Triangle: только для владельцев полной версии Tempest Pack!
+Unlock_Slalom_CourseA_Pack01Track01_Info	Заработайте кредитов: 58,000, чтобы открыть.
+Unlock_Slalom_CourseA_Pack01Track01_Info_Short	58,000\nКРЕДИТОВ
+Unlock_TimeTrial_Pack01Track01	Bermuda Triangle: только для владельцев полной версии Tempest Pack!
+Unlock_TimeTrial_Pack01Track01_Info	Заработайте кредитов: 56,000, чтобы открыть.
+Unlock_TimeTrial_Pack01Track01_Info_Short	56,000\nКРЕДИТОВ
+Option_Track_Pack01Track02_Info	Что будет, если смешать замки, мельницы, волны, пушки, мины и лобовые столкновения? Верно. Будет круто.
+Unlock_Race_Pack01Track02	Castle Von Boom: только для владельцев полной версии Tempest Pack!
+Unlock_Race_Pack01Track02_Info	Заработайте кредитов: 37,000, чтобы открыть.
+Unlock_Race_Pack01Track02_Info_Short	37,000\nКРЕДИТОВ
+Unlock_Slalom_CourseC_Pack01Track02	Castle Von Boom: только для владельцев полной версии Tempest Pack!
+Unlock_Slalom_CourseC_Pack01Track02_Info	Заработайте кредитов: 43,000, чтобы открыть.
+Unlock_Slalom_CourseC_Pack01Track02_Info_Short	43,000\nКРЕДИТОВ
+Unlock_Slalom_CourseB_Pack01Track02	Castle Von Boom: только для владельцев полной версии Tempest Pack!
+Unlock_Slalom_CourseB_Pack01Track02_Info	Заработайте кредитов: 45,000, чтобы открыть.
+Unlock_Slalom_CourseB_Pack01Track02_Info_Short	45,000\nКРЕДИТОВ
+Unlock_Slalom_CourseA_Pack01Track02	Castle Von Boom: только для владельцев полной версии Tempest Pack!
+Unlock_Slalom_CourseA_Pack01Track02_Info	Заработайте кредитов: 49,000, чтобы открыть.
+Unlock_Slalom_CourseA_Pack01Track02_Info_Short	49,000\nКРЕДИТОВ
+Unlock_TimeTrial_Pack01Track02	Castle Von Boom: только для владельцев полной версии Tempest Pack!
+Unlock_TimeTrial_Pack01Track02_Info	Заработайте кредитов: 44,000, чтобы открыть.
+Unlock_TimeTrial_Pack01Track02_Info_Short	44,000\nКРЕДИТОВ
+Option_Track_Pack01Track03_Info	Вулканические толчки подняли Атлантиду из мутных глубин Эгейского моря. Осторожно: здесь всё ещё неспокойно.
+Unlock_Race_Pack01Track03	Atlantis: только для владельцев полной версии Tempest Pack!
+Unlock_Race_Pack01Track03_Info	Заработайте кредитов: 29,000, чтобы открыть.
+Unlock_Race_Pack01Track03_Info_Short	29,000\nКРЕДИТОВ
+Unlock_Slalom_CourseC_Pack01Track03	Atlantis: только для владельцев полной версии Tempest Pack!
+Unlock_Slalom_CourseC_Pack01Track03_Info	Заработайте кредитов: 32,500, чтобы открыть.
+Unlock_Slalom_CourseC_Pack01Track03_Info_Short	32,500\nКРЕДИТОВ
+Unlock_Slalom_CourseB_Pack01Track03	Atlantis: только для владельцев полной версии Tempest Pack!
+Unlock_Slalom_CourseB_Pack01Track03_Info	Заработайте кредитов: 35,000, чтобы открыть.
+Unlock_Slalom_CourseB_Pack01Track03_Info_Short	35,000\nКРЕДИТОВ
+Unlock_Slalom_CourseA_Pack01Track03	Atlantis: только для владельцев полной версии Tempest Pack!
+Unlock_Slalom_CourseA_Pack01Track03_Info	Заработайте кредитов: 41,000, чтобы открыть.
+Unlock_Slalom_CourseA_Pack01Track03_Info_Short	41,000\nКРЕДИТОВ
+Unlock_TimeTrial_Pack01Track03	Atlantis: только для владельцев полной версии Tempest Pack!
+Unlock_TimeTrial_Pack01Track03_Info	Заработайте кредитов: 39,000, чтобы открыть.
+Unlock_TimeTrial_Pack01Track03_Info_Short	39,000\nКРЕДИТОВ
+Unlock_Pack01Boat01Skin02	Открыта новая раскраска для\nWhiplash!
+Unlock_Pack01Boat01Skin02_Info	Возьмите золото на этой лодке: Castle Von Boom, «Полоса препятствий».
+Unlock_Pack01Boat01Skin02_Info_Short	ОСОБАЯ
+Unlock_Pack01Boat01Skin03	Открыта новая раскраска для\nWhiplash!
+Unlock_Pack01Boat01Skin03_Info	Возьмите золото на этой лодке в мультиплеерной гонке: Atlantis.
+Unlock_Pack01Boat01Skin03_Info_Short	ОСОБАЯ
+Unlock_Pack01Boat01Skin04	Открыта новая раскраска для\nWhiplash!
+Unlock_Pack01Boat01Skin04_Info	Найдите все тайники на трассе Bermuda Triangle.
+Unlock_Pack01Boat01Skin04_Info_Short	ОСОБАЯ
+Unlock_Pack01Boat02Skin02	Открыта новая раскраска для\nPsyclone!
+Unlock_Pack01Boat02Skin02_Info	Возьмите золото на этой лодке: Bermuda Triangle, «Гонка».
+Unlock_Pack01Boat02Skin02_Info_Short	ОСОБАЯ
+Unlock_Pack01Boat02Skin03	Открыта новая раскраска для\nPsyclone!
+Unlock_Pack01Boat02Skin03_Info	Возьмите золото на этой лодке в мультиплеерной гонке: Castle Von Boom.
+Unlock_Pack01Boat02Skin03_Info_Short	ОСОБАЯ
+Unlock_Pack01Boat02Skin04	Открыта новая раскраска для\nPsyclone!
+Unlock_Pack01Boat02Skin04_Info	Найдите все тайники на трассе Atlantis.
+Unlock_Pack01Boat02Skin04_Info_Short	ОСОБАЯ
+Unlock_VectorSkin04	Открыта новая раскраска для\nVector!
+Unlock_VectorSkin04_Info	Возьмите золото на этой лодке: Atlantis, «Мастер ворот», уровень новичок.
+Unlock_VectorSkin04_Info_Short	ОСОБАЯ
+Unlock_DamSkin04	Открыта новая раскраска для\nDamn the Torpedoes!
+Unlock_DamSkin04_Info	Возьмите золото на этой лодке: Castle Von Boom, «Мастер ворот», уровень новичок.
+Unlock_DamSkin04_Info_Short	ОСОБАЯ
+Unlock_MissBSkin04	Открыта новая раскраска для\nMiss Behave!
+Unlock_MissBSkin04_Info	Возьмите золото на этой лодке: Bermuda Triangle, «Мастер ворот», уровень новичок.
+Unlock_MissBSkin04_Info_Short	ОСОБАЯ
+Unlock_ThresherSkin04	Открыта новая раскраска для\nThresher!
+Unlock_ThresherSkin04_Info	Возьмите золото на этой лодке: Castle Von Boom, «Мастер ворот», уровень профи.
+Unlock_ThresherSkin04_Info_Short	ОСОБАЯ
+Unlock_TidalBladeSkin04	Открыта новая раскраска для\nTidal Blade!
+Unlock_TidalBladeSkin04_Info	Возьмите золото на этой лодке: Bermuda Triangle, «Мастер ворот», уровень профи.
+Unlock_TidalBladeSkin04_Info_Short	ОСОБАЯ
+Unlock_BansheeSkin04	Открыта новая раскраска для\nBanshee!
+Unlock_BansheeSkin04_Info	Возьмите золото на этой лодке: Atlantis, «Мастер ворот», уровень профи.
+Unlock_BansheeSkin04_Info_Short	ОСОБАЯ
+Unlock_CutthroatSkin05	Открыта новая раскраска для\nCutthroat!
+Unlock_CutthroatSkin05_Info	Возьмите золото на этой лодке: Atlantis, «Гонка».
+Unlock_CutthroatSkin05_Info_Short	ОСОБАЯ
+Unlock_RazorbackSkin05	Открыта новая раскраска для\nRazorback!
+Unlock_RazorbackSkin05_Info	Возьмите золото на этой лодке: Bermuda Triangle, «Полоса препятствий».
+Unlock_RazorbackSkin05_Info_Short	ОСОБАЯ
+Unlock_RadHazardSkin05	Открыта новая раскраска для\nRad Hazard!
+Unlock_RadHazardSkin05_Info	Найдите все тайники на трассе Castle Von Boom.
+Unlock_RadHazardSkin05_Info_Short	ОСОБАЯ
+BoatBody_Pack01Boat01_Info	Вы спросите: «Как эта штука вообще плавает?!» Неважно. Она быстрая, ловкая и ест повороты на завтрак.
+Unlock_Pack01Boat01	Whiplash: только для владельцев полной версии Tempest Pack!
+Unlock_Pack01Boat01_Info	Заработайте кредитов: 27,500, чтобы открыть.
+Unlock_Pack01Boat01_Info_Short	27,500\nКРЕДИТОВ
+BoatBody_Pack01Boat02_Info	Вентилятор Psyclone в 8000 л. с. достался от старых контрабандистов и даёт вам силу торнадо. Безумно быстр на воде и в воздухе... если вы с ним справитесь.
+Unlock_Pack01Boat02	Psyclone: только для владельцев полной версии Tempest Pack!
+Unlock_Pack01Boat02_Info	Заработайте кредитов: 33,000, чтобы открыть.
+Unlock_Pack01Boat02_Info_Short	33,000\nКРЕДИТОВ
+BoatBody_VectorX_Info	Сильно переделанная версия Vector.
+Unlock_VectorX	Vector X: только для владельцев полной версии Tempest Pack!
+Unlock_VectorX_Info	Заработайте кредитов: 100,000, чтобы открыть.
+Unlock_VectorX_Info_Short	100,000\nКРЕДИТОВ
+BoatBody_DamX_Info	Сильно переделанная версия Damn the Torpedoes.
+Unlock_DamX	DT X: только для владельцев полной версии Tempest Pack!
+Unlock_DamX_Info	Заработайте кредитов: 120,000, чтобы открыть.
+Unlock_DamX_Info_Short	120,000\nКРЕДИТОВ
+BoatBody_MissBX_Info	Сильно переделанная версия Miss Behave.
+Unlock_MissBX	Miss Behave X: только для владельцев полной версии Tempest Pack!
+Unlock_MissBX_Info	Заработайте кредитов: 140,000, чтобы открыть.
+Unlock_MissBX_Info_Short	140,000\nКРЕДИТОВ
+BoatBody_ThresherX_Info	Сильно переделанная версия Thresher.
+Unlock_ThresherX	Thresher X: только для владельцев полной версии Tempest Pack!
+Unlock_ThresherX_Info	Заработайте кредитов: 160,000, чтобы открыть.
+Unlock_ThresherX_Info_Short	160,000\nКРЕДИТОВ
+BoatBody_TidalBladeX_Info	Сильно переделанная версия Tidal Blade.
+Unlock_TidalBladeX	Tidal Blade X: только для владельцев полной версии Tempest Pack!
+Unlock_TidalBladeX_Info	Заработайте кредитов: 180,000, чтобы открыть.
+Unlock_TidalBladeX_Info_Short	180,000\nКРЕДИТОВ
+BoatBody_BansheeX_Info	Сильно переделанная версия Banshee.
+Unlock_BansheeX	Banshee X: только для владельцев полной версии Tempest Pack!
+Unlock_BansheeX_Info	Заработайте кредитов: 200,000, чтобы открыть.
+Unlock_BansheeX_Info_Short	200,000\nКРЕДИТОВ
+Option_Championship_Pack01ChampA1_Info	Только лодки эксперта. Заездов: 5, все - кольцевые.
+Pack01ChampA1_Done_Info	Поздравляем, вы прошли чемпионат Lap It Up!
+Pack01ChampA1_Event1	Этап 1/5\nCastle Von Boom\nПолоса препятствий
+Pack01ChampA1_Event2	Этап 2/5\nTsunami Bowl\nМастер ворот
+Pack01ChampA1_Event3	Этап 3/5\nMonster Island\nГонка
+Pack01ChampA1_Event4	Этап 4/5\nParis Sewers\nМастер ворот
+Pack01ChampA1_Event5	Этап 5/5\nAtlantis\nГонка
+Unlock_Pack01ChampA1	Чемпионат Lap It Up\nоткрыт.
+Unlock_Pack01ChampA1_Info	Возьмите золото на Psyclone в гонке Castle Von Boom, чтобы открыть этот чемпионат.
+Unlock_Pack01ChampA1_Info_Short	ОСОБАЯ
+Option_Championship_Pack01ChampA2_Info	Только лодки эксперта. Заездов: 6, все - от точки до точки.
+Pack01ChampA2_Done_Info	Поздравляем, вы прошли чемпионат Mad Dash!
+Pack01ChampA2_Event1	Этап 1/6\nLost Babylon\nГонка
+Pack01ChampA2_Event2	Этап 2/6\nStorming Asgard\nПолоса препятствий
+Pack01ChampA2_Event3	Этап 3/6\nSeoul Stream\nМастер ворот
+Pack01ChampA2_Event4	Этап 4/6\nArea 51\nГонка
+Pack01ChampA2_Event5	Этап 5/6\nLake Powell\nПолоса препятствий
+Pack01ChampA2_Event6	Этап 6/6\nBermuda Triangle\nГонка
+Unlock_Pack01ChampA2	Чемпионат Mad Dash\nоткрыт.
+Unlock_Pack01ChampA2_Info	Возьмите золото на Whiplash в гонке Bermuda Triangle, чтобы открыть этот чемпионат.
+Unlock_Pack01ChampA2_Info_Short	ОСОБАЯ
+Option_Championship_Pack01ChampA3_Info	Только лодки эксперта. Заездов: 11, все - гонки.
+Pack01ChampA3_Done_Info	Поздравляем, вы прошли чемпионат Tempest!
+Pack01ChampA3_Event1	Этап 1/11\nAtlantis\nГонка
+Pack01ChampA3_Event2	Этап 2/11\nSeoul Stream\nГонка
+Pack01ChampA3_Event3	Этап 3/11\nStorming Asgard\nГонка
+Pack01ChampA3_Event4	Этап 4/11\nLost Babylon\nГонка
+Pack01ChampA3_Event5	Этап 5/11\nBermuda Triangle\nГонка
+Pack01ChampA3_Event6	Этап 6/11\nMonster Island\nГонка
+Pack01ChampA3_Event7	Этап 7/11\nArea 51\nГонка
+Pack01ChampA3_Event8	Этап 8/11\nParis Sewers\nГонка
+Pack01ChampA3_Event9	Этап 9/11\nTsunami Bowl\nГонка
+Pack01ChampA3_Event10	Этап 10/11\nLake Powell\nГонка
+Pack01ChampA3_Event11	Этап 11/11\nCastle Von Boom\nГонка
+Unlock_Pack01ChampA3	Чемпионат Tempest\nоткрыт.
+Unlock_Pack01ChampA3_Info	Откройте чемпионаты Lap It Up и Mad Dash, чтобы открыть этот.
+Unlock_Pack01ChampA3_Info_Short	ОСОБАЯ

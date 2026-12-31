@@ -1,0 +1,124 @@
+diff -u -r a/src/draw.cpp b/src/draw.cpp
+--- a/src/draw.cpp	2026-12-19 20:11:50.766899988 -0300
++++ b/src/draw.cpp	2026-12-24 18:38:41.794661490 -0300
+@@ -460,7 +460,8 @@
+     if (vertex && (pixel || !s.pixel_shader)) {
+       s.state.vertex_shader = vertex;
+       s.state.pixel_shader = pixel;
+-      pipelines_->Get(s.state, *s.vertex_shader, s.pixel_shader);
++      Pipeline* made = pipelines_->Get(s.state, *s.vertex_shader, s.pixel_shader);
++      if (made && !prepared_) compiling_.push_back(made);
+       ++created;
+     }
+     s = stored_.back();
+@@ -475,6 +476,15 @@
+   }
+ }
+ 
++bool DrawPath::Prepare(uint32_t& done, uint32_t& total) {
++  PrepareStored();
++  std::erase_if(compiling_, [](const Pipeline* p) { return p->pso->GetStatus() != PIPELINE_STATE_STATUS_COMPILING; });
++  total = stored_total_;
++  done = stored_total_ - uint32_t(stored_.size() + compiling_.size());
++  prepared_ = stored_.empty() && compiling_.empty();
++  return !prepared_;
++}
++
+ void DrawPath::SavePipelineCache() {
+   if (!pipeline_cache_ || pipeline_cache_path_.empty() || saving_) return;
+   if (save_thread_.joinable()) save_thread_.join();  // the last save, finished
+diff -u -r a/src/draw.h b/src/draw.h
+--- a/src/draw.h	2026-12-19 19:47:38.011717844 -0300
++++ b/src/draw.h	2026-12-24 18:38:41.795330698 -0300
+@@ -225,6 +225,13 @@
+   uint64_t texture_count() const;
+   uint64_t texture_host_bytes() const;
+ 
++  // Hydro Thunder: the stored pipelines, before the game's first picture. Creates more of them and tells how many of
++  // `total` are compiled; false once all are.
++  bool Prepare(uint32_t& done, uint32_t& total);
++  // The pipeline cache written now: a player who leaves early keeps what was compiled.
++  void SavePrepared() { SavePipelineCache(); }
++  void PrepareStored();
++
+  private:
+   bool DrawInternal(const StateTracker::Program& vertex_program, const StateTracker::Program& pixel_program,
+                     std::span<const Copy> copies, const std::array<HostTarget*, 5>& targets,
+@@ -235,7 +242,6 @@
+   Diligent::IShader* FindHostShader(rex::graphics::SpirvShader& shader, uint64_t modification, bool& pending);
+   // The stored shaders and pipelines (D42): read, then the pipelines created as their shaders get ready.
+   void OpenStorage(const std::filesystem::path& storage);
+-  void PrepareStored();
+   void SavePipelineCache();
+   void FillSystemConstants(const DrawContext& draw);
+   // Keeps a draw that moved for DrawObjectMotion (D48).
+@@ -294,7 +300,9 @@
+     PipelineState state;
+   };
+   std::vector<Stored> stored_;  // stored pipelines not created yet
++  std::vector<Pipeline*> compiling_;  // stored pipelines created, not seen compiled yet (Prepare)
+   uint32_t stored_total_ = 0;
++  bool prepared_ = false;
+   std::chrono::steady_clock::time_point stored_start_;
+   Diligent::RefCntAutoPtr<Diligent::IPipelineStateCache> pipeline_cache_;
+   std::filesystem::path pipeline_cache_path_;
+diff -u -r a/src/renderer.cpp b/src/renderer.cpp
+--- a/src/renderer.cpp	2026-12-24 16:40:03.656381175 -0300
++++ b/src/renderer.cpp	2026-12-24 18:38:41.797219960 -0300
+@@ -35,6 +35,7 @@
+ #include "guest_memory.h"
+ #include "resolve_store.h"
+ 
++#include <rex/ht_progress.h>
+ #include <rex/cvar.h>
+ #include <unordered_map>
+ #include <rex/graphics/pipeline/texture/util.h>
+@@ -2641,7 +2642,48 @@
+   FinishPresent();
+ }
+ 
++// Hydro Thunder: every stored pipeline is compiled before the game's first picture, with the count on the screen
++// (rex::ht_progress, drawn by the game's own dialog). The game waits at its swap meanwhile. Compiled during the first
++// minutes instead, as before, they took the processor from the game and the first races stuttered.
++void HoldForPipelines() {
++  static bool held = false;
++  if (held || !g_draw) return;
++  held = true;
++  using Clock = std::chrono::steady_clock;
++  const auto start = Clock::now();
++  uint32_t done = 0, total = 0;
++  bool shown = false;
++  while (g_draw->Prepare(done, total)) {
++    const auto spent = Clock::now() - start;
++    if (spent > std::chrono::seconds(120)) break;  // the rest goes on in the background
++    if (!shown && spent > std::chrono::milliseconds(300)) {
++      shown = true;
++      rex::ht_progress::BeginShaderPreload();
++    }
++    if (shown) {
++      rex::ht_progress::SetShaderPreload(done, total);
++      if (g_device->UpdateSize()) {
++        const auto& desc = g_device->swap_chain()->GetDesc();
++        ITextureView* target = g_device->swap_chain()->GetCurrentBackBufferRTV();
++        const float black[4] = {0.0f, 0.0f, 0.0f, 1.0f};
++        g_device->context()->SetRenderTargets(1, &target, nullptr, RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
++        g_device->context()->ClearRenderTarget(target, black, RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
++        g_overlay.Present(g_device->context(), target, desc.Width, desc.Height, g_window);
++        FinishPresent();
++      }
++    }
++    std::this_thread::sleep_for(std::chrono::milliseconds(15));
++  }
++  if (shown) {
++    rex::ht_progress::FinishShaderPreload();
++    g_draw->SavePrepared();
++  }
++  REXLOG_INFO("[native_x_renderer] {} of {} stored pipelines compiled before the first picture, in {} ms", done, total,
++              std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - start).count());
++}
++
+ void ExecutePresent(const Command& c) {
++  HoldForPipelines();
+   if (g_split_native) {
+     g_split_count = !g_split_invalid && g_split_composed == g_split_slot && g_hudless_this_frame
+                         ? g_split_slot : 0;

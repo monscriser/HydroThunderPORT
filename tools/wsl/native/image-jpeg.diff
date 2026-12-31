@@ -1,0 +1,8 @@
+--- a/src/ui/image_decode.cpp
++++ b/src/ui/image_decode.cpp
+@@ -13,4 +13,5 @@
+ #define STB_IMAGE_IMPLEMENTATION
+ #define STBI_NO_STDIO
+ #define STBI_ONLY_PNG
++#define STBI_ONLY_JPEG  // the textures of the boats that players make
+ #define STBI_NO_FAILURE_STRINGS

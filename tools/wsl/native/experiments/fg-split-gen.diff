@@ -1,0 +1,182 @@
+--- a/nxr/src/renderer.cpp
++++ b/nxr/src/renderer.cpp
+@@ -865,4 +865,7 @@
+ struct SplitView {
+   Upscaler aa;
++  FrameGeneration fg;
++  FrameImage picture, hudless;
++  bool generator = false;
+   bool started = false;
+   std::array<float, 16> camera{};
+@@ -876,4 +879,7 @@
+ GuestSurface g_split_depth{};
+ uint32_t g_split_slot = 0;
++uint32_t g_split_composed = 0, g_split_count = 0, g_split_generated = 0;
++bool g_split_invalid = false;
++FrameImage g_split_result;
+ std::array<uint32_t, 4> g_split_filtered{};
+
+@@ -888,4 +894,7 @@
+   if (!view.tried) {
+     view.tried = true;
++    view.generator = g_frame_generation && !g_half_rate && g_framegen.UsesFidelityFx() &&
++                     view.fg.Load(g_device->device());
++    view.aa.SetFrameGenerationInputs(view.generator);
+     view.ready = view.aa.Initialize(g_device->device(), g_scene_scale.HostWidth(depth.width),
+                                     g_scene_scale.HostHeight(depth.height), Upscaler::Mode::kDlaa,
+@@ -952,5 +961,17 @@
+   }
+   for (uint32_t address : g_split_filtered) {
+-    if (address && scene->address == address) return;
++    if (address && scene->address == address) {
++      if (g_split_composed >= g_split_slot || g_split_filtered[g_split_composed] != address) {
++        g_split_invalid = true;
++      } else {
++        ++g_split_composed;
++        if (!g_split_invalid && g_split_composed == g_split_slot && g_split_slot >= 2 &&
++            (scene->guest_width == g_profile->scene_width) == (g_split_slot == 2) &&
++            g_split_views[g_split_slot == 2 ? 4 : 0].generator) {
++          g_hudless_open = true;
++        }
++      }
++      return;
++    }
+   }
+   for (uint64_t& resolve : g_split_aa_resolves) {
+@@ -2369,4 +2390,71 @@
+ }
+
++// Generate each viewport with its own depth, motion, optical flow and HUD.
++// Publish only a complete set. Preserve any unused quadrant from the real picture.
++bool GenerateSplitFrame(IDeviceContext* context, uint32_t width, uint32_t height, TEXTURE_FORMAT format) {
++  static uint32_t last_count = 0;
++  const bool reset = last_count != g_split_count;
++  last_count = 0;
++  if (g_split_count < 2 || g_split_count > 4 || !g_hudless_this_frame ||
++      format != TEX_FORMAT_RGBA8_UNORM || width % 2 || height % 2 ||
++      g_present_area[0] || g_present_area[1] || g_present_area[2] != int32_t(width) ||
++      g_present_area[3] != int32_t(height)) return false;
++  const uint32_t w = g_split_count == 2 ? width : width / 2, h = height / 2;
++  const uint32_t first = g_split_count == 2 ? 4 : 0;
++  for (uint32_t i = 0; i < g_split_count; ++i) {
++    auto& v = g_split_views[first + i];
++    if (!v.generator || !v.aa.frame_inputs().depth || !v.aa.frame_inputs().motion ||
++        !EnsureFrameImage(v.picture, w, h, format) || !EnsureFrameImage(v.hudless, w, h, format)) return false;
++  }
++  if (!EnsureFrameImage(g_split_result, width, height, format)) return false;
++  g_device->WaitForLastSubmittedFrame();
++  bool complete = true;
++  const int32_t area[4] = {0, 0, int32_t(w), int32_t(h)};
++  if (g_split_count == 3) {
++    CopyTextureAttribs base{g_frame_generation_image.texture, RESOURCE_STATE_TRANSITION_MODE_TRANSITION,
++                            g_split_result.texture, RESOURCE_STATE_TRANSITION_MODE_TRANSITION};
++    context->CopyTexture(base);
++  }
++  for (uint32_t i = 0; i < g_split_count; ++i) {
++    auto& v = g_split_views[first + i];
++    const auto& in = v.aa.frame_inputs();
++    FrameGeneration::View view;
++    view.depth = in.generation_depth ? in.generation_depth : in.depth;
++    view.motion = in.motion;
++    view.jitter_x = in.jitter_x;
++    view.jitter_y = in.jitter_y;
++    view.camera_near = in.camera_near;
++    view.camera_far = in.camera_far;
++    view.fov_y = in.fov_y;
++    view.reprojection = in.reprojection;
++    view.reset = reset || in.reset;
++    const uint32_t x = g_split_count == 2 ? 0 : (i % 2) * w;
++    const uint32_t y = (g_split_count == 2 ? i : i / 2) * h;
++    Box box{x, x + w, y, y + h};
++    auto crop = [&](FrameImage& source, FrameImage& dest) {
++      CopyTextureAttribs copy{source.texture, RESOURCE_STATE_TRANSITION_MODE_TRANSITION,
++                              dest.texture, RESOURCE_STATE_TRANSITION_MODE_TRANSITION};
++      copy.pSrcBox = &box;
++      context->CopyTexture(copy);
++    };
++    crop(g_frame_generation_image, v.picture);
++    crop(g_hudless_image, v.hudless);
++    v.fg.Prepare(context, view, w, h);
++    if (v.fg.Generate(context, v.picture.texture, v.hudless.texture, area)) {
++      CopyTextureAttribs put{v.fg.output_srv()->GetTexture(), RESOURCE_STATE_TRANSITION_MODE_TRANSITION,
++                             g_split_result.texture, RESOURCE_STATE_TRANSITION_MODE_TRANSITION};
++      put.DstX = x;
++      put.DstY = y;
++      context->CopyTexture(put);
++    } else {
++      complete = false;
++    }
++    v.fg.EndFrame();
++  }
++  last_count = g_split_count;
++  if (complete) ++g_split_generated;
++  return complete;
++}
++
+ // Frame generation (D123): the frame composed into g_frame_generation_image, a frame generated between the last
+ // one and it, both copied into the swap chain's back buffer and presented, the generated one first: with V-Sync,
+@@ -2434,6 +2522,13 @@
+                                        g_hudless_this_frame ? g_hudless_image.texture.RawPtr() : nullptr,
+                                        g_present_area);
++  const bool split_generated = g_split_native && GenerateSplitFrame(context, width, height, format);
++  generated |= split_generated;
++  if (split_generated && g_frame_log && !REXCVAR_GET(native_x_renderer_dump_upscale).empty()) {
++    const auto path = fmt::format("{}/split-{}", REXCVAR_GET(native_x_renderer_dump_upscale), g_frames_presented);
++    DumpTexture(g_split_result.texture, 0, 0, path + "-generated.ppm", false);
++    DumpTexture(g_hudless_image.texture, 0, 0, path + "-hudless.ppm", false);
++  }
+   g_hudless_this_frame = false;
+-  if (generated && !REXCVAR_GET(native_x_renderer_dump_generated).empty() && g_generated_in_a_row % 300 >= 296) {
++  if (generated && !split_generated && !REXCVAR_GET(native_x_renderer_dump_generated).empty() && g_generated_in_a_row % 300 >= 296) {
+     const std::string path = REXCVAR_GET(native_x_renderer_dump_generated) + "/" + std::to_string(g_frames_presented);
+     DumpTexture(g_framegen.output_srv()->GetTexture(), 0, 0, path + "-generated.ppm", false);
+@@ -2449,5 +2544,5 @@
+   g_skip_frame = g_half_rate && g_generated_in_a_row >= kSteadyGeneration;
+   const bool show_generated = generated && (!g_half_rate || g_skip_frame);
+-  if (show_generated) ShowFrame(g_framegen.output_srv());
++  if (show_generated) ShowFrame(split_generated ? g_split_result.srv : g_framegen.output_srv());
+   if (!g_skip_frame) {
+     if (show_generated && REXCVAR_GET(native_x_renderer_frame_generation_unsynced)) {
+@@ -2547,4 +2642,8 @@
+ void ExecutePresent(const Command& c) {
+   if (g_split_native) {
++    g_split_count = !g_split_invalid && g_split_composed == g_split_slot && g_hudless_this_frame
++                        ? g_split_slot : 0;
++    g_split_composed = 0;
++    g_split_invalid = false;
+     g_split_slot = 0;
+     g_split_current = nullptr;
+@@ -3470,4 +3569,10 @@
+       if (g_frame_generation) {
+         FrameGeneration::Stats generation = g_framegen.TakeStats();
++        if (g_split_generated) {
++          REXLOG_INFO("[native_x_renderer] renderer: frame {}: complete split frames generated {}", frame, g_split_generated);
++          generation.generated += g_split_generated;
++          generation.skipped -= std::min(g_split_generated, generation.skipped);
++          g_split_generated = 0;
++        }
+         OverlayMotion::Stats overlay = g_overlay_motion.TakeStats();
+         REXLOG_INFO("[native_x_renderer] renderer: frame {}: frame generation (D123): {} frames generated, {} game "
+--- a/nxr/src/framegen.cpp
++++ b/nxr/src/framegen.cpp
+@@ -231,5 +231,5 @@
+   if (!context_vk) return;
+
+-  static std::chrono::steady_clock::time_point last;
++  auto& last = last_prepare_;
+   auto now = std::chrono::steady_clock::now();
+   float frame_ms = last == std::chrono::steady_clock::time_point{}
+--- a/nxr/src/framegen.h
++++ b/nxr/src/framegen.h
+@@ -12,4 +12,5 @@
+
+ #include <array>
++#include <chrono>
+ #include <cstdint>
+ #include <memory>
+@@ -89,4 +90,5 @@
+   View view_;                             // the one prepared, for it
+
++  std::chrono::steady_clock::time_point last_prepare_{};
+   uint64_t frame_id_ = 1;
+   bool prepared_ = false;          // this frame's view went through the prepare pass

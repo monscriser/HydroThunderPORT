@@ -1,0 +1,34 @@
+# Texts of Reworked: key<TAB>value. Made by tools/reworked/make_texts.py.
+Option_Difficulty	DIFICULTAD
+Common_DifficultyI	DEMENCIAL
+Option_Championship_ChampC1_Info	Nivel: Novato. Cualquier nave. 2 eventos.
+Option_Championship_ChampC2_Info	Nivel: Novato. Cualquier nave. 3 eventos.
+Option_Championship_ChampB1_Info	Nivel: Profesional. Cualquier nave. 3 eventos.
+Option_Championship_ChampB2_Info	Nivel: Profesional. Cualquier nave. 4 eventos.
+Option_Championship_ChampB3_Info	Nivel: Profesional. Cualquier nave. 4 eventos.
+Option_Championship_ChampA1_Info	Nivel: Experto. Cualquier nave. 5 eventos.
+Option_Championship_ChampA2_Info	Nivel: Experto. Cualquier nave. 6 eventos.
+Option_Championship_ChampA3_Info	Nivel: Experto. Cualquier nave. 8 eventos, todos Carreras.
+Option_Championship_ChampA4_Info	Nivel: Experto. Cualquier nave. 8 eventos, todos Máster de Aros.
+Option_Championship_ChampA5_Info	Nivel: Experto. Cualquier nave. 8 eventos, todos Desafío.
+HowToPlayBoats_001	NAVES. Cada nave tiene su propia aceleración, velocidad máxima, manejo y control aéreo. Cualquier nave puede participar en cualquier evento.\n\nDIFICULTAD. Elige el nivel justo debajo de la nave: Novato, Profesional o Experto. Determina la velocidad de los rivales y los créditos que puedes ganar. ¿Te cuesta terminar una carrera? Prueba un nivel inferior con la misma nave. Demencial tiene los rivales de Experto, pero tu nave explota si toca una pared.\n\nTIPOS DE NAVE. Las naves de fondo plano, como la Banshee, se deslizan de maravilla al girar, mientras que las naves de varios cascos, como la Thresher, se agarran a la superficie del agua. Por su parte, las embarcaciones con casco en V, como la Razorback, ofrecen equilibrio entre potencia y control. Experimenta. Como dijo una vez un hombre sabio: "Cada nave tiene su evento, y cada evento tiene su nave".
+ProTip_007	Sugerencia para profesionales:\n¿Tienes problemas para terminar un evento de Carrera o Desafío? Prueba el nivel Novato. Conseguirás menos créditos, pero ganar resultará más fácil.
+ProTip_008	Sugerencia para profesionales:\nLos niveles Profesional y Experto te proporcionan más créditos, pero la competición resulta más complicada.
+BoatBody_Vector_Info	Una buena elección para empezar: este casco en V arranca rápido y es muy estable, aunque su control aéreo deja que desear.
+BoatBody_Dam_Info	Un hidroplano bien equilibrado con un diseño único de doble casco. Se va de lado en las curvas, pero lo compensa en las rectas.
+BoatBody_Cutthroat_Info	Su gran agarre y sus impresionantes estadísticas hacen de Cutthroat una de las naves rápidas más accesibles.
+Unlock_Thresher	La Thresher ya está disponible.\nEl nivel Profesional es más difícil, pero proporciona más créditos.
+Unlock_Cutthroat	La Cutthroat ya está disponible.\n¡El nivel Experto es difícil, pero tiene grandes recompensas!
+HowToPlayUnlocking_001	CRÉDITOS. Los créditos son tu dinero. Elige una nave, una pista o un campeonato bloqueado y pulsa el botón de aceptar para comprarlo; el precio aparece en el candado y tu saldo, en la esquina inferior izquierda. Nada se desbloquea solo: tú decides qué va primero. Los diseños especiales del juego se consiguen con hazañas especiales; algunas naves de mods venden los suyos.\n\t\nGANAR CRÉDITOS. En las Carreras solo cobran los 3 primeros. Los demás eventos y los campeonatos pagan por los trofeos. Los eventos que ya ganaste vuelven a pagar, así que juega como quieras y en el orden que quieras.\n\t\nMÁS RIESGO, MÁS RECOMPENSA. Los niveles Profesional y Experto pagan más, pero son más difíciles. Tú eliges.\n\t
+HowToPlaySP_001	CARRERA. Acelera entre las otras 15 naves. Los trofeos y los créditos son para los 3 primeros.\n\t\nMÁSTER DE AROS. Cada puerta que atraviesas agrega turbo a tu medidor. Cada puerta que se te pasa vacía tu medidor de turbo y agrega una penalización de tiempo. Se conceden trofeos y créditos en función del tiempo final.\n\t\nDESAFÍO. Básicamente, la típica prueba contrarreloj... con barriles explosivos. Se conceden trofeos y créditos en función del tiempo final.\n\t\nCAMPEONATO. Compite contra otros 15 pilotos en una serie de eventos mixtos. Se consiguen puntos en función de lo bien que terminas cada evento, y la puntuación final determina las ganancias. 
+HowToPlayMP_001	CARRERA. Una serie de eventos de carreras con estilo libre y para hasta 4 jugadores. Consigue puntos (y el derecho a vacilar) según lo bien que termines cada carrera. Los trofeos y los créditos son para los 3 primeros.\n\t\nRUBBER DUCKY. Los jugadores se dividen entre los equipos Rojo y Azul. Cada equipo elige a un jugador para que controle la Rubber Duck. Se trata de hacer todo lo posible para que el pato de tu equipo cruce la línea de meta antes que el pato del otro equipo. Por cualquier medio.\n\t\nPANTALLA DIVIDIDA. Juega con hasta 4 jugadores en la misma pantalla, cada uno con un mando.\n\t
+ProTip_011	Sugerencia para profesionales:\nLos créditos son para gastarlos. Elige una nave o una pista bloqueada para ver su precio y comprarla. Los eventos que ya ganaste vuelven a pagar.
+BoatBody_RubberDucky_Info	No es rápido. Ni manejable. Ni siquiera es guay. Pero si consigues ganar a alguien con la Rubber Duck, seguro que puedes reírte de él durante el resto de tu vida.
+Reworked_Word_1_Title	Modo Reworked (1/3)
+Reworked_Word_1	Tu progreso es aparte del Original y empieza de cero. Los logros se ganan de nuevo.\nSolo el podio da créditos para naves, pistas y mejoras.
+Reworked_Word_2_Title	Modo Reworked (2/3)
+Reworked_Word_2	En el Garaje pintas las naves, les das nombre y las mejoras, cada una hasta su límite.\nEl patito de goma también corre. En el launcher hay naves de la comunidad.
+Reworked_Word_3_Title	Modo Reworked (3/3)
+Reworked_Word_3	En Demencial, la nave explota al tocar una pared. En la pausa está el modo fotografía.\nGráficos, controles y trucos: en Reworked. Texturas HD: en el launcher.
+Reworked_Try_Title	PRUEBA REWORKED
+Reworked_Try	Reworked es la nueva versión del juego: garaje, mejoras, pinturas y el nivel Demencial.\nTu progreso aquí no cambia. Para probarla, elige Reworked en el launcher.

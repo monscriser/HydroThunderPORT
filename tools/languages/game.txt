@@ -1,0 +1,359 @@
+# key|ru|pl|tr|zh-Hans. Texts of the game itself. Names of boats, paints, tracks and drivers stay as they are.
+Common_Accept|ПРИНЯТЬ|AKCEPTUJ|KABUL ET|确定
+Common_Back|НАЗАД|WSTECZ|GERİ|返回
+Common_Next|ДАЛЕЕ|DALEJ|İLERİ|下一步
+Common_ChangeBoat|СМЕНИТЬ ЛОДКУ|ZMIEŃ ŁÓDŹ|TEKNEYİ DEĞİŞTİR|更换船只
+Common_ChangeTrack|СМЕНИТЬ ТРАССУ|ZMIEŃ TRASĘ|PARKURU DEĞİŞTİR|更换赛道
+Common_Select|ВЫБРАТЬ|WYBIERZ|SEÇ|选择
+Common_ShowGamerCard|КАРТОЧКА ИГРОКА|KARTA GRACZA|OYUNCU KARTI|玩家资料
+Common_KickPlayer|ИСКЛЮЧИТЬ ИГРОКА|WYRZUĆ GRACZA|OYUNCUYU AT|踢出玩家
+Common_InviteParty|ПРИГЛАСИТЬ ГРУППУ XBOX LIVE|ZAPROŚ GRUPĘ XBOX LIVE|XBOX LIVE GRUBUNU DAVET ET|邀请 XBOX LIVE 派对
+Common_InviteFriends|ПРИГЛАСИТЬ ДРУЗЕЙ|ZAPROŚ ZNAJOMYCH|ARKADAŞLARI DAVET ET|邀请好友
+Common_Loading|Загрузка...\nНе выключайте игру.|Wczytywanie...\nNie wyłączaj gry.|Yükleniyor...\nOyunu kapatmayın.|正在加载内容...\n请不要关闭游戏。
+Common_Saving|Сохранение...|Zapisywanie...|Kaydediliyor...|正在保存...
+Common_Ready|ГОТОВ|GOTOWY|HAZIR|已准备
+Common_NotReady|НЕ ГОТОВ|NIEGOTOWY|HAZIR DEĞİL|未准备
+Common_Spectator|ЗРИТЕЛЬ|WIDZ|İZLEYİCİ|观战者
+Common_Waiting|ОЖИДАНИЕ|CZEKA|BEKLİYOR|等待中
+Common_Playing|ИГРАЕТ|GRA|OYNUYOR|游戏中
+Common_Unknown_Boat|ЛОДКА ИЗ DLC|ŁÓDŹ Z DLC|DLC TEKNESİ|DLC 船只
+Common_Unknown_Track|ТРАССА ИЗ DLC|TRASA Z DLC|DLC PARKURU|DLC 赛道
+Common_Unknown_Class|КЛАСС ИЗ DLC|KLASA Z DLC|DLC SINIFI|DLC 级别
+Common_AToJoin|{(A)} Войти|{(A)} Dołącz|{(A)} Katıl|{(A)} 加入
+Common_BToLeave|{(B)} Выйти|{(B)} Wyjdź|{(B)} Ayrıl|{(B)} 离开
+Common_Refresh|ОБНОВИТЬ|ODŚWIEŻ|YENİLE|刷新
+Common_SignInChange|Профиль изменился. Вы возвращаетесь на титульный экран.|Zmienił się zalogowany profil. Wracasz do ekranu tytułowego.|Oturum değişti. Başlık ekranına dönülüyor.|登录状态已更改，正在返回标题画面。
+Common_PlayAgain|ИГРАТЬ ЕЩЁ|ZAGRAJ PONOWNIE|TEKRAR OYNA|再玩一次
+Common_Play|ИГРАТЬ|GRAJ|OYNA|开始
+Common_SwitchBoat|ДРУГАЯ ЛОДКА|INNA ŁÓDŹ|TEKNE DEĞİŞTİR|切换船只
+Common_ToggleResults|РЕЗУЛЬТАТЫ|WYNIKI|SONUÇLAR|切换成绩
+Common_Continue|ПРОДОЛЖИТЬ|KONTYNUUJ|DEVAM|继续
+Common_Unlock|ОТКРЫТЬ ПОЛНУЮ ВЕРСИЮ|ODBLOKUJ PEŁNĄ GRĘ|TAM SÜRÜMÜ AÇ|解锁完整版
+Common_Restart|Начать заново? Несохранённый прогресс будет потерян.|Zacząć od nowa? Niezapisane postępy przepadną.|Baştan başlamak istiyor musunuz? Kaydedilmemiş ilerleme kaybolur.|确定要重新开始吗？未保存的进度将会丢失。
+Common_Quit|Выйти из игры? Несохранённый прогресс будет потерян.|Wyjść z gry? Niezapisane postępy przepadną.|Oyundan çıkmak istiyor musunuz? Kaydedilmemiş ilerleme kaybolur.|确定要退出游戏吗？未保存的进度将会丢失。
+Common_NoResults|Подходящих игр нет.|Brak gier spełniających kryteria.|Ölçütlerinize uyan oyun yok.|没有符合条件的游戏。
+Common_Pause|ПАУЗА|PAUZA|DURAKLATILDI|暂停
+Common_DifficultyA|ЭКСПЕРТ|EKSPERT|UZMAN|专家
+Common_DifficultyB|ПРОФИ|ZAWODOWIEC|PROFESYONEL|专业
+Common_DifficultyC|НОВИЧОК|NOWICJUSZ|ACEMİ|新手
+Common_DifficultyI|БЕЗУМИЕ|SZALEŃSTWO|ÇILGIN|疯狂
+Common_PageUp|СТРАНИЦА ВВЕРХ|STRONA W GÓRĘ|ÖNCEKİ SAYFA|上一页
+Common_PageDown|СТРАНИЦА ВНИЗ|STRONA W DÓŁ|SONRAKİ SAYFA|下一页
+Common_RankedHostName|Рейтинговая|Rankingowa|Dereceli|排位
+Common_New|НОВОЕ!|NOWE!|YENİ!|新！
+Common_BackToStart|Вернуться на титульный экран? Весь прогресс будет потерян.|Wrócić do ekranu tytułowego? Wszystkie postępy przepadną.|Başlık ekranına dönmek istiyor musunuz? Tüm ilerlemeniz kaybolur.|确定要返回标题画面吗？所有进度都将丢失。
+Common_DeviceNotAvailable|Выбранное хранилище недоступно. Выбрать другое?|Wybrany nośnik jest niedostępny. Wybrać inny?|Seçilen depolama aygıtı kullanılamıyor. Başka bir aygıt seçilsin mi?|所选存储设备不可用。要选择其他存储设备吗？
+Common_DeviceNotSelected|Хранилище не выбрано. Без него прогресс не сохранится. Выбрать сейчас?|Nie wybrano nośnika. Bez niego gra nie zapisze postępów. Wybrać teraz?|Depolama aygıtı seçmediniz. İlerlemeyi kaydetmek için bir aygıt gerekir. Şimdi seçmek ister misiniz?|您尚未选择存储设备。需要选择存储设备才能保存游戏进度。现在要选择吗？
+Common_DeviceFull|На выбранном хранилище мало места. Освободить место или выбрать другое?|Na wybranym nośniku brakuje miejsca. Zwolnić miejsce czy wybrać inny?|Seçilen aygıtta yeterli boş alan yok. Yer açmak ya da başka bir aygıt seçmek ister misiniz?|所选存储设备空间不足。要释放空间还是选择其他存储设备？
+Common_SaveOverwrite|Перезаписать это сохранение? Прежние данные будут потеряны.|Nadpisać ten zapis? Poprzednie dane przepadną.|Bu kaydın üzerine yazılsın mı? Önceki kayıt kaybolur.|确定要覆盖此存档吗？之前的存档数据将会丢失。
+Common_SaveGameLoadFail|Не удалось загрузить сохранение.|Nie udało się wczytać zapisu.|Kayıt yüklenemedi.|读取存档失败。
+Common_SaveGameStoreFail|Не удалось сохранить игру. Попробовать ещё раз?|Nie udało się zapisać gry. Spróbować ponownie?|Oyun kaydedilemedi. Yeniden denensin mi?|无法保存游戏。要再试一次吗？
+Common_SaveGameCorrupt|Файл сохранения повреждён и не загружается. Заменить его новым?|Plik zapisu jest uszkodzony i nie da się go wczytać. Zastąpić go nowym?|Kayıt dosyası bozuk ve yüklenemiyor. Yerine yeni bir kayıt dosyası yazılsın mı?|存档文件似乎已损坏，无法读取。要用新存档覆盖它吗？
+Common_SaveGameLoadNoFiles|На этом хранилище нет сохранений. Создать новое?|Na tym nośniku nie ma zapisów. Utworzyć nowy?|Bu aygıtta kayıt yok. Yeni bir kayıt oluşturulsun mu?|所选设备上没有存档。要新建一个吗？
+Common_CorruptDLC|Загружаемый контент повреждён и не открывается. Загрузите его заново.|Zawartość do pobrania jest uszkodzona. Pobierz ją ponownie.|İndirilen içerik bozuk ve yüklenemiyor. Lütfen yeniden indirin.|下载内容已损坏，无法加载。请重新下载。
+Common_ProfileDeviceNotAvailable|Профиль игрока недоступен: нет хранилища.|Brak dostępu do profilu gracza: nośnik jest niedostępny.|Depolama aygıtı olmadığı için oyuncu profiline erişilemedi.|存储设备不可用，无法访问玩家资料。
+Common_AchievementDeviceNotAvailable|Достижение не сохранено: нет хранилища.|Nie zapisano osiągnięcia: nośnik jest niedostępny.|Depolama aygıtı olmadığı için başarım kaydedilemedi.|存储设备不可用，无法保存成就。
+Common_AwardDeviceNotAvailable|Награда не сохранена: нет хранилища.|Nie zapisano nagrody: nośnik jest niedostępny.|Depolama aygıtı olmadığı için ödül kaydedilemedi.|存储设备不可用，无法保存奖励。
+Common_PurchaseInfo|Доступно только в полной версии игры.|Dostępne tylko w pełnej wersji gry.|Bu içerik yalnızca tam sürümde bulunur.|此内容仅在完整版中提供。
+Common_ReadError|Хранилище с нужными данными отключено. Подключите его снова.|Odłączono nośnik z potrzebnymi danymi. Podłącz go ponownie.|Gerekli içeriğin bulunduğu aygıt çıkarıldı. Lütfen yeniden takın.|包含所需内容的存储设备已被移除。请重新插入。
+Common_ReadErrorOnline|Хранилище с нужными данными отключено.|Odłączono nośnik z potrzebnymi danymi.|Gerekli içeriğin bulunduğu aygıt çıkarıldı.|包含所需内容的存储设备已被移除。
+Common_Label_Cancel|ОТМЕНА|ANULUJ|İPTAL|取消
+Common_Label_Yes|ДА|TAK|EVET|是
+Common_Label_No|НЕТ|NIE|HAYIR|否
+Common_Label_Unlock|ОТКРЫТЬ|ODBLOKUJ|AÇ|解锁
+Common_Label_NoThanks|НЕТ, СПАСИБО|NIE, DZIĘKUJĘ|HAYIR, TEŞEKKÜRLER|不，谢谢
+Common_Label_Retry|ПОВТОРИТЬ|PONÓW|YENİDEN DENE|重试
+Common_Label_Abort|ПРЕРВАТЬ|PRZERWIJ|VAZGEÇ|中止
+Common_Numeric_Separator| | |.|,
+Heading_Warning|ВНИМАНИЕ|UWAGA|UYARI|警告
+Heading_Error|ОШИБКА|BŁĄD|HATA|错误
+Heading_Saving|СОХРАНЕНИЕ|ZAPISYWANIE|KAYDEDİLİYOR|正在保存
+Heading_Loading|ЗАГРУЗКА|WCZYTYWANIE|YÜKLENİYOR|正在加载
+Heading_Unlocked|ОТКРЫТО|ODBLOKOWANO|AÇILDI|已解锁
+Heading_Confirm|ПОДТВЕРЖДЕНИЕ|POTWIERDŹ|ONAYLA|确认
+Heading_SignedOut|ВЫХОД ВЫПОЛНЕН|WYLOGOWANO|OTURUM KAPATILDI|已登出
+Heading_Required|ТРЕБУЕТСЯ|WYMAGANE|GEREKLİ|必需
+Start_000|НАЖМИТЕ START|NACIŚNIJ START|START'A BASIN|按 START 开始
+MainMenu_000|ГЛАВНОЕ МЕНЮ|MENU GŁÓWNE|ANA MENÜ|主菜单
+MainMenu_010|Один игрок|Jeden gracz|Tek Oyuncu|单人游戏
+MainMenu_011|Мультиплеер|Tryb wieloosobowy|Çok Oyunculu|多人游戏
+MainMenu_012|Таблицы лидеров|Tabele wyników|Sıralama Tabloları|排行榜
+MainMenu_013|Достижения|Osiągnięcia|Başarımlar|成就
+MainMenu_014a|Открыть полную версию|Odblokuj pełną grę|Tam Sürümü Aç|解锁完整版
+MainMenu_014b|Купленный контент|Zakupiona zawartość|Satın Alınan İçerik|已购买内容
+MainMenu_015|Справка и настройки|Pomoc i opcje|Yardım ve Seçenekler|帮助与选项
+MainMenu_016|Выйти из игры|Wyjdź z gry|Oyundan Çık|退出游戏
+MainMenu_InfoSP|Добро пожаловать в гоночную лигу Hydro Thunder! Гонки, чемпионаты и рекорды в режимах «Полоса препятствий» и «Мастер ворот».|Witaj w lidze wyścigowej Hydro Thunder! Startuj w wyścigach i mistrzostwach. Bij rekordy w Torze przeszkód i Mistrzu bramek.|Hydro Thunder Yarış Ligi'ne hoş geldiniz! Yarışlara ve şampiyonalara katılın. Engel Parkuru ve Kapı Ustası'nda en iyi süreleri yapın.|欢迎来到 Hydro Thunder 竞速联盟！参加竞速和锦标赛，在障碍挑战和过门大师中创造最佳时间。
+MainMenu_InfoMP|Гонки плечом к плечу: до четырёх игроков на одном разделённом экране.|Ścigaj się ramię w ramię: do czterech graczy na podzielonym ekranie.|Omuz omuza yarışın: bölünmüş ekranda dört oyuncuya kadar.|并肩作战：分屏模式最多支持四名玩家。
+MainMenu_InfoLeader|Сравните свои рекорды с остальными.|Porównaj swoje rekordy z innymi.|En iyi derecelerinizi diğerleriyle karşılaştırın.|将您的最佳成绩与其他人比较。
+MainMenu_InfoAchievements|Выполняйте достижения и делайте вид, что это пустяк, когда друзья спросят, как вам удалось.|Zdobywaj osiągnięcia. A gdy znajomi zapytają, jak to zrobiłeś, udawaj, że to nic takiego.|Başarımları tamamlayın. Arkadaşlarınız nasıl yaptığınızı sorunca hiç önemsemiyormuş gibi davranın.|完成成就。当朋友问您是怎么做到的，请装作若无其事。
+MainMenu_InfoPurchase|Любой путь к славе начинается с первого шага. Эта кнопка и есть первый шаг.|Każda droga do sławy zaczyna się od pierwszego kroku. Ten przycisk to właśnie ten krok.|Şöhrete giden her yol tek bir adımla başlar. Bu düğme o adımdır.|通往名望与荣耀的旅程始于第一步。按下此按钮就是那一步。
+MainMenu_InfoDLC|Дополнительный контент игры.|Dodatkowa zawartość gry.|Oyunun ek içeriği.|游戏的附加内容。
+MainMenu_InfoHO|Настройки игры, управление и советы в разделе «Как играть».|Zmień ustawienia, sprawdź sterowanie i poznaj wskazówki w Jak grać.|Oyun ayarlarını değiştirin, kontrollere bakın, Nasıl Oynanır bölümünde ipuçlarını öğrenin.|更改游戏设置，查看操作方式，在“玩法说明”中学习策略与技巧。
+MainMenu_InfoReturn|Покинуть ураган и вернуться на сушу.|Opuść huragan i wróć na suchy ląd.|Kasırgadan çıkıp karaya dönün.|离开飓风，回到陆地。
+SinglePlayer_000|ОДИН ИГРОК|JEDEN GRACZ|TEK OYUNCU|单人游戏
+SinglePlayer_010|Гонка|Wyścig|Yarış|竞速
+SinglePlayer_011|Чемпионат|Mistrzostwa|Şampiyona|锦标赛
+SinglePlayer_012|Мастер ворот|Mistrz bramek|Kapı Ustası|过门大师
+SinglePlayer_013|Полоса препятствий|Tor przeszkód|Engel Parkuru|障碍挑战
+SinglePlayer_020|Трофеи|Trofea|Kupalar|奖杯
+SinglePlayer_InfoRace|Рассекайте волны в одиночных гонках по всему миру.|Pruj fale w pojedynczych wyścigach na całym świecie.|Dünyanın dört bir yanındaki tek yarışlarda dalgaları yarın.|在世界各地的单场竞速中劈波斩浪。
+SinglePlayer_InfoChamp|Чемпионаты из нескольких заездов: здесь всё глубже.|Zanurz się głębiej w mistrzostwach złożonych z wielu zawodów.|Birden çok etkinlikten oluşan bu şampiyonalarda daha derine dalın.|在由多项赛事组成的锦标赛中更进一步。
+SinglePlayer_InfoSlalom|Проходите всё более сложные слаломные трассы. Ворота подряд дают турбо. Каждые пропущенные ворота добавляют время. И позор.|Pokonuj coraz trudniejsze slalomy. Kolejne bramki dają turbo. Każda ominięta dodaje czas. I wstyd.|Giderek zorlaşan slalom parkurlarında kıvrılın ve zıplayın. Art arda geçilen kapılar turbo kazandırır. Kaçırılan her kapı süre ekler. Bir de utanç.|在越来越难的回转赛道中穿梭跳跃。连续过门可获得加速。每漏一门都会增加时间，还有羞耻感。
+SinglePlayer_InfoTT|Чистая проверка мастерства. Только вы, волны и часы. Ах да, и куча взрывающихся бочек.|Czysty test umiejętności. Tylko ty, fale i tykający zegar. A, i mnóstwo wybuchających beczek.|Saf bir beceri testi. Yalnızca siz, dalgalar ve işleyen saat. Ha, bir de bir sürü patlayan varil.|纯粹的技术考验。只有您、海浪和滴答作响的时钟。哦，还有一堆会爆炸的桶。
+SinglePlayer_190|Сохранённый чемпионат ещё не закончен. Продолжить с того же места?|Zapisane mistrzostwa wciąż trwają. Kontynuować od miejsca, w którym skończyłeś?|Kayıtlı şampiyonanız hâlâ sürüyor. Kaldığınız yerden devam etmek ister misiniz?|您之前保存的锦标赛仍在进行中。要从上次的进度继续吗？
+SinglePlayer_191|Начинается новый чемпионат. Прежнее сохранение чемпионата будет перезаписано.|Zaczynasz nowe mistrzostwa. Poprzedni zapis mistrzostw zostanie nadpisany.|Yeni bir şampiyonaya başlıyorsunuz. Önceki şampiyona kaydınızın üzerine yazılacak.|您即将开始新的锦标赛。之前保存的锦标赛将被覆盖。
+SinglePlayer_192|Для разделённого экрана нужны хотя бы два игрока.|Do gry na podzielonym ekranie potrzeba co najmniej dwóch graczy.|Bölünmüş ekran için en az iki oyuncu katılmalı.|至少需要两名玩家加入才能进行分屏游戏。
+Staging_000|ВХОД|LOGOWANIE|OTURUM AÇ|登录
+Staging_001|ИГРОКИ|GRACZE LOKALNI|YEREL OYUNCULAR|本地玩家
+Staging_002|Каждый игрок нажимает A на своём геймпаде, чтобы войти.|Każdy gracz naciska A na swoim padzie, aby dołączyć.|Her yerel oyuncu katılmak için kendi kumandasında A düğmesine basmalı.|每位本地玩家请在自己的手柄上按 A 键登录。
+Staging_004|Войти могут до 4 игроков.|Dołączyć może do 4 graczy.|En çok 4 oyuncu katılabilir.|最多可有 4 名本地玩家登录。
+Local_000|РАЗДЕЛЁННЫЙ ЭКРАН|PODZIELONY EKRAN|BÖLÜNMÜŞ EKRAN|分屏
+MultiPlayer_000|МУЛЬТИПЛЕЕР|TRYB WIELOOSOBOWY|ÇOK OYUNCULU|多人游戏
+MultiPlayer_010|Быстрая игра|Szybki mecz|Hızlı Maç|快速匹配
+MultiPlayer_011|Поиск игры|Szukaj meczu|Maç Ara|搜索比赛
+MultiPlayer_012|Создать игру|Utwórz mecz|Maç Oluştur|创建比赛
+MultiPlayer_013|Разделённый экран|Podzielony ekran|Yerel Bölünmüş Ekran|本地分屏
+MultiPlayer_InfoLocal|Гонка до 4 игроков на одном экране.|Wyścig do 4 graczy na jednym ekranie.|Aynı ekranda 4 oyuncuya kadar yarış.|在同一屏幕上最多 4 名玩家竞速。
+HelpOptions_000|СПРАВКА И НАСТРОЙКИ|POMOC I OPCJE|YARDIM VE SEÇENEKLER|帮助与选项
+HelpOptions_010|Как играть|Jak grać|Nasıl Oynanır|玩法说明
+HelpOptions_011|Управление|Sterowanie|Kontroller|操作方式
+HelpOptions_012|Настройки|Ustawienia|Ayarlar|设置
+HelpOptions_013|Авторы|Twórcy|Yapımcılar|制作人员
+HelpOptions_InfoHow|Научитесь водить суперлодку на безумной скорости по нелегальным трассам всего мира.|Naucz się prowadzić supernowoczesną łódź z szaloną prędkością na nielegalnych torach całego świata.|Dünyanın dört bir yanındaki yasa dışı parkurlarda ileri teknoloji bir süper tekneyi çılgın hızlarda sürmeyi öğrenin.|学习如何在世界各地的非法赛道上以疯狂的速度驾驶高科技超级快艇。
+HelpOptions_InfoControls|Раскладка кнопок и вибрация.|Zobacz lub zmień układ przycisków i wibracje.|Düğme düzenini ve titreşim ayarlarını görün ya da değiştirin.|查看或更改按键布局和振动设置。
+HelpOptions_InfoSettings|Звук и спидометр.|Ustawienia dźwięku i prędkościomierza.|Ses ve hız göstergesi ayarları.|调整声音和速度表设置。
+HelpOptions_InfoCredits|Удивительно короткий список создателей игры.|Zaskakująco krótka lista twórców tej gry.|Bu oyunu geliştirenlerin şaşırtıcı derecede kısa listesi.|开发这款游戏的人员名单，短得出人意料。
+CheatOptions_000|ЧИТЫ|KODY|HİLELER|作弊
+CheatOptions_010|ОТКРЫТЬ ВСЁ|ODBLOKUJ WSZYSTKO|HEPSİNİ AÇ|全部解锁
+CheatOptions_011|ФИНИШ|META|BİTİR|完成
+HowToPlay_000|КАК ИГРАТЬ|JAK GRAĆ|NASIL OYNANIR|玩法说明
+HowToPlay_010|Основы|Podstawy|Temel Bilgiler|基础知识
+HowToPlay_011|Как открывать новое|Odblokowywanie|Yeni Şeyler Açmak|解锁内容
+HowToPlay_012|Лодки|Łodzie|Tekneler|船只
+HowToPlay_015|Дополнительно|Dodatki|Ekstralar|其他
+HowToPlay_Info010|Hydro Thunder для начинающих. Урок начинается.|Hydro Thunder dla początkujących. Zaczynamy lekcję.|Hydro Thunder'a giriş. Ders başlıyor.|Hydro Thunder 入门课。现在开始上课。
+HowToPlay_Info011|А-а-а! У меня мало лодок! А-а-а! Тише. Просто читайте.|Buu! Mam za mało łodzi! Buu! Cicho już. Czytaj.|Aaa! Yeterince teknem yok! Aaa! Şşş, sakin olun. Okuyun yeter.|哇！我解锁的船不够多！哇！别吵了，往下读就是。
+HowToPlay_Info012|Умение водить лодку в Hydro Thunder не даёт прав судоводителя. Но можно притвориться. (Вообще-то нет: наш юрист просил передать, что нельзя.)|Nauka jazdy w Hydro Thunder nie da ci patentu motorowodnego. Ale możesz udawać. (Właściwie nie... nasz prawnik kazał powiedzieć, że nie możesz.)|Hydro Thunder'da tekne kullanmayı öğrenmek size ehliyet kazandırmaz. Ama belki varmış gibi yaparsınız. (Aslında hayır... avukatımız yapamayacağınızı söylememizi istedi.)|在 Hydro Thunder 里学会开快艇并不能让您拿到船舶驾照。不过也许可以装一装。（其实不行……我们的律师要我们告诉您，不能装。）
+HowToPlay_Info013|Hydro Thunder - это не только брызги на пути к первому месту в гонке.|Hydro Thunder to coś więcej niż pluskanie po 1. miejsce w Wyścigu.|Hydro Thunder, Yarış modunda birinciliğe sıçramaktan ibaret değil.|Hydro Thunder 可不只是在竞速模式里溅着水花冲向第一。
+HowToPlay_Info014|Люди на вашем диване: вот бы собрать их в свирепой схватке огня, воды и скорости. Ой, погодите, можно!|Ludzie na twojej kanapie -- gdyby tylko dało się ich połączyć w dzikiej walce ognia, wody i prędkości. Zaraz, da się!|Koltuğunuzdaki insanlar -- keşke hepsini ateş, su ve hızın vahşi yarışında buluşturmanın bir yolu olsa. Durun, var!|坐在您沙发上的人——要是能把他们聚到一场火、水与速度的野蛮较量中就好了。哦，等等，真的可以！
+HowToPlay_Info015|Очень важные сведения, которые не поместились на других экранах.|Bardzo ważne informacje, które nie zmieściły się na innych ekranach.|Diğer Nasıl Oynanır ekranlarına sığmayan çok önemli bilgiler.|其他玩法说明画面放不下的非常重要的信息。
+HowToPlayBasics_000|ОСНОВЫ|PODSTAWY|TEMEL BİLGİLER|基础知识
+HowToPlayBasics_001|ТУРБО. Собирайте бонусы турбо: они заполняют шкалу и преображают двигатели лодки. После этого удерживайте кнопку турбо, чтобы рвануть вперёд или изменить направление в воздухе.\n\t\nТУРБОПРЫЖОК. Когда есть турбо, нажмите X, чтобы перепрыгнуть низкое препятствие или другую лодку.\n\t\nКИЛЬВАТЕР. Не забывайте о нём: встаньте в пенный след лодки впереди. Чем ближе, тем быстрее вы идёте.\n\t\nКОРОТКИЕ ПУТИ. Они есть на каждой трассе. Одни спрятаны, до других можно добраться только турбопрыжком.|TURBO. Zbieraj premie turbo: napełniają wskaźnik i przemieniają silniki łodzi. Potem przytrzymaj przycisk turbo, aby gwałtownie przyspieszyć albo zmienić kierunek w powietrzu.\n\t\nTURBOSKOK. Gdy masz turbo, naciśnij X, aby przeskoczyć niską przeszkodę lub inną łódź.\n\t\nTUNEL. Nie lekceważ jazdy w spienionym śladzie łodzi przed tobą. Im bliżej, tym szybciej płyniesz.\n\t\nSKRÓTY. Każda trasa ma skróty i drogi alternatywne. Wejścia do niektórych są ukryte, a do innych dostaniesz się tylko turboskokiem.|TURBO. Turbo güçlerinin üzerinden geçerek göstergeyi doldurun ve teknenizin motorlarını dönüştürün. Dönüşümden sonra ani hızlanma ya da havada yön değiştirmek için Turbo düğmesini basılı tutun.\n\t\nTURBO ZIPLAYIŞI. Tekneniz turbo modundayken X'e basarak zıplayabilirsiniz. Böylece alçak engellerin ve diğer teknelerin üzerinden atlarsınız.\n\t\nHAVA BOŞLUĞU. Gücünü küçümsemeyin. Öndeki teknenin köpüklü izine girin. Ne kadar yakınsanız o kadar hızlı gidersiniz.\n\t\nKESTİRMELER. Her parkurda kestirmeler ve farklı yollar vardır. Bazılarının girişi gizlidir, bazılarına yalnızca turbo zıplayışıyla ulaşılır.|加速。驶过加速道具可填充加速槽，并让船只引擎变形。变形后，按住加速键即可猛然提速，或在空中改变方向。\n\t\n加速跳跃。船只处于加速模式时，按 X 可进行加速跳跃，跃过低矮障碍物和其他船只。\n\t\n尾流。不要小看尾流的力量。驶入前方船只泛着泡沫的尾流中，跟得越近，速度越快。\n\t\n捷径。每条赛道都有捷径和其他路线。有些入口是隐藏的，有些只能通过加速跳跃到达。
+HowToPlayUnlocking_000|КАК ОТКРЫВАТЬ НОВОЕ|ODBLOKOWYWANIE|YENİ ŞEYLER AÇMAK|解锁内容
+HowToPlayUnlocking_001|КРЕДИТЫ И ПОДВИГИ. Новые лодки и заезды открываются за кредиты; их число видно в левом нижнем углу. Некоторые вещи, например раскраски, открываются только за особые подвиги. Внизу экрана написано, как открыть выбранный предмет.\n\t\nКАК ПОЛУЧИТЬ КРЕДИТЫ. Выигрывайте трофеи. Уже пройденные заезды тоже приносят кредиты, так что играйте как угодно и в любом порядке.\n\t\nБОЛЬШЕ РИСКА - БОЛЬШЕ НАГРАДА. Быстрые классы лодок приносят больше кредитов. Но с ними труднее. Такой вот обмен.\n\t|KREDYTY I WYCZYNY. Nowe łodzie i zawody odblokowujesz za kredyty; ich liczbę widać w lewym dolnym rogu ekranu. Niektóre rzeczy, na przykład malowania, odblokujesz tylko specjalnymi wyczynami. Na dole ekranu jest napisane, jak odblokować dany przedmiot.\n\t\nZDOBYWANIE KREDYTÓW. Wygrywaj trofea. Ukończone już zawody też dają kredyty, więc graj, jak chcesz i w dowolnej kolejności.\n\t\nWIĘKSZE RYZYKO, WIĘKSZA NAGRODA. Szybsze klasy łodzi dają więcej kredytów. Ale jest trudniej. Coś za coś.\n\t|KREDİLER VE MARİFETLER. Kredi kazanarak yeni tekneler ve etkinlikler açın; krediniz ekranın sol alt köşesinde görünür. Tekne boyaları gibi bazı şeyler yalnızca özel marifetlerle açılır. Kilitli her şeyin nasıl açılacağı ekranın altında yazar.\n\t\nKREDİ KAZANMAK. Etkinliklerde kupa kazanarak kredi alın. Daha önce bitirdiğiniz etkinlikler de kredi verir; istediğiniz gibi, istediğiniz sırayla oynayın.\n\t\nDAHA ÇOK RİSK, DAHA ÇOK ÖDÜL. Hızlı tekne sınıfları daha çok kredi kazandırır. Ama daha zordur. Yani, bilirsiniz, her şeyin bir bedeli var.\n\t|点数与壮举。赚取点数即可解锁新船只和赛事；点数显示在屏幕左下角。某些项目（例如船只涂装）只能通过完成特殊壮举来解锁。屏幕底部会说明每个锁定项目的解锁方法。\n\t\n赚取点数。在赛事中赢得奖杯即可获得点数。即使是已经完成的赛事也会给予点数，所以尽管按您喜欢的方式和顺序来玩。\n\t\n风险越大，回报越高。使用更快级别的船只可获得更多点数，但也更难。有得必有失嘛。\n\t
+HowToPlayBoats_000|ЛОДКИ|ŁODZIE|TEKNELER|船只
+HowToPlayBoats_001|КЛАССЫ. Лодки новичка не так быстры, зато послушны. Лодки профи сочетают скорость и управляемость. Лодки эксперта по-настоящему быстры, но держите штурвал крепче, если не хотите стать обломками.\n\t\nСЛОЖНОСТЬ. В одиночной игре она зависит от класса лодки. Трудно дойти до финиша? Возьмите лодку классом ниже.\n\t\nТИПЫ. Плоскодонки вроде Banshee скользят в поворотах, многокорпусные вроде Thresher цепко держат воду, а корпуса V-образной формы, как у Razorback, сочетают мощь и контроль. Пробуйте. Как сказал один мудрец, у каждой лодки своя трасса, а у каждой трассы своя лодка.|KLASY. Łodzie dla nowicjuszy są wolniejsze, ale łatwiejsze w prowadzeniu. Łodzie zawodowców łączą prędkość ze sterownością. Łodzie ekspertów są naprawdę szybkie, ale trzymaj ster pewnie, jeśli nie chcesz skończyć jako szczątki na wodzie.\n\t\nTRUDNOŚĆ. W grze dla jednego gracza zależy od klasy łodzi. Trudno ci ukończyć wyścig? Wybierz łódź z niższej klasy.\n\t\nRODZAJE. Łodzie płaskodenne, jak Banshee, ślizgają się w zakrętach, wielokadłubowce, jak Thresher, trzymają się wody, a kadłuby w kształcie V, jak Razorback, łączą moc z kontrolą. Eksperymentuj. Jak powiedział pewien mędrzec: każda łódź ma swoje zawody, a każde zawody swoją łódź.|TEKNE SINIFLARI. Acemi tekneleri o kadar hızlı değildir ama kontrolü kolaydır. Profesyonel tekneler hız ile kontrol arasında iyi bir denge kurar. Uzman tekneleri gerçekten hızlıdır, ama enkaza dönmek istemiyorsanız dümeni sıkı tutun.\n\t\nZORLUK. Tek oyunculu modda zorluk seçtiğiniz tekne sınıfına bağlıdır. Yarışı bitirmekte zorlanıyor musunuz? Daha düşük sınıftan bir tekne seçin.\n\t\nTEKNE TÜRLERİ. Banshee gibi düz tabanlı tekneler virajlarda kayar, Thresher gibi çok gövdeliler suya tutunur, Razorback gibi V gövdeliler güç ve kontrol dengesi sunar. Deneyin. Bilge birinin dediği gibi, her teknenin bir etkinliği, her etkinliğin de bir teknesi vardır.|船只级别。新手船速度不算快，但更容易操控。专业船在速度与操控之间取得良好平衡。专家船速度惊人，但如果不想变成水上残骸，最好稳稳握住舵柄。\n\t\n难度。单人游戏的难度取决于您选择的船只级别。难以完成竞速？试试选择较低级别的船只。\n\t\n船只类型。像 Banshee 这样的平底船能在弯道中漂移，像 Thresher 这样的多体船能紧贴水面，而像 Razorback 这样的 V 型船体则兼顾动力与操控。多多尝试吧。正如一位智者所说：每艘船都有适合它的赛事，每场赛事都有适合它的船。
+HowToPlaySP_001|ГОНКА. Прорвитесь сквозь строй из 15 соперников. Трофеи и кредиты дают за места не ниже 3-го.\n\t\nМАСТЕР ВОРОТ. Каждые пройденные ворота добавляют турбо. Каждые пропущенные опустошают шкалу и добавляют штрафное время. Награда зависит от времени.\n\t\nПОЛОСА ПРЕПЯТСТВИЙ. Обычный заезд на время... со взрывающимися бочками. Награда зависит от времени.\n\t\nЧЕМПИОНАТ. Серия разных заездов против 15 соперников. За каждый даются очки, а их сумма определяет выигрыш.|WYŚCIG. Przebij się przez stawkę 15 rywali. Trofea i kredyty dostajesz za 3. miejsce lub lepsze.\n\t\nMISTRZ BRAMEK. Każda zaliczona bramka dodaje turbo. Każda ominięta opróżnia wskaźnik i dolicza karę czasową. Nagroda zależy od czasu.\n\t\nTOR PRZESZKÓD. Zwykła jazda na czas... z wybuchającymi beczkami. Nagroda zależy od czasu.\n\t\nMISTRZOSTWA. Seria różnych zawodów z 15 rywalami. W każdych zdobywasz punkty, a ich suma decyduje o wygranej.|YARIŞ. 15 rakip teknenin arasından hızla sıyrılın. Kupa ve kredi için 3. veya daha iyi bitirin.\n\t\nKAPI USTASI. Geçtiğiniz her kapı göstergenize turbo ekler. Kaçırdığınız her kapı göstergeyi boşaltır ve ceza süresi ekler. Kupa ve krediler bitirme sürenize göre verilir.\n\t\nENGEL PARKURU. Sıradan bir zamana karşı yarış... patlayan varillerle. Kupa ve krediler bitirme sürenize göre verilir.\n\t\nŞAMPİYONA. Karışık etkinliklerden oluşan bir seride 15 sürücüyle yarışın. Her etkinlikteki derecenize göre puan alırsınız, kazancınızı toplam puan belirler.|竞速。在 15 艘对手船只中一路领先。获得第 3 名或更好名次即可赢得奖杯和点数。\n\t\n过门大师。每通过一道门都会增加加速槽。每漏掉一道门会清空加速槽并增加罚时。奖杯和点数取决于完成时间。\n\t\n障碍挑战。就是普通的计时赛……外加会爆炸的桶。奖杯和点数取决于完成时间。\n\t\n锦标赛。在一系列混合赛事中与另外 15 名车手较量。每场赛事按名次获得积分，最终总分决定您的奖金。
+HowToPlayMP_001|ГОНКА. Серия заездов до 4 игроков. Очки (и право похвастаться) зависят от места. Кредиты дают за места не ниже 3-го.\n\t\nРЕЗИНОВАЯ УТОЧКА. Игроки делятся на красных и синих. Каждая команда выбирает, кто поведёт уточку. Задача: провести свою уточку через финиш раньше чужой. Любыми средствами.\n\t\nРАЗДЕЛЁННЫЙ ЭКРАН. До 4 игроков на одном экране, у каждого свой геймпад.|WYŚCIG. Seria wyścigów do 4 graczy. Punkty (i prawo do przechwałek) zależą od miejsca. Kredyty dostajesz za 3. miejsce lub lepsze.\n\t\nGUMOWA KACZUSZKA. Gracze dzielą się na drużyny czerwoną i niebieską. Każda wybiera gracza, który prowadzi kaczuszkę. Trzeba przeprowadzić swoją kaczkę przez metę przed kaczką rywali. Wszelkimi sposobami.\n\t\nPODZIELONY EKRAN. Do 4 graczy na jednym ekranie, każdy z własnym padem.|YARIŞ. 4 oyuncuya kadar serbest bir yarış serisi. Her yarıştaki derecenize göre puan (ve hava atma hakkı) kazanın. 3. veya daha iyi bitirdiğiniz her yarış kredi verir.\n\t\nLASTİK ÖRDEK. Oyuncular Kırmızı ve Mavi takımlara ayrılır. Her takım Lastik Ördek'i kullanacak bir oyuncu seçer. Amaç, takımınızın ördeğini rakip ördekten önce bitişe ulaştırmaktır. Ne pahasına olursa olsun.\n\t\nBÖLÜNMÜŞ EKRAN. Aynı ekranda, her biri kendi kumandasıyla 4 oyuncuya kadar oynayın.|竞速。最多 4 名玩家参加的自由竞速系列赛。根据每场名次获得积分（以及吹嘘的资格）。每场获得第 3 名或更好名次即可赚取点数。\n\t\n橡皮鸭。玩家分为红队和蓝队。每队选出一名玩家驾驶橡皮鸭。目标是让本队的鸭子抢在对方之前冲过终点。不择手段。\n\t\n分屏。最多 4 名玩家在同一屏幕上游戏，每人使用一个手柄。
+HowToPlayExtras_000|ДОПОЛНИТЕЛЬНО|DODATKI|EKSTRALAR|其他
+HowToPlayExtras_001|ТАЙНИКИ. На каждой трассе в укромных местах спрятано 10 вращающихся логотипов Hydro Thunder. Соберите все 10, чтобы открыть кое-что особенное. За 80 штук во всей игре дают достижение.\n\t\nСОПЕРНИК ИЗ ТАБЛИЦЫ. Соревнуйтесь с лучшим временем в одиночных заездах. Вверху экрана видно, насколько вы впереди или позади. Наград за это нет, но в глубине души вы знаете, что вы лучше.|UKRYTE PACZKI. Na każdej trasie, w ustronnych miejscach, ukryto 10 obracających się emblematów Hydro Thunder. Zbierz wszystkie 10, a odblokujesz coś specjalnego. Za 80 w całej grze dostaniesz osiągnięcie.\n\t\nRYWAL Z TABELI. Ścigaj się z najlepszym czasem w zawodach dla jednego gracza. U góry ekranu widać, o ile go wyprzedzasz lub ile do niego tracisz. Nagrody za to nie ma, ale w głębi duszy wiesz, że jesteś lepszy.|GİZLİ PAKETLER. Her mekânda gözden uzak yerlere saklanmış, dönen 10 Hydro Thunder logosu vardır. Bir parkurdaki 10'unu da toplayınca özel bir şey açılır. Oyunda 80 tane toplamak bir başarım kazandırır.\n\t\nTABLO RAKİBİ. Tek oyunculu etkinliklerde en iyi sürelere karşı yarışın. Ekranın üstündeki ara süreler hedefin ne kadar önünde ya da gerisinde olduğunuzu gösterir. Onu yenmek bir şey kazandırmaz, ama içten içe daha iyi olduğunuzu bilirsiniz.|隐藏包裹。每个场景都有 10 个旋转的 Hydro Thunder 标志藏在隐蔽处。集齐一个赛道的全部 10 个可解锁特别奖励。在游戏中收集 80 个可获得一项成就。\n\t\n排行榜对手。在单人赛事中与最佳时间较量。屏幕上方的分段时间显示您领先或落后多少。击败他们没有任何奖励，但您心里明白，自己比他们更强。
+Controls_000|УПРАВЛЕНИЕ|STEROWANIE|KONTROLLER|操作方式
+Controls_001|Тормоз|Hamulec|Fren|刹车
+Controls_002|Взгляд назад|Spójrz w tył|Arkaya Bak|向后看
+Controls_003|Сменить камеру|Zmień kamerę|Kamerayı Değiştir|切换视角
+Controls_004|Руль|Skręt|Dümen|转向
+Controls_005|Сменить музыку|Zmień muzykę|Müziği Değiştir|切换音乐
+Controls_006|Газ|Gaz|Gaz|油门
+Controls_007|Вернуть лодку|Przywróć łódź|Tekneyi Düzelt|重置船只
+Controls_008|Турбопрыжок|Turboskok|Turbo Zıplayışı|加速跳跃
+Controls_009|Турбо|Turbo|Turbo|加速
+Controls_010|Пауза|Pauza|Duraklat|暂停
+Controls_011|Не используется|Nieużywane|Kullanılmıyor|未使用
+Controls_Info|Кнопки газа и тормоза меняются на экране настроек.|Przyciski gazu i hamulca zmienisz na ekranie ustawień.|Gaz ve fren tercihlerini Ayarlar ekranından değiştirin.|可在设置画面更改油门和刹车的操作方式。
+Settings_000|НАСТРОЙКИ|USTAWIENIA|AYARLAR|设置
+Settings_011|Громкость эффектов|Głośność efektów|Efekt Sesi|音效音量
+Settings_012|Громкость музыки|Głośność muzyki|Müzik Sesi|音乐音量
+Settings_013|Единицы|Jednostki|Birimler|单位
+Settings_014|Газ|Gaz|Gaz|油门
+Settings_016|Вибрация|Wibracje|Titreşim|振动
+Settings_017|Субтитры|Napisy|Altyazılar|字幕
+Settings_Default|СБРОСИТЬ|PRZYWRÓĆ DOMYŚLNE|VARSAYILANA DÖN|恢复默认
+Settings_Units_Metric|КМ/Ч|KM/H|KM/SA|公里/时
+Settings_Units_Imperial|МИЛИ/Ч|MPH|MİL/SA|英里/时
+Settings_Control_Trigger|КУРОК|SPUST|TETİK|扳机
+Settings_Control_Button|КНОПКА|PRZYCISK|DÜĞME|按键
+Settings_On|ВКЛ.|WŁ.|AÇIK|开
+Settings_Off|ВЫКЛ.|WYŁ.|KAPALI|关
+BoatConfig_000|ВЫБОР ЛОДКИ|WYBIERZ ŁÓDŹ|TEKNE SEÇ|选择船只
+BoatConfig_020|УПРАВЛЯЕМОСТЬ|STEROWNOŚĆ|KONTROL|操控性
+BoatConfig_021|УСКОРЕНИЕ|PRZYSPIESZENIE|HIZLANMA|加速度
+BoatConfig_022|МАКС. СКОРОСТЬ|PRĘDKOŚĆ MAKS.|AZAMİ HIZ|最高速度
+BoatConfig_023|КОНТРОЛЬ В ВОЗДУХЕ|KONTROLA W LOCIE|HAVA KONTROLÜ|空中控制
+GameConfigRace_000|ВЫБОР ТРАССЫ|WYBIERZ TRASĘ|PARKUR SEÇ|选择赛道
+GameConfigRace_001|ГОНКА|WYŚCIG|YARIŞ|竞速
+GameConfigChampionship_000|Выбрать|Wybierz|Seç|选择
+GameConfigSlalom_000|ВЫБОР ТРАССЫ|WYBIERZ TOR|PARKUR SEÇ|选择路线
+GameConfigSlalom_001|МАСТЕР ВОРОТ|MISTRZ BRAMEK|KAPI USTASI|过门大师
+GameConfigTimeTrial_001|ПОЛОСА ПРЕПЯТСТВИЙ|TOR PRZESZKÓD|ENGEL PARKURU|障碍挑战
+Championship_000|ЧЕМПИОНАТ|MISTRZOSTWA|ŞAMPİYONA|锦标赛
+Championship_001|ТАБЛИЦА|KLASYFIKACJA|PUAN DURUMU|积分榜
+Championship_LoadingInfo|Кредиты начисляются после последнего заезда.|Kredyty zostaną przyznane po ostatnich zawodach.|Krediler son etkinlikten sonra verilir.|点数将在最后一场赛事后发放。
+Loading_000|Загрузка...|Wczytywanie...|Yükleniyor...|正在加载...
+Loading_001|ЗОЛОТО|ZŁOTO|ALTIN|金牌
+Loading_002|СЕРЕБРО|SREBRO|GÜMÜŞ|银牌
+Loading_003|БРОНЗА|BRĄZ|BRONZ|铜牌
+Loading_004|ЗАЕЗД|ZAWODY|ETKİNLİK|赛事
+Loading_005|ТРАССА|TRASA|PARKUR|赛道
+Loading_006|КРЕДИТЫ|KREDYTY|KREDİ|点数
+Loading_Slalom|ШТРАФ ЗА ВОРОТА|KARA ZA BRAMKĘ|KAÇAN KAPI CEZASI|漏门罚时
+Loading_Slalom_Penalty1|1 с|1 s|1 sn|1 秒
+Loading_Slalom_Penalty2|2 с|2 s|2 sn|2 秒
+Loading_Slalom_Penalty3|3 с|3 s|3 sn|3 秒
+Loading_Slalom_Penalty4|4 с|4 s|4 sn|4 秒
+Loading_Slalom_Penalty5|5 с|5 s|5 sn|5 秒
+Team_000|Синяя команда|Drużyna niebieska|Mavi Takım|蓝队
+Team_001|Красная команда|Drużyna czerwona|Kırmızı Takım|红队
+WinningTeam|Команда-победитель|Zwycięska drużyna|Kazanan Takım|获胜队伍
+TeamLoad|Помогите своей уточке финишировать первой, любыми средствами!|Pomóż kaczuszce swojej drużyny dotrzeć do mety jako pierwszej, wszelkimi sposobami!|Ne pahasına olursa olsun takımınızın Lastik Ördek'inin bitişe ilk ulaşmasına yardım edin!|不择手段，帮助本队的橡皮鸭率先冲过终点！
+Win_000|Победы|Wygrane|Galibiyet|胜
+Lose_000|Поражения|Przegrane|Mağlubiyet|负
+RaceResults_000|РЕЗУЛЬТАТЫ ГОНКИ|WYNIKI WYŚCIGU|YARIŞ SONUCU|竞速成绩
+RaceResults_002|ГОНЩИК|KIEROWCA|SÜRÜCÜ|车手
+RaceResults_003|ЛОДКА|ŁÓDŹ|TEKNE|船只
+RaceResults_004|ЛУЧШИЙ КРУГ|NAJLEPSZE OKR.|EN İYİ TUR|最快圈
+RaceResults_006|НЕ ФИН.|NIE UKOŃCZ.|BİTİREMEDİ|未完赛
+RaceResults_007|ОЧКИ|PUNKTY|PUAN|积分
+TeamResults_000|РЕЗУЛЬТАТЫ КОМАНД|WYNIKI DRUŻYN|TAKIM SONUCU|队伍成绩
+PauseMenu_010|Продолжить|Wznów grę|Oyuna Devam Et|继续游戏
+PauseMenu_011|Начать заново|Zacznij od nowa|Baştan Başla|重新开始
+PauseMenu_015|Покинуть заезд|Opuść zawody|Etkinlikten Çık|退出赛事
+PauseMenu_InfoResume|Продолжить заезд с того же места.|Kontynuuj zawody od miejsca, w którym przerwałeś.|Etkinliğe kaldığınız yerden devam edin.|从离开的地方继续赛事。
+PauseMenu_InfoRestart|Начать заезд с самого начала.|Rozpocznij zawody od początku.|Etkinliği en baştan başlatın.|从头重新开始赛事。
+PauseMenu_InfoQuit|Покинуть заезд и вернуться в главное меню. Кредиты за него не начислят.|Opuść zawody i wróć do menu głównego. Nie dostaniesz za nie kredytów.|Etkinlikten çıkıp Ana Menü'ye dönün. Bu etkinlik için kredi almazsınız.|退出赛事并返回主菜单。您不会获得该赛事的任何点数。
+ProTip_000|СОВЕТ|WSKAZÓWKA|USTA TAVSİYESİ|专家提示
+ProTip_001|Совет:\nСиние и красные бонусы турбо заполняют шкалу рядом со спидометром.|Wskazówka:\nNiebieskie i czerwone premie turbo napełniają wskaźnik obok prędkościomierza.|Usta Tavsiyesi:\nMavi ve kırmızı turbo güçleri, hız göstergesinin yanındaki turbo göstergesini doldurur.|专家提示：\n蓝色和红色的加速道具会填充速度表旁的加速槽。
+ProTip_002|Совет:\nБонусы турбо преображают двигатели лодки. После этого удерживайте кнопку турбо, чтобы рвануть вперёд.|Wskazówka:\nPremie turbo przemieniają silniki łodzi. Potem przytrzymaj przycisk turbo, aby gwałtownie przyspieszyć.|Usta Tavsiyesi:\nTurbo güçleri teknenizin motorlarını dönüştürür. Dönüşümden sonra ani hızlanma için Turbo düğmesini basılı tutun.|专家提示：\n加速道具会让船只引擎变形。变形后按住加速键即可猛然提速。
+ProTip_003|Совет:\nВключите турбо в воздухе, чтобы изменить направление лодки.|Wskazówka:\nWłącz turbo w powietrzu, aby zmienić kierunek łodzi.|Usta Tavsiyesi:\nTeknenizin yönünü değiştirmek için havadayken turboyu kullanın.|专家提示：\n在空中使用加速可改变船只方向。
+ProTip_004|Совет:\nКогда есть турбо, нажмите X, чтобы сделать турбопрыжок.|Wskazówka:\nGdy masz turbo, naciśnij X, aby wykonać turboskok.|Usta Tavsiyesi:\nTekneniz turbo modundayken X'e basarak turbo zıplayışı yapabilirsiniz.|专家提示：\n船只处于加速模式时，按 X 可进行加速跳跃。
+ProTip_005|Совет:\nВстаньте в пенный след другой лодки, чтобы набрать скорость. Чем ближе, тем быстрее.|Wskazówka:\nPłyń w spienionym śladzie innych łodzi, aby zyskać prędkość. Im bliżej, tym szybciej.|Usta Tavsiyesi:\nFazladan hız için diğer teknelerin arkasındaki köpüklü suya girin. Ne kadar yakınsanız o kadar hızlı gidersiniz.|专家提示：\n驶入其他船只后方的白色尾流可获得额外速度。跟得越近，速度越快。
+ProTip_006|Совет:\nНа каждой трассе есть тайные короткие пути. Высматривайте проходы и преграды, через которые можно перепрыгнуть.|Wskazówka:\nKażda trasa ma ukryte skróty i drogi alternatywne. Wypatruj przejść i barier, które da się przeskoczyć.|Usta Tavsiyesi:\nHer parkurda gizli kestirmeler ve farklı yollar vardır. Açıklıklara ve üzerinden zıplayabileceğiniz engellere dikkat edin.|专家提示：\n每条赛道都有隐藏的捷径和其他路线。留意缺口以及可以加速跳跃越过的障碍。
+ProTip_007|Совет:\nТрудно пройти гонку или полосу препятствий? Возьмите лодку новичка. Кредитов меньше, но выиграть легче.|Wskazówka:\nTrudno ci ukończyć Wyścig lub Tor przeszkód? Weź łódź dla nowicjuszy. Zarobisz mniej, ale łatwiej wygrasz.|Usta Tavsiyesi:\nYarış ya da Engel Parkuru'nu bitirmekte zorlanıyor musunuz? Bir Acemi teknesi deneyin. Daha az kredi kazanırsınız ama kazanmak kolaylaşır.|专家提示：\n难以完成竞速或障碍挑战？试试新手船。点数会少一些，但更容易获胜。
+ProTip_008|Совет:\nЛодки профи и эксперта приносят больше кредитов, но и соперники сильнее.|Wskazówka:\nŁodzie zawodowców i ekspertów dają więcej kredytów, ale konkurencja jest silniejsza.|Usta Tavsiyesi:\nProfesyonel ve Uzman tekneleri daha çok kredi kazandırır, ama rekabet daha zorludur.|专家提示：\n使用专业和专家船可赚取更多点数，但竞争也更激烈。
+ProTip_009|Совет:\nУ каждой лодки свои сильные и слабые стороны. Подберите подходящую для себя и для заезда.|Wskazówka:\nKażda łódź ma mocne i słabe strony. Dobierz ją do swojego stylu i zawodów.|Usta Tavsiyesi:\nHer teknenin güçlü ve zayıf yanları vardır. Oyun tarzınızı etkinliğe uydurmak için deneyin.|专家提示：\n每艘船都有优缺点。多多尝试，找到适合赛事的风格。
+ProTip_010|Совет:\nРазвернуло? Сели на мель? Взорвались? Нажмите BACK, чтобы вернуть лодку на трассу.|Wskazówka:\nObróciło cię? Utknąłeś? Wybuchłeś? Naciśnij BACK, aby ustawić łódź we właściwym kierunku.|Usta Tavsiyesi:\nSavruldunuz mu? Karaya mı oturdunuz? Patladınız mı? Teknenizi doğru yöne çevirmek için BACK düğmesine basın.|专家提示：\n打转了？搁浅了？爆炸了？按 BACK 键可将船只重置到正确方向。
+ProTip_011|Совет:\nВыигрывайте трофеи, чтобы получать кредиты, даже в уже пройденных заездах.|Wskazówka:\nZdobywaj kredyty, wygrywając trofea, nawet w zawodach, które już wygrałeś.|Usta Tavsiyesi:\nEtkinliklerde kupa kazanarak kredi alın; daha önce kazandığınız etkinlikler de sayılır.|专家提示：\n在赛事中赢得奖杯即可获得点数，已经赢过的赛事也算。
+ProTip_012|Совет:\nСпешите? Нажмите газ точно на GO! после отсчёта. Вас ждёт маленький подарок.|Wskazówka:\nSpieszysz się? Wciśnij gaz dokładnie na GO! po odliczaniu. Czeka mały prezent.|Usta Tavsiyesi:\nAceleniz mi var? Geri sayımdan sonraki GO! ile aynı anda kalkmayı deneyin. Sizin için küçük bir sürpriz var.|专家提示：\n赶时间？试着在倒计时后的 GO! 瞬间起步，会有小小的惊喜。
+ProTip_013|Совет:\nHydro Thunder - это уже не только гонки. Попробуйте «Мастера ворот», «Полосу препятствий» и чемпионаты.|Wskazówka:\nHydro Thunder to już nie tylko wyścigi. Sprawdź się w Mistrzu bramek, Torze przeszkód i Mistrzostwach.|Usta Tavsiyesi:\nHydro Thunder artık yalnızca yarış değil. Kapı Ustası ve Engel Parkuru'nda becerinizi sınayın ya da Şampiyonaları deneyin.|专家提示：\nHydro Thunder 不再只是竞速。在过门大师和障碍挑战中测试您的技术，或尝试锦标赛的多项挑战。
+ProTip_014|Совет:\nНа каждой трассе спрятано 10 медальонов Hydro Thunder. Соберите их, чтобы открыть новые раскраски и получить достижение.|Wskazówka:\nNa każdej trasie ukryto 10 medalionów Hydro Thunder. Zbierz je, aby odblokować malowania i zdobyć osiągnięcie.|Usta Tavsiyesi:\nHer parkurda 10 Hydro Thunder madalyonu gizlidir. Yeni tekne boyaları açmak ve başarım kazanmak için toplayın.|专家提示：\n每条赛道都藏有 10 枚 Hydro Thunder 奖章。收集它们可解锁新涂装并获得成就。
+ProTip_015|Совет:\nХотите другую музыку? Нажмите влево или вправо на крестовине прямо во время заезда.|Wskazówka:\nChcesz innej muzyki? Naciśnij w lewo lub w prawo na krzyżaku w trakcie jazdy.|Usta Tavsiyesi:\nBaşka bir müzikle kafa sallamak mı istiyorsunuz? Oyun sırasında yön tuşlarında sola ya da sağa basın.|专家提示：\n想换首音乐摇头晃脑？在游戏中按方向键左或右即可切换。
+Tutorial_001|ОБУЧЕНИЕ 1/4|SAMOUCZEK 1/4|EĞİTİM 1/4|教学 1/4
+Tutorial_002|ОБУЧЕНИЕ 2/4|SAMOUCZEK 2/4|EĞİTİM 2/4|教学 2/4
+Tutorial_003|ОБУЧЕНИЕ 3/4|SAMOUCZEK 3/4|EĞİTİM 3/4|教学 3/4
+Tutorial_004|ОБУЧЕНИЕ 4/4|SAMOUCZEK 4/4|EĞİTİM 4/4|教学 4/4
+Tutorial_Boost|Собирайте бонусы турбо, чтобы заполнить шкалу рядом со спидометром и преобразить двигатели.|Zbieraj premie turbo, aby napełnić wskaźnik obok prędkościomierza i przemienić silniki.|Hız göstergenizin yanındaki turbo göstergesini doldurmak ve motorlarınızı dönüştürmek için turbo güçlerini toplayın.|拾取加速道具，填充速度表旁的加速槽，让引擎变形。
+Tutorial_BoostButton|Когда двигатели преобразятся, удерживайте A, чтобы включить турбо.|Gdy silniki się przemienią, przytrzymaj A, aby użyć turbo.|Motorlarınız dönüşünce ani hızlanma için A düğmesini basılı tutun.|引擎变形后，按住 A 键使用加速，猛然提速。
+Tutorial_BoostTrigger|Когда двигатели преобразятся, удерживайте правый курок, чтобы включить турбо.|Gdy silniki się przemienią, przytrzymaj prawy spust, aby użyć turbo.|Motorlarınız dönüşünce ani hızlanma için sağ tetiği basılı tutun.|引擎变形后，按住右扳机使用加速，猛然提速。
+Tutorial_BoostPaddle|Когда двигатели преобразятся, удерживайте правый лепесток, чтобы включить турбо.|Gdy silniki się przemienią, przytrzymaj prawą łopatkę, aby użyć turbo.|Motorlarınız dönüşünce ani hızlanma için sağ kulakçığı basılı tutun.|引擎变形后，按住右拨片使用加速，猛然提速。
+Tutorial_BoostJumpX|Когда есть турбо, нажмите X, чтобы перепрыгнуть низкое препятствие или другую лодку.|Gdy masz turbo, naciśnij X, aby przeskoczyć niską przeszkodę lub inną łódź.|Turbonuz varken X'e basarak alçak engellerin ve diğer teknelerin üzerinden zıplayabilirsiniz.|拥有加速时，按 X 可加速跳跃，越过低矮障碍物和其他船只。
+Tutorial_BoostJumpPaddle|Когда есть турбо, нажмите левый лепесток, чтобы перепрыгнуть препятствие или другую лодку.|Gdy masz turbo, naciśnij lewą łopatkę, aby przeskoczyć przeszkodę lub inną łódź.|Turbonuz varken sol kulakçığa basarak alçak engellerin ve diğer teknelerin üzerinden zıplayabilirsiniz.|拥有加速时，按左拨片可加速跳跃，越过低矮障碍物和其他船只。
+Tutorial_Drafting|И последнее: идите в пенном следе лодок впереди, чтобы набрать скорость.|Ostatnia rada: płyń w spienionym śladzie łodzi przed tobą, aby zyskać prędkość.|Son bir ipucu: Fazladan hız için önünüzdeki teknelerin köpüklü izine girin.|最后一个提示：驶入前方船只的白色尾流，可获得额外速度。
+BoatBody_Vector_Info|Отличный выбор для начала: этот V-образный корпус стартует быстрее и держится устойчивее других лодок новичка, но в воздухе слушается неважно.|Dobry wybór na początek: ten kadłub w kształcie V rusza szybciej i jest stabilniejszy niż inne łodzie dla nowicjuszy, ale w powietrzu słabo się nim steruje.|Başlangıç için sağlam bir seçim: Bu V gövde, diğer Acemi teknelerinden daha hızlı kalkar ve daha dengelidir, ama hava kontrolü pek iyi değildir.|入门的可靠之选。这艘 V 型船体比其他新手船起步更快、更稳定，但空中控制略有不足。
+BoatBody_Banshee_Info|Классический глиссер: ловко входит в занос. Управлять непросто, но тот, кто освоит повороты, будет вознаграждён.|Klasyczny ślizgacz pozwala zwinnie sunąć bokiem. Trudny w prowadzeniu, ale nagradza tych, którzy opanują zakręty.|Banshee'nin klasik hidroplan tasarımı çevik kaymalar sağlar. Kontrolü zordur, ama virajlarda ustalaşan karşılığını alır.|Banshee 的经典水上飞艇设计让漂移灵活自如。不易操控，但掌握弯道的人会得到回报。
+BoatBody_TidalBlade_Info|Отличное ускорение и ловкость: Tidal Blade режет волны как никто другой. Узкий длинный корпус требует твёрдой руки.|Świetne przyspieszenie i zwinność: Tidal Blade tnie fale jak nikt inny. Wąski, długi kadłub wymaga wprawnej ręki.|Tidal Blade'in harika hızlanması ve çevik tasarımı dalgaları paramparça eder. İnce profili ve uzun gövdesi usta bir el ister.|Tidal Blade 加速出色、设计灵巧，破浪无人能及。纤薄的外形和修长的船体需要娴熟的操控。
+BoatBody_Razorback_Info|Самая высокая скорость в лиге. Но рассчитывайте прыжки заранее: в воздухе эта лодка почти не слушается.|Najwyższa prędkość w lidze kusi. Planuj jednak skoki: w powietrzu tą łodzią prawie nie da się sterować.|Ligin en yüksek azami hızı Razorback'i cazip kılar. Ama zıplayışlarınızı önceden hesaplayın; havadaki kontrolü berbattır.|联盟中最快的极速让 Razorback 极具吸引力。但要预判好跳跃，这艘船的空中控制实在糟糕。
+BoatBody_Dam_Info|Сбалансированный глиссер с необычным двойным корпусом. В поворотах его заносит, зато скорость лучшая в классе.|Dobrze wyważony ślizgacz z nietypowym podwójnym kadłubem. W zakrętach ucieka bokiem, ale ma najwyższą prędkość w klasie.|Benzersiz çift gövdeli, dengeli bir başlangıç hidroplanı. Virajlarda yan gider, ama sınıfının en yüksek azami hızına sahiptir.|均衡的入门水上飞艇，采用独特的双体设计。转弯时会侧滑，但拥有同级最高的极速。
+BoatBody_MissB_Info|Miss Behave собрана из деталей самолётов Второй мировой и в воздухе не уступит никому. На воде она куда приземлённее.|Zbudowana z części samolotów z II wojny światowej, w powietrzu nie ustępuje nikomu. Na wodzie jest o wiele bardziej przyziemna.|İkinci Dünya Savaşı uçaklarının parçalarından yapılan Miss Behave havada ligdeki her tekneyle boy ölçüşür. Suda ise ayakları yere çok daha sağlam basar.|Miss Behave 由回收的二战飞机零件打造，在空中不输联盟中的任何船只。在水面上，她就踏实多了。
+BoatBody_Thresher_Info|Огромная масса снижает скорость, но устойчивость того стоит. Лодка отлично слушается и быстрее всех в лиге включает турбо.|Ogromna masa obniża prędkość, ale stabilność jest tego warta. Łódź prowadzi się jak marzenie i najszybciej w lidze włącza turbo.|Thresher'ın devasa kütlesi hızını düşürür, ama kazandırdığı denge buna değer. Rüya gibi yol tutar ve ligde turboyu en hızlı devreye sokan teknedir.|Thresher 庞大的体积降低了速度，但换来的稳定性很值得。操控如梦似幻，加速启动时间也是联盟中最短的。
+BoatBody_RadHazard_Info|Короткий, широкий, скользкий и быстрый: этот странный гибрид непросто освоить. Держите его крепко в поворотах и наслаждайтесь полётом.|Krótka, szeroka, śliska i szybka: tę dziwną małą hybrydę trudno opanować. Trzymaj ją pewnie w zakrętach, a odwdzięczy się w powietrzu.|Kısa, geniş, kaygan ve hızlı olan bu tuhaf küçük melezde ustalaşmak zordur. Virajlarda sıkı tutun, ödülünü havada alın.|短小、宽大、滑溜又快速，这艘奇特的小混血很难驾驭。转弯时稳住双手，便能在空中收获回报。
+BoatBody_Cutthroat_Info|Отличное сцепление и впечатляющие данные: одна из самых дружелюбных лодок высшего класса.|Świetna przyczepność i imponujące parametry: jedna z najprzystępniejszych łodzi najwyższej klasy.|Harika tutuşu ve etkileyici değerleri Cutthroat'ı en üst sınıfın kullanması en kolay teknelerinden biri yapar.|出色的抓水力和惊人的数据，让 Cutthroat 成为顶级船只中最容易上手的一艘。
+BoatBody_RubberDucky|РЕЗИНОВАЯ УТОЧКА|GUMOWA KACZKA|LASTİK ÖRDEK|橡皮鸭
+BoatBody_RubberDucky_Info|Она не быстрая. И не ловкая. И не крутая. Но если вы обгоните кого-нибудь на резиновой уточке, можете смеяться над ним до конца жизни.|Nie jest szybka. Ani zwrotna. Ani fajna. Ale jeśli pokonasz kogoś Gumową Kaczką, możesz się z niego śmiać do końca życia.|Hızlı değil. Çevik de değil. Havalı hiç değil. Ama Lastik Ördek'le birini yenerseniz ömrünüzün sonuna dek onunla dalga geçebilirsiniz.|它不快，不灵活，也不酷。但如果您能开着橡皮鸭击败别人，就可以嘲笑他们一辈子了。
+BoatSkin_RedTeam|КРАСНАЯ КОМАНДА|DRUŻYNA CZERWONA|KIRMIZI TAKIM|红队
+BoatSkin_BlueTeam|СИНЯЯ КОМАНДА|DRUŻYNA NIEBIESKA|MAVİ TAKIM|蓝队
+HUD_Position|Место|Miejsce|Sıra|名次
+HUD_TotalTime|Время|Czas|Süre|时间
+HUD_LapTime|Сейчас|Bieżące|Şimdiki|当前
+HUD_LapCount|Круг|Okrążenie|Tur|圈数
+HUD_GatesMissed|Пропущено ворот|Ominięte bramki|Kaçan Kapılar|漏门数
+HUD_GateHit|Есть!|Trafiona!|Geçti!|命中！
+HUD_GateMissed|Мимо!|Pudło!|Kaçtı!|漏掉！
+HUD_TimeOut|Осталось|Pozostało|Kalan Süre|剩余时间
+HUD_PackageFound|Тайник найден!|Znaleziono paczkę!|Paket Bulundu!|找到包裹！
+HUD_PlayerLeft|Игрок вышел:|Gracz wyszedł:|Oyuncu Ayrıldı:|玩家离开：
+HUD_WrongWay|Не туда|Zły kierunek|Ters Yön|方向错误
+HUD_AsyncOpponent|Соперник из таблицы|Rywal z tabeli|Tablo Rakibi|排行榜对手
+HUD_AsyncSuccess|Вы обогнали соперника из таблицы!|Wyprzedziłeś rywala z tabeli!|Tablo rakibinin önünde bitirdiniz!|您领先于排行榜对手完成！
+HUD_AsyncFailure|Вы отстали от соперника из таблицы.|Skończyłeś za rywalem z tabeli.|Tablo rakibinin gerisinde bitirdiniz.|您落后于排行榜对手完成。
+HUD_RespawnHint|Нажмите {(Z)}, чтобы вернуться!|Naciśnij {(Z)}, aby wrócić na trasę!|Toparlanmak için {(Z)} düğmesine basın!|按 {(Z)} 恢复！
+HUD_SpectatorTitle|Просмотр|Oglądanie|İzleniyor|观战中
+HUD_SpectatorInstructions|{(DLR)}: другая лодка.|{(DLR)}: inna łódź.|Tekne değiştirmek için {(DLR)} kullanın.|使用 {(DLR)} 切换船只。
+HUD_Tier_000|Вы получили\nзолотую медаль|Zdobywasz\nzłoty medal|Altın madalya\nkazandınız|您获得了\n金牌
+HUD_Tier_001|Вы получили\nсеребряную медаль|Zdobywasz\nsrebrny medal|Gümüş madalya\nkazandınız|您获得了\n银牌
+HUD_Tier_002|Вы получили\nбронзовую медаль|Zdobywasz\nbrązowy medal|Bronz madalya\nkazandınız|您获得了\n铜牌
+HUD_Tier_Fail|Вы остались\nбез медали|Nie zdobywasz\nmedalu|Madalya\nkazanamadınız|您没有\n赢得奖牌
+Option_Track_Hydroelectric_Info|Сапфировая вода и извилистые каньоны озера Пауэлл: быстрая и напряжённая природная трасса.|Szafirowa woda i kręte kaniony jeziora Powell tworzą szybki, zacięty naturalny tor wyścigowy.|Powell Gölü'nün safir mavisi suları ve kıvrımlı kanyonları hızlı ve çekişmeli bir doğal yarış parkuru oluşturur.|鲍威尔湖湛蓝的湖水和曲折的峡谷，构成了一条快速而激烈的天然赛道。
+Option_Track_Tropical_Info|Тропический остров посреди Бермудского треугольника славится пляжами, древними руинами и загадочными исчезновениями. Хотя, наверное, там совершенно безопасно.|Tropikalna wyspa w samym środku Trójkąta Bermudzkiego słynie z plaż, starożytnych ruin i tajemniczych zniknięć. Pewnie jest tam zupełnie bezpiecznie.|Bermuda Şeytan Üçgeni'nin ortasındaki bu tropik ada plajları, antik kalıntıları ve gizemli kayboluşlarıyla ünlüdür. Yine de muhtemelen tamamen güvenlidir.|这座热带岛屿位于百慕大三角的中心，以美丽的海滩、古老的遗迹和神秘的失踪事件闻名。不过应该很安全吧。
+Option_Track_Stadium_Info|Японцы вывели гонки на новый уровень, построив для них целый водный стадион. Ищите волновые машины и короткие пути!|Japończycy wznieśli wyścigi łodzi na nowy poziom, budując dla nich wodny stadion. Wypatruj maszyn do fal i skrótów!|Japonlar özel yapım su parkı stadyumuyla sürat teknesi yarışını bambaşka bir düzeye taşıdı. Çalıştırılabilen dalga makinelerine ve kestirmelere dikkat edin!|日本人用这座定制的水上乐园体育场，把快艇竞速提升到了全新境界。留意可触发的造浪机和捷径！
+Option_Track_Asgard_Info|Скандинавские фьорды известны отвесными скалами, огромными ледниками и непредсказуемыми штормами.|Skandynawskie fiordy słyną ze strzelistych ścian skalnych, potężnych lodowców i nieprzewidywalnych burz.|İskandinav fiyortları yükselen kaya duvarları, etkileyici buzulları ve ne zaman geleceği belli olmayan fırtınalarıyla bilinir.|斯堪的纳维亚的峡湾以高耸的岩壁、壮观的冰川和变幻莫测的风暴闻名。
+Option_Track_Area51_Info|На сверхсекретной военной базе в Неваде что-то случилось. Охрана в панике, периметр открыт. Отличный случай погонять там, где нельзя.|W ściśle tajnej bazie wojskowej w Nevadzie coś się dzieje. Ochrona biega w panice, a ogrodzenie nie działa. Idealna okazja, by pościgać się tam, gdzie nie wolno.|Nevada'daki bu çok gizli askerî araştırma üssünde bir şeyler oluyor. Güvenlik telaşta, çevre koruması çökmüş. Yani yasak bölgede yarışmak için kusursuz bir fırsat.|这座位于内华达州的绝密军事研究基地出事了。安保人员手忙脚乱，外围防线已经失守。换句话说，正是在禁区飙船的绝佳机会。
+Option_Track_Sewers_Info|Старая канализация под Городом огней и открытые воды Сены с рабочими судами: узкая и извилистая кольцевая трасса.|Stare przemysłowe kanały pod Miastem Świateł i otwarte wody Sekwany pełne łodzi roboczych: ciasna, mała pętla.|Bu dar küçük parkurda Işıklar Şehri'nin altındaki eski sanayi kanallarını keşfedin ve Seine'in açık sularında iş teknelerinden kaçının.|探索光之城地下古老的工业下水道，在塞纳河的开阔水域躲避作业船只，征服这条紧凑的小赛道。
+Option_Track_Babylon_Info|Археологи нашли вход в древний город. Неужели это потерянный Вавилон?|Archeolodzy odkryli wejście do starożytnego miasta -- czy to zaginiony Babilon?|Bir arkeolog ekibi antik bir kentin girişini keşfetti -- burası kayıp şehir Babil olabilir mi?|一支考古队发现了一座古城的入口——这会是失落的巴比伦城吗？
+Option_Track_City_Info|Столица Южной Кореи превратила водные пути в парк и невольно создала нелегальную трассу, которую надо увидеть своими глазами.|Stolica Korei Południowej zamieniła kanały w park publiczny i niechcący stworzyła nielegalny tor, który trzeba przejechać, by uwierzyć.|Güney Kore'nin başkenti su yollarını halka açık bir parka çevirdi ve farkında olmadan inanmak için sürülmesi gereken kaçak bir yarış alanı yarattı.|韩国首都将水道改造成公共公园，却无意间造就了一处非法竞速场地，不亲自开一趟绝对难以置信。
+Option_Track_Pack01Track01_Info|Гадали, куда пропали все те корабли и самолёты? Сейчас узнаете.|Zastanawiałeś się, gdzie zniknęły te wszystkie statki i samoloty? Zaraz się dowiesz.|Bütün o teknelerin ve uçakların nereye kaybolduğunu hiç merak ettiniz mi? Öğrenmek üzeresiniz.|想知道那些失踪的船和飞机都去哪儿了吗？您马上就会知道。
+Option_Track_Pack01Track02_Info|Что будет, если смешать замки, мельницы, волны, пушки, мины и лобовые столкновения? Верно. Будет круто.|Co wyjdzie z połączenia zamków, wiatraków, fal, armat, min i zderzeń czołowych? Dokładnie. Wyjdzie bomba.|Kaleleri, yel değirmenlerini, dalgaları, topları, patlayan mayınları ve kafa kafaya çarpışmaları karıştırınca ne çıkar? Doğru. Müthiş bir şey çıkar.|把城堡、风车、海浪、大炮、爆炸水雷和迎头相撞混在一起会得到什么？没错，得到的就是酷。
+Option_Track_Pack01Track03_Info|Вулканические толчки подняли Атлантиду из мутных глубин Эгейского моря. Осторожно: здесь всё ещё неспокойно.|Wstrząsy wulkaniczne wyniosły zaginioną Atlantydę z mrocznych głębin Morza Egejskiego. Uważaj, okolica wciąż jest niespokojna.|Volkanik sarsıntılar kayıp Atlantis kentini Ege Denizi'nin bulanık derinliklerinden yükseltti. Dikkatli olun, bölge hâlâ çok hareketli.|火山地震将失落之城亚特兰蒂斯从爱琴海幽暗的深处抬升而起。请小心，该区域仍极不稳定。
+BoatBody_Pack01Boat01_Info|Вы спросите: «Как эта штука вообще плавает?!» Неважно. Она быстрая, ловкая и ест повороты на завтрак.|Możesz zapytać: "Jak to w ogóle pływa?!" Nieważne. Liczy się to, że jest szybka, zwinna i zjada zakręty na śniadanie.|"Bu şey nasıl yüzüyor ki?!" diye sorabilirsiniz. Önemli değil. Bilmeniz gereken tek şey hızlı ve çevik olduğu, virajları da kahvaltıda yediği.|您可能会问：“这东西怎么浮得起来？！”那不重要。您只需知道它又快又灵活，弯道对它来说是小菜一碟。
+BoatBody_Pack01Boat02_Info|Вентилятор Psyclone в 8000 л. с. достался от старых контрабандистов и даёт вам силу торнадо. Безумно быстр на воде и в воздухе... если вы с ним справитесь.|Wentylator Psyclone o mocy 8000 KM, uratowany ze starej mety przemytników, daje ci siłę tornada. Szalenie szybka na wodzie i w powietrzu... jeśli nad nią zapanujesz.|Eski bir kaçakçılık işinden kurtarılan Psyclone'un 8000 beygirlik pervanesi hortumların gücünü emrinize verir. Suda da havada da delice hızlıdır... kontrol edebilirseniz.|Psyclone 从旧时的私酒贩运中打捞而来，8000 马力的风扇让您掌控龙卷风的力量。无论水面还是空中都快得疯狂……前提是您能驾驭它。
+Option_Course|ТРАССА|TOR|PARKUR|路线
+Option_Mode|РЕЖИМ|TRYB|MOD|模式
+Option_Mode_RubberDucky|РЕЗИНОВАЯ УТОЧКА|GUMOWA KACZUSZKA|LASTİK ÖRDEK|橡皮鸭
+Option_MatchType|ТИП ИГРЫ|TYP MECZU|MAÇ TÜRÜ|比赛类型
+Option_MatchType_Player|ОБЫЧНАЯ|ZWYKŁY|OYUNCU|玩家
+Option_MatchType_Ranked|РЕЙТИНГОВАЯ|RANKINGOWY|DERECELİ|排位
+Option_MatchType_Private|ЧАСТНАЯ|PRYWATNY|ÖZEL|私人
+Option_Body|ЛОДКА|ŁÓDŹ|TEKNE|船只
+Option_Skin|РАСКРАСКА|MALOWANIE|BOYA|涂装
+Option_Difficulty|СЛОЖНОСТЬ|POZIOM TRUDNOŚCI|ZORLUK|难度
+Champ_Completed|Пройден|Ukończone|Tamamlandı|已完成
+Award_Title|ПОЛУЧЕНО КРЕДИТОВ|ZDOBYTE KREDYTY|KAZANILAN KREDİ|获得点数
+Award_NoviceGold|Золотой трофей новичка!|Zdobywasz złote trofeum nowicjusza!|Acemi Altın Kupası kazandınız!|您赢得了新手金杯！
+Award_NoviceSilver|Серебряный трофей новичка!|Zdobywasz srebrne trofeum nowicjusza!|Acemi Gümüş Kupası kazandınız!|您赢得了新手银杯！
+Award_NoviceBronze|Бронзовый трофей новичка!|Zdobywasz brązowe trofeum nowicjusza!|Acemi Bronz Kupası kazandınız!|您赢得了新手铜杯！
+Award_ProGold|Золотой трофей профи!|Zdobywasz złote trofeum zawodowca!|Profesyonel Altın Kupası kazandınız!|您赢得了专业金杯！
+Award_ProSilver|Серебряный трофей профи!|Zdobywasz srebrne trofeum zawodowca!|Profesyonel Gümüş Kupası kazandınız!|您赢得了专业银杯！
+Award_ProBronze|Бронзовый трофей профи!|Zdobywasz brązowe trofeum zawodowca!|Profesyonel Bronz Kupası kazandınız!|您赢得了专业铜杯！
+Award_ExpertGold|Золотой трофей эксперта!|Zdobywasz złote trofeum eksperta!|Uzman Altın Kupası kazandınız!|您赢得了专家金杯！
+Award_ExpertSilver|Серебряный трофей эксперта!|Zdobywasz srebrne trofeum eksperta!|Uzman Gümüş Kupası kazandınız!|您赢得了专家银杯！
+Award_ExpertBronze|Бронзовый трофей эксперта!|Zdobywasz brązowe trofeum eksperta!|Uzman Bronz Kupası kazandınız!|您赢得了专家铜杯！
+Award_SpecialGold|Особый золотой трофей!|Zdobywasz specjalne złote trofeum!|Özel Altın Kupa kazandınız!|您赢得了特别金杯！
+Award_SpecialSilver|Особый серебряный трофей!|Zdobywasz specjalne srebrne trofeum!|Özel Gümüş Kupa kazandınız!|您赢得了特别银杯！
+Award_SpecialBronze|Особый бронзовый трофей!|Zdobywasz specjalne brązowe trofeum!|Özel Bronz Kupa kazandınız!|您赢得了特别铜杯！
+Award_TeamWin|Вы выиграли трофей!|Zdobywasz trofeum!|Bir kupa kazandınız!|您赢得了一座奖杯！
+Award_TeamLose|Вы проиграли!|Przegrałeś!|Kaybettiniz!|您输了！
+Unlock_Body|Открыта новая лодка!|Odblokowano nową łódź!|Yeni bir tekne açtınız!|您解锁了一艘新船！
+Unlock_Skin|Открыта новая раскраска!|Odblokowano nowe malowanie!|Yeni bir tekne boyası açtınız!|您解锁了新的涂装！
+Unlock_Race|Открыта новая гонка!|Odblokowano nowy Wyścig!|Yeni bir Yarış açtınız!|您解锁了新的竞速赛事！
+Unlock_TimeTrial|Открыта новая полоса препятствий!|Odblokowano nowy Tor przeszkód!|Yeni bir Engel Parkuru açtınız!|您解锁了新的障碍挑战赛事！
+Unlock_Slalom|Открыт новый заезд «Мастер ворот»!|Odblokowano nowe zawody Mistrz bramek!|Yeni bir Kapı Ustası etkinliği açtınız!|您解锁了新的过门大师赛事！
+Unlock_Championship|Открыт новый чемпионат!|Odblokowano nowe Mistrzostwa!|Yeni bir Şampiyona açtınız!|您解锁了新的锦标赛！
+Unlock_AvatarAward|Открыта новая награда для аватара!|Odblokowano nową nagrodę awatara!|Yeni bir avatar ödülü açtınız!|您解锁了新的虚拟形象奖励！
+Unlock_GamerPic|Открыта новая картинка игрока!|Odblokowano nowy obrazek gracza!|Yeni bir oyuncu resmi açtınız!|您解锁了新的玩家图片！
+Unlock_Thresher|Thresher - лодка класса «Профи».\nЗаезды профи труднее, но приносят больше кредитов.|Thresher to łódź klasy zawodowca.\nTe zawody są trudniejsze, ale dają więcej kredytów.|Thresher, Profesyonel sınıfı bir teknedir.\nProfesyonel etkinlikler daha zordur ama daha çok kredi kazandırır.|Thresher 是专业级船只。\n专业赛事更难，但可赚取更多点数。
+Unlock_Cutthroat|Cutthroat - лодка класса «Эксперт».\nГонки экспертов трудны, но награды велики!|Cutthroat to łódź klasy eksperta.\nTe wyścigi są trudne, ale nagrody są wielkie!|Cutthroat, Uzman sınıfı bir teknedir.\nUzman yarışları zordur ama ödülleri büyüktür!|Cutthroat 是专家级船只。\n专家竞速很难，但奖励丰厚！
+Unlock_Pack01ChampA1_Info|Возьмите золото на Psyclone в гонке Castle Von Boom, чтобы открыть этот чемпионат.|Zdobądź złoto łodzią Psyclone w Wyścigu Castle Von Boom, aby odblokować te Mistrzostwa.|Bu Şampiyonayı açmak için Castle Von Boom Yarışında Psyclone ile altın kazanın.|使用 Psyclone 在 Castle Von Boom 竞速中赢得金牌即可解锁此锦标赛。
+Unlock_Pack01ChampA2_Info|Возьмите золото на Whiplash в гонке Bermuda Triangle, чтобы открыть этот чемпионат.|Zdobądź złoto łodzią Whiplash w Wyścigu Bermuda Triangle, aby odblokować te Mistrzostwa.|Bu Şampiyonayı açmak için Bermuda Triangle Yarışında Whiplash ile altın kazanın.|使用 Whiplash 在 Bermuda Triangle 竞速中赢得金牌即可解锁此锦标赛。
+Unlock_Pack01ChampA3_Info|Откройте чемпионаты Lap It Up и Mad Dash, чтобы открыть этот.|Odblokuj Mistrzostwa Lap It Up i Mad Dash, aby odblokować te.|Bu Şampiyonayı açmak için Lap It Up ve Mad Dash Şampiyonalarını açın.|解锁 Lap It Up 和 Mad Dash 锦标赛即可解锁此锦标赛。
+HowToPlaySP_000|ОДИН ИГРОК|JEDEN GRACZ|TEK OYUNCU|单人游戏
+Option_Track|ТРАССА|TRASA|PARKUR|赛道
+RaceResults_005|ФИНИШ|META|BİTİŞ|完成
+Settings_015|Тормоз|Hamulec|Fren|刹车
+Common_Label_OK|ОК|OK|TAMAM|确定
+Heading_Purchase|ОТКРЫТЬ|ODBLOKUJ|AÇ|解锁
+Leaderboard_000|РЕКОРДЫ|REKORDY|SKOR TABLOSU|排行榜
+Leaderboard_002|ИГРОК|GRACZ|OYUNCU|玩家
+Leaderboard_003|ЛОДКА|ŁÓDŹ|TEKNE|船只
+Leaderboard_004|ВРЕМЯ|CZAS|SÜRE|时间
+Leaderboard_Enumerating|Загрузка...|Wczytywanie...|Alınıyor...|正在读取……
+Leaderboard_NoOneRanked|В этой таблице пока никого нет|Nikogo jeszcze nie ma w tej tabeli|Bu tabloda henüz kimse yok|此排行榜暂无记录
+Leaderboard_YoureNotRanked|Вас пока нет в этой таблице|Nie masz jeszcze miejsca w tej tabeli|Bu tabloda henüz yeriniz yok|您尚未登上此排行榜
+Leaderboard_TotalEntries|Всего записей:|Liczba wpisów:|Toplam kayıt:|总记录数：
+Leaderboard_Filter_Friends|Друзья|Znajomi|Arkadaşlar|好友
+Leaderboard_Filter_MyScore|Мой результат|Mój wynik|Skorum|我的成绩
+Leaderboard_Filter_Overall|Общий|Ogólne|Genel|总榜
+Leaderboard_Filter_Personal|Личный рекорд|Rekord osobisty|Kişisel en iyi|个人最佳
+Leaderboard_Mode_Race|Гонка|Wyścig|Yarış|竞速
+Leaderboard_Mode_SlalomC|Мастер ворот: новичок|Mistrz bramek: nowicjusz|Kapı Ustası Acemi|过门大师 新手
+Leaderboard_Mode_SlalomB|Мастер ворот: профи|Mistrz bramek: zawodowiec|Kapı Ustası Profesyonel|过门大师 专业
+Leaderboard_Mode_SlalomA|Мастер ворот: эксперт|Mistrz bramek: ekspert|Kapı Ustası Uzman|过门大师 专家
+Leaderboard_Mode_TimeTrial|Полоса препятствий|Tor przeszkód|Engel Parkuru|障碍挑战

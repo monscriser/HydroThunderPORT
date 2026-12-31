@@ -1,0 +1,195 @@
+--- a/nxr/src/renderer.cpp
++++ b/nxr/src/renderer.cpp
+@@ -861,4 +861,79 @@
+ }
+
++// Hydro split-screen: the depth clear starts each player's main geometry pass.
++// Keep different contexts for two-player and quarter-screen views, even across layout changes.
++struct SplitView {
++  Upscaler aa;
++  bool started = false;
++  std::array<float, 16> camera{};
++  uint32_t depth_object = 0;
++  bool tried = false, ready = false;
++  uint32_t applied = 0, voted = 0, motion = 0;
++};
++std::array<SplitView, 6> g_split_views;
++bool g_split_native = false;
++SplitView* g_split_current = nullptr;
++GuestSurface g_split_depth{};
++uint32_t g_split_slot = 0;
++std::array<uint32_t, 4> g_split_filtered{};
++
++void BeginSplitView(GuestSurface depth) {
++  if (!g_split_native || !depth || !depth.depth || depth.msaa() != 2 ||
++      depth.height * 2 != g_profile->scene_height ||
++      (depth.width != g_profile->scene_width && depth.width * 2 != g_profile->scene_width)) return;
++  g_split_current = nullptr;
++  const bool wide = depth.width == g_profile->scene_width;
++  if (g_split_slot >= (wide ? 2u : 4u)) return;
++  auto& view = g_split_views[(wide ? 4 : 0) + g_split_slot++];
++  if (!view.tried) {
++    view.tried = true;
++    view.ready = view.aa.Initialize(g_device->device(), g_scene_scale.HostWidth(depth.width),
++                                    g_scene_scale.HostHeight(depth.height), Upscaler::Mode::kDlaa,
++                                    Upscaler::Provider::kFsr);
++  }
++  if (!view.ready || !g_draw) return;
++  if (view.depth_object != depth.object) {
++    view.aa.NextFrame();  // a gap invalidates the history of the previous owner
++    view.depth_object = depth.object;
++  }
++  view.started = false;
++  g_split_current = &view;
++  g_split_depth = depth;
++  Mat4d ignored{};
++  uint32_t votes = 0, offers = 0;
++  g_draw->TakeCameraVote(ignored, votes, offers);
++  g_draw->DrawObjectMotion(nullptr, nullptr);
++}
++
++void FinishSplitView(const Command& c, GuestSurface surface, HostTarget* color) {
++  if (!g_split_current || c.caller != 0x821349f4 || surface.depth || surface.msaa() != 2 ||
++      surface.width != g_split_depth.width || surface.height != g_split_depth.height) return;
++  auto& view = *std::exchange(g_split_current, nullptr);
++  Mat4d vote{};
++  uint32_t votes = 0, offers = 0;
++  const bool voted = g_draw->TakeCameraVote(vote, votes, offers);
++  auto* depth = TargetFor(g_split_depth);
++  if (view.started && color && depth && depth->srv && !(g_queries_on && g_queries.open())) {
++    std::string sample;
++    if (g_frame_log && !REXCVAR_GET(native_x_renderer_dump_upscale).empty()) {
++      sample = fmt::format("{}/split-{}-{}", REXCVAR_GET(native_x_renderer_dump_upscale), g_frames_presented, g_split_slot);
++      DumpTexture(color->texture, 0, 0, sample + "-input.ppm", false);
++    }
++    const bool ok = view.aa.Apply(g_device->context(), color->texture, depth->texture, depth->srv,
++                                  color->texture, view.camera, g_draw->jittered_z_min(), g_draw->jittered_z_max(),
++                                  [&](ITextureView* motion) {
++                                    view.motion += g_draw->DrawObjectMotion(motion, depth->view);
++                                  }, voted ? &vote : nullptr);
++    g_draw->TargetsChanged();
++    if (ok) {
++      if (!sample.empty()) DumpTexture(color->texture, 0, 0, sample + "-output.ppm", false);
++      ++view.applied;
++      view.voted += voted;
++      g_split_filtered[g_split_slot - 1] = GpuAddress(c.fetch[1] & 0xFFFFF000u);
++    }
++  }
++  g_draw->DrawObjectMotion(nullptr, nullptr);
++}
++
+ // Hydro composites a resolved scene texture into each viewport before drawing the HUD.
+ void ApplySplitAntialiasing(const Command& c) {
+@@ -876,4 +951,7 @@
+     return;
+   }
++  for (uint32_t address : g_split_filtered) {
++    if (address && scene->address == address) return;
++  }
+   for (uint64_t& resolve : g_split_aa_resolves) {
+     if (resolve == scene->last_resolve) return;
+@@ -966,6 +1044,16 @@
+   const uint32_t scene_w = g_profile->scene_width ? g_profile->scene_width : g_profile->output_width;
+   const uint32_t scene_h = g_profile->scene_height ? g_profile->scene_height : g_profile->output_height;
+-  g_draw->SetJitter(jitter, g_upscaler.jitter_x(), g_upscaler.jitter_y(), scene_w, scene_h);
+-  g_draw->SetSceneStart(g_auto_views && !g_skip_frame && !g_scene_view && !g_auto_view_done, g_auto_upscaled_last_frame);
++  g_draw->SetMotionView(g_split_current ? g_split_depth.object : 0);
++  if (g_split_current) {
++    g_draw->SetJitter(g_split_current->started, g_split_current->aa.jitter_x(), g_split_current->aa.jitter_y(),
++                      g_split_depth.width, g_split_depth.height);
++  } else {
++    g_draw->SetJitter(jitter, g_upscaler.jitter_x(), g_upscaler.jitter_y(), scene_w, scene_h);
++  }
++  if (g_split_current) {
++    g_draw->SetSceneStart(!g_split_current->started, true);
++  } else {
++    g_draw->SetSceneStart(g_auto_views && !g_skip_frame && !g_scene_view && !g_auto_view_done, g_auto_upscaled_last_frame);
++  }
+   g_draw->SetObjectMotion(g_object_motion);
+   g_draw->SetCameraVote(g_camera_vote);
+@@ -1102,5 +1190,11 @@
+     }
+   }
+-  if (g_auto_views && g_draw->TakeSceneStarted()) {  // D119: this draw started the main 3D view
++  if (g_split_current && g_draw->TakeSceneStarted()) {
++    g_split_current->started = true;
++    const auto& m = g_draw->scene_start_matrix();
++    for (int r = 0; r < 4; ++r) {
++      for (int col = 0; col < 4; ++col) g_split_current->camera[r * 4 + col] = float(m[col * 4 + r]);
++    }
++  } else if (g_auto_views && g_draw->TakeSceneStarted()) {  // D119: this draw started the main 3D view
+     g_scene_view = scene = true;
+     g_scene_color = g_scene_depth = nullptr;
+@@ -1170,4 +1264,5 @@
+   if (SkipCommand(c)) return;
+   uint32_t flags = c.r[1], stencil = c.r[5];
++  if (flags == 0x10 && !c.has_rect) BeginSplitView(Tiled(c.surfaces[4]));
+   if (g_frame_log) {
+     REXLOG_INFO("[nxr-frame] clear flags {:#x} rect {} color {} {} {} {} | rt0={} ds={}", flags,
+@@ -1502,4 +1597,5 @@
+   }
+   HostTarget* source = TargetFor(surface);
++  FinishSplitView(c, surface, source);
+   if (g_frame_log) {
+     REXLOG_INFO("[nxr-frame] resolve flags {:#x} caller {:#x} from {} rect {} -> fetch {:08x} {:08x} {:08x} {:08x} "
+@@ -2321,4 +2417,8 @@
+   g_frame_inputs_valid = false;
+   PresentFrontBuffer(c, g_frame_generation_image.rtv);
++  if (g_frame_log && (g_split_views[0].ready || g_split_views[4].ready) && !REXCVAR_GET(native_x_renderer_dump_upscale).empty()) {
++    const auto path = fmt::format("{}/split-{}-picture.ppm", REXCVAR_GET(native_x_renderer_dump_upscale), g_frames_presented);
++    DumpTexture(g_frame_generation_image.texture, 0, 0, path, false);
++  }
+   auto now = std::chrono::steady_clock::now();
+   if (g_last_game_frame != std::chrono::steady_clock::time_point{}) {
+@@ -2446,4 +2546,10 @@
+
+ void ExecutePresent(const Command& c) {
++  if (g_split_native) {
++    g_split_slot = 0;
++    g_split_current = nullptr;
++    g_split_filtered.fill(0);
++    for (auto& view : g_split_views) if (view.ready) view.aa.NextFrame();
++  }
+   g_split_aa_resolves.fill(0);
+   g_last_present.has_texture = c.has_texture;
+@@ -2991,4 +3097,6 @@
+       g_upscaler.SetFrameGenerationInputs(g_frame_generation);
+       g_temporal = g_upscaler.Initialize(device->device(), width, height, entry.mode, entry.provider);
++      g_split_native = g_temporal && profile.title_id == 0x5841096A && entry.provider == Provider::kFsr &&
++                       entry.mode == Upscaler::Mode::kDlaa;
+       const char* provider = Upscaler::ProviderName(entry.provider);
+       name = g_temporal ? "off" : "smaa";
+@@ -3346,4 +3454,10 @@
+     }
+     if (g_temporal) {
++      for (auto& view : g_split_views) {
++        if (!view.tried) continue;
++        REXLOG_INFO("[native_x_renderer] renderer: frame {}: split Native AA slot {} applied {} votes {} motion {} in {}",
++                    frame, &view - g_split_views.data(), view.applied, view.voted, view.motion, g_uploads.frames);
++        view.applied = view.voted = view.motion = 0;
++      }
+       uint32_t applied = g_upscaler.TakeApplied();
+       double n = std::max(double(applied), 1.0);
+--- a/nxr/src/draw.cpp
++++ b/nxr/src/draw.cpp
+@@ -1821,5 +1821,5 @@
+     ranges.insert(ranges.end(), vertex_ranges_.begin(), vertex_ranges_.end());
+     previous_ranges_ = UINT32_MAX;
+-    const uint8_t* previous = object_motion_.Match(XXH3_64bits(&key, sizeof(key)), vertex_constants_.data(),
++    const uint8_t* previous = object_motion_.Match(XXH3_64bits_withSeed(&key, sizeof(key), motion_view_), vertex_constants_.data(),
+                                                    vertex_registers_.data(), count, &matched, ranges_at,
+                                                    &previous_ranges_);
+--- a/nxr/src/draw.h
++++ b/nxr/src/draw.h
+@@ -132,4 +132,5 @@
+   // The motion of objects that move on their own (D48, motion.h): the jittered draws that write depth are
+   // matched with the last frame's, and those that moved are kept for DrawObjectMotion.
++  void SetMotionView(uint32_t view) { motion_view_ = view; }
+   void SetObjectMotion(bool on) { object_motion_on_ = on; }
+   // The camera's reprojection by a vote of the same draws (D118, camera_vote.h): each offers the matrix its
+@@ -326,4 +327,5 @@
+     bool msaa = true, one = false;
+   } alpha_to_coverage_blend_;
++  uint32_t motion_view_ = 0;
+   ObjectMotion object_motion_;
+   Diligent::RefCntAutoPtr<Diligent::IShader> motion_pixel_shader_;  // created on first use

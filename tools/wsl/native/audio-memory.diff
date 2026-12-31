@@ -1,0 +1,61 @@
+diff -ruN a/include/rex/graphics/pipeline/shader/shader.h b/include/rex/graphics/pipeline/shader/shader.h
+--- a/include/rex/graphics/pipeline/shader/shader.h	2026-12-25 07:21:33.205002885 -0300
++++ b/include/rex/graphics/pipeline/shader/shader.h	2026-12-25 07:21:33.210914969 -0300
+@@ -778,6 +778,8 @@
+ 
+     // Translated shader binary (or text).
+     const std::vector<uint8_t>& translated_binary() const { return translated_binary_; }
++    // For a renderer that keeps its own copy.
++    void ReleaseTranslatedBinary() { std::vector<uint8_t>().swap(translated_binary_); }
+ 
+     // Gets the translated shader binary as a string.
+     // This is only valid if it is actually text.
+diff -ruN a/src/audio/xma_context.cpp b/src/audio/xma_context.cpp
+--- a/src/audio/xma_context.cpp	2026-12-25 07:21:33.203682384 -0300
++++ b/src/audio/xma_context.cpp	2026-12-25 07:21:33.207931161 -0300
+@@ -63,7 +63,6 @@
+   // Allocate ffmpeg stuff:
+   av_packet_ = av_packet_alloc();
+   assert_not_null(av_packet_);
+-  av_packet_->buf = av_buffer_alloc(128 * 1024);
+ 
+   // find the XMA2 audio decoder
+   av_codec_ = avcodec_find_decoder(AV_CODEC_ID_XMAFRAMES);
+@@ -72,15 +71,7 @@
+     return 1;
+   }
+ 
+-  av_context_ = avcodec_alloc_context3(av_codec_);
+-  if (!av_context_) {
+-    REXAPU_ERROR("XmaContext {}: Couldn't allocate context", id);
+-    return 1;
+-  }
+-
+-  // Initialize these to 0. They'll actually be set later.
+-  av_context_->channels = 0;
+-  av_context_->sample_rate = 0;
++  // The codec context (0.5 MB each, 320 of these objects) is allocated by PrepareDecoder, for the ones that decode.
+ 
+   av_frame_ = av_frame_alloc();
+   if (!av_frame_) {
+@@ -472,12 +463,18 @@
+   sample_rate = GetSampleRate(sample_rate);
+ 
+   uint32_t channels = is_two_channel ? 2 : 1;
+-  if (av_context_->sample_rate != sample_rate ||
++  if (!av_packet_->buf) av_packet_->buf = av_buffer_alloc(128 * 1024);
++  if (!av_context_ || av_context_->sample_rate != sample_rate ||
+       av_context_->channels != static_cast<int>(channels)) {
+     REXAPU_NOISY_DEBUG("XmaContext {}: Codec reinit: rate {} -> {}, channels {} -> {}", id(),
+-                       av_context_->sample_rate, sample_rate, av_context_->channels, channels);
++                       av_context_ ? av_context_->sample_rate : 0, sample_rate,
++                       av_context_ ? av_context_->channels : 0, channels);
+     avcodec_free_context(&av_context_);
+     av_context_ = avcodec_alloc_context3(av_codec_);
++    if (!av_context_) {
++      REXAPU_ERROR("XmaContext {}: Couldn't allocate context", id());
++      return -1;
++    }
+ 
+     av_context_->sample_rate = sample_rate;
+     av_context_->channels = channels;

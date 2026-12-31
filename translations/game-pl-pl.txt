@@ -1,0 +1,1105 @@
+# Texts of the game in a language it never had: key<TAB>value. Made by tools/languages/make_game.py.
+Common_Accept	AKCEPTUJ
+Common_Back	WSTECZ
+Common_Next	DALEJ
+Common_ChangeBoat	ZMIEŃ ŁÓDŹ
+Common_ChangeTrack	ZMIEŃ TRASĘ
+Common_Select	WYBIERZ
+Common_ShowGamerCard	KARTA GRACZA
+Common_KickPlayer	WYRZUĆ GRACZA
+Common_InviteParty	ZAPROŚ GRUPĘ XBOX LIVE
+Common_InviteFriends	ZAPROŚ ZNAJOMYCH
+Common_Loading	Wczytywanie...\nNie wyłączaj gry.
+Common_Saving	Zapisywanie...
+Common_Ready	GOTOWY
+Common_NotReady	NIEGOTOWY
+Common_Spectator	WIDZ
+Common_Waiting	CZEKA
+Common_Playing	GRA
+Common_Unknown_Boat	ŁÓDŹ Z DLC
+Common_Unknown_Track	TRASA Z DLC
+Common_Unknown_Class	KLASA Z DLC
+Common_AToJoin	{(A)} Dołącz
+Common_BToLeave	{(B)} Wyjdź
+Common_Refresh	ODŚWIEŻ
+Common_SignInChange	Zmienił się zalogowany profil. Wracasz do ekranu tytułowego.
+Common_PlayAgain	ZAGRAJ PONOWNIE
+Common_Play	GRAJ
+Common_SwitchBoat	INNA ŁÓDŹ
+Common_ToggleResults	WYNIKI
+Common_Continue	KONTYNUUJ
+Common_Unlock	ODBLOKUJ PEŁNĄ GRĘ
+Common_Restart	Zacząć od nowa? Niezapisane postępy przepadną.
+Common_Quit	Wyjść z gry? Niezapisane postępy przepadną.
+Common_NoResults	Brak gier spełniających kryteria.
+Common_Pause	PAUZA
+Common_DifficultyA	EKSPERT
+Common_DifficultyB	ZAWODOWIEC
+Common_DifficultyC	NOWICJUSZ
+Common_PageUp	STRONA W GÓRĘ
+Common_PageDown	STRONA W DÓŁ
+Common_RankedHostName	Rankingowa
+Common_New	NOWE!
+Common_BackToStart	Wrócić do ekranu tytułowego? Wszystkie postępy przepadną.
+Common_DeviceNotAvailable	Wybrany nośnik jest niedostępny. Wybrać inny?
+Common_DeviceNotSelected	Nie wybrano nośnika. Bez niego gra nie zapisze postępów. Wybrać teraz?
+Common_DeviceFull	Na wybranym nośniku brakuje miejsca. Zwolnić miejsce czy wybrać inny?
+Common_SaveOverwrite	Nadpisać ten zapis? Poprzednie dane przepadną.
+Common_SaveGameLoadFail	Nie udało się wczytać zapisu.
+Common_SaveGameStoreFail	Nie udało się zapisać gry. Spróbować ponownie?
+Common_SaveGameCorrupt	Plik zapisu jest uszkodzony i nie da się go wczytać. Zastąpić go nowym?
+Common_SaveGameLoadNoFiles	Na tym nośniku nie ma zapisów. Utworzyć nowy?
+Common_CorruptDLC	Zawartość do pobrania jest uszkodzona. Pobierz ją ponownie.
+Common_ProfileDeviceNotAvailable	Brak dostępu do profilu gracza: nośnik jest niedostępny.
+Common_AchievementDeviceNotAvailable	Nie zapisano osiągnięcia: nośnik jest niedostępny.
+Common_AwardDeviceNotAvailable	Nie zapisano nagrody: nośnik jest niedostępny.
+Common_PurchaseInfo	Dostępne tylko w pełnej wersji gry.
+Common_ReadError	Odłączono nośnik z potrzebnymi danymi. Podłącz go ponownie.
+Common_ReadErrorOnline	Odłączono nośnik z potrzebnymi danymi.
+Common_Label_OK	OK
+Common_Label_Cancel	ANULUJ
+Common_Label_Yes	TAK
+Common_Label_No	NIE
+Common_Label_Continue	KONTYNUUJ
+Common_Label_Back	WSTECZ
+Common_Label_Unlock	ODBLOKUJ
+Common_Label_NoThanks	NIE, DZIĘKUJĘ
+Common_Label_Retry	PONÓW
+Common_Label_Abort	PRZERWIJ
+Common_Numeric_Separator	 
+Heading_Warning	UWAGA
+Heading_Error	BŁĄD
+Heading_Saving	ZAPISYWANIE
+Heading_Loading	WCZYTYWANIE
+Heading_Unlocked	ODBLOKOWANO
+Heading_Purchase	ODBLOKUJ
+Heading_Confirm	POTWIERDŹ
+Heading_SignedOut	WYLOGOWANO
+Heading_Required	WYMAGANE
+Start_000	NACIŚNIJ START
+MainMenu_000	MENU GŁÓWNE
+MainMenu_010	Jeden gracz
+MainMenu_011	Tryb wieloosobowy
+MainMenu_012	Tabele wyników
+MainMenu_013	Osiągnięcia
+MainMenu_014a	Odblokuj pełną grę
+MainMenu_014b	Zakupiona zawartość
+MainMenu_015	Pomoc i opcje
+MainMenu_016	Wyjdź z gry
+MainMenu_InfoSP	Witaj w lidze wyścigowej Hydro Thunder! Startuj w wyścigach i mistrzostwach. Bij rekordy w Torze przeszkód i Mistrzu bramek.
+MainMenu_InfoMP	Ścigaj się ramię w ramię: do czterech graczy na podzielonym ekranie.
+MainMenu_InfoLeader	Porównaj swoje rekordy z innymi.
+MainMenu_InfoAchievements	Zdobywaj osiągnięcia. A gdy znajomi zapytają, jak to zrobiłeś, udawaj, że to nic takiego.
+MainMenu_InfoPurchase	Każda droga do sławy zaczyna się od pierwszego kroku. Ten przycisk to właśnie ten krok.
+MainMenu_InfoDLC	Dodatkowa zawartość gry.
+MainMenu_InfoHO	Zmień ustawienia, sprawdź sterowanie i poznaj wskazówki w Jak grać.
+MainMenu_InfoReturn	Opuść huragan i wróć na suchy ląd.
+SinglePlayer_000	JEDEN GRACZ
+SinglePlayer_010	Wyścig
+SinglePlayer_011	Mistrzostwa
+SinglePlayer_012	Mistrz bramek
+SinglePlayer_013	Tor przeszkód
+SinglePlayer_020	Trofea
+SinglePlayer_InfoRace	Pruj fale w pojedynczych wyścigach na całym świecie.
+SinglePlayer_InfoChamp	Zanurz się głębiej w mistrzostwach złożonych z wielu zawodów.
+SinglePlayer_InfoSlalom	Pokonuj coraz trudniejsze slalomy. Kolejne bramki dają turbo. Każda ominięta dodaje czas. I wstyd.
+SinglePlayer_InfoTT	Czysty test umiejętności. Tylko ty, fale i tykający zegar. A, i mnóstwo wybuchających beczek.
+SinglePlayer_190	Zapisane mistrzostwa wciąż trwają. Kontynuować od miejsca, w którym skończyłeś?
+SinglePlayer_191	Zaczynasz nowe mistrzostwa. Poprzedni zapis mistrzostw zostanie nadpisany.
+SinglePlayer_192	Do gry na podzielonym ekranie potrzeba co najmniej dwóch graczy.
+Staging_000	LOGOWANIE
+Staging_001	GRACZE LOKALNI
+Staging_002	Każdy gracz naciska A na swoim padzie, aby dołączyć.
+Staging_003	Każdy gracz naciska A na swoim padzie, aby dołączyć.
+Staging_004	Dołączyć może do 4 graczy.
+Local_000	PODZIELONY EKRAN
+MultiPlayer_000	TRYB WIELOOSOBOWY
+MultiPlayer_010	Szybki mecz
+MultiPlayer_011	Szukaj meczu
+MultiPlayer_012	Utwórz mecz
+MultiPlayer_013	Podzielony ekran
+MultiPlayer_InfoLocal	Wyścig do 4 graczy na jednym ekranie.
+Leaderboard_000	REKORDY
+Leaderboard_002	GRACZ
+Leaderboard_003	ŁÓDŹ
+Leaderboard_004	CZAS
+HelpOptions_000	POMOC I OPCJE
+HelpOptions_010	Jak grać
+HelpOptions_011	Sterowanie
+HelpOptions_012	Ustawienia
+HelpOptions_013	Twórcy
+HelpOptions_InfoHow	Naucz się prowadzić supernowoczesną łódź z szaloną prędkością na nielegalnych torach całego świata.
+HelpOptions_InfoControls	Zobacz lub zmień układ przycisków i wibracje.
+HelpOptions_InfoSettings	Ustawienia dźwięku i prędkościomierza.
+HelpOptions_InfoCredits	Zaskakująco krótka lista twórców tej gry.
+CheatOptions_000	KODY
+CheatOptions_010	ODBLOKUJ WSZYSTKO
+CheatOptions_011	META
+HowToPlay_000	JAK GRAĆ
+HowToPlay_010	Podstawy
+HowToPlay_011	Odblokowywanie
+HowToPlay_012	Łodzie
+HowToPlay_013	Jeden gracz
+HowToPlay_014	Tryb wieloosobowy
+HowToPlay_015	Dodatki
+HowToPlay_Info010	Hydro Thunder dla początkujących. Zaczynamy lekcję.
+HowToPlay_Info011	Buu! Mam za mało łodzi! Buu! Cicho już. Czytaj.
+HowToPlay_Info012	Nauka jazdy w Hydro Thunder nie da ci patentu motorowodnego. Ale możesz udawać. (Właściwie nie... nasz prawnik kazał powiedzieć, że nie możesz.)
+HowToPlay_Info013	Hydro Thunder to coś więcej niż pluskanie po 1. miejsce w Wyścigu.
+HowToPlay_Info014	Ludzie na twojej kanapie -- gdyby tylko dało się ich połączyć w dzikiej walce ognia, wody i prędkości. Zaraz, da się!
+HowToPlay_Info015	Bardzo ważne informacje, które nie zmieściły się na innych ekranach.
+HowToPlayBasics_000	PODSTAWY
+HowToPlayBasics_001	TURBO. Zbieraj premie turbo: napełniają wskaźnik i przemieniają silniki łodzi. Potem przytrzymaj przycisk turbo, aby gwałtownie przyspieszyć albo zmienić kierunek w powietrzu.\n\t\nTURBOSKOK. Gdy masz turbo, naciśnij X, aby przeskoczyć niską przeszkodę lub inną łódź.\n\t\nTUNEL. Nie lekceważ jazdy w spienionym śladzie łodzi przed tobą. Im bliżej, tym szybciej płyniesz.\n\t\nSKRÓTY. Każda trasa ma skróty i drogi alternatywne. Wejścia do niektórych są ukryte, a do innych dostaniesz się tylko turboskokiem.
+HowToPlayUnlocking_000	ODBLOKOWYWANIE
+HowToPlayUnlocking_001	KREDYTY I WYCZYNY. Nowe łodzie i zawody odblokowujesz za kredyty; ich liczbę widać w lewym dolnym rogu ekranu. Niektóre rzeczy, na przykład malowania, odblokujesz tylko specjalnymi wyczynami. Na dole ekranu jest napisane, jak odblokować dany przedmiot.\n\t\nZDOBYWANIE KREDYTÓW. Wygrywaj trofea. Ukończone już zawody też dają kredyty, więc graj, jak chcesz i w dowolnej kolejności.\n\t\nWIĘKSZE RYZYKO, WIĘKSZA NAGRODA. Szybsze klasy łodzi dają więcej kredytów. Ale jest trudniej. Coś za coś.\n\t
+HowToPlayBoats_000	ŁODZIE
+HowToPlayBoats_001	KLASY. Łodzie dla nowicjuszy są wolniejsze, ale łatwiejsze w prowadzeniu. Łodzie zawodowców łączą prędkość ze sterownością. Łodzie ekspertów są naprawdę szybkie, ale trzymaj ster pewnie, jeśli nie chcesz skończyć jako szczątki na wodzie.\n\t\nTRUDNOŚĆ. W grze dla jednego gracza zależy od klasy łodzi. Trudno ci ukończyć wyścig? Wybierz łódź z niższej klasy.\n\t\nRODZAJE. Łodzie płaskodenne, jak Banshee, ślizgają się w zakrętach, wielokadłubowce, jak Thresher, trzymają się wody, a kadłuby w kształcie V, jak Razorback, łączą moc z kontrolą. Eksperymentuj. Jak powiedział pewien mędrzec: każda łódź ma swoje zawody, a każde zawody swoją łódź.
+HowToPlaySP_000	JEDEN GRACZ
+HowToPlaySP_001	WYŚCIG. Przebij się przez stawkę 15 rywali. Trofea i kredyty dostajesz za 3. miejsce lub lepsze.\n\t\nMISTRZ BRAMEK. Każda zaliczona bramka dodaje turbo. Każda ominięta opróżnia wskaźnik i dolicza karę czasową. Nagroda zależy od czasu.\n\t\nTOR PRZESZKÓD. Zwykła jazda na czas... z wybuchającymi beczkami. Nagroda zależy od czasu.\n\t\nMISTRZOSTWA. Seria różnych zawodów z 15 rywalami. W każdych zdobywasz punkty, a ich suma decyduje o wygranej.
+HowToPlayMP_000	TRYB WIELOOSOBOWY
+HowToPlayMP_001	WYŚCIG. Seria wyścigów do 4 graczy. Punkty (i prawo do przechwałek) zależą od miejsca. Kredyty dostajesz za 3. miejsce lub lepsze.\n\t\nGUMOWA KACZUSZKA. Gracze dzielą się na drużyny czerwoną i niebieską. Każda wybiera gracza, który prowadzi kaczuszkę. Trzeba przeprowadzić swoją kaczkę przez metę przed kaczką rywali. Wszelkimi sposobami.\n\t\nPODZIELONY EKRAN. Do 4 graczy na jednym ekranie, każdy z własnym padem.
+HowToPlayExtras_000	DODATKI
+HowToPlayExtras_001	UKRYTE PACZKI. Na każdej trasie, w ustronnych miejscach, ukryto 10 obracających się emblematów Hydro Thunder. Zbierz wszystkie 10, a odblokujesz coś specjalnego. Za 80 w całej grze dostaniesz osiągnięcie.\n\t\nRYWAL Z TABELI. Ścigaj się z najlepszym czasem w zawodach dla jednego gracza. U góry ekranu widać, o ile go wyprzedzasz lub ile do niego tracisz. Nagrody za to nie ma, ale w głębi duszy wiesz, że jesteś lepszy.
+Controls_000	STEROWANIE
+Controls_001	Hamulec
+Controls_002	Spójrz w tył
+Controls_003	Zmień kamerę
+Controls_004	Skręt
+Controls_005	Zmień muzykę
+Controls_006	Gaz
+Controls_007	Przywróć łódź
+Controls_008	Turboskok
+Controls_009	Turbo
+Controls_010	Pauza
+Controls_011	Nieużywane
+Controls_Info	Przyciski gazu i hamulca zmienisz na ekranie ustawień.
+Settings_000	USTAWIENIA
+Settings_011	Głośność efektów
+Settings_012	Głośność muzyki
+Settings_013	Jednostki
+Settings_014	Gaz
+Settings_015	Hamulec
+Settings_016	Wibracje
+Settings_017	Napisy
+Settings_Default	PRZYWRÓĆ DOMYŚLNE
+Settings_Units_Metric	KM/H
+Settings_Units_Imperial	MPH
+Settings_Control_Trigger	SPUST
+Settings_Control_Button	PRZYCISK
+Settings_On	WŁ.
+Settings_Off	WYŁ.
+Credits_000	KREDYTY
+BoatConfig_000	WYBIERZ ŁÓDŹ
+BoatConfig_020	STEROWNOŚĆ
+BoatConfig_021	PRZYSPIESZENIE
+BoatConfig_022	PRĘDKOŚĆ MAKS.
+BoatConfig_023	KONTROLA W LOCIE
+GameConfigRace_000	WYBIERZ TRASĘ
+GameConfigRace_001	WYŚCIG
+GameConfigChampionship_000	Wybierz
+GameConfigSlalom_000	WYBIERZ TOR
+GameConfigSlalom_001	MISTRZ BRAMEK
+GameConfigTimeTrial_000	WYBIERZ TRASĘ
+GameConfigTimeTrial_001	TOR PRZESZKÓD
+JoinGame_001	GRACZ
+JoinGame_002	TRASA
+Lobby_001	GRACZ
+Lobby_002	ŁÓDŹ
+Lobby_004	PUNKTY
+Championship_000	MISTRZOSTWA
+Championship_001	KLASYFIKACJA
+Championship_LoadingInfo	Kredyty zostaną przyznane po ostatnich zawodach.
+Loading_000	Wczytywanie...
+Loading_001	ZŁOTO
+Loading_002	SREBRO
+Loading_003	BRĄZ
+Loading_004	ZAWODY
+Loading_005	TRASA
+Loading_006	KREDYTY
+Loading_Slalom	KARA ZA BRAMKĘ
+Loading_Slalom_Penalty1	1 s
+Loading_Slalom_Penalty2	2 s
+Loading_Slalom_Penalty3	3 s
+Loading_Slalom_Penalty4	4 s
+Loading_Slalom_Penalty5	5 s
+Place_000	1.
+Place_001	2.
+Place_002	3.
+Place_003	4.
+Place_004	5.
+Place_005	6.
+Place_006	7.
+Place_007	8.
+Place_008	9.
+Place_009	10.
+Place_010	11.
+Place_011	12.
+Place_012	13.
+Place_013	14.
+Place_014	15.
+Place_015	16.
+Team_000	Drużyna niebieska
+Team_001	Drużyna czerwona
+WinningTeam	Zwycięska drużyna
+TeamLoad	Pomóż kaczuszce swojej drużyny dotrzeć do mety jako pierwszej, wszelkimi sposobami!
+Win_000	Wygrane
+Lose_000	Przegrane
+RaceResults_000	WYNIKI WYŚCIGU
+RaceResults_002	KIEROWCA
+RaceResults_003	ŁÓDŹ
+RaceResults_004	NAJLEPSZE OKR.
+RaceResults_005	META
+RaceResults_006	NIE UKOŃCZ.
+RaceResults_007	PUNKTY
+TeamResults_000	WYNIKI DRUŻYN
+PauseMenu_000	PAUZA
+PauseMenu_010	Wznów grę
+PauseMenu_011	Zacznij od nowa
+PauseMenu_012	Pomoc i opcje
+PauseMenu_013	Tabele wyników
+PauseMenu_014	Osiągnięcia
+PauseMenu_015	Opuść zawody
+ProTip_000	WSKAZÓWKA
+ProTip_001	Wskazówka:\nNiebieskie i czerwone premie turbo napełniają wskaźnik obok prędkościomierza.
+ProTip_002	Wskazówka:\nPremie turbo przemieniają silniki łodzi. Potem przytrzymaj przycisk turbo, aby gwałtownie przyspieszyć.
+ProTip_003	Wskazówka:\nWłącz turbo w powietrzu, aby zmienić kierunek łodzi.
+ProTip_004	Wskazówka:\nGdy masz turbo, naciśnij X, aby wykonać turboskok.
+ProTip_005	Wskazówka:\nPłyń w spienionym śladzie innych łodzi, aby zyskać prędkość. Im bliżej, tym szybciej.
+ProTip_006	Wskazówka:\nKażda trasa ma ukryte skróty i drogi alternatywne. Wypatruj przejść i barier, które da się przeskoczyć.
+ProTip_007	Wskazówka:\nTrudno ci ukończyć Wyścig lub Tor przeszkód? Weź łódź dla nowicjuszy. Zarobisz mniej, ale łatwiej wygrasz.
+ProTip_008	Wskazówka:\nŁodzie zawodowców i ekspertów dają więcej kredytów, ale konkurencja jest silniejsza.
+ProTip_009	Wskazówka:\nKażda łódź ma mocne i słabe strony. Dobierz ją do swojego stylu i zawodów.
+ProTip_010	Wskazówka:\nObróciło cię? Utknąłeś? Wybuchłeś? Naciśnij BACK, aby ustawić łódź we właściwym kierunku.
+ProTip_011	Wskazówka:\nZdobywaj kredyty, wygrywając trofea, nawet w zawodach, które już wygrałeś.
+ProTip_012	Wskazówka:\nSpieszysz się? Wciśnij gaz dokładnie na GO! po odliczaniu. Czeka mały prezent.
+ProTip_013	Wskazówka:\nHydro Thunder to już nie tylko wyścigi. Sprawdź się w Mistrzu bramek, Torze przeszkód i Mistrzostwach.
+ProTip_014	Wskazówka:\nNa każdej trasie ukryto 10 medalionów Hydro Thunder. Zbierz je, aby odblokować malowania i zdobyć osiągnięcie.
+ProTip_015	Wskazówka:\nChcesz innej muzyki? Naciśnij w lewo lub w prawo na krzyżaku w trakcie jazdy.
+Tutorial_001	SAMOUCZEK 1/4
+Tutorial_002	SAMOUCZEK 2/4
+Tutorial_003	SAMOUCZEK 3/4
+Tutorial_004	SAMOUCZEK 4/4
+Tutorial_Boost	Zbieraj premie turbo, aby napełnić wskaźnik obok prędkościomierza i przemienić silniki.
+Tutorial_BoostButton	Gdy silniki się przemienią, przytrzymaj A, aby użyć turbo.
+Tutorial_BoostTrigger	Gdy silniki się przemienią, przytrzymaj prawy spust, aby użyć turbo.
+Tutorial_BoostPaddle	Gdy silniki się przemienią, przytrzymaj prawą łopatkę, aby użyć turbo.
+Tutorial_BoostJumpX	Gdy masz turbo, naciśnij X, aby przeskoczyć niską przeszkodę lub inną łódź.
+Tutorial_BoostJumpPaddle	Gdy masz turbo, naciśnij lewą łopatkę, aby przeskoczyć przeszkodę lub inną łódź.
+Tutorial_Drafting	Ostatnia rada: płyń w spienionym śladzie łodzi przed tobą, aby zyskać prędkość.
+PauseMenu_InfoResume	Kontynuuj zawody od miejsca, w którym przerwałeś.
+PauseMenu_InfoRestart	Rozpocznij zawody od początku.
+PauseMenu_InfoQuit	Opuść zawody i wróć do menu głównego. Nie dostaniesz za nie kredytów.
+BoatBody_Vector_Info	Dobry wybór na początek: ten kadłub w kształcie V rusza szybciej i jest stabilniejszy niż inne łodzie dla nowicjuszy, ale w powietrzu słabo się nim steruje.
+BoatBody_Banshee_Info	Klasyczny ślizgacz pozwala zwinnie sunąć bokiem. Trudny w prowadzeniu, ale nagradza tych, którzy opanują zakręty.
+BoatBody_TidalBlade_Info	Świetne przyspieszenie i zwinność: Tidal Blade tnie fale jak nikt inny. Wąski, długi kadłub wymaga wprawnej ręki.
+BoatBody_Razorback_Info	Najwyższa prędkość w lidze kusi. Planuj jednak skoki: w powietrzu tą łodzią prawie nie da się sterować.
+BoatBody_Dam_Info	Dobrze wyważony ślizgacz z nietypowym podwójnym kadłubem. W zakrętach ucieka bokiem, ale ma najwyższą prędkość w klasie.
+BoatBody_MissB_Info	Zbudowana z części samolotów z II wojny światowej, w powietrzu nie ustępuje nikomu. Na wodzie jest o wiele bardziej przyziemna.
+BoatBody_Thresher_Info	Ogromna masa obniża prędkość, ale stabilność jest tego warta. Łódź prowadzi się jak marzenie i najszybciej w lidze włącza turbo.
+BoatBody_RadHazard_Info	Krótka, szeroka, śliska i szybka: tę dziwną małą hybrydę trudno opanować. Trzymaj ją pewnie w zakrętach, a odwdzięczy się w powietrzu.
+BoatBody_Cutthroat_Info	Świetna przyczepność i imponujące parametry: jedna z najprzystępniejszych łodzi najwyższej klasy.
+BoatBody_RubberDucky	GUMOWA KACZKA
+BoatBody_RubberDucky_Info	Nie jest szybka. Ani zwrotna. Ani fajna. Ale jeśli pokonasz kogoś Gumową Kaczką, możesz się z niego śmiać do końca życia.
+BoatSkin_RedTeam	DRUŻYNA CZERWONA
+BoatSkin_BlueTeam	DRUŻYNA NIEBIESKA
+HUD_Position	Miejsce
+HUD_TotalTime	Czas
+HUD_LapTime	Bieżące
+HUD_LapCount	Okrążenie
+HUD_GatesMissed	Ominięte bramki
+HUD_GateHit	Trafiona!
+HUD_GateMissed	Pudło!
+HUD_TimeOut	Pozostało
+HUD_PackageFound	Znaleziono paczkę!
+HUD_PlayerLeft	Gracz wyszedł:
+HUD_WrongWay	Zły kierunek
+HUD_AsyncOpponent	Rywal z tabeli
+HUD_AsyncSuccess	Wyprzedziłeś rywala z tabeli!
+HUD_AsyncFailure	Skończyłeś za rywalem z tabeli.
+HUD_RespawnHint	Naciśnij {(Z)}, aby wrócić na trasę!
+HUD_Speedometer_Metric	KM/H
+HUD_Speedometer_Imperial	MPH
+HUD_SpectatorTitle	Oglądanie
+HUD_SpectatorInstructions	{(DLR)}: inna łódź.
+HUD_Place_000	1. miejsce!
+HUD_Place_001	2. miejsce!
+HUD_Place_002	3. miejsce!
+HUD_Place_003	4. miejsce!
+HUD_Place_004	5. miejsce!
+HUD_Place_005	6. miejsce!
+HUD_Place_006	7. miejsce!
+HUD_Place_007	8. miejsce!
+HUD_Place_008	9. miejsce!
+HUD_Place_009	10. miejsce!
+HUD_Place_010	11. miejsce!
+HUD_Place_011	12. miejsce!
+HUD_Place_012	13. miejsce!
+HUD_Place_013	14. miejsce!
+HUD_Place_014	15. miejsce!
+HUD_Place_015	16. miejsce!
+HUD_Tier_000	Zdobywasz\nzłoty medal
+HUD_Tier_001	Zdobywasz\nsrebrny medal
+HUD_Tier_002	Zdobywasz\nbrązowy medal
+HUD_Tier_Fail	Nie zdobywasz\nmedalu
+Results_Tier_000	ZŁOTO
+Results_Tier_001	SREBRO
+Results_Tier_002	BRĄZ
+Option_Track	TRASA
+Option_Track_Hydroelectric_Info	Szafirowa woda i kręte kaniony jeziora Powell tworzą szybki, zacięty naturalny tor wyścigowy.
+Option_Track_Tropical_Info	Tropikalna wyspa w samym środku Trójkąta Bermudzkiego słynie z plaż, starożytnych ruin i tajemniczych zniknięć. Pewnie jest tam zupełnie bezpiecznie.
+Option_Track_Stadium_Info	Japończycy wznieśli wyścigi łodzi na nowy poziom, budując dla nich wodny stadion. Wypatruj maszyn do fal i skrótów!
+Option_Track_Asgard_Info	Skandynawskie fiordy słyną ze strzelistych ścian skalnych, potężnych lodowców i nieprzewidywalnych burz.
+Option_Track_Area51_Info	W ściśle tajnej bazie wojskowej w Nevadzie coś się dzieje. Ochrona biega w panice, a ogrodzenie nie działa. Idealna okazja, by pościgać się tam, gdzie nie wolno.
+Option_Track_Sewers_Info	Stare przemysłowe kanały pod Miastem Świateł i otwarte wody Sekwany pełne łodzi roboczych: ciasna, mała pętla.
+Option_Track_Babylon_Info	Archeolodzy odkryli wejście do starożytnego miasta -- czy to zaginiony Babilon?
+Option_Track_City_Info	Stolica Korei Południowej zamieniła kanały w park publiczny i niechcący stworzyła nielegalny tor, który trzeba przejechać, by uwierzyć.
+Option_Championship	MISTRZOSTWA
+Option_Championship_ChampC1_Info	Tylko łodzie nowicjuszy. Zawody: 2.
+Option_Championship_ChampC2_Info	Tylko łodzie nowicjuszy. Zawody: 3.
+Option_Championship_ChampB1_Info	Tylko łodzie zawodowców. Zawody: 3.
+Option_Championship_ChampB2_Info	Tylko łodzie zawodowców. Zawody: 4.
+Option_Championship_ChampB3_Info	Tylko łodzie zawodowców. Zawody: 4.
+Option_Championship_ChampA1_Info	Tylko łodzie ekspertów. Zawody: 5.
+Option_Championship_ChampA2_Info	Tylko łodzie ekspertów. Zawody: 6.
+Option_Championship_ChampA3_Info	Tylko łodzie ekspertów. Zawody: 8, same wyścigi.
+Option_Championship_ChampA4_Info	Tylko łodzie ekspertów. Zawody: 8, same Mistrz bramek.
+Option_Championship_ChampA5_Info	Tylko łodzie ekspertów. Zawody: 8, same Tory przeszkód.
+Option_Course	TOR
+Option_Course_SlalomA	EKSPERT
+Option_Course_SlalomB	ZAWODOWIEC
+Option_Course_SlalomC	NOWICJUSZ
+Option_Mode	TRYB
+Option_Mode_Race	WYŚCIG
+Option_Mode_Slalom	MISTRZ BRAMEK
+Option_Mode_TimeTrial	TOR PRZESZKÓD
+Option_Mode_RubberDucky	GUMOWA KACZUSZKA
+Option_MatchType	TYP MECZU
+Option_MatchType_Player	ZWYKŁY
+Option_MatchType_Ranked	RANKINGOWY
+Option_MatchType_Private	PRYWATNY
+Option_Body	ŁÓDŹ
+Option_Skin	MALOWANIE
+Champ_Completed	Ukończone
+ChampC1_Done_Info	Gratulacje, ukończyłeś Mistrzostwa Milk Run!
+ChampC1_Event1	Runda 1/2\nLake Powell\nMistrz bramek
+ChampC1_Event2	Runda 2/2\nStorming Asgard\nWyścig
+ChampC2_Done_Info	Gratulacje, ukończyłeś Mistrzostwa Crunchy Mouse!
+ChampC2_Event1	Runda 1/3\nStorming Asgard\nMistrz bramek
+ChampC2_Event2	Runda 2/3\nLake Powell\nTor przeszkód
+ChampC2_Event3	Runda 3/3\nMonster Island\nWyścig
+ChampB1_Done_Info	Gratulacje, ukończyłeś Mistrzostwa Supatomic GP!
+ChampB1_Event1	Runda 1/3\nMonster Island\nMistrz bramek
+ChampB1_Event2	Runda 2/3\nStorming Asgard\nTor przeszkód
+ChampB1_Event3	Runda 3/3\nTsunami Bowl\nWyścig
+ChampB2_Done_Info	Gratulacje, ukończyłeś Mistrzostwa Hammer!
+ChampB2_Event1	Runda 1/4\nMonster Island\nTor przeszkód
+ChampB2_Event2	Runda 2/4\nLake Powell\nWyścig
+ChampB2_Event3	Runda 3/4\nStorming Asgard\nMistrz bramek
+ChampB2_Event4	Runda 4/4\nLost Babylon\nWyścig
+ChampB3_Done_Info	Gratulacje, ukończyłeś Mistrzostwa Vector Unit GP!
+ChampB3_Event1	Runda 1/4\nLost Babylon\nTor przeszkód
+ChampB3_Event2	Runda 2/4\nTsunami Bowl\nMistrz bramek
+ChampB3_Event3	Runda 3/4\nMonster Island\nWyścig
+ChampB3_Event4	Runda 4/4\nParis Sewers\nWyścig
+ChampA1_Done_Info	Gratulacje, ukończyłeś Mistrzostwa Experts Only!
+ChampA1_Event1	Runda 1/5\nLost Babylon\nWyścig
+ChampA1_Event2	Runda 2/5\nLake Powell\nMistrz bramek
+ChampA1_Event3	Runda 3/5\nParis Sewers\nTor przeszkód
+ChampA1_Event4	Runda 4/5\nMonster Island\nMistrz bramek
+ChampA1_Event5	Runda 5/5\nTsunami Bowl\nWyścig
+ChampA2_Done_Info	Gratulacje, ukończyłeś Mistrzostwa Bull Man!
+ChampA2_Event1	Runda 1/6\nParis Sewers\nWyścig
+ChampA2_Event2	Runda 2/6\nSeoul Stream\nWyścig
+ChampA2_Event3	Runda 3/6\nLost Babylon\nMistrz bramek
+ChampA2_Event4	Runda 4/6\nTsunami Bowl\nTor przeszkód
+ChampA2_Event5	Runda 5/6\nStorming Asgard\nWyścig
+ChampA2_Event6	Runda 6/6\nArea 51\nWyścig
+ChampA3_Done_Info	Gratulacje, ukończyłeś Mistrzostwa Hurricane GP!
+ChampA3_Event1	Runda 1/8\nLake Powell\nWyścig
+ChampA3_Event2	Runda 2/8\nStorming Asgard\nWyścig
+ChampA3_Event3	Runda 3/8\nMonster Island\nWyścig
+ChampA3_Event4	Runda 4/8\nTsunami Bowl\nWyścig
+ChampA3_Event5	Runda 5/8\nLost Babylon\nWyścig
+ChampA3_Event6	Runda 6/8\nParis Sewers\nWyścig
+ChampA3_Event7	Runda 7/8\nSeoul Stream\nWyścig
+ChampA3_Event8	Runda 8/8\nArea 51\nWyścig
+ChampA4_Done_Info	Gratulacje, ukończyłeś Mistrzostwa Needle GP!
+ChampA4_Event1	Runda 1/8\nLake Powell\nMistrz bramek
+ChampA4_Event2	Runda 2/8\nStorming Asgard\nMistrz bramek
+ChampA4_Event3	Runda 3/8\nMonster Island\nMistrz bramek
+ChampA4_Event4	Runda 4/8\nTsunami Bowl\nMistrz bramek
+ChampA4_Event5	Runda 5/8\nLost Babylon\nMistrz bramek
+ChampA4_Event6	Runda 6/8\nParis Sewers\nMistrz bramek
+ChampA4_Event7	Runda 7/8\nSeoul Stream\nMistrz bramek
+ChampA4_Event8	Runda 8/8\nArea 51\nMistrz bramek
+ChampA5_Done_Info	Gratulacje, ukończyłeś Mistrzostwa Boom Boom GP!
+ChampA5_Event1	Runda 1/8\nLake Powell\nTor przeszkód
+ChampA5_Event2	Runda 2/8\nStorming Asgard\nTor przeszkód
+ChampA5_Event3	Runda 3/8\nMonster Island\nTor przeszkód
+ChampA5_Event4	Runda 4/8\nTsunami Bowl\nTor przeszkód
+ChampA5_Event5	Runda 5/8\nLost Babylon\nTor przeszkód
+ChampA5_Event6	Runda 6/8\nParis Sewers\nTor przeszkód
+ChampA5_Event7	Runda 7/8\nSeoul Stream\nTor przeszkód
+ChampA5_Event8	Runda 8/8\nArea 51\nTor przeszkód
+Leaderboard_Enumerating	Wczytywanie...
+Leaderboard_NoOneRanked	Nikogo jeszcze nie ma w tej tabeli
+Leaderboard_YoureNotRanked	Nie masz jeszcze miejsca w tej tabeli
+Leaderboard_TotalEntries	Liczba wpisów:
+Leaderboard_Filter_Friends	Znajomi
+Leaderboard_Filter_MyScore	Mój wynik
+Leaderboard_Filter_Overall	Ogólne
+Leaderboard_Filter_Personal	Rekord osobisty
+Leaderboard_Mode_Race	Wyścig
+Leaderboard_Mode_SlalomC	Mistrz bramek: nowicjusz
+Leaderboard_Mode_SlalomB	Mistrz bramek: zawodowiec
+Leaderboard_Mode_SlalomA	Mistrz bramek: ekspert
+Leaderboard_Mode_TimeTrial	Tor przeszkód
+Award_Title	ZDOBYTE KREDYTY
+Award_NoviceGold	Zdobywasz złote trofeum nowicjusza!
+Award_NoviceSilver	Zdobywasz srebrne trofeum nowicjusza!
+Award_NoviceBronze	Zdobywasz brązowe trofeum nowicjusza!
+Award_ProGold	Zdobywasz złote trofeum zawodowca!
+Award_ProSilver	Zdobywasz srebrne trofeum zawodowca!
+Award_ProBronze	Zdobywasz brązowe trofeum zawodowca!
+Award_ExpertGold	Zdobywasz złote trofeum eksperta!
+Award_ExpertSilver	Zdobywasz srebrne trofeum eksperta!
+Award_ExpertBronze	Zdobywasz brązowe trofeum eksperta!
+Award_SpecialGold	Zdobywasz specjalne złote trofeum!
+Award_SpecialSilver	Zdobywasz specjalne srebrne trofeum!
+Award_SpecialBronze	Zdobywasz specjalne brązowe trofeum!
+Award_TeamWin	Zdobywasz trofeum!
+Award_TeamLose	Przegrałeś!
+Unlock_Body	Odblokowano nową łódź!
+Unlock_Skin	Odblokowano nowe malowanie!
+Unlock_Race	Odblokowano nowy Wyścig!
+Unlock_TimeTrial	Odblokowano nowy Tor przeszkód!
+Unlock_Slalom	Odblokowano nowe zawody Mistrz bramek!
+Unlock_Championship	Odblokowano nowe Mistrzostwa!
+Unlock_AvatarAward	Odblokowano nową nagrodę awatara!
+Unlock_GamerPic	Odblokowano nowy obrazek gracza!
+Unlock_Dam_Info	Zdobądź kredyty: 300, aby odblokować.
+Unlock_Dam_Info_Short	300\nKREDYTÓW
+Unlock_MissB_Info	Zdobądź kredyty: 1,250, aby odblokować.
+Unlock_MissB_Info_Short	1,250\nKREDYTÓW
+Unlock_Banshee_Info	Zdobądź kredyty: 6,000, aby odblokować.
+Unlock_Banshee_Info_Short	6,000\nKREDYTÓW
+Unlock_Thresher	Thresher to łódź klasy zawodowca.\nTe zawody są trudniejsze, ale dają więcej kredytów.
+Unlock_Thresher_Info	Zdobądź kredyty: 3,000, aby odblokować.
+Unlock_Thresher_Info_Short	3,000\nKREDYTÓW
+Unlock_TidalBlade_Info	Zdobądź kredyty: 4,000, aby odblokować.
+Unlock_TidalBlade_Info_Short	4,000\nKREDYTÓW
+Unlock_RadHazard_Info	Zdobądź kredyty: 24,000, aby odblokować.
+Unlock_RadHazard_Info_Short	24,000\nKREDYTÓW
+Unlock_Razorback_Info	Zdobądź kredyty: 18,000, aby odblokować.
+Unlock_Razorback_Info_Short	18,000\nKREDYTÓW
+Unlock_Cutthroat	Cutthroat to łódź klasy eksperta.\nTe wyścigi są trudne, ale nagrody są wielkie!
+Unlock_Cutthroat_Info	Zdobądź kredyty: 15,000, aby odblokować.
+Unlock_Cutthroat_Info_Short	15,000\nKREDYTÓW
+Unlock_VectorSkin02	Nowe malowanie dla\nVector!
+Unlock_VectorSkin02_Info	Zdobądź złoto tą łodzią: Tsunami Bowl, Mistrz bramek.
+Unlock_VectorSkin02_Info_Short	SPECJALNE
+Unlock_VectorSkin03	Nowe malowanie dla\nVector!
+Unlock_VectorSkin03_Info	Znajdź wszystkie ukryte paczki na trasie Lake Powell.
+Unlock_VectorSkin03_Info_Short	SPECJALNE
+Unlock_DamSkin02	Nowe malowanie dla\nDamn the Torpedoes!
+Unlock_DamSkin02_Info	Zdobądź złoto tą łodzią: Lake Powell, Wyścig.
+Unlock_DamSkin02_Info_Short	SPECJALNE
+Unlock_DamSkin03	Nowe malowanie dla\nDamn the Torpedoes!
+Unlock_DamSkin03_Info	Znajdź wszystkie ukryte paczki na trasie Tsunami Bowl.
+Unlock_DamSkin03_Info_Short	SPECJALNE
+Unlock_MissBSkin02	Nowe malowanie dla\nMiss Behave!
+Unlock_MissBSkin02_Info	Zdobądź złoto tą łodzią: Storming Asgard, Tor przeszkód.
+Unlock_MissBSkin02_Info_Short	SPECJALNE
+Unlock_MissBSkin03	Nowe malowanie dla\nMiss Behave!
+Unlock_MissBSkin03_Info	Znajdź wszystkie ukryte paczki na trasie Storming Asgard.
+Unlock_MissBSkin03_Info_Short	SPECJALNE
+Unlock_ThresherSkin02	Nowe malowanie dla\nThresher!
+Unlock_ThresherSkin02_Info	Zdobądź złoto tą łodzią: Storming Asgard, Wyścig.
+Unlock_ThresherSkin02_Info_Short	SPECJALNE
+Unlock_ThresherSkin03	Nowe malowanie dla\nThresher!
+Unlock_ThresherSkin03_Info	Zdobądź złoto tą łodzią: Tsunami Bowl, Tor przeszkód.
+Unlock_ThresherSkin03_Info_Short	SPECJALNE
+Unlock_TidalBladeSkin02	Nowe malowanie dla\nTidal Blade!
+Unlock_TidalBladeSkin02_Info	Zdobądź złoto tą łodzią: Seoul Stream, Mistrz bramek, poziom zawodowiec.
+Unlock_TidalBladeSkin02_Info_Short	SPECJALNE
+Unlock_TidalBladeSkin03	Nowe malowanie dla\nTidal Blade!
+Unlock_TidalBladeSkin03_Info	Znajdź wszystkie ukryte paczki na trasie Paris Sewers.
+Unlock_TidalBladeSkin03_Info_Short	SPECJALNE
+Unlock_BansheeSkin02	Nowe malowanie dla\nBanshee!
+Unlock_BansheeSkin02_Info	Zdobądź złoto tą łodzią: Paris Sewers, Tor przeszkód.
+Unlock_BansheeSkin02_Info_Short	SPECJALNE
+Unlock_BansheeSkin03	Nowe malowanie dla\nBanshee!
+Unlock_BansheeSkin03_Info	Znajdź wszystkie ukryte paczki na trasie Seoul Stream.
+Unlock_BansheeSkin03_Info_Short	SPECJALNE
+Unlock_CutthroatSkin02	Nowe malowanie dla\nCutthroat!
+Unlock_CutthroatSkin02_Info	Zdobądź złoto tą łodzią w wyścigu wieloosobowym: Paris Sewers.
+Unlock_CutthroatSkin02_Info_Short	SPECJALNE
+Unlock_CutthroatSkin03	Nowe malowanie dla\nCutthroat!
+Unlock_CutthroatSkin03_Info	Zdobądź złoto tą łodzią: Storming Asgard, Mistrz bramek, poziom ekspert.
+Unlock_CutthroatSkin03_Info_Short	SPECJALNE
+Unlock_CutthroatSkin04	Nowe malowanie dla\nCutthroat!
+Unlock_CutthroatSkin04_Info	Znajdź wszystkie ukryte paczki na trasie Monster Island.
+Unlock_CutthroatSkin04_Info_Short	SPECJALNE
+Unlock_RazorbackSkin02	Nowe malowanie dla\nRazorback!
+Unlock_RazorbackSkin02_Info	Zdobądź złoto tą łodzią w wyścigu wieloosobowym: Area 51.
+Unlock_RazorbackSkin02_Info_Short	SPECJALNE
+Unlock_RazorbackSkin03	Nowe malowanie dla\nRazorback!
+Unlock_RazorbackSkin03_Info	Zdobądź złoto tą łodzią: Lake Powell, Mistrz bramek, poziom ekspert.
+Unlock_RazorbackSkin03_Info_Short	SPECJALNE
+Unlock_RazorbackSkin04	Nowe malowanie dla\nRazorback!
+Unlock_RazorbackSkin04_Info	Znajdź wszystkie ukryte paczki na trasie Lost Babylon.
+Unlock_RazorbackSkin04_Info_Short	SPECJALNE
+Unlock_RadHazardSkin02	Nowe malowanie dla\nRad Hazard!
+Unlock_RadHazardSkin02_Info	Zdobądź złoto tą łodzią w wyścigu wieloosobowym: Seoul Stream.
+Unlock_RadHazardSkin02_Info_Short	SPECJALNE
+Unlock_RadHazardSkin03	Nowe malowanie dla\nRad Hazard!
+Unlock_RadHazardSkin03_Info	Zdobądź złoto tą łodzią: Lost Babylon, Mistrz bramek, poziom ekspert.
+Unlock_RadHazardSkin03_Info_Short	SPECJALNE
+Unlock_RadHazardSkin04	Nowe malowanie dla\nRad Hazard!
+Unlock_RadHazardSkin04_Info	Znajdź wszystkie ukryte paczki na trasie Area 51.
+Unlock_RadHazardSkin04_Info_Short	SPECJALNE
+Unlock_Race_Area51	Area 51\ndostępna w trybie Wyścig.
+Unlock_Race_Area51_Info	Zdobądź kredyty: 23,000, aby odblokować.
+Unlock_Race_Area51_Info_Short	23,000\nKREDYTÓW
+Unlock_Race_Asgard	Storming Asgard\ndostępna w trybie Wyścig.
+Unlock_Race_Tropical_Info	Zdobądź kredyty: 1,750, aby odblokować.
+Unlock_Race_Tropical_Info_Short	1,750\nKREDYTÓW
+Unlock_Race_Babylon	Lost Babylon\ndostępna w trybie Wyścig.
+Unlock_Race_City_Info	Zdobądź kredyty: 16,000, aby odblokować.
+Unlock_Race_City_Info_Short	16,000\nKREDYTÓW
+Unlock_Race_City	Seoul Stream\ndostępna w trybie Wyścig.
+Unlock_Race_Babylon_Info	Zdobądź kredyty: 8,000, aby odblokować.
+Unlock_Race_Babylon_Info_Short	8,000\nKREDYTÓW
+Unlock_Race_Sewers	Paris Sewers\ndostępna w trybie Wyścig.
+Unlock_Race_Stadium_Info	Zdobądź kredyty: 5,000, aby odblokować.
+Unlock_Race_Stadium_Info_Short	5,000\nKREDYTÓW
+Unlock_Race_Stadium	Tsunami Bowl\ndostępna w trybie Wyścig.
+Unlock_Race_Asgard_Info	Zdobądź kredyty: 500, aby odblokować.
+Unlock_Race_Asgard_Info_Short	500\nKREDYTÓW
+Unlock_Race_Tropical	Monster Island\ndostępna w trybie Wyścig.
+Unlock_Race_Sewers_Info	Zdobądź kredyty: 10,500, aby odblokować.
+Unlock_Race_Sewers_Info_Short	10,500\nKREDYTÓW
+Unlock_TimeTrial_Area51	Area 51\ndostępna w trybie Tor przeszkód.
+Unlock_TimeTrial_Area51_Info	Zdobądź kredyty: 36,000, aby odblokować.
+Unlock_TimeTrial_Area51_Info_Short	36,000\nKREDYTÓW
+Unlock_TimeTrial_Asgard	Storming Asgard\ndostępna w trybie Tor przeszkód.
+Unlock_TimeTrial_Tropical_Info	Zdobądź kredyty: 6,500, aby odblokować.
+Unlock_TimeTrial_Tropical_Info_Short	6,500\nKREDYTÓW
+Unlock_TimeTrial_Babylon	Lost Babylon\ndostępna w trybie Tor przeszkód.
+Unlock_TimeTrial_City_Info	Zdobądź kredyty: 26,000, aby odblokować.
+Unlock_TimeTrial_City_Info_Short	26,000\nKREDYTÓW
+Unlock_TimeTrial_City	Seoul Stream\ndostępna w trybie Tor przeszkód.
+Unlock_TimeTrial_Babylon_Info	Zdobądź kredyty: 11,500, aby odblokować.
+Unlock_TimeTrial_Babylon_Info_Short	11,500\nKREDYTÓW
+Unlock_TimeTrial_Hydroelectric	Lake Powell\ndostępna w trybie Tor przeszkód.
+Unlock_TimeTrial_Hydroelectric_Info	Zdobądź kredyty: 600, aby odblokować.
+Unlock_TimeTrial_Hydroelectric_Info_Short	600\nKREDYTÓW
+Unlock_TimeTrial_Sewers	Paris Sewers\ndostępna w trybie Tor przeszkód.
+Unlock_TimeTrial_Stadium_Info	Zdobądź kredyty: 9,000, aby odblokować.
+Unlock_TimeTrial_Stadium_Info_Short	9,000\nKREDYTÓW
+Unlock_TimeTrial_Stadium	Tsunami Bowl\ndostępna w trybie Tor przeszkód.
+Unlock_TimeTrial_Asgard_Info	Zdobądź kredyty: 2,250, aby odblokować.
+Unlock_TimeTrial_Asgard_Info_Short	2,250\nKREDYTÓW
+Unlock_TimeTrial_Tropical	Monster Island\ndostępna w trybie Tor przeszkód.
+Unlock_TimeTrial_Sewers_Info	Zdobądź kredyty: 17,000, aby odblokować.
+Unlock_TimeTrial_Sewers_Info_Short	17,000\nKREDYTÓW
+Unlock_Slalom_CourseA_Area51	Area 51 (ekspert)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseA_Area51_Info	Zdobądź kredyty: 55,000, aby odblokować.
+Unlock_Slalom_CourseA_Area51_Info_Short	55,000\nKREDYTÓW
+Unlock_Slalom_CourseA_Asgard	Storming Asgard (ekspert)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseA_Tropical_Info	Zdobądź kredyty: 22,000, aby odblokować.
+Unlock_Slalom_CourseA_Tropical_Info_Short	22,000\nKREDYTÓW
+Unlock_Slalom_CourseA_Babylon	Lost Babylon (ekspert)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseA_City_Info	Zdobądź kredyty: 46,000, aby odblokować.
+Unlock_Slalom_CourseA_City_Info_Short	46,000\nKREDYTÓW
+Unlock_Slalom_CourseA_City	Seoul Stream (ekspert)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseA_Babylon_Info	Zdobądź kredyty: 30,000, aby odblokować.
+Unlock_Slalom_CourseA_Babylon_Info_Short	30,000\nKREDYTÓW
+Unlock_Slalom_CourseA_Hydroelectric	Lake Powell (ekspert)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseA_Hydroelectric_Info	Zdobądź kredyty: 15,500, aby odblokować.
+Unlock_Slalom_CourseA_Hydroelectric_Info_Short	15,500\nKREDYTÓW
+Unlock_Slalom_CourseA_Sewers	Paris Sewers (ekspert)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseA_Stadium_Info	Zdobądź kredyty: 27,000, aby odblokować.
+Unlock_Slalom_CourseA_Stadium_Info_Short	27,000\nKREDYTÓW
+Unlock_Slalom_CourseA_Stadium	Tsunami Bowl (ekspert)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseA_Asgard_Info	Zdobądź kredyty: 19,000, aby odblokować.
+Unlock_Slalom_CourseA_Asgard_Info_Short	19,000\nKREDYTÓW
+Unlock_Slalom_CourseA_Tropical	Monster Island (ekspert)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseA_Sewers_Info	Zdobądź kredyty: 34,000, aby odblokować.
+Unlock_Slalom_CourseA_Sewers_Info_Short	34,000\nKREDYTÓW
+Unlock_Slalom_CourseB_Area51	Area 51 (zawodowiec)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseB_Area51_Info	Zdobądź kredyty: 42,000, aby odblokować.
+Unlock_Slalom_CourseB_Area51_Info_Short	42,000\nKREDYTÓW
+Unlock_Slalom_CourseB_Asgard	Storming Asgard (zawodowiec)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseB_Tropical_Info	Zdobądź kredyty: 7,500, aby odblokować.
+Unlock_Slalom_CourseB_Tropical_Info_Short	7,500\nKREDYTÓW
+Unlock_Slalom_CourseB_Babylon	Lost Babylon (zawodowiec)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseB_City_Info	Zdobądź kredyty: 28,000, aby odblokować.
+Unlock_Slalom_CourseB_City_Info_Short	28,000\nKREDYTÓW
+Unlock_Slalom_CourseB_City	Seoul Stream (zawodowiec)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseB_Babylon_Info	Zdobądź kredyty: 12,000, aby odblokować.
+Unlock_Slalom_CourseB_Babylon_Info_Short	12,000\nKREDYTÓW
+Unlock_Slalom_CourseB_Hydroelectric	Lake Powell (zawodowiec)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseB_Hydroelectric_Info	Zdobądź kredyty: 3,500, aby odblokować.
+Unlock_Slalom_CourseB_Hydroelectric_Info_Short	3,500\nKREDYTÓW
+Unlock_Slalom_CourseB_Sewers	Paris Sewers (zawodowiec)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseB_Stadium_Info	Zdobądź kredyty: 9,500, aby odblokować.
+Unlock_Slalom_CourseB_Stadium_Info_Short	9,500\nKREDYTÓW
+Unlock_Slalom_CourseB_Stadium	Tsunami Bowl (zawodowiec)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseB_Asgard_Info	Zdobądź kredyty: 4,500, aby odblokować.
+Unlock_Slalom_CourseB_Asgard_Info_Short	4,500\nKREDYTÓW
+Unlock_Slalom_CourseB_Tropical	Monster Island (zawodowiec)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseB_Sewers_Info	Zdobądź kredyty: 17,500, aby odblokować.
+Unlock_Slalom_CourseB_Sewers_Info_Short	17,500\nKREDYTÓW
+Unlock_Slalom_CourseC_Area51	Area 51 (nowicjusz)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseC_Area51_Info	Zdobądź kredyty: 31,000, aby odblokować.
+Unlock_Slalom_CourseC_Area51_Info_Short	31,000\nKREDYTÓW
+Unlock_Slalom_CourseC_Asgard	Storming Asgard (nowicjusz)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseC_Tropical_Info	Zdobądź kredyty: 5,500, aby odblokować.
+Unlock_Slalom_CourseC_Tropical_Info_Short	5,500\nKREDYTÓW
+Unlock_Slalom_CourseC_Babylon	Lost Babylon (nowicjusz)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseC_City_Info	Zdobądź kredyty: 25,000, aby odblokować.
+Unlock_Slalom_CourseC_City_Info_Short	25,000\nKREDYTÓW
+Unlock_Slalom_CourseC_City	Seoul Stream (nowicjusz)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseC_Babylon_Info	Zdobądź kredyty: 11,000, aby odblokować.
+Unlock_Slalom_CourseC_Babylon_Info_Short	11,000\nKREDYTÓW
+Unlock_Slalom_CourseC_Hydroelectric	Lake Powell (nowicjusz)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseC_Hydroelectric_Info	Zdobądź kredyty: 200, aby odblokować.
+Unlock_Slalom_CourseC_Hydroelectric_Info_Short	200\nKREDYTÓW
+Unlock_Slalom_CourseC_Sewers	Paris Sewers (nowicjusz)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseC_Stadium_Info	Zdobądź kredyty: 8,500, aby odblokować.
+Unlock_Slalom_CourseC_Stadium_Info_Short	8,500\nKREDYTÓW
+Unlock_Slalom_CourseC_Stadium	Tsunami Bowl (nowicjusz)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseC_Asgard_Info	Zdobądź kredyty: 2,000, aby odblokować.
+Unlock_Slalom_CourseC_Asgard_Info_Short	2,000\nKREDYTÓW
+Unlock_Slalom_CourseC_Tropical	Monster Island (nowicjusz)\ndostępna w trybie Mistrz bramek.
+Unlock_Slalom_CourseC_Sewers_Info	Zdobądź kredyty: 16,500, aby odblokować.
+Unlock_Slalom_CourseC_Sewers_Info_Short	16,500\nKREDYTÓW
+Unlock_ChampC1	Mistrzostwa Milk Run\nsą już dostępne.
+Unlock_ChampC1_Info	Zdobądź kredyty: 1,000, aby odblokować.
+Unlock_ChampC1_Info_Short	1,000\nKREDYTÓW
+Unlock_ChampC2	Mistrzostwa Crunchy Mouse\nsą już dostępne.
+Unlock_ChampC2_Info	Zdobądź kredyty: 2,500, aby odblokować.
+Unlock_ChampC2_Info_Short	2,500\nKREDYTÓW
+Unlock_ChampB1	Mistrzostwa Supatomic GP\nsą już dostępne.
+Unlock_ChampB1_Info	Zdobądź kredyty: 7,000, aby odblokować.
+Unlock_ChampB1_Info_Short	7,000\nKREDYTÓW
+Unlock_ChampB2	Mistrzostwa Hammer\nsą już dostępne.
+Unlock_ChampB2_Info	Zdobądź kredyty: 10,000, aby odblokować.
+Unlock_ChampB2_Info_Short	10,000\nKREDYTÓW
+Unlock_ChampB3	Mistrzostwa Vector Unit GP\nsą już dostępne.
+Unlock_ChampB3_Info	Zdobądź kredyty: 13,000, aby odblokować.
+Unlock_ChampB3_Info_Short	13,000\nKREDYTÓW
+Unlock_ChampA1	Mistrzostwa Experts Only\nsą już dostępne.
+Unlock_ChampA1_Info	Zdobądź kredyty: 20,000, aby odblokować.
+Unlock_ChampA1_Info_Short	20,000\nKREDYTÓW
+Unlock_ChampA2	Mistrzostwa Bull Man\nsą już dostępne.
+Unlock_ChampA2_Info	Zdobądź kredyty: 32,000, aby odblokować.
+Unlock_ChampA2_Info_Short	32,000\nKREDYTÓW
+Unlock_ChampA3	Mistrzostwa Hurricane GP\nsą już dostępne.
+Unlock_ChampA3_Info	Zdobądź kredyty: 40,000, aby odblokować.
+Unlock_ChampA3_Info_Short	40,000\nKREDYTÓW
+Unlock_ChampA4	Mistrzostwa Needle GP\nsą już dostępne.
+Unlock_ChampA4_Info	Zdobądź kredyty: 50,000, aby odblokować.
+Unlock_ChampA4_Info_Short	50,000\nKREDYTÓW
+Unlock_ChampA5	Mistrzostwa Boom Boom GP\nsą już dostępne.
+Unlock_ChampA5_Info	Zdobądź kredyty: 60,000, aby odblokować.
+Unlock_ChampA5_Info_Short	60,000\nKREDYTÓW
+Copilot_000	To nie jest klub żeglarski.
+Copilot_001	Turbo się kończy!
+Copilot_002	Zawsze jest następny raz, prawda?
+Copilot_003	Turbo włączone.
+Copilot_004	Turbo włączone.
+Copilot_005	Turbo włączone.
+Copilot_006	Turbo rządzi!
+Copilot_007	Turbo rządzi!
+Copilot_008	Turbo się kończy!
+Copilot_009	Turbo włączone.
+Copilot_010	Ujdzie w tłoku.
+Copilot_011	Podobno na wycieczkowcach szukają ludzi.
+Copilot_012	Zawsze możesz znaleźć pracę na wycieczkowcu.
+Copilot_013	Ziew... o, o... już skończyliśmy?
+Copilot_014	Nie podoba mi się to!
+Copilot_015	Nie podoba mi się to!
+Copilot_016	Brama otwarta.
+Copilot_017	Brama otwarta.
+Copilot_018	Świetna robota!
+Copilot_019	Świetna robota!
+Copilot_020	O rany!
+Copilot_021	O rany!
+Copilot_022	O rany!
+Copilot_023	Dobra, biorę to.
+Copilot_024	Uwielbiam to!
+Copilot_025	Uwielbiam to!
+Copilot_026	Wiedziałem, że nie trzeba było skręcać w lewo w Albuquerque.
+Copilot_027	Ładna jazda w tunelu.
+Copilot_028	Ładna jazda w tunelu.
+Copilot_029	Ładna jazda w tunelu.
+Copilot_030	Ładna jazda.
+Copilot_031	Ładna jazda.
+Copilot_032	Nieźle, nieźle.
+Copilot_033	Nieźle, nieźle.
+Copilot_034	Zbliża się rampa.
+Copilot_035	Zbliża się rampa.
+Copilot_036	Rampa podniesiona.
+Copilot_037	Rampa podniesiona.
+Copilot_038	Rampa podniesiona.
+Copilot_039	Zdecydowanie jest co poprawiać.
+Copilot_040	Turbo się kończy!
+Copilot_041	Turbo się kończy!
+Copilot_042	Rany, mało brakowało!
+Copilot_043	Rany, mało brakowało!
+Copilot_044	Oj, to zaboli!
+Copilot_045	Oj, to zaboli!
+Copilot_046	Oj, to zaboli!
+Copilot_047	Oj, to zaboli!
+Copilot_048	Fale włączone.
+Copilot_049	Fale włączone.
+Copilot_050	Fale włączone.
+Copilot_051	Fale włączone.
+Copilot_052	Fale włączone.
+Copilot_053	Prawie ich mieliśmy.
+Copilot_054	Turbo gotowe.
+Copilot_055	Turbo gotowe.
+Copilot_056	Turbo się kończy!
+Copilot_057	Turbo się kończy!
+Copilot_058	Dobra, jesteśmy w tunelu.
+Copilot_059	Co za finisz!
+Copilot_060	Co za finisz!
+Copilot_061	Juhu!
+Copilot_062	Juhu!
+Copilot_063	Tak!
+Copilot_064	Tak!
+Copilot_065	Brama otwarta.
+Copilot_066	Otworzyłeś bramę.
+Copilot_067	Włączyłeś maszyny do fal.
+Copilot_068	Włączyłeś maszyny do fal.
+Copilot_069	Wygrałeś!
+Copilot_070	Haha! Wygrałeś!
+Copilot_071	Haha! Wygrałeś!
+Copilot_072	Najpierw turbo, potem skok.
+Copilot_073	Bez turbo nie ma skoku.
+Copilot_074	Bez turbo nie ma skoku.
+Copilot_075	Bez turbo nie ma skoku.
+Copilot_076	Najpierw turbo, potem skok.
+Copilot_077	Bez turbo nie ma skoku.
+Copilot_078	Dosięgniemy tam turboskokiem.
+Copilot_079	Dosięgniemy tam turboskokiem.
+Copilot_080	Dosięgniemy tam turboskokiem.
+Copilot_081	Musimy zebrać turbo.
+Copilot_082	Musimy zebrać turbo.
+Copilot_083	Musimy zebrać turbo.
+Copilot_084	Bez turbo to nie zadziała. Najpierw je znajdźmy.
+Copilot_085	Bez turbo to nie zadziała. Najpierw je znajdźmy.
+Copilot_086	Turboskokiem byśmy to złapali.
+Copilot_087	Bez turbo to nie zadziała. Najpierw je znajdźmy.
+Copilot_088	Otworzyłeś bramę.
+Copilot_089	Jiii-huuu!
+Copilot_090	Jiii-huuu!
+Copilot_091	Jiii-haaa!
+Copilot_092	Jiii-haaa!
+Copilot_093	Hm... ciekawe, do czego to służy.
+Copilot_094	Hm... ciekawe, do czego to służy.
+Copilot_095	Hej, hej... kto był pierwszy? O... nie ty.
+Copilot_096	Hej, hej... kto był pierwszy? O... nie ty.
+Copilot_097	Łoo!
+Copilot_098	Łoo!
+Copilot_099	Łoo!
+Copilot_100	Łoo!
+Copilot_101	Co to za ****?
+Copilot_102	Co do...
+Copilot_103	Aaa! Co do...
+Copilot_104	Co do...
+Copilot_105	Masz pojęcie, co właśnie zebrałeś?
+Copilot_106	Hej, wygra... e, przegraliśmy.
+Copilot_107	He, he, super, wygraliśmy... e, jednak nie.
+Copilot_108	Hej, wygrana!... e, nie bardzo.
+Copilot_109	Rany, ale jesteśmy kiepscy.
+Copilot_110	To, eee, chcesz popcornu?
+Copilot_111	Zwycięstwo!
+Copilot_112	Zwycięstwo!
+Copilot_113	Spróbujmy jeszcze raz. Ale tym razem użyj turbo.
+Copilot_114	Spróbujmy jeszcze raz. Ale tym razem użyj turbo.
+Copilot_115	Och... myślałem, że ich masz!
+Copilot_116	To szaleństwo!
+Copilot_117	To szaleństwo!
+Copilot_118	To szaleństwo!
+Copilot_119	To wariactwo, to wariactwo, to wariactwo!
+Copilot_120	To wariactwo!
+Copilot_121	To wariactwo!
+Copilot_122	To wariactwo!
+Copilot_123	To było szaleństwo!
+Copilot_124	To było świetne!
+Copilot_125	To było niesamowite.
+Copilot_126	Nie, w porządku. Na pewno coś jest nie tak z "łodzią".
+Copilot_127	Daleko w dół.
+Copilot_128	Daleko w dół.
+Copilot_129	Daleko w dół.
+Copilot_130	To było niesamowite.
+Copilot_131	Aaach... słodkie, słodkie złoto.
+Copilot_132	Wciąż jesteśmy w pierwszej trójce.
+Copilot_133	Cóż, zdrowie nam dopisuje.
+Copilot_134	Cóż, zdrowie nam dopisuje.
+Copilot_135	Błyszczy się. To musi być ważne.
+Copilot_136	Błyszczy się. To musi być ważne.
+Copilot_137	Błyszczy się. To musi być ważne.
+Copilot_138	Ooo... błyszczące.
+Copilot_139	Ooo... błyszczące.
+Copilot_140	Dobra, podaj mi jeden dobry powód, czemu nie użyłeś turbo.
+Copilot_141	Otworzyłeś bramę.
+Copilot_142	To przejdzie do historii.
+Copilot_143	O rany, o rany, o rany!
+Copilot_144	O rany, o rany, o rany!
+Copilot_145	O nieee!
+Copilot_146	No, teraz widziałem już wszystko.
+Copilot_147	No, teraz widziałem już wszystko.
+Copilot_148	No, teraz widziałem już wszystko.
+Copilot_149	Dobra robota.
+Copilot_150	Gratulacje. Pierwsza kolejka na mój koszt.
+Copilot_151	Mam pomysł: następnym razem użyj turbo.
+Copilot_152	Spokojnie, mam plan: następnym razem przegrajmy mniej.
+Copilot_153	Następnym razem ja prowadzę.
+Copilot_154	Mam pomysł: następnym razem użyj turbo.
+Copilot_155	Mmm... pierwsze miejsce... uwielbiam.
+Copilot_156	Mmm... ładne świecidełko.
+Copilot_157	Jesteś na podium.
+Copilot_158	Wiesz, uwielbiam kolor złota.
+Copilot_159	To wygląda na coś ważnego. Weźmy to.
+Copilot_160	To wygląda na coś ważnego. Weźmy to.
+Copilot_161	Patrz, medalion.
+Copilot_162	Patrz, medalion.
+Copilot_163	Zgarnij ten medalion.
+Copilot_164	Mmm... pierwsze miejsce... uwielbiam.
+Copilot_165	Nie na to się pisałem!
+Copilot_166	Nie na to się pisałem!
+Copilot_167	Nie na to się pisałem!
+Copilot_168	Hej, widzę stąd swój dom.
+Copilot_169	Hej, widzę stąd swój dom.
+Copilot_170	Ha, ha... jesteśmy beznadziejni.
+Copilot_171	Taak... prze... graliśmy.
+Copilot_172	Taak... prze... graliśmy.
+Copilot_173	Mam pomysł: następnym razem użyj turbo.
+Copilot_174	Mam pomysł: następnym razem użyj turbo.
+Copilot_175	Uff... dobrze, że już po wszystkim.
+Copilot_176	Dobra, dawaj kluczyki. Ja prowadzę.
+Copilot_177	Zgarnij ten medalion.
+Copilot_178	Super, znalazłeś tajną... rzecz.
+Copilot_179	Super, znalazłeś tajną... rzecz.
+Copilot_180	Nie martw się, to na pewno wina łodzi.
+Copilot_181	Nie martw się, to na pewno wina łodzi.
+Copilot_182	Poszłoby lepiej, gdybyś używał turbo.
+Copilot_183	Gratulacje. Pierwsza kolejka na mój koszt.
+Copilot_184	Możemy wrócić? Chyba zostało parę ścian, w które nie uderzyliśmy.
+Copilot_185	Możemy wrócić? Chyba zostało parę ścian, w które nie uderzyliśmy.
+Copilot_186	Możemy wrócić? Chyba zostało parę ścian, w które nie uderzyliśmy.
+Copilot_187	Możemy wrócić? Chyba upuściłem portfel.
+Copilot_188	Możemy wrócić? Chyba upuściłem klucze.
+Copilot_189	Możemy wrócić? Chyba upuściłem klucze.
+Copilot_190	Mogę następnym razem prowadzić?
+Copilot_191	Mogę następnym razem prowadzić?
+Copilot_192	Z turbo mielibyśmy znacznie lepszy czas.
+Copilot_193	Super. Po prostu super.
+Copilot_194	Super. Po prostu super.
+Copilot_195	Co ty, zbieracz? Wiesz w ogóle, do czego to służy?
+Copilot_196	Co ty, zbieracz? Wiesz w ogóle, do czego to służy?
+Copilot_197	Co ty, zbieracz? Wiesz w ogóle, do czego to służy?
+Copilot_198	Panie i panowie, to było niesamowite!
+Copilot_199	Panie i panowie, to było niesamowite!
+Copilot_200	Panie i panowie, to było niesamowite!
+Copilot_201	Turbo pomaga tylko wtedy, gdy go używasz.
+Copilot_202	Turbo pomaga tylko wtedy, gdy go używasz.
+Copilot_203	O mamuśku!
+Copilot_204	O mamuśku!
+Copilot_205	Cóż, wygrana to nie wszystko.
+Copilot_206	Trzecie miejsce. To też trofeum.
+Copilot_207	Trzecie miejsce. No, jesteśmy na podium.
+Copilot_208	Drugie miejsce! Myślałem, że ich masz.
+Copilot_209	Drugie miejsce! Myślałem, że ich masz.
+Copilot_210	Drugie miejsce, nieźle...
+Copilot_211	Czegoś takiego nie widuje się codziennie.
+Copilot_212	Hej, co się dzieje z moim głosem?
+Copilot_213	Hej, co się dzieje z moim głosem?
+Copilot_214	Hej, co się dzieje z moim głosem?
+Copilot_215	Hej, co się dzieje z moim głosem?
+Copilot_216	Toto, chyba nie jesteśmy już w Kansas.
+Copilot_217	Eee... dziwne to.
+Copilot_218	Eee... dziwne to.
+Copilot_219	Eee... dziwne to.
+Copilot_220	Hej, co się dzieje z moim głosem?
+Copilot_221	Toto, chyba nie jesteśmy już w Kansas.
+Copilot_222	Hej, co się dzieje z moim głosem?
+Copilot_223	Tymczasem na Ziemi...
+Copilot_224	O, wszystko wróciło do normy.
+Copilot_225	O, wszystko wróciło do normy.
+Copilot_226	Mamy turbo, użyjmy go.
+Copilot_227	Mamy turbo.
+Copilot_228	Turbo gotowe.
+Copilot_229	Mamy turbo, użyjmy go.
+Copilot_230	Turbo gotowe.
+Copilot_231	Turbo gotowe.
+Copilot_232	Turbo włączone.
+Copilot_233	Turbo gotowe.
+Copilot_234	Turbo gotowe.
+Copilot_235	Turbo gotowe.
+Option_Track_Pack01Track01_Info	Zastanawiałeś się, gdzie zniknęły te wszystkie statki i samoloty? Zaraz się dowiesz.
+Unlock_Race_Pack01Track01	Bermuda Triangle: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_Race_Pack01Track01_Info	Zdobądź kredyty: 48,000, aby odblokować.
+Unlock_Race_Pack01Track01_Info_Short	48,000\nKREDYTÓW
+Unlock_Slalom_CourseC_Pack01Track01	Bermuda Triangle: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_Slalom_CourseC_Pack01Track01_Info	Zdobądź kredyty: 52,000, aby odblokować.
+Unlock_Slalom_CourseC_Pack01Track01_Info_Short	52,000\nKREDYTÓW
+Unlock_Slalom_CourseB_Pack01Track01	Bermuda Triangle: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_Slalom_CourseB_Pack01Track01_Info	Zdobądź kredyty: 53,000, aby odblokować.
+Unlock_Slalom_CourseB_Pack01Track01_Info_Short	53,000\nKREDYTÓW
+Unlock_Slalom_CourseA_Pack01Track01	Bermuda Triangle: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_Slalom_CourseA_Pack01Track01_Info	Zdobądź kredyty: 58,000, aby odblokować.
+Unlock_Slalom_CourseA_Pack01Track01_Info_Short	58,000\nKREDYTÓW
+Unlock_TimeTrial_Pack01Track01	Bermuda Triangle: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_TimeTrial_Pack01Track01_Info	Zdobądź kredyty: 56,000, aby odblokować.
+Unlock_TimeTrial_Pack01Track01_Info_Short	56,000\nKREDYTÓW
+Option_Track_Pack01Track02_Info	Co wyjdzie z połączenia zamków, wiatraków, fal, armat, min i zderzeń czołowych? Dokładnie. Wyjdzie bomba.
+Unlock_Race_Pack01Track02	Castle Von Boom: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_Race_Pack01Track02_Info	Zdobądź kredyty: 37,000, aby odblokować.
+Unlock_Race_Pack01Track02_Info_Short	37,000\nKREDYTÓW
+Unlock_Slalom_CourseC_Pack01Track02	Castle Von Boom: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_Slalom_CourseC_Pack01Track02_Info	Zdobądź kredyty: 43,000, aby odblokować.
+Unlock_Slalom_CourseC_Pack01Track02_Info_Short	43,000\nKREDYTÓW
+Unlock_Slalom_CourseB_Pack01Track02	Castle Von Boom: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_Slalom_CourseB_Pack01Track02_Info	Zdobądź kredyty: 45,000, aby odblokować.
+Unlock_Slalom_CourseB_Pack01Track02_Info_Short	45,000\nKREDYTÓW
+Unlock_Slalom_CourseA_Pack01Track02	Castle Von Boom: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_Slalom_CourseA_Pack01Track02_Info	Zdobądź kredyty: 49,000, aby odblokować.
+Unlock_Slalom_CourseA_Pack01Track02_Info_Short	49,000\nKREDYTÓW
+Unlock_TimeTrial_Pack01Track02	Castle Von Boom: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_TimeTrial_Pack01Track02_Info	Zdobądź kredyty: 44,000, aby odblokować.
+Unlock_TimeTrial_Pack01Track02_Info_Short	44,000\nKREDYTÓW
+Option_Track_Pack01Track03_Info	Wstrząsy wulkaniczne wyniosły zaginioną Atlantydę z mrocznych głębin Morza Egejskiego. Uważaj, okolica wciąż jest niespokojna.
+Unlock_Race_Pack01Track03	Atlantis: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_Race_Pack01Track03_Info	Zdobądź kredyty: 29,000, aby odblokować.
+Unlock_Race_Pack01Track03_Info_Short	29,000\nKREDYTÓW
+Unlock_Slalom_CourseC_Pack01Track03	Atlantis: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_Slalom_CourseC_Pack01Track03_Info	Zdobądź kredyty: 32,500, aby odblokować.
+Unlock_Slalom_CourseC_Pack01Track03_Info_Short	32,500\nKREDYTÓW
+Unlock_Slalom_CourseB_Pack01Track03	Atlantis: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_Slalom_CourseB_Pack01Track03_Info	Zdobądź kredyty: 35,000, aby odblokować.
+Unlock_Slalom_CourseB_Pack01Track03_Info_Short	35,000\nKREDYTÓW
+Unlock_Slalom_CourseA_Pack01Track03	Atlantis: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_Slalom_CourseA_Pack01Track03_Info	Zdobądź kredyty: 41,000, aby odblokować.
+Unlock_Slalom_CourseA_Pack01Track03_Info_Short	41,000\nKREDYTÓW
+Unlock_TimeTrial_Pack01Track03	Atlantis: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_TimeTrial_Pack01Track03_Info	Zdobądź kredyty: 39,000, aby odblokować.
+Unlock_TimeTrial_Pack01Track03_Info_Short	39,000\nKREDYTÓW
+Unlock_Pack01Boat01Skin02	Nowe malowanie dla\nWhiplash!
+Unlock_Pack01Boat01Skin02_Info	Zdobądź złoto tą łodzią: Castle Von Boom, Tor przeszkód.
+Unlock_Pack01Boat01Skin02_Info_Short	SPECJALNE
+Unlock_Pack01Boat01Skin03	Nowe malowanie dla\nWhiplash!
+Unlock_Pack01Boat01Skin03_Info	Zdobądź złoto tą łodzią w wyścigu wieloosobowym: Atlantis.
+Unlock_Pack01Boat01Skin03_Info_Short	SPECJALNE
+Unlock_Pack01Boat01Skin04	Nowe malowanie dla\nWhiplash!
+Unlock_Pack01Boat01Skin04_Info	Znajdź wszystkie ukryte paczki na trasie Bermuda Triangle.
+Unlock_Pack01Boat01Skin04_Info_Short	SPECJALNE
+Unlock_Pack01Boat02Skin02	Nowe malowanie dla\nPsyclone!
+Unlock_Pack01Boat02Skin02_Info	Zdobądź złoto tą łodzią: Bermuda Triangle, Wyścig.
+Unlock_Pack01Boat02Skin02_Info_Short	SPECJALNE
+Unlock_Pack01Boat02Skin03	Nowe malowanie dla\nPsyclone!
+Unlock_Pack01Boat02Skin03_Info	Zdobądź złoto tą łodzią w wyścigu wieloosobowym: Castle Von Boom.
+Unlock_Pack01Boat02Skin03_Info_Short	SPECJALNE
+Unlock_Pack01Boat02Skin04	Nowe malowanie dla\nPsyclone!
+Unlock_Pack01Boat02Skin04_Info	Znajdź wszystkie ukryte paczki na trasie Atlantis.
+Unlock_Pack01Boat02Skin04_Info_Short	SPECJALNE
+Unlock_VectorSkin04	Nowe malowanie dla\nVector!
+Unlock_VectorSkin04_Info	Zdobądź złoto tą łodzią: Atlantis, Mistrz bramek, poziom nowicjusz.
+Unlock_VectorSkin04_Info_Short	SPECJALNE
+Unlock_DamSkin04	Nowe malowanie dla\nDamn the Torpedoes!
+Unlock_DamSkin04_Info	Zdobądź złoto tą łodzią: Castle Von Boom, Mistrz bramek, poziom nowicjusz.
+Unlock_DamSkin04_Info_Short	SPECJALNE
+Unlock_MissBSkin04	Nowe malowanie dla\nMiss Behave!
+Unlock_MissBSkin04_Info	Zdobądź złoto tą łodzią: Bermuda Triangle, Mistrz bramek, poziom nowicjusz.
+Unlock_MissBSkin04_Info_Short	SPECJALNE
+Unlock_ThresherSkin04	Nowe malowanie dla\nThresher!
+Unlock_ThresherSkin04_Info	Zdobądź złoto tą łodzią: Castle Von Boom, Mistrz bramek, poziom zawodowiec.
+Unlock_ThresherSkin04_Info_Short	SPECJALNE
+Unlock_TidalBladeSkin04	Nowe malowanie dla\nTidal Blade!
+Unlock_TidalBladeSkin04_Info	Zdobądź złoto tą łodzią: Bermuda Triangle, Mistrz bramek, poziom zawodowiec.
+Unlock_TidalBladeSkin04_Info_Short	SPECJALNE
+Unlock_BansheeSkin04	Nowe malowanie dla\nBanshee!
+Unlock_BansheeSkin04_Info	Zdobądź złoto tą łodzią: Atlantis, Mistrz bramek, poziom zawodowiec.
+Unlock_BansheeSkin04_Info_Short	SPECJALNE
+Unlock_CutthroatSkin05	Nowe malowanie dla\nCutthroat!
+Unlock_CutthroatSkin05_Info	Zdobądź złoto tą łodzią: Atlantis, Wyścig.
+Unlock_CutthroatSkin05_Info_Short	SPECJALNE
+Unlock_RazorbackSkin05	Nowe malowanie dla\nRazorback!
+Unlock_RazorbackSkin05_Info	Zdobądź złoto tą łodzią: Bermuda Triangle, Tor przeszkód.
+Unlock_RazorbackSkin05_Info_Short	SPECJALNE
+Unlock_RadHazardSkin05	Nowe malowanie dla\nRad Hazard!
+Unlock_RadHazardSkin05_Info	Znajdź wszystkie ukryte paczki na trasie Castle Von Boom.
+Unlock_RadHazardSkin05_Info_Short	SPECJALNE
+BoatBody_Pack01Boat01_Info	Możesz zapytać: "Jak to w ogóle pływa?!" Nieważne. Liczy się to, że jest szybka, zwinna i zjada zakręty na śniadanie.
+Unlock_Pack01Boat01	Whiplash: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_Pack01Boat01_Info	Zdobądź kredyty: 27,500, aby odblokować.
+Unlock_Pack01Boat01_Info_Short	27,500\nKREDYTÓW
+BoatBody_Pack01Boat02_Info	Wentylator Psyclone o mocy 8000 KM, uratowany ze starej mety przemytników, daje ci siłę tornada. Szalenie szybka na wodzie i w powietrzu... jeśli nad nią zapanujesz.
+Unlock_Pack01Boat02	Psyclone: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_Pack01Boat02_Info	Zdobądź kredyty: 33,000, aby odblokować.
+Unlock_Pack01Boat02_Info_Short	33,000\nKREDYTÓW
+BoatBody_VectorX_Info	Mocno zmodyfikowana wersja Vector.
+Unlock_VectorX	Vector X: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_VectorX_Info	Zdobądź kredyty: 100,000, aby odblokować.
+Unlock_VectorX_Info_Short	100,000\nKREDYTÓW
+BoatBody_DamX_Info	Mocno zmodyfikowana wersja Damn the Torpedoes.
+Unlock_DamX	DT X: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_DamX_Info	Zdobądź kredyty: 120,000, aby odblokować.
+Unlock_DamX_Info_Short	120,000\nKREDYTÓW
+BoatBody_MissBX_Info	Mocno zmodyfikowana wersja Miss Behave.
+Unlock_MissBX	Miss Behave X: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_MissBX_Info	Zdobądź kredyty: 140,000, aby odblokować.
+Unlock_MissBX_Info_Short	140,000\nKREDYTÓW
+BoatBody_ThresherX_Info	Mocno zmodyfikowana wersja Thresher.
+Unlock_ThresherX	Thresher X: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_ThresherX_Info	Zdobądź kredyty: 160,000, aby odblokować.
+Unlock_ThresherX_Info_Short	160,000\nKREDYTÓW
+BoatBody_TidalBladeX_Info	Mocno zmodyfikowana wersja Tidal Blade.
+Unlock_TidalBladeX	Tidal Blade X: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_TidalBladeX_Info	Zdobądź kredyty: 180,000, aby odblokować.
+Unlock_TidalBladeX_Info_Short	180,000\nKREDYTÓW
+BoatBody_BansheeX_Info	Mocno zmodyfikowana wersja Banshee.
+Unlock_BansheeX	Banshee X: tylko dla posiadaczy pełnej wersji Tempest Pack!
+Unlock_BansheeX_Info	Zdobądź kredyty: 200,000, aby odblokować.
+Unlock_BansheeX_Info_Short	200,000\nKREDYTÓW
+Option_Championship_Pack01ChampA1_Info	Tylko łodzie ekspertów. Zawody: 5, same pętle.
+Pack01ChampA1_Done_Info	Gratulacje, ukończyłeś Mistrzostwa Lap It Up!
+Pack01ChampA1_Event1	Runda 1/5\nCastle Von Boom\nTor przeszkód
+Pack01ChampA1_Event2	Runda 2/5\nTsunami Bowl\nMistrz bramek
+Pack01ChampA1_Event3	Runda 3/5\nMonster Island\nWyścig
+Pack01ChampA1_Event4	Runda 4/5\nParis Sewers\nMistrz bramek
+Pack01ChampA1_Event5	Runda 5/5\nAtlantis\nWyścig
+Unlock_Pack01ChampA1	Mistrzostwa Lap It Up\nsą już dostępne.
+Unlock_Pack01ChampA1_Info	Zdobądź złoto łodzią Psyclone w Wyścigu Castle Von Boom, aby odblokować te Mistrzostwa.
+Unlock_Pack01ChampA1_Info_Short	SPECJALNE
+Option_Championship_Pack01ChampA2_Info	Tylko łodzie ekspertów. Zawody: 6, same trasy z punktu do punktu.
+Pack01ChampA2_Done_Info	Gratulacje, ukończyłeś Mistrzostwa Mad Dash!
+Pack01ChampA2_Event1	Runda 1/6\nLost Babylon\nWyścig
+Pack01ChampA2_Event2	Runda 2/6\nStorming Asgard\nTor przeszkód
+Pack01ChampA2_Event3	Runda 3/6\nSeoul Stream\nMistrz bramek
+Pack01ChampA2_Event4	Runda 4/6\nArea 51\nWyścig
+Pack01ChampA2_Event5	Runda 5/6\nLake Powell\nTor przeszkód
+Pack01ChampA2_Event6	Runda 6/6\nBermuda Triangle\nWyścig
+Unlock_Pack01ChampA2	Mistrzostwa Mad Dash\nsą już dostępne.
+Unlock_Pack01ChampA2_Info	Zdobądź złoto łodzią Whiplash w Wyścigu Bermuda Triangle, aby odblokować te Mistrzostwa.
+Unlock_Pack01ChampA2_Info_Short	SPECJALNE
+Option_Championship_Pack01ChampA3_Info	Tylko łodzie ekspertów. Zawody: 11, same wyścigi.
+Pack01ChampA3_Done_Info	Gratulacje, ukończyłeś Mistrzostwa Tempest!
+Pack01ChampA3_Event1	Runda 1/11\nAtlantis\nWyścig
+Pack01ChampA3_Event2	Runda 2/11\nSeoul Stream\nWyścig
+Pack01ChampA3_Event3	Runda 3/11\nStorming Asgard\nWyścig
+Pack01ChampA3_Event4	Runda 4/11\nLost Babylon\nWyścig
+Pack01ChampA3_Event5	Runda 5/11\nBermuda Triangle\nWyścig
+Pack01ChampA3_Event6	Runda 6/11\nMonster Island\nWyścig
+Pack01ChampA3_Event7	Runda 7/11\nArea 51\nWyścig
+Pack01ChampA3_Event8	Runda 8/11\nParis Sewers\nWyścig
+Pack01ChampA3_Event9	Runda 9/11\nTsunami Bowl\nWyścig
+Pack01ChampA3_Event10	Runda 10/11\nLake Powell\nWyścig
+Pack01ChampA3_Event11	Runda 11/11\nCastle Von Boom\nWyścig
+Unlock_Pack01ChampA3	Mistrzostwa Tempest\nsą już dostępne.
+Unlock_Pack01ChampA3_Info	Odblokuj Mistrzostwa Lap It Up i Mad Dash, aby odblokować te.
+Unlock_Pack01ChampA3_Info_Short	SPECJALNE

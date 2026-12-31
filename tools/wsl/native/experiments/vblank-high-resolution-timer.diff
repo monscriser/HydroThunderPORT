@@ -1,0 +1,76 @@
+--- a/src/graphics/graphics_system.cpp
++++ b/src/graphics/graphics_system.cpp
+@@ -31,6 +31,10 @@
+ #include <rex/ui/window.h>
+ #include <rex/ui/windowed_app_context.h>
+ 
++#if REX_PLATFORM_WIN32
++#include <windows.h>
++#endif
++
+ REXCVAR_DEFINE_STRING(swap_post_effect, "none", "GPU", "Swap post effect: none, fxaa, fxaa_extreme")
+     .allowed({"none", "fxaa", "fxaa_extreme"})
+     .lifecycle(rex::cvar::Lifecycle::kRequiresRestart);
+@@ -39,6 +43,14 @@
+                     "Store shaders persistently and load them when loading games to avoid "
+                     "runtime spikes and freezes when playing the game not for the first time.");
+ 
++REXCVAR_DEFINE_INT32(ht_vblank_spin_margin_us, 600, "GPU",
++                     "Experimental maximum active wait before the guest vblank deadline in microseconds.");
++
++#if REX_PLATFORM_WIN32
++REXCVAR_DEFINE_BOOL(ht_vblank_high_resolution_timer, false, "GPU",
++                    "Experimental high-resolution waitable timer for the guest vblank thread.");
++#endif
++
+ namespace {
+ 
+ rex::graphics::CommandProcessor::SwapPostEffect ParseSwapPostEffect(
+@@ -159,6 +171,20 @@
+         // absolute deadline with a high-resolution sleep, delivers at most a
+         // couple of missed beats, and drops the rest after a real stall.
+         using SteadyClock = std::chrono::steady_clock;
++        const auto spin_margin =
++            std::chrono::microseconds(std::clamp(REXCVAR_GET(ht_vblank_spin_margin_us), 0, 600));
++        REXGPU_INFO("Guest vblank spin window {} us", spin_margin.count());
++#if REX_PLATFORM_WIN32
++        // Keep the original path available as the control and for systems that reject the timer.
++        const bool use_high_resolution_timer = REXCVAR_GET(ht_vblank_high_resolution_timer);
++        std::unique_ptr<void, decltype(&CloseHandle)> timer(
++            use_high_resolution_timer
++                ? CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,
++                                         TIMER_MODIFY_STATE | SYNCHRONIZE)
++                : nullptr,
++            &CloseHandle);
++        REXGPU_INFO("Guest vblank high-resolution timer {}", timer ? "active" : "off");
++#endif
+         auto next_deadline = SteadyClock::now();
+         while (vsync_worker_running_) {
+           const bool vsync = REXCVAR_GET(vsync);
+@@ -174,13 +200,20 @@
+           }
+           if (next_deadline > now) {
+             auto remaining = next_deadline - now;
+-            // Coarse sleep until ~0.6 ms before the deadline, then yield-spin
+-            // the rest for an accurate beat.
+-            const auto spin_margin = std::chrono::microseconds(600);
++            // Sleep first, then yield only for the final part of the deadline.
+             if (remaining > spin_margin) {
+-              rex::thread::NanoSleep(
+-                  std::chrono::duration_cast<std::chrono::nanoseconds>(remaining - spin_margin)
+-                      .count());
++              const auto sleep = std::chrono::duration_cast<std::chrono::nanoseconds>(
++                  remaining - spin_margin);
++              bool waited = false;
++#if REX_PLATFORM_WIN32
++              if (timer) {
++                LARGE_INTEGER due;
++                due.QuadPart = -std::max<int64_t>(1, sleep.count() / 100);
++                waited = SetWaitableTimer(timer.get(), &due, 0, nullptr, nullptr, FALSE) &&
++                         WaitForSingleObject(timer.get(), 100) == WAIT_OBJECT_0;
++              }
++#endif
++              if (!waited) rex::thread::NanoSleep(sleep.count());
+             }
+             while (SteadyClock::now() < next_deadline && vsync_worker_running_) {
+               rex::thread::MaybeYield();

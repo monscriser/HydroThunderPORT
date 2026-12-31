@@ -1,160 +1,242 @@
-# Hydro Thunder Hurricane PC Port — Windows & Linux | HydroThunderPORT
+# HydroThunderPORT: Hydro Thunder Hurricane on PC, Windows and Linux
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
 
-[Download](https://github.com/monscriser/HydroThunderPORT/releases) · [Project website](https://monscriser.github.io/HydroThunderPORT/) · [Issues](https://github.com/monscriser/HydroThunderPORT/issues)
+Hydro Thunder Hurricane running as native code on Windows and Linux, with a Vulkan renderer made for it. Play the original game as it was, or the new Reworked mode with a garage, upgrades and boats made by players.
 
-## Project status — FINAL BUILD and the future of HydroThunderPORT
+[**Download**](https://github.com/monscriser/HydroThunderPORT/releases/latest) · [Website](https://monscriser.github.io/HydroThunderPORT/) · [Boats and mods](https://hydrothunderport.pages.dev/) · [Report a problem](https://github.com/monscriser/HydroThunderPORT/issues)
 
-> [!IMPORTANT]
-> The current **FINAL BUILD** is the final release of the 1.x generation, based on the current static recompilation and Xbox 360 graphics compatibility architecture. It remains the recommended stable release for Windows and Linux. **This is the end of the current technical cycle, not the end of HydroThunderPORT.**
+[![Get it on RecompLauncher](https://img.shields.io/badge/RecompLauncher-HydroThunderPORT-ffc91f?labelColor=06263b)](https://recomplauncher.com/game/hydrothunderport)
 
-The next major generation, **HydroThunderPORT 2.0**, is planned around a new native Vulkan renderer. Unlike the current Vulkan backend, the proposed architecture will translate higher-level game graphics operations directly into Vulkan wherever feasible, reducing reliance on the legacy Xenos GPU compatibility path. Static CPU recompilation will remain part of the approach.
+<p align="center">
+  <img src="docs/img/2.0/race-on.jpg" width="100%" alt="Effects on">
+</p>
 
-The goal is to improve graphics scalability, efficiency and performance while preserving the original game's visual effects, boat physics and gameplay. These are development goals, not features or performance results available today.
+> The game is not included. You need your own copy, its update 0.0.2.1 and, if you have it, the DLC.
 
-Work on 2.0 is planned after the completion and validation of the current [UFC3MONS](https://github.com/monscriser/UFC3MONS) development cycle. **There is no release date or ETA.** No further routine 1.x releases are planned. The FINAL BUILD will remain available as the stable reference while the new architecture is developed and tested.
+## What changed since the FINAL BUILD
 
-Thank you to everyone who has played, tested, reported issues and supported this project. Your feedback helped make this release possible.
+### Renderer
 
-## About the port
+- New Vulkan renderer that reads the drawing calls of the game itself, in place of the emulated Xbox 360 graphics chip.
+- The 3D scene is drawn at the resolution of your screen, or above it. MSAA 2x/4x, SMAA and FXAA.
+- AMD FSR 3.1 on both systems, NVIDIA DLSS (RTX cards) and Intel XeSS on Windows. Frame generation with AMD FSR 3.1 or NVIDIA DLSS (Windows, RTX 40+): the game runs at half the refresh rate of your screen and the other half is generated (experimental).
+- 16:10, 21:9 and 32:9 pictures show more of the track to the sides or above, with nothing stretched.
+- What is hidden behind walls is not drawn, and equal draws in a row are joined. Draw distance has three levels.
+- Optional HD textures (511), downloaded and removed in the launcher. They are ready before the race starts and leave memory when the track changes.
 
-HydroThunderPORT is an unofficial, experimental PC port of Hydro Thunder Hurricane for Windows and Linux. It uses ReXGlue for static recompilation and a Vulkan backend with Xbox 360 compatibility components informed by Xenia. It builds on [htrecomp](https://github.com/visibou/htrecomp) 1.0 by visibou, including its application, launcher/overlay and recompilation foundations.
+### Graphics effects
 
-**Original game files, DLC and title updates are not included.** Use your own legally obtained copies.
+- Soft shadows, ambient occlusion, new water with reflections, caustics, fog, sun shafts, Bloom, tone, exposure and motion blur.
+- All start off, and then the picture is the original one. There are six presets, a choice per track, and the cost of each effect on screen.
+- They work in both modes, and can be changed during the race.
 
-| Feature | Current FINAL BUILD |
+### Reworked mode
+
+- A save of its own. The Original mode and its save stay as they were.
+- Credits are spent on tracks, boats, championships and upgrades, with new prizes and prices.
+- Garage: five upgrades per boat, colours, stickers, letters, flags, a name for the boat and statistics. Every save starts with 5 free upgrade points.
+- Each achievement pays credits, and the hardest also pay upgrade points. You can turn this off.
+- Insane difficulty: the rivals of Expert, and your boat blows up when it touches a wall.
+- Photo mode with a free camera and pictures up to 8K.
+
+### In both modes
+
+- Any boat at any difficulty. The level changes the rivals, not your boat.
+- Boats made by players: find them by category or rating, see them in 3D and install them without leaving the game, with just the controller. The launcher does it too.
+- One boat can bring up to 8 skins, each with its own parts, turbo and rarity (common, epic or legendary).
+- Options inside the game: most of the graphics change at once, even in the middle of a race. The button icons follow your controller (Xbox, PlayStation, Nintendo) or keyboard.
+- 13 languages, in the text of the whole game: the game starts in the language of your system and changes at once in the options, even during a race. Russian, Polish, Turkish and Simplified Chinese are new. Voices stay in the languages the game already had.
+- Achievements are kept on your computer and shown in the game and in the launcher. The one that asked for online wins now counts split screen wins.
+- Split screen for 2 to 4 players on one computer, in both modes.
+
+### Launcher
+
+- New look, usable with just the controller. The first installation is guided.
+- Automatic save backups with restore, save editor and paints shared as ZIP files.
+- Performance analyzer: measures your races and makes a page with charts, drops and their likely cause. It starts off.
+- On Linux the game closes cleanly when Steam ends it. The Lossless Scaling integration was removed.
+
+### Fixed
+
+- Wind trails beside a falling boat no longer start with a dry cut: they fade in.
+- A can of boost that went past the camera was cut open and left a blue line on the screen for a moment. It is gone.
+- The alien ship of Area 51 finishes its landing instead of jumping to the end of it.
+- HD textures no longer show up late near the end of a race or on small signs.
+- Water no longer covers part of the deck, and what it mirrors grows and fades instead of popping in.
+- Shadows stay still while the camera moves.
+- Textures are not lost after the first race with 4 players, and long sessions of 11 tracks in a row keep the memory in place.
+- With effects on, the first race of a track has all of its scenery from the start.
+- Installing and playing work in folders with Russian, Chinese or accented names.
+
+## Photos
+
+| Effects off | Effects on |
 | --- | --- |
-| Windows | Native executable and configuration launcher |
-| Linux | AppImage with launcher |
-| Graphics | Vulkan (current legacy architecture) |
-| Input | Controllers, remappable keyboard, four named local player profiles |
-| Image options | FSR 1, experimental FSR 3.1, FXAA, up to 16x anisotropic filtering, resolution and display controls |
-| Performance | Persistent shader/pipeline caches and FPS limits |
-| Handhelds | ROG Ally tested; broader CachyOS/Steam Deck validation remains limited |
+| ![Effects off](docs/img/2.0/race-off.jpg) | ![Effects on](docs/img/2.0/race-on.jpg) |
 
-## Release highlights
+<p align="center">
+  <img src="docs/img/2.0/stadium.jpg" width="49%" alt="Tsunami Cup">
+  <img src="docs/img/2.0/paris.jpg" width="49%" alt="Seine">
+</p>
+<p align="center">
+  <img src="docs/img/2.0/area51.jpg" width="49%" alt="Area 51">
+  <img src="docs/img/2.0/lake-powell.jpg" width="49%" alt="Lake Powell">
+</p>
+<p align="center">
+  <img src="docs/img/2.0/superwide.jpg" width="99%" alt="32:9 picture">
+</p>
+<p align="center">
+  <img src="docs/img/2.0/ultrawide.jpg" width="99%" alt="21:9 picture">
+</p>
+<p align="center">
+  <img src="docs/img/2.0/main-menu.jpg" width="32%" alt="Main menu">
+  <img src="docs/img/2.0/garage.jpg" width="32%" alt="Garage">
+  <img src="docs/img/2.0/upgrades.jpg" width="32%" alt="Upgrades">
+</p>
+<p align="center">
+  <img src="docs/img/2.0/launcher-home.jpg" width="32%" alt="Launcher">
+  <img src="docs/img/2.0/launcher-mods.jpg" width="32%" alt="Mods">
+  <img src="docs/img/2.0/launcher-save.jpg" width="32%" alt="Save editor">
+</p>
 
-### FINAL BUILD (PGO)
+## Boats
 
-- ROG Ally testing covered all 11 tracks. On Area 51, the reported minimum improved from 55 to 70 FPS or higher (about 27%); similar improvements were reported on the other tracks. Results depend on the test conditions and hardware.
-- Before the main menu, the game prepares its known track shaders for the local GPU and driver, with progress shown on screen. The manifest covers 1,444 pipelines and 586 shaders. Subsequent launches reuse the cache; an unlisted shader may still cause a first-use hitch.
-- Logs are disabled by default; enable them in Saves and logs → Write log files.
-- Includes the improvements from 1.2.0. The final release is distributed with PGO for both platforms.
+Players model boats in Blender and publish them on the mods site, with up to 8 skins each. They show up in the game and in the launcher right away, for you to download, race and give 1 to 5 stars. The site has a guide and a kit to make a boat with the help of an AI. [hydrothunderport.pages.dev](https://hydrothunderport.pages.dev/)
 
-### BETA 1.2 (1.2.0)
+<p align="center">
+  <img src="docs/img/2.0/boats/corsario-13.jpg" width="32%" alt="Corsário 13">
+  <img src="docs/img/2.0/boats/santuario-20.jpg" width="32%" alt="Santuário 20">
+  <img src="docs/img/2.0/boats/kyuubi-09.jpg" width="32%" alt="Kyuubi 09">
+  <img src="docs/img/2.0/boats/grimorio-05.jpg" width="32%" alt="Grimório 05">
+  <img src="docs/img/2.0/boats/kitsune-99.jpg" width="32%" alt="Kitsune 99">
+  <img src="docs/img/2.0/boats/shenron-07.jpg" width="32%" alt="Shenron 07">
+  <img src="docs/img/2.0/boats/shenlong-07.jpg" width="32%" alt="Shenlong 07">
+  <img src="docs/img/2.0/boats/sol-pirata.jpg" width="32%" alt="Sol Pirata">
+  <img src="docs/img/2.0/boats/vespera-13.jpg" width="32%" alt="Vespera 13">
+</p>
 
-- Telemetry gathered on a ROG Ally at 20 W across 8 base tracks and 3 DLC tracks included frame data, CPU threads/functions, GPU traces, memory, clocks and power.
-- Texture descriptor sets are reused within a frame (approximately 96%). The measured step previously cost 3.17 ms per frame on the limiting thread in demanding tracks such as Area 51, Tsunami Cup and City; exactness verification reported zero differences.
-- Linux audio waiting no longer busy-spins: CPU usage of the affected thread fell from 77% of a core to roughly 1% after correcting a sleep rounded to zero milliseconds.
-- Fixed unintended RenderDoc loading and its capture overlay on Steam Deck/SteamOS.
-- Launcher gained icon navigation, a What's new page, adaptive text sizing and controller/keyboard navigation. From this release onward only PGO packages are published. The 1.2.0 FPS estimate was based on telemetry, not a measured release benchmark at that time.
+## Performance
 
-### BETA 1.1 (1.1.0)
+![Performance](docs/img/2.0/ally.svg)
 
-- Save editor for player names 1–4 and credits, with backups and checksum recalculation. Players 3 and 4 gained separate saves.
-- Anisotropic filtering choices: game default, 2x, 4x, 8x and 16x (default 16x); no GPU cost was measured in the reported test.
-- Exact GPU/CPU verification reported zero differences with the release libraries on Windows and Linux.
+Real races on a ROG Ally Z1 Extreme with CachyOS, limit of 120 FPS, with draw distance at the maximum, HD textures, SMAA and 16x filtering. Average of the 11 tracks at 1080p: 113.6 FPS at 20 W with effects off (December 29, 2026; from 102.9 to 119.9) and 87.8 FPS at 25 W with the Cinematic preset, the heaviest one (December 31, 2026; from 79.0 to 109.3). The chart is of Area 51, one of the heavy tracks: the bars with effects off are of December 28. The 1.3.0 FINAL BUILD had no average written down: its bar is the lowest FPS reported at the time on this track, where 1.2 went down to 55.
 
-### BETA 1.0 (1.0.0)
+Both packages are PGO builds: the game code is compiled with a profile recorded in real races, so it runs faster.
 
-- Standard and PGO builds had equivalent features. Uncapped Windows tests reported PGO gains of 3.5% on Asgard Invasion and 9% on a canyon track outside the initial training profile. Linux uses its own recorded profile.
-- Launcher based on the UFC3MONS layout: language selector, Home, Video, Controls, Saves and logs, Frame generation, Add to Steam and Play.
-- Configurable `user_data` location, copying existing data and retaining the old directory as backup; selection persists across updates. Xenia import locates `ht2save.dat` and backs up the current save.
-- Corrected oversized windowed mode with Windows display scaling at 125%/150%.
-- Removed a global lock from memory-page checks on the video command thread; reported CPU cost per draw on that thread fell by 2.7%.
+## Requirements
 
-### Revision 9.1.0
-
-- Switchable engine optimizations in `hydrothunder.toml` target CPU/GPU efficiency without reducing resolution, MSAA, effects or precision.
-- Informal ROG Ally Linux tests at 25 W across the first four tracks reported about 120 FPS most of the time and rarely below 100 FPS; not a controlled benchmark or guarantee.
-- Corrected an exit-menu crash and lighting visible through walls; remappable keyboard controls were added to the launcher.
-
-See [Releases](https://github.com/monscriser/HydroThunderPORT/releases) and [FINAL BUILD notes](NOTAS-FINAL-BUILD.md) for historical measurements, downloads and checksums.
-
-## Features and configuration
-
-- Guided installation of supported extracted Xbox 360 content and content packages (game, DLC and Title Update), including the 0.0.2.1 update configuration. Supported content and translations are handled at runtime without modifying original game source files.
-- Persistent game folder and configurable `user_data` (saves, DLC and achievements); Xenia save import, backup/restore, editor for four players' names and credits, optional FPS overlay, Steam shortcut export with artwork.
-- Launcher in English, Brazilian Portuguese and Spanish, with display mode, resolution, language, scaling, FPS and installation settings.
-- Controllers, remappable keyboard and up to four local profiles; split-screen exists but needs broader validation.
-
-| Action | Default key |
+| | |
 | --- | --- |
-| Start / Pause | Enter |
-| Confirm / A | Space |
-| Accelerate / RT | E |
-| Brake / LT | Q |
-| Steering | A/D or arrow keys |
+| **System** | Windows 10/11 64-bit, or Linux with glibc 2.38 or newer |
+| **Minimum: 720p, 60 FPS, effects off (estimate)** | Processor with 4 cores and 8 threads (Ryzen 3 3100, Core i3-10100). 8 GB of RAM. Vulkan 1.3 graphics card with 2 GB (GeForce GTX 1050, Radeon RX 560) or an integrated Radeon 660M. |
+| **Recommended: 4K, 120 FPS, Cinematic effects (estimate)** | Processor with 8 cores (Ryzen 7 5700X, Core i7-12700). 16 GB of RAM. Graphics card with 12 GB or more, of the level of a GeForce RTX 5070 Ti or Radeon RX 9070 XT. |
+| **Disk** | 2 GB, and 4.5 GB more for the optional HD textures |
+| **Where the estimates come from** | Measured on two machines. ROG Ally Z1 Extreme (CachyOS): 119.5 FPS at 720p with 20 W, 2.3 GB of memory in use, and up to 4.6 GB with Cinematic at 1080p. PC with a Ryzen 7 5700X, 32 GB and a GeForce RTX 5060 Ti (Windows): at 4K the card takes about 8 ms per frame with effects off, enough for 125 FPS, and 8 to 13 ms with Cinematic, enough for 75 to 125 FPS. The other models named here were not tested. |
+| **Input** | Controller or keyboard, up to 4 local players |
 
-### Graphics and performance
+## Install
 
-The current backend offers windowed, borderless and fullscreen modes, FSR 1 scaling/sharpening, experimental FSR 3.1 reconstruction, optional FXAA, anisotropic filtering up to 16x, parallel shader compilation, persistent caches and background cache saving. FPS limits: 30, 40, 60, 90 and 120; experimental unlimited presentation uses a 60 Hz virtual clock.
+1. **Windows:** Extract the ZIP to a folder of its own and open `Launcher-Config.exe`.<br>**Linux:** Allow the AppImage to run (`chmod +x HydroThunderPORT*.AppImage`) and open it.
+2. Choose your game, the update 0.0.2.1 and the DLC. The launcher prepares a copy and does not change the originals.
+3. Pick Original or Reworked and press Play. Settings can create a Steam shortcut.
 
-FSR 3.1 lacks full in-game motion-vector data. Upscaling is not frame generation; choosing FSR 3.1 does not generate frames. Cache compatibility depends on hardware, driver and build.
+Coming from an older version? Extract the new one to another folder. The launcher remembers where the game and the saves are.
 
-### Optional Lossless Scaling integration
+## RecompLauncher
 
-The launcher can detect a separately purchased Steam copy, configure Windows profiles with backups and select a frame-generation multiplier. On Linux it provides setup guidance for the external `lsfg-vk` layer and reports requested settings in an overlay. Lossless Scaling is not included; Linux requires a compatible Vulkan layer in addition to the Steam app. End-to-end validation remains incomplete.
-
-## Installation
-
-### Windows
-
-1. Extract `Hydro-Thunder-FINAL-BUILD-Windows-PGO.zip` from [Releases](https://github.com/monscriser/HydroThunderPORT/releases).
-2. Open `Launcher-Config.exe` and select your game, DLC and update files.
-3. Configure video and controls, then select Play.
-
-After setup, `HydroThunder.exe` can be launched directly. Use the launcher for settings, saves and Steam shortcuts.
-
-### Linux / AppImage
-
-1. Download the Linux AppImage from [Releases](https://github.com/monscriser/HydroThunderPORT/releases).
-2. If needed, make it executable: `chmod +x HydroThunder*.AppImage`.
-3. Open it, select your legally obtained game files, configure and select Play.
-
-Export a Steam shortcut from the launcher to start the game directly through Steam.
-
-### Optional frame generation
-
-- **Windows:** Install and launch your purchased Lossless Scaling Steam app, close it and enable integration in the launcher. Start with 2x. Close Lossless Scaling before changing profile settings.
-- **Linux:** Install the purchased app, select the appropriate `lsfg-vk` Steam branch, install a compatible 2.x Vulkan layer for your distribution, run its health check, then rescan and enable integration. Follow the layer's own documentation.
-
-## Saves, updates and compatibility
-
-The game directory selection persists. Back up saves before changing builds, extract into a separate application folder, verify the game path and keep the previous build until testing is complete. Never delete the actual game directory when removing an old launcher.
-
-Performance depends on hardware, drivers, settings, track and cache state. Static recompilation does not guarantee an advantage over Xenia. Frame generation cannot increase the underlying simulation rate or remove input latency.
+The package carries the integration file of RecompLauncher: guided setup, straight to the game, settings, saves in the cloud, check of your copy and the mods folder.
 
 ## Known limitations
 
-- FINAL BUILD closes the 1.x technical cycle; routine updates are not planned. The future 2.0 renderer is not included.
-- Split-screen with three or four physical controllers remains untested, although all four profiles were checked. Close the game before editing save credits.
-- Broader Linux/CachyOS/Steam Deck and handheld validation is still limited; ROG Ally observations are not universal guarantees.
-- Lossless Scaling requires further end-to-end testing. The in-game overlay does not independently verify generated frames; Linux counters depend on external overlays and layer ordering.
-- Above-refresh-rate or unlimited presentation can cause uneven pacing, tearing or regressions. Unlimited mode lacks exhaustive physics/audio validation.
-- Unlisted shaders may still hitch once; graphical issues such as colored gate lights visible through scenery may remain.
-- Steam shortcut export needs wider real-installation testing; some errors are Portuguese-only.
-- FSR 3.1 lacks complete temporal inputs.
+- Frame generation is experimental: it was not confirmed yet on a handheld, and foam can look softer in the frames it makes.
+- FSR 3.1 and XeSS can leave trails in the foam. NVIDIA DLSS needs Windows and an RTX card (RTX 40 or newer for frame generation).
+- 21:9 and 32:9 were tested in windows of that shape, not yet on a real ultrawide screen.
+- With effects on, the first opening of each track takes a few seconds more.
+- There is no Xbox LIVE: races are on one computer.
+
+## Versions
+
+| | |
+| --- | --- |
+| **2.0.0 REWORKED** | Native Vulkan renderer, Reworked mode, graphics effects, boats made by players, new launcher |
+| **1.3.0 FINAL BUILD** | Shaders of every track prepared before the menu |
+| **1.2.0 BETA** | Less driver work per draw; the audio thread stopped spinning on Linux |
+| **1.1.0 BETA** | Save editor, players 3 and 4, anisotropic filtering |
+| **1.0.0 BETA** | PGO builds and the choice of the saves folder |
 
 ## Building from source
 
-Generate the recompiled game code yourself from your own game copy: `app/generated-updated/` is not distributed here. Build scripts: [`tools/`](tools/) and [`tools/wsl/`](tools/wsl/). PGO uses CMake `-DHT_PGO=USE -DHT_PGO_PROFILE=<file>` and profiles in [`pgo/`](pgo/), with `build_pgo.sh` / `build_pgo_linux.sh`; Linux also needs the profile runtime from `build_profile_runtime.sh`.
+Everything written for this project builds from the repository, without any file of the game: launcher, importer, renderer and runtime, for Windows and Linux. [GitHub Actions](.github/workflows/build.yml) does it on every change. The recompiled code of the game is not here: you make it from your own copy. Follow [docs/BUILDING.md](docs/BUILDING.md).
 
-The project uses ReXGlue, Xenia-derived compatibility components, Vulkan and Dear ImGui. See [`licenses/`](licenses/) and [`LICENSE-ReXGlue`](LICENSE-ReXGlue) for applicable third-party terms.
+## Report a problem
 
-## Issues and contributions
-
-When reporting an [issue](https://github.com/monscriser/HydroThunderPORT/issues), include the release, OS, driver, CPU/GPU/RAM, display and FPS settings, frame-generation status, track/mode, reproduction steps, relevant logs and screenshots/video when useful. Compare against Xenia under matching conditions. Reports may help inform 2.0; they do not imply a scheduled 1.x fix.
-
-Never upload copyrighted game content, DLC, updates or personal save data to public issues.
+Open an [issue](https://github.com/monscriser/HydroThunderPORT/issues) with the version, system, graphics card and driver, the track, and what you did before the problem. Never attach game files.
 
 ## Support my work
 
 If you would like to support my work as an independent developer, you can do so on [Patreon](https://www.patreon.com/monscriser). Support is entirely optional: every release stays free and identical for everyone, and no game files are ever offered.
 
-## Credits and legal notice
+## Credits
 
-Special thanks to visibou and [htrecomp](https://github.com/visibou/htrecomp), the foundation of this port and the original documentation of the save checksum format. Thanks to the contributors to ReXGlue, Xenia, Dear ImGui, FidelityFX, lsfg-vk and the graphics/emulation community. Steam artwork belongs to its SteamGridDB contributors, including Monscriser.
+Thank you to every person and project below. The licenses are in [`licenses/`](licenses/).
 
-HydroThunderPORT is an unofficial community project, not affiliated with or endorsed by Microsoft, Xbox or the original developers/publishers. Original names, artwork and assets belong to their respective rights holders. No proprietary game or Lossless Scaling files are distributed. Respect third-party licenses when reusing or redistributing code.
+**The game**
+
+- [Vector Unit](https://www.vectorunit.com/): made Hydro Thunder Hurricane; Microsoft Game Studios published it
+- Midway: made the first Hydro Thunder
+
+**Foundation**
+
+- [htrecomp](https://github.com/visibou/htrecomp), by visibou: the start of this port, and the notes on the save format
+- [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk), by Tom Clay and contributors: turns the Xbox 360 code into native code
+- [Xenia](https://github.com/xenia-project/xenia), by Ben Vanik and contributors: the emulator ReXGlue comes from
+- [NativeXRenderer](https://github.com/ElGuslml/NativeXRenderer), by Gustavo Garcia (ElGuslml): the base of the new renderer
+- [DiligentCore](https://github.com/DiligentGraphics/DiligentCore), by Diligent Graphics: the Vulkan layer of the renderer
+- [XexTool-RE](https://github.com/mrtitanic777/XexTool-RE), by Logan Greer and contributors: reads your copy of the game
+
+**Ideas and references**
+
+- [Xenia Canary](https://github.com/xenia-canary/xenia-canary): ways to spend less processor time on drawing
+- [Xenia Edge](https://github.com/has207/xenia-edge), by has207: faster texture uploads and constants
+- [peerloomllc/xenia-canary](https://github.com/peerloomllc/xenia-canary): dynamic constant buffers
+- [King Kong Recompiled](https://github.com/TekRantGaming/king-kong-recompiled), by TekRantGaming and contributors: finding the camera of the scene (adapted code)
+- [Unleashed Recompiled](https://github.com/hedge-dev/UnleashedRecomp): the idea of a native renderer that NativeXRenderer follows
+- [Hell's Gate](https://github.com/florinp93/hells-gate-recomp), by florinp93: that idea on ReXGlue with DiligentCore
+- [PiratesAtWorldsEndRecomp](https://github.com/ElGuslml/PiratesAtWorldsEndRecomp) and [GHWoRRecomp](https://github.com/ElGuslml/GHWoRRecomp), by ElGuslml: NativeXRenderer in other games
+- [UFC3ReX](https://github.com/360recomper/UFC3ReX) and [WWE-SVR2010-RECOMP](https://github.com/nefariousjosiah/WWE-SVR2010-RECOMP): projects studied during planning
+- [UFC3MONS](https://github.com/monscriser/UFC3MONS): sister project: launcher and performance work
+- [Lossless Scaling](https://store.steampowered.com/app/993090/): [lsfg-vk](https://github.com/PancakeTAS/lsfg-vk) by PancakeTAS and its [Decky plugin](https://github.com/eugeniosegala/decky-lsfg-vk-experimental): frame generation in the earlier versions
+
+**Picture**
+
+- [AMD FidelityFX](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK): FSR 3.1 and frame generation, [FSR 1](https://github.com/GPUOpen-Effects/FidelityFX-FSR) and [CAS](https://github.com/GPUOpen-Effects/FidelityFX-CAS)
+- [NVIDIA DLSS](https://github.com/NVIDIA/DLSS) and [Image Scaling](https://github.com/NVIDIAGameWorks/NVIDIAImageScaling)
+- [Intel XeSS](https://github.com/intel/xess): upscaling on Windows
+- [SMAA](https://github.com/iryoku/smaa), by Jorge Jimenez, Jose I. Echevarria, Belen Masia, Fernando Navarro and Diego Gutierrez
+- [hdtext](https://github.com/hdtext/hdtexthydrothunder): the optional HD textures
+
+**Libraries and tools**
+
+- [Dear ImGui](https://github.com/ocornut/imgui), by Omar Cornut: the launcher and the panels
+- [SDL](https://github.com/libsdl-org/SDL) and [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB): controllers
+- [FFmpeg](https://ffmpeg.org/): sound of the game
+- [LLVM](https://llvm.org/) and [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) by Martin Storsjö: the compiler
+- [Khronos](https://github.com/KhronosGroup): Vulkan Headers and Loader, SPIRV-Cross, SPIRV-Tools, SPIRV-Headers and glslang
+- [volk](https://github.com/zeux/volk), Vulkan Memory Allocator, libmspack, fmt, spdlog, toml++, UTF8-CPP, SIMDe, xxHash, o1heap and aes_128
+- [three.js](https://github.com/mrdoob/three.js) and [SimpleWebAuthn](https://github.com/MasterKale/SimpleWebAuthn): the mods site
+- [RecompLauncher](https://github.com/elripalda/RecompLauncher), by elripalda: the integration format
+
+**Art and letters**
+
+- [SteamGridDB](https://www.steamgriddb.com/game/34946): art for Steam by CriticalComposer, JayTYo, mickeya42 and Monscriser
+- [Barlow](https://github.com/jpt/barlow), Anybody, Roboto, Karla and Noto Sans SC: the fonts
+
+**Community**
+
+- [Xarishark](https://github.com/Xarishark): the start of the RecompLauncher support, and a LAN race proposal
+- [undecuple](https://github.com/undecuple): the frame rate limit that was not saved
+- [Reports](https://github.com/monscriser/HydroThunderPORT/issues?q=is%3Aissue): I-IALIL, CasePB85, suxel33, FaboDiaz, LanderExtremo, ncflagg, socraiorio-max, avidichard, KChito-HDMI and game713
+- [Boats](https://hydrothunderport.pages.dev/): everyone who makes, rates and races them
+
+Unofficial community project, not affiliated with Microsoft, Xbox or Vector Unit. Names and artwork of the game belong to their owners. No game files are distributed.

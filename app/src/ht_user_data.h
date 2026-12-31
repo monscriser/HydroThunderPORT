@@ -4,6 +4,7 @@
 // as it was (a backup the player may remove). If the new place already has a user_data
 // with something in it, the player decides: use it as it is, or bring the current data
 // (the folder that was there is renamed to user_data-anterior-<time>, not removed).
+#include "ht_instance.h"
 #include "ht_library_paths.h"
 #include "ht_save_backup.h"
 #include <chrono>
@@ -23,7 +24,7 @@ inline bool HasData(const fs::path& folder) {
   std::error_code ec;
   if (!fs::is_directory(folder, ec)) return false;
   for (const auto& item : fs::recursive_directory_iterator(folder, ec))
-    if (item.is_regular_file(ec)) return true;
+    if (item.is_regular_file(ec) && item.path().filename() != instance::kFile) return true;
   return false;
 }
 inline bool Same(const fs::path& a, const fs::path& b) {
@@ -51,7 +52,7 @@ inline void Check(const fs::path& from, const fs::path& to) {
 inline size_t CopyAll(const fs::path& from, const fs::path& to) {
   size_t count = 0;
   for (const auto& item : fs::recursive_directory_iterator(from)) {
-    if (item.is_symlink()) continue;
+    if (item.is_symlink() || item.path().filename() == instance::kFile) continue;
     const auto dest = to / fs::relative(item.path(), from);
     if (item.is_directory()) { fs::create_directories(dest); continue; }
     if (!item.is_regular_file()) continue;
@@ -67,7 +68,7 @@ struct Result { fs::path from, to, kept_aside; size_t files = 0; bool used_exist
 // to_default: back to <library>/user_data. Otherwise to = TargetFor(picked).
 inline Result Change(const fs::path& library, const fs::path& to, bool to_default, Mode mode) {
   Result r;
-  r.from = UserDataRoot(library);
+  r.from = OriginalUserDataRoot(library);
   r.to = to;
   if (Same(r.from, r.to)) {
     RememberUserDataRoot(to_default ? fs::path{} : r.to);
@@ -84,6 +85,16 @@ inline Result Change(const fs::path& library, const fs::path& to, bool to_defaul
       fs::create_directories(r.to);
     }
     if (fs::is_directory(r.from)) r.files = CopyAll(r.from, r.to);
+    // The profile of Reworked lives beside this folder and goes with it.
+    const auto own = mode::Profile(mode::Mode::kReworked, r.from), own_to = mode::Profile(mode::Mode::kReworked, r.to);
+    if (HasData(own)) {
+      if (HasData(own_to)) {
+        auto aside = own_to;
+        aside += "-anterior-" + std::to_string(std::chrono::system_clock::now().time_since_epoch().count());
+        fs::rename(own_to, aside);
+      }
+      r.files += CopyAll(own, own_to);
+    }
   }
   RememberUserDataRoot(to_default ? fs::path{} : r.to);
   return r;

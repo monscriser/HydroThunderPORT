@@ -1,0 +1,26 @@
+--- a/include/rex/graphics/pipeline/texture/cache.h
++++ b/include/rex/graphics/pipeline/texture/cache.h
+@@ -486,6 +486,8 @@
+   // to the implementation that are used in their destructor, and will become
+   // invalid if the implementation is destroyed before the texture.
+   void DestroyAllTextures(bool from_destructor = false);
++  // Destroys these textures, none of which the GPU may be using.
++  void HtDestroyTextures(const std::vector<Texture*>& textures);
+ 
+   // Whether the signed version of the texture has a different representation on
+   // the host than its unsigned version (for example, if it's a fixed-point
+--- a/src/graphics/pipeline/texture/cache.cpp
++++ b/src/graphics/pipeline/texture/cache.cpp
+@@ -811,6 +811,12 @@
+   COUNT_profile_set("gpu/texture_cache/textures", 0);
+ }
+ 
++void TextureCache::HtDestroyTextures(const std::vector<Texture*>& textures) {
++  if (textures.empty()) return;
++  ResetTextureBindings();  // one may still be bound since its last draw
++  for (Texture* texture : textures) textures_.erase(TextureKey(texture->key()));
++}
++
+ TextureCache::Texture* TextureCache::FindOrCreateTexture(TextureKey key) {
+   // Check if the texture is a scaled resolve texture.
+   if (IsDrawResolutionScaled() && key.tiled && IsScaledResolveSupportedForFormat(key)) {

@@ -6,3 +6,7 @@
 #define IDI_ICON1 101
 
 IDI_ICON1 ICON "icon.ico"
+
+// Narrow file names are UTF-8. Without it the engine cannot open the settings
+// and the achievements when a folder of the path has an accent.
+1 24 "utf8.manifest"

@@ -1,0 +1,33 @@
+--- a/src/graphics/graphics_system.cpp
++++ b/src/graphics/graphics_system.cpp
+@@ -39,6 +39,9 @@
+                     "Store shaders persistently and load them when loading games to avoid "
+                     "runtime spikes and freezes when playing the game not for the first time.");
+ 
++REXCVAR_DEFINE_INT32(ht_vblank_spin_margin_us, 600, "GPU",
++                     "Experimental maximum active wait before the guest vblank deadline in microseconds.");
++
+ namespace {
+ 
+ rex::graphics::CommandProcessor::SwapPostEffect ParseSwapPostEffect(
+@@ -159,6 +162,9 @@
+         // absolute deadline with a high-resolution sleep, delivers at most a
+         // couple of missed beats, and drops the rest after a real stall.
+         using SteadyClock = std::chrono::steady_clock;
++        const auto spin_margin =
++            std::chrono::microseconds(std::clamp(REXCVAR_GET(ht_vblank_spin_margin_us), 0, 600));
++        REXGPU_INFO("Guest vblank spin window {} us", spin_margin.count());
+         auto next_deadline = SteadyClock::now();
+         while (vsync_worker_running_) {
+           const bool vsync = REXCVAR_GET(vsync);
+@@ -174,9 +180,7 @@
+           }
+           if (next_deadline > now) {
+             auto remaining = next_deadline - now;
+-            // Coarse sleep until ~0.6 ms before the deadline, then yield-spin
+-            // the rest for an accurate beat.
+-            const auto spin_margin = std::chrono::microseconds(600);
++            // Sleep first, then yield only for the final part of the deadline.
+             if (remaining > spin_margin) {
+               rex::thread::NanoSleep(
+                   std::chrono::duration_cast<std::chrono::nanoseconds>(remaining - spin_margin)

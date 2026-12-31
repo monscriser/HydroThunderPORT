@@ -1,0 +1,13 @@
+diff -ru a/thirdparty/sdl3/src/events/SDL_events.c b/thirdparty/sdl3/src/events/SDL_events.c
+--- a/thirdparty/sdl3/src/events/SDL_events.c	2026-12-30 11:56:13.074700455 -0300
++++ b/thirdparty/sdl3/src/events/SDL_events.c	2026-12-30 11:56:13.129454048 -0300
+@@ -57,7 +57,8 @@
+ #define ENUMERATION_POLL_INTERVAL_NS (3 * SDL_NS_PER_SECOND)
+ 
+ // Determines how often to pump events if joysticks or sensors are actively being read
+-#define EVENT_POLL_INTERVAL_NS SDL_MS_TO_NS(1)
++// Hydro Thunder: with a controller open the window woke a thousand times a second, all race long; the game reads it once a frame.
++#define EVENT_POLL_INTERVAL_NS SDL_MS_TO_NS(4)
+ 
+ // Determines how often to pump events if tray items are active
+ #define TRAY_POLL_INTERVAL_NS SDL_MS_TO_NS(50)

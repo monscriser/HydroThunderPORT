@@ -1,0 +1,11 @@
+--- a/EngineFactoryVk.cpp
++++ b/EngineFactoryVk.cpp
+@@ -896,6 +896,8 @@
+         // Sample rate shading: translated shaders write a sample mask with it (an Xbox 360 shader's alpha to
+         // coverage in NativeXRenderer).
+         vkEnabledFeatures.sampleRateShading = vkDeviceFeatures.sampleRateShading;
++        // User clip planes of translated Xbox 360 vertex shaders (the cut of a reflection at the water level).
++        vkEnabledFeatures.shaderClipDistance = vkDeviceFeatures.shaderClipDistance;
+         vkEnabledFeatures.drawIndirectFirstInstance               = vkDeviceFeatures.drawIndirectFirstInstance;
+         vkEnabledFeatures.shaderStorageImageMultisample           = vkDeviceFeatures.shaderStorageImageMultisample;
+         vkEnabledFeatures.shaderStorageImageReadWithoutFormat     = vkDeviceFeatures.shaderStorageImageReadWithoutFormat;

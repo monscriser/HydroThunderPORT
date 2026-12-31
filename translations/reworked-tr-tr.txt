@@ -1,0 +1,34 @@
+# Texts of Reworked: key<TAB>value. Made by tools/languages/make_game.py.
+Option_Difficulty	ZORLUK
+Common_DifficultyI	ÇILGIN
+Option_Championship_ChampC1_Info	Düzey: Acemi. Her tekne. 2 etkinlik.
+Option_Championship_ChampC2_Info	Düzey: Acemi. Her tekne. 3 etkinlik.
+Option_Championship_ChampB1_Info	Düzey: Profesyonel. Her tekne. 3 etkinlik.
+Option_Championship_ChampB2_Info	Düzey: Profesyonel. Her tekne. 4 etkinlik.
+Option_Championship_ChampB3_Info	Düzey: Profesyonel. Her tekne. 4 etkinlik.
+Option_Championship_ChampA1_Info	Düzey: Uzman. Her tekne. 5 etkinlik.
+Option_Championship_ChampA2_Info	Düzey: Uzman. Her tekne. 6 etkinlik.
+Option_Championship_ChampA3_Info	Düzey: Uzman. Her tekne. 8 etkinlik, hepsi Yarış.
+Option_Championship_ChampA4_Info	Düzey: Uzman. Her tekne. 8 etkinlik, hepsi Kapı Ustası.
+Option_Championship_ChampA5_Info	Düzey: Uzman. Her tekne. 8 etkinlik, hepsi Engel Parkuru.
+HowToPlayBoats_001	TEKNELER. Her teknenin kendi hızlanması, azami hızı, kontrolü ve hava kontrolü vardır. Her tekne her etkinliğe girebilir.\n\nZORLUK. Teknenin hemen altından düzeyi seçin: Acemi, Profesyonel ya da Uzman. Rakiplerin hızını ve kazanabileceğiniz krediyi belirler. Yarışı bitirmekte zorlanıyor musunuz? Aynı tekneyle daha düşük bir düzey deneyin. Çılgın düzeyde rakipler Uzman gibidir, ama tekneniz duvara değerse patlar.\n\nTEKNE TÜRLERİ. Banshee gibi düz tabanlı tekneler virajlarda kayar, Thresher gibi çok gövdeliler suya tutunur, Razorback gibi V gövdeliler güç ve kontrol dengesi sunar. Deneyin. Bilge birinin dediği gibi, her teknenin bir etkinliği, her etkinliğin de bir teknesi vardır.
+ProTip_007	Usta Tavsiyesi:\nYarış ya da Engel Parkuru'nu bitirmekte zorlanıyor musunuz? Acemi düzeyini deneyin. Daha az kredi kazanırsınız ama kazanmak kolaylaşır.
+ProTip_008	Usta Tavsiyesi:\nProfesyonel ve Uzman düzeyleri daha çok kredi kazandırır, ama rekabet daha zorludur.
+BoatBody_Vector_Info	Başlangıç için sağlam bir seçim: Bu V gövde hızlı kalkar ve çok dengelidir, ama hava kontrolü pek iyi değildir.
+BoatBody_Dam_Info	Benzersiz çift gövdeli, dengeli bir hidroplan. Virajlarda yan gider, ama düzlüklerde telafi eder.
+BoatBody_Cutthroat_Info	Harika tutuşu ve etkileyici değerleri Cutthroat'ı kullanması en kolay hızlı teknelerden biri yapar.
+Unlock_Thresher	Thresher artık kullanılabilir.\nProfesyonel düzeyi daha zordur ama daha çok kredi kazandırır.
+Unlock_Cutthroat	Cutthroat artık kullanılabilir.\nUzman düzeyi zordur ama ödülleri büyüktür!
+HowToPlayUnlocking_001	KREDİ. Kredi paradır. Kilitli bir tekne, parkur ya da şampiyona seçip kabul düğmesine basarak satın alın; fiyat kilidin üzerinde, bakiyeniz sol alt köşededir. Hiçbir şey kendiliğinden açılmaz, neyin önce geleceğine siz karar verirsiniz. Oyunun özel boyaları özel marifetlerle gelir; bazı mod tekneleri boyalarını satar.\n\t\nKREDİ KAZANMAK. Yarışta yalnızca ilk 3'e ödeme yapılır. Kapı Ustası, Engel Parkuru ve Şampiyona kupalar için öder. Kazandığınız etkinlikler yeniden öder, yani istediğiniz gibi oynayın.\n\t\nDAHA ÇOK RİSK, DAHA ÇOK ÖDÜL. Profesyonel ve Uzman düzeyleri daha çok öder. Ama daha zordur. Yani, her şeyin bir bedeli var.\n\t
+HowToPlaySP_001	YARIŞ. 15 rakip teknenin arasından hızla sıyrılın. Kupa ve kredi ilk 3'e verilir.\n\t\nKAPI USTASI. Geçtiğiniz her kapı göstergenize turbo ekler. Kaçırdığınız her kapı göstergeyi boşaltır ve ceza süresi ekler. Kupa ve krediler bitirme sürenize göre verilir.\n\t\nENGEL PARKURU. Sıradan bir zamana karşı yarış... patlayan varillerle. Kupa ve krediler bitirme sürenize göre verilir.\n\t\nŞAMPİYONA. Karışık etkinliklerden oluşan bir seride 15 sürücüyle yarışın. Her etkinlikteki derecenize göre puan alırsınız, kazancınızı toplam puan belirler.
+HowToPlayMP_001	YARIŞ. 4 oyuncuya kadar serbest bir yarış serisi. Her yarıştaki derecenize göre puan (ve hava atma hakkı) kazanın. Kupa ve kredi ilk 3'e verilir.\n\t\nLASTİK ÖRDEK. Oyuncular Kırmızı ve Mavi takımlara ayrılır. Her takım Lastik Ördek'i kullanacak bir oyuncu seçer. Amaç, takımınızın ördeğini rakip ördekten önce bitişe ulaştırmaktır. Ne pahasına olursa olsun.\n\t\nBÖLÜNMÜŞ EKRAN. Aynı ekranda, her biri kendi kumandasıyla 4 oyuncuya kadar oynayın.\n\t
+ProTip_011	Usta Tavsiyesi:\nKredilerinizi harcayabilirsiniz. Fiyatını görmek ve satın almak için kilitli bir tekne ya da parkur seçin. Kazandığınız etkinlikler yeniden öder.
+BoatBody_RubberDucky_Info	Hızlı değil. Çevik de değil. Havalı hiç değil. Ama Lastik Ördek'le birini yenerseniz ömrünüzün sonuna dek onunla dalga geçebilirsiniz.
+Reworked_Word_1_Title	Reworked Modu (1/3)
+Reworked_Word_1	İlerlemeniz Original'dan ayrıdır ve sıfırdan başlar. Başarımları yeniden kazanın.\nYalnızca kürsü kredi alır. Tekne, parkur ve yükseltmelere harcayın.
+Reworked_Word_2_Title	Reworked Modu (2/3)
+Reworked_Word_2	Garaj'da teknelerinizi boyayın, adlandırın ve sınırlarına dek yükseltin.\nLastik Ördek de yarışır. Topluluğun teknelerini başlatıcıdan alın.
+Reworked_Word_3_Title	Reworked Modu (3/3)
+Reworked_Word_3	Çılgın düzeyde duvarlar teknenizi patlatır. Fotoğraf modu duraklatma menüsündedir.\nGrafik, kontroller ve hileler: Reworked altında. HD dokular: başlatıcıda.
+Reworked_Try_Title	REWORKED'İ DENEYİN
+Reworked_Try	Reworked oyunun yeni sürümüdür: garaj, yükseltmeler, boyalar ve Çılgın düzeyi.\nBuradaki ilerlemeniz aynen kalır. Denemek için başlatıcıda Reworked'i seçin.

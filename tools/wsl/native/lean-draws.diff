@@ -1,0 +1,293 @@
+--- a/src/commands.cpp
++++ b/src/commands.cpp
+@@ -197,8 +197,10 @@
+   rex::thread::set_current_thread_name("NativeXRenderer");
+   SetThreadRole(false);
+   uint64_t consumed = consumed_.load(std::memory_order_relaxed);
++  uint64_t available = consumed;  // the last reading of produced_: its line stays with the game's thread meanwhile
+   while (!stop_.load(std::memory_order_acquire)) {
+-    if (produced_.load(std::memory_order_acquire) == consumed) {
++    if (available == consumed) available = produced_.load(std::memory_order_acquire);
++    if (available == consumed) {
+       // Empty: spin briefly (the game's thread is usually inside its next call), then sleep.
+       for (uint32_t i = 0; i < 1024 && produced_.load(std::memory_order_acquire) == consumed; ++i) Pause();
+       if (produced_.load(std::memory_order_acquire) == consumed) {
+@@ -221,7 +223,10 @@
+     running_index_ = consumed;
+     execute_(slots_[consumed % kSlots]);
+     ++consumed;
+-    consumed_.store(consumed, std::memory_order_seq_cst);
++    // The full fence only every eighth command and at the queue's end: it waits for everything the draw wrote to
++    // write-combined memory. A waiter that asks to be woken between two (WaitConsumed) is seen at the next.
++    const bool fence = !g_lean_draws.load(std::memory_order_relaxed) || !(consumed & 7) || available == consumed;
++    consumed_.store(consumed, fence ? std::memory_order_seq_cst : std::memory_order_release);
+     if (consumed >= wake_at_.load(std::memory_order_seq_cst)) {
+       std::lock_guard lock(mutex_);
+       wake_at_.store(UINT64_MAX, std::memory_order_seq_cst);
+--- a/src/draw.cpp
++++ b/src/draw.cpp
+@@ -1,6 +1,7 @@
+ // NativeXRenderer - see draw.h.
+ 
+ #include "draw.h"
++#include "commands.h"
+ 
+ #include "race_pipelines.h"
+ #include "gpu_passes.h"
+@@ -47,6 +48,10 @@
+ REXCVAR_DEFINE_STRING(native_x_renderer_dump_memexport, "", "NativeXRenderer",
+                       "UFC3MONS diagnostic: an existing folder; the first 8 draws with memory export save their color "
+                       "target (raw texels, me-NN-<w>x<h>-f<host format>.bin) and the exported memory (me-NN-export.bin)");
++REXCVAR_DEFINE_BOOL(native_x_renderer_lean_draws, true, "NativeXRenderer",
++                    "Hydro Thunder: float constants uploaded only when they changed, the index buffer bound once, fewer fences");
++REXCVAR_DEFINE_INT32(native_x_renderer_lean_check, 0, "NativeXRenderer",
++                     "Test: 1 compares the float constants of every upload saved with the last one made; 2 with one wrong on purpose");
+ REXCVAR_DEFINE_BOOL(native_x_renderer_msaa_centroid, true, "NativeXRenderer",
+                     "With msaa2 or msaa4, interpolate at covered samples: no bright rim on silhouettes (D151)");
+ REXCVAR_DEFINE_BOOL(native_x_renderer_shorts_normal_map, true, "NativeXRenderer",
+@@ -1338,6 +1343,11 @@
+     system_constants_.ndc_scale[2] *= 1.0f + pull;
+     system_constants_.ndc_offset[2] = system_constants_.ndc_offset[2] * (1.0f + pull) - pull;
+   }
++  const uint64_t frame = device_->frames_presented();
++  if (uploaded_frame_ != frame) {
++    lean_ = REXCVAR_GET(native_x_renderer_lean_draws);
++    g_lean_draws.store(lean_, std::memory_order_relaxed);
++  }
+   {
+     MappedBuffer map(context, system_constants_buffer_);
+     std::memcpy(map.data(), &system_constants_, sizeof(system_constants_));
+@@ -1346,9 +1356,36 @@
+   // The vertex shader's are also kept for the object motion (D48).
+   vertex_constants_.clear();
+   vertex_registers_.clear();
++  static int lean_check = 0;
++  if (uploaded_frame_ != frame) lean_check = REXCVAR_GET(native_x_renderer_lean_check);
++  auto constants_hash = [&](uint32_t stage) {  // FNV-1a over the registers the shader reads
++    uint64_t hash = 14695981039346656037ull;
++    const auto& map = stage_shaders[stage]->constant_register_map();
++    const uint32_t* values = &regs[stage ? rg::XE_GPU_REG_SHADER_CONSTANT_256_X : rg::XE_GPU_REG_SHADER_CONSTANT_000_X];
++    for (uint32_t c = 0; c < 1024; ++c) {
++      if ((map.float_bitmap[c >> 8] >> ((c >> 2) & 63)) & 1) hash = (hash ^ values[c]) * 1099511628211ull;
++    }
++    return hash;
++  };
+   for (uint32_t stage = 0; stage < 2; ++stage) {
+     const rg::SpirvShader* shader = stage_shaders[stage];
+     if (!shader || !shader->constant_register_map().float_count) continue;
++    // This pipeline's are still those of its last draw of this frame. The sizes of textures written into them below
++    // come from the textures: only with the last draw's, or where there are none to write.
++    if (lean_ && pipeline->uploaded_frame[stage] == frame && pipeline->uploaded_version[stage] == constants_version[stage] &&
++        !(!stage && (object_motion_on_ || camera_vote_on_)) &&
++        (textures_kept || (texture_size_constants_.empty() && !(stage == 1 && shadow_filter_sizes_)))) {
++      if (lean_check) {
++        static uint64_t saved = 0, wrong = 0;
++        ++saved;
++        if (constants_hash(stage) + (lean_check == 2 && saved % 100000 == 7) != pipeline->checked[stage]) ++wrong;
++        if (saved % 500000 == 0) REXLOG_INFO("[nxr-lean] {} uploads saved compared, {} different", saved, wrong);
++      }
++      continue;
++    }
++    if (lean_check) pipeline->checked[stage] = constants_hash(stage);
++    pipeline->uploaded_frame[stage] = frame;
++    pipeline->uploaded_version[stage] = constants_version[stage];
+     MappedBuffer map(context, pipeline->float_constants[stage]);
+     uint8_t* out = map.data();
+     const rg::Shader::ConstantRegisterMap& constants = shader->constant_register_map();
+@@ -1464,7 +1501,6 @@
+   // The bool/loop constants: uploaded when they differ from the last upload of this frame (D81); they rarely
+   // change. The fetch constants change with nearly every draw (its textures): compared, they cost more than the
+   // upload they would save.
+-  uint64_t frame = device_->frames_presented();
+   const auto* bool_loop = reinterpret_cast<const uint8_t*>(&regs[rg::XE_GPU_REG_SHADER_CONSTANT_BOOL_000_031]);
+   if (uploaded_frame_ != frame || std::memcmp(uploaded_bool_loop_.data(), bool_loop, kBoolLoopConstantsSize)) {
+     MappedBuffer map(context, bool_loop_constants_buffer_);
+@@ -1718,8 +1754,13 @@
+       return false;
+   }
+   if (index_buffer) {
+-    context->SetIndexBuffer(index_buffer, index_offset, RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
+     DrawIndexedAttribs attribs{primitives.host_draw_vertex_count, index_type, DRAW_FLAG_NONE};
++    const uint32_t index_shift = index_type == VT_UINT16 ? 1 : 2;
++    if (lean_ && !(index_offset & ((1u << index_shift) - 1))) {  // the same binding for every draw of the buffer
++      attribs.FirstIndexLocation = uint32_t(index_offset >> index_shift);
++      index_offset = 0;
++    }
++    context->SetIndexBuffer(index_buffer, index_offset, RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
+     context->DrawIndexed(attribs);
+   } else {
+     DrawAttribs attribs{primitives.host_draw_vertex_count, DRAW_FLAG_NONE};
+@@ -2041,6 +2082,7 @@
+       };
+       upload(pipeline.float_constants[0], draw.constants_size);
+       upload(pipeline.previous_float_constants, draw.constants_size);
++      uploaded_frame_ = pipeline.uploaded_frame[0] = UINT64_MAX;  // not the draws' any more
+       upload(system_constants_buffer_, sizeof(system_constants_));
+       upload(bool_loop_constants_buffer_, kBoolLoopConstantsSize);
+       upload(fetch_constants_buffer_, kFetchConstantsSize);
+--- a/src/draw.h
++++ b/src/draw.h
+@@ -90,6 +90,8 @@
+   // vertices and indices, `regs` being its registers, if its vertex shader has been analyzed already (a new one is
+   // analyzed at its draw); then UploadAhead requests them all at once, so that their copies are recorded with the
+   // draw's own, and the draws find their data uploaded.
++  // Per stage: goes up when its float constants are written (Execute, renderer.cpp).
++  std::array<uint64_t, 2> constants_version{};
+   void SetUploadAhead(void (*callback)()) { upload_ahead_ = callback; }
+   void AddDrawRanges(const StateTracker::Program& vertex_program, const rex::graphics::RegisterFile& regs,
+                      std::vector<std::pair<uint32_t, uint32_t>>& ranges);
+@@ -426,6 +428,8 @@
+   // the same buffer.
+   std::array<uint8_t, (8 + 32) * 4> uploaded_bool_loop_{};
+   uint64_t uploaded_frame_ = UINT64_MAX;
++  // Hydro Thunder: native_x_renderer_lean_draws, read once a frame.
++  bool lean_ = true;
+   Stats stats_;
+ };
+ 
+--- a/src/pipelines.h
++++ b/src/pipelines.h
+@@ -145,6 +145,8 @@
+   bool textures_set = false;
+   // Per stage: the shader's float constants (16 bytes each, packed as the SDK packs them).
+   std::array<Diligent::RefCntAutoPtr<Diligent::IBuffer>, 2> float_constants;
++  // The frame they were last uploaded in and the registers' version then (DrawPath::constants_version).
++  std::array<uint64_t, 2> uploaded_frame{UINT64_MAX, UINT64_MAX}, uploaded_version{}, checked{};  // checked: lean_check only
+   // Made with the resource signature (D131): its buffers are the signature's, the float constants set in each shader
+   // resource binding, its textures and samplers named by their place.
+   bool signature = false;
+--- a/src/renderer.cpp
++++ b/src/renderer.cpp
+@@ -3872,6 +3872,14 @@
+   g_stats = {};
+ }
+ 
++#if HT_PLUGIN_PGO_GEN
++extern "C" int __llvm_profile_write_file(void);
++// Its own function: Execute keeps the shape the profile is for.
++[[gnu::noinline]] void WriteProfile() {
++  static uint32_t frames = 0;
++  if (++frames % 100 == 0) __llvm_profile_write_file();
++}
++#endif
+ void Execute(Command& c) {
+   // Before every command; the timeout is checked one command in 16, a few microseconds apart (D139: a clock read per
+   // command was 0.4 % of the renderer thread).
+@@ -3879,7 +3887,7 @@
+   if (g_pending_count) PresentPending(false, (++pending_polls & 15) == 0);
+   // A command past the last uploads-ahead window (D98): its data is no longer known to be as the window found it.
+   if (g_draw && g_queue.running_index() >= g_ahead_until) g_draw->EndAheadWindow();
+-  ApplyRecord(c.registers.data(), c.registers.size(), g_registers->values);
++  ApplyRecord(c.registers.data(), c.registers.size(), g_registers->values, g_draw ? g_draw->constants_version.data() : nullptr);
+   switch (c.type) {
+     case Command::Type::kDraw:
+       ExecuteDraw(c);
+@@ -3904,6 +3912,9 @@
+       break;
+     case Command::Type::kFrameEnd:
+       ExecuteFrameEnd(c);
++#if HT_PLUGIN_PGO_GEN  // the training build of the plugin (tools/wsl/build_plugin_pgo.sh): the profile so far
++      WriteProfile();
++#endif
+       break;
+     case Command::Type::kBeginView:
+       ExecuteBeginView(c);
+--- a/src/state.cpp
++++ b/src/state.cpp
+@@ -611,10 +611,17 @@
+   data.push_back(value);
+ }
+ 
+-void ApplyRecord(const uint32_t* record, size_t size, uint32_t* registers) {
++void ApplyRecord(const uint32_t* record, size_t size, uint32_t* registers, uint64_t* constants_version) {
+   for (const uint32_t *p = record, *end = record + size; p + 2 <= end;) {
+     uint32_t kind = p[0] >> 24, count = p[0] & 0xFFFFFF;
+     uint32_t* dst = registers + p[1];
++    if (constants_version && count) {
++      constexpr uint32_t kVertex = rex::graphics::XE_GPU_REG_SHADER_CONSTANT_000_X,
++                         kPixel = rex::graphics::XE_GPU_REG_SHADER_CONSTANT_256_X, kEnd = kPixel + 1024;
++      const uint32_t first = p[1], end_register = first + count;
++      if (first < kPixel && end_register > kVertex) ++constants_version[0];
++      if (first < kEnd && end_register > kPixel) ++constants_version[1];
++    }
+     p += 2;
+     if (kind == RegisterRecord::kShadow) {
+       for (uint32_t i = 0; i < count; ++i) dst[i] = std::byteswap(p[i]);
+--- a/src/state.h
++++ b/src/state.h
+@@ -71,7 +71,8 @@
+ };
+ 
+ // Writes a record into a register file.
+-void ApplyRecord(const uint32_t* record, size_t size, uint32_t* registers);
++// `constants_version`: two counters, that go up when the vertex or the pixel shader's float constants are written.
++void ApplyRecord(const uint32_t* record, size_t size, uint32_t* registers, uint64_t* constants_version = nullptr);
+ 
+ // Whether the profile's device layout has everything the state tracker reads. If not, logs what is missing
+ // for `feature` (the observer, the renderer), which then stays off.
+--- a/diligent-core/Graphics/GraphicsEngineVulkan/src/DeviceContextVkImpl.cpp
++++ b/diligent-core/Graphics/GraphicsEngineVulkan/src/DeviceContextVkImpl.cpp
+@@ -274,7 +274,13 @@
+ 
+ void DeviceContextVkImpl::SetPipelineState(IPipelineState* pPipelineState)
+ {
+-    RefCntAutoPtr<PipelineStateVkImpl> pOldPipeline = m_pPipelineState;
++    // Hydro Thunder: nothing to do, and no reference taken, for the pipeline that is already set.
++    const PipelineStateVkImpl* const pOldPipeline = m_pPipelineState.RawPtr();
++    if (pOldPipeline != nullptr && pOldPipeline == ClassPtrCast<PipelineStateVkImpl>(pPipelineState))
++        return;
++    // Read before the call below, which may release the old pipeline.
++    const bool OldIsGraphics = pOldPipeline != nullptr && pOldPipeline->GetDesc().IsAnyGraphicsPipeline();
++    const bool OldHasScissor = OldIsGraphics && pOldPipeline->GetGraphicsPipelineDesc().RasterizerDesc.ScissorEnable;
+     if (!TDeviceContextBase::SetPipelineState(pPipelineState, PipelineStateVkImpl::IID_InternalImpl))
+         return;
+ 
+@@ -289,16 +295,14 @@
+     }
+     else
+     {
+-        const PipelineStateDesc& OldPSODesc = pOldPipeline->GetDesc();
+         // Commit all graphics states when switching from non-graphics pipeline
+         // This is necessary because if the command list had been flushed
+         // and the first PSO set on the command list was a compute pipeline,
+         // the states would otherwise never be committed (since m_pPipelineState != nullptr)
+-        CommitStates = !OldPSODesc.IsAnyGraphicsPipeline();
++        CommitStates = !OldIsGraphics;
+         // We also need to update scissor rect if ScissorEnable state was disabled in previous pipeline
+-        if (OldPSODesc.IsAnyGraphicsPipeline())
+-            CommitScissor = !pOldPipeline->GetGraphicsPipelineDesc().RasterizerDesc.ScissorEnable;
+-        pOldPipeline.Release();
++        if (OldIsGraphics)
++            CommitScissor = !OldHasScissor;
+     }
+ 
+     EnsureVkCmdBuffer();
+--- a/diligent-core/Graphics/GraphicsEngine/include/DeviceContextBase.hpp
++++ b/diligent-core/Graphics/GraphicsEngine/include/DeviceContextBase.hpp
+@@ -818,12 +818,12 @@
+ 
+     // Note that pPipelineStateImpl may not be the same as pPipelineState (for example, if pPipelineState
+     // is a reloadable pipeline).
+-    RefCntAutoPtr<PipelineStateImplType> pPipelineStateImpl{pPipelineState, IID_PSOImpl};
+-    VERIFY(pPipelineStateImpl != nullptr, "Unknown pipeline state object implementation");
+-    if (PipelineStateImplType::IsSameObject(m_pPipelineState, pPipelineStateImpl))
++    // Hydro Thunder: no look-up by interface and no reference taken for the pipeline that is already set.
++    PipelineStateImplType* pPipelineStateImpl = ClassPtrCast<PipelineStateImplType>(pPipelineState);
++    if (m_pPipelineState.RawPtr() == pPipelineStateImpl || PipelineStateImplType::IsSameObject(m_pPipelineState, pPipelineStateImpl))
+         return false;
+ 
+-    m_pPipelineState = std::move(pPipelineStateImpl);
++    m_pPipelineState = pPipelineStateImpl;
+     ++m_Stats.CommandCounters.SetPipelineState;
+ 
+     return true;
+@@ -859,7 +859,8 @@
+     Uint64                         ByteOffset,
+     RESOURCE_STATE_TRANSITION_MODE StateTransitionMode)
+ {
+-    m_pIndexBuffer         = ClassPtrCast<BufferImplType>(pIndexBuffer);
++    if (m_pIndexBuffer.RawPtr() != ClassPtrCast<BufferImplType>(pIndexBuffer))
++        m_pIndexBuffer = ClassPtrCast<BufferImplType>(pIndexBuffer);
+     m_IndexDataStartOffset = ByteOffset;
+ 
+ #ifdef DILIGENT_DEVELOPMENT

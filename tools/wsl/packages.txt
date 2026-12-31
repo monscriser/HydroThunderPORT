@@ -1,0 +1,4 @@
+rsync git curl xz-utils patch cmake ninja-build python3 patchelf pkg-config file
+libx11-dev libx11-xcb-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxtst-dev libxfixes-dev libxinerama-dev
+libwayland-dev libxkbcommon-dev wayland-protocols libegl-dev libgl-dev libdrm-dev libgbm-dev
+libasound2-dev libpulse-dev libudev-dev libstdc++-14-dev libgcc-14-dev

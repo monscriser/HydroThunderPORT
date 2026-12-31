@@ -1,0 +1,42 @@
+--- a/nxr/src/device.cpp
++++ b/nxr/src/device.cpp
+@@ -12,2 +12,4 @@
+ #include <rex/ui/surface_gnulinux.h>
++#include <SDL3/SDL_init.h>
++#include <SDL3/SDL_video.h>
+ #endif
+@@ -513,5 +515,31 @@
+   }
+-#else
+-  // The launcher knows the display (SDL).
+-  if (const char* rate = std::getenv("UFC3MONS_DISPLAY_HZ")) return uint32_t(std::max(std::atoi(rate), 0));
++#elif defined(__linux__)
++  // Use the SDL window backing this swap chain, including secondary monitors.
++  // An unknown refresh must leave synchronized generation off.
++  if (!surface_ || !SDL_IsMainThread()) return 0;
++  int count = 0;
++  SDL_Window** windows = SDL_GetWindows(&count);
++  if (!windows) return 0;
++  uint32_t hz = 0;
++  for (int i = 0; i < count; ++i) {
++    const SDL_PropertiesID props = SDL_GetWindowProperties(windows[i]);
++    if (!props) continue;
++    if (surface_->GetType() == rex::ui::Surface::kTypeIndex_WaylandSurface) {
++      const auto& wayland = static_cast<const rex::ui::WaylandSurface&>(*surface_);
++      if (SDL_GetPointerProperty(props, SDL_PROP_WINDOW_WAYLAND_SURFACE_POINTER, nullptr) != wayland.surface())
++        continue;
++    } else if (surface_->GetType() == rex::ui::Surface::kTypeIndex_XcbWindow) {
++      const auto& xcb = static_cast<const rex::ui::XcbWindowSurface&>(*surface_);
++      if (SDL_GetNumberProperty(props, SDL_PROP_WINDOW_X11_WINDOW_NUMBER, 0) != xcb.window()) continue;
++    } else {
++      break;
++    }
++    const SDL_DisplayID display = SDL_GetDisplayForWindow(windows[i]);
++    const SDL_DisplayMode* mode = display ? SDL_GetCurrentDisplayMode(display) : nullptr;
++    if (mode && mode->refresh_rate >= 1.0f && mode->refresh_rate <= 10000.0f)
++      hz = static_cast<uint32_t>(mode->refresh_rate + 0.5f);
++    break;
++  }
++  SDL_free(windows);
++  return hz;
+ #endif

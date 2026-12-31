@@ -1,0 +1,624 @@
+# Menus of the port: English<TAB>text. Made by tools/languages/make_game.py.
+Cheats	Kody
+Infinite boost	Nieskończone turbo
+The boost tank never empties. Works at once, even during a race.	Turbo nigdy się nie kończy. Działa od razu, nawet w trakcie wyścigu.
+Your boost tank stays full.	Zbiornik turbo zawsze pełny.
+Opens every skin of every boat.	Odblokowuje wszystkie malowania łodzi.
+Skins from feats can be bought with credits.	Malowania za wyczyny można kupić za kredyty.
+Every credit prize pays twice.	Każda nagroda w kredytach jest podwójna.
+Opens at the title, without the logos.	Od razu ekran tytułowy, bez logo.
+Double credits	Podwójne kredyty
+Every prize in credits pays twice. Works from the next race on.	Każda nagroda w kredytach jest podwójna. Od następnego wyścigu.
+Skip the intro	Pomiń wstęp
+The game opens straight at the title, without the logos of the companies.	Gra zaczyna się od ekranu tytułowego, bez logo firm.
+Buy the special skins	Kupuj specjalne malowania
+Skins that need a special feat can also be bought with credits. They cost more than the common ones.	Malowania za specjalne wyczyny można też kupić za kredyty. Są droższe od zwykłych.
+All boat skins	Wszystkie malowania łodzi
+Every skin of every boat can be picked. Turn it on before opening the boat screen.	Można wybrać każde malowanie każdej łodzi. Włącz przed ekranem łodzi.
+Diagnostics	Diagnostyka
+Graphics	Grafika
+Audio	Dźwięk
+Input	Sterowanie
+Game	Gra
+Trophies	Osiągnięcia
+Custom	Własne
+restart	po restarcie
+Windows only	tylko Windows
+not included in this version	brak w tej wersji
+needs Microsoft Visual C++ 2015-2022 (x64)	wymaga Microsoft Visual C++ 2015-2022 (x64)
+Size of the picture and of the window. Applies the next time the game starts.	Rozmiar obrazu i okna. Zadziała przy następnym uruchomieniu.
+Output resolution	Rozdzielczość wyjściowa
+Aspect ratio	Proporcje obrazu
+Automatic follows the screen. A wider picture shows more to the sides, a taller one more above and below. Applies the next time the game starts.	Automatyczne dopasowuje się do ekranu. Szerszy obraz pokazuje więcej po bokach, wyższy u góry i u dołu. Zadziała przy następnym uruchomieniu.
+Display mode	Tryb wyświetlania
+Windowed	W oknie
+Borderless	Bez ramek
+Fullscreen	Pełny ekran
+Borderless switches to other windows faster. Applies the next time the game starts.	Bez ramek szybciej przełącza się do innych okien. Zadziała przy następnym uruchomieniu.
+FPS limit	Limit FPS
+Without a limit the game goes up to the Hz of the screen, or past them with V-Sync off. Race speed does not change. Applies the next time the game starts.	Bez limitu gra dochodzi do Hz ekranu, a bez V-Sync wyżej. Tempo wyścigu się nie zmienia. Zadziała przy następnym uruchomieniu.
+Other value	Inna wartość
+Buttons on screen	Przyciski na ekranie
+Automatic follows the controller or the keyboard in use.	Automatyczne dopasowuje się do używanego pada lub klawiatury.
+Automatic	Automatyczne
+Keyboard	Klawiatura
+Keyboard keys	Klawisze
+Monitor	Monitor
+0 lets the OS decide. 1 is the primary display.	0 zostawia wybór systemowi. 1 to główny ekran.
+Profile	Profil
+Sets the resolution, the anti-aliasing and the filter at once. Applies the next time the game starts.	Ustawia naraz rozdzielczość, wygładzanie i filtr. Zadziała przy następnym uruchomieniu.
+Maximum quality	Najwyższa jakość
+Balanced (default)	Wyważony (domyślny)
+Balanced	Wyważony
+Performance (Deck, Ally, weak GPU)	Wydajność (Deck, Ally, słaba karta)
+Performance	Wydajność
+Quality	Jakość
+Frame generation	Generowanie klatek
+Makes a new frame between each two of the game's. The game draws at most half of the screen's Hz: on 120 Hz, 60 drawn become 120.	Tworzy nową klatkę między każdymi dwiema. Gra rysuje najwyżej połowę Hz ekranu: przy 120 Hz z 60 robi się 120.
+Same as the output	Jak wyjściowa
+Internal resolution	Rozdzielczość wewnętrzna
+Size the 3D scene is drawn at.	Rozmiar, w którym rysowana jest scena 3D.
+Off	Wył.
+On	Wł.
+No	Nie
+Yes	Tak
+Open	Otwórz
+Native	Natywna
+Anything but the native size draws the scene smaller.	Każdy rozmiar poza natywnym rysuje mniejszą scenę.
+Anti-aliasing	Wygładzanie krawędzi
+0 leaves the picture as drawn.	0 zostawia obraz bez zmian.
+Shadows	Cienie
+Light is the Xbox 360's size. High has sharper edges and uses more video memory.	Lekkie mają rozmiar z Xbox 360. Wysokie są ostrzejsze i zużywają więcej pamięci karty.
+Original	Oryginalne
+Intermediate	Średnia
+Maximum	Maksimum
+Same as the internal resolution	Jak rozdzielczość wewnętrzna
+Light	Lekkie
+High	Wysokie
+HD textures	Tekstury HD
+Anisotropic filtering	Filtrowanie anizotropowe
+Sharpens the track surface ahead of you. Nearly free, and the best value here.	Wyostrza powierzchnię trasy przed tobą. Prawie nic nie kosztuje.
+Game default (no override)	Domyślne gry
+Hide idle cursor	Ukryj nieużywany kursor
+Lets the game see the Guide button of the controller.	Gra widzi przycisk Guide pada.
+Mouse & keyboard mode	Mysz i klawiatura
+Keyboard and mouse as a controller. Steering is all-or-nothing, so harsh for driving.	Klawiatura i mysz jako pad. Skręt jest zero-jedynkowy, więc prowadzi się ostro.
+Mouse sensitivity	Czułość myszy
+Scales mouse movement into right-stick travel.	Zamienia ruch myszy na prawą gałkę.
+Controller slot	Numer pada
+Which of the four pad slots the keyboard occupies.	Który z czterech padów zastępuje klawiatura.
+Achievement notices	Powiadomienia o osiągnięciach
+Shown during play when the game unlocks one.	Pokazywane w grze po zdobyciu.
+Career bonus!	Bonus za karierę!
+Career bonus	Bonus za karierę
+Achievement prizes	Nagrody za osiągnięcia
+Each achievement pays credits, the hardest also boat points. Those already done are paid when the game opens.	Każde osiągnięcie daje kredyty, a najtrudniejsze także punkty. Zdobyte wcześniej są wypłacane przy starcie gry.
+Each achievement pays credits; the hardest, upgrade points too.	Każde osiągnięcie daje kredyty, a najtrudniejsze także punkty ulepszeń.
+Achievement sound	Dźwięk osiągnięcia
+A short chime with the notice.	Krótki dźwięk razem z powiadomieniem.
+Language	Język
+60 FPS (original)	60 FPS (oryginał)
+30 FPS (maximum GPU savings)	30 FPS (największa oszczędność)
+40 FPS (Steam Deck / 40 Hz screen)	40 FPS (Steam Deck / ekran 40 Hz)
+Unlimited (experimental)	Bez limitu (eksperymentalne)
+MSAA does not work together with frame generation. The game is using SMAA.	MSAA nie działa z generowaniem klatek. Gra używa SMAA.
+MSAA is on. The first time, the scenery may come in little by little for a few seconds.	MSAA włączone. Za pierwszym razem otoczenie może przez kilka sekund pojawiać się stopniowo.
+On. In use now.	Włączone, już działa.
+This screen has too few Hz for the FPS limit in use. Use the 30 FPS limit.	Ekran ma za mało Hz dla tego limitu. Wybierz limit 30 FPS.
+It could not start on this graphics card. The game goes on without it.	Nie udało się uruchomić na tej karcie. Gra działa bez tego.
+needs an NVIDIA RTX card	wymaga karty NVIDIA RTX
+needs an NVIDIA RTX 40 card or newer	wymaga NVIDIA RTX 40 lub nowszej
+Video and graphics	Obraz i grafika
+Screen, resolution, frames per second, textures and graphics effects.	Ekran, rozdzielczość, klatki, tekstury i efekty graficzne.
+Unlimited	Bez limitu
+Whole pictures, at the pace of the screen. Off, the controls answer a little sooner, but the picture may tear. With frame generation it is always on.	Pełne obrazy w tempie ekranu. Po wyłączeniu sterowanie reaguje nieco szybciej, ale obraz może się rozrywać. Przy generowaniu klatek zawsze włączone.
+FPS counter	Licznik FPS
+Shows the frames per second and the time of each frame in the corner.	Pokazuje w rogu liczbę klatek i czas każdej z nich.
+Video	Obraz
+Upscaling	Skalowanie obrazu
+Combines several frames: smooth edges and, below the native size, more FPS. Its quality is picked in the line below.	Łączy kilka klatek: gładkie krawędzie, a poniżej natywnego rozmiaru także więcej FPS. Jakość wybierasz w wierszu niżej.
+Upscaling quality	Jakość skalowania
+No upscaling	Bez skalowania
+SMAA is nearly free. MSAA draws every edge with more samples. With FSR, DLSS or XeSS on, that one smooths the edges.	SMAA prawie nic nie kosztuje. MSAA rysuje krawędzie większą liczbą próbek. Przy FSR, DLSS lub XeSS to one je wygładzają.
+By the upscaling	Przez skalowanie
+Sharpness	Ostrość
+Draw distance	Zasięg rysowania
+From how far the scenery and its details appear. Intermediate and Maximum use the GPU more.	Z jakiej odległości widać otoczenie i szczegóły. Średnia i Maksimum bardziej obciążają kartę.
+They are downloaded once, in the launcher.	Pobiera się je raz, w launcherze.
+Graphics effects: image	Efekty: obraz
+Graphics effects: scene	Efekty: scena
+Graphics effects: camera	Efekty: kamera
+Effects, one by one	Efekty pojedynczo
+What the groups above put together, apart.	To, co łączą grupy powyżej, osobno.
+Scene	Scena
+Camera	Kamera
+Preset for each track	Zestaw dla każdej trasy
+A heavier track can have a preset of its own.	Cięższa trasa może mieć własny zestaw.
+Tracks of the game	Trasy z gry
+Tracks of the DLC	Trasy z DLC
+Graphics effects: details	Efekty: szczegóły
+Sound and languages	Dźwięk i języki
+Language of the game, volumes, subtitles and units.	Język gry, głośność, napisy i jednostki.
+For the whole game: texts, subtitles, menus and launcher.	Dla całej gry: teksty, napisy i menu. Zmienia się od razu.
+Buttons on screen, keys, mouse and the commands of the game.	Przyciski na ekranie, klawisze, mysz i sterowanie gry.
+Move the mouse to show it again.	Porusz myszą, aby go pokazać.
+Guide button in game	Przycisk Guide w grze
+Pick the keyboard key of each action.	Wybierz klawisz dla każdej czynności.
+Controller commands	Przyciski pada
+See what each button of the controller does.	Zobacz, co robi każdy przycisk pada.
+Press accept and then the new key. Esc cancels. If another action used it, the two swap.	Naciśnij akceptację, a potem nowy klawisz. Esc anuluje. Jeśli jest zajęty, czynności zamienią się miejscami.
+Driving	Jazda
+Buttons	Przyciski
+Game and cheats	Gra i kody
+Achievement notices, boost, skins, credits and intro.	Powiadomienia, turbo, malowania, kredyty i wstęp.
+First turn on FSR, DLSS or XeSS in Upscaling, in the line above.	Najpierw włącz FSR, DLSS lub XeSS w wierszu wyżej.
+Press the key...	Naciśnij klawisz...
+none	brak
+minimal	minimalny
+low	niski
+medium	średni
+high	wysoki
+very high	bardzo wysoki
+. Appears on the next track that opens.	. Pojawi się na następnej trasie.
+Handheld	Przenośny
+Low	Niskie
+Medium	Średnie
+Cinematic	Kinowe
+Ultra	Ultra
+The game's	Jak w grze
+Strong	Mocne
+Effects preset	Zestaw efektów
+Sets all the effects at once. Original is the picture of the game, with no change at all.	Ustawia wszystkie efekty naraz. Oryginalne to obraz gry bez żadnych zmian.
+Colours	Kolory
+The game's keeps the original saturation with any preset. Livelier makes the colours stronger, also the same with all of them.	Jak w grze zachowuje oryginalne nasycenie. Żywsze wzmacnia kolory w każdym zestawie.
+Livelier	Żywsze
+Lighting and materials	Światło i materiały
+Medium: highlights and reflections by angle. High: also relief, wet rock, varnish on the boats and stronger lamps.	Średnie: połyski i odbicia zależne od kąta. Wysokie: także wypukłości, mokra skała, lakier łodzi i mocniejsze lampy.
+Shadow softness	Miękkość cieni
+Shadows of the sun with a soft edge, without steps.	Cienie słońca z miękką krawędzią, bez schodków.
+Ambient occlusion	Okluzja otoczenia
+Darkens corners and where surfaces meet, in place of the game's own.	Przyciemnia kąty i styki powierzchni zamiast efektu gry.
+Water	Woda
+Ripples, glint of the sun, light through the waves, dancing reflections and wet shores.	Zmarszczki, blask słońca, światło w falach, tańczące odbicia i mokre brzegi.
+Fog and sun shafts	Mgła i promienie słońca
+Fog that follows height and the sun, and shafts of light when it is in view.	Mgła zależna od wysokości i słońca oraz promienie, gdy je widać.
+Post-processing	Efekty końcowe
+Light that spills from what is bright, film contrast and automatic exposure.	Poświata jasnych miejsc, filmowy kontrast i automatyczna ekspozycja.
+Motion blur	Rozmycie ruchu
+Blurs what goes by fast. The boat stays sharp.	Rozmywa to, co szybko mija. Łódź pozostaje ostra.
+Vignette	Winieta
+Darkens the corners of the picture a little.	Lekko przyciemnia rogi obrazu.
+Film grain	Ziarno filmowe
+A fine texture, as in a film.	Drobna faktura jak w filmie.
+Chromatic aberration	Aberracja chromatyczna
+Splits the colours near the edges, as an old lens does.	Rozdziela kolory przy krawędziach jak stary obiektyw.
+Water surface	Powierzchnia wody
+Fine ripples, glint and light through the waves. High: more waves, sky reflected by angle and foam with volume.	Drobne zmarszczki, blask i światło w falach. Wysokie: więcej fal, odbicie nieba i pełniejsza piana.
+Water light on rocks	Światło wody na skałach
+The light of the waves dances on what is near the water.	Światło fal tańczy na tym, co jest blisko wody.
+Wet shore	Mokry brzeg
+Darker, shinier ground and rock beside the water.	Ciemniejszy, błyszczący grunt i skały przy wodzie.
+Fog	Mgła
+Fog that follows height and brightens towards the sun.	Mgła zależna od wysokości, jaśniejsza w stronę słońca.
+Sun shafts	Promienie słońca
+Shafts of light between the rocks when the sun is ahead.	Snopy światła między skałami, gdy słońce jest z przodu.
+Bloom	Poświata
+Light spills from what is very bright.	Światło rozlewa się z bardzo jasnych miejsc.
+Film contrast	Filmowy kontrast
+Deeper darks and stronger lights, without changing the colours.	Głębsze cienie i mocniejsze światła bez zmiany kolorów.
+Automatic exposure	Automatyczna ekspozycja
+Brightens dark places and holds back very bright ones, as the eye does.	Rozjaśnia ciemne miejsca i tłumi bardzo jasne, jak oko.
+A preset for this track alone. Used when it opens.	Zestaw tylko dla tej trasy. Używany przy jej otwarciu.
+Same as the others	Jak pozostałe
+Throttle	Gaz
+Brake	Hamulec
+Boost / confirm	Turbo / akceptuj
+Jump	Skok
+Steer left	W lewo
+Steer right	W prawo
+Up (menus)	W górę (menu)
+Down (menus)	W dół (menu)
+Back	Wstecz
+Y button	Przycisk Y
+Start / pause	Start / pauza
+Applies the next time the game starts.	Zadziała przy następnym uruchomieniu.
+Chosen: it applies when the game restarts.	Wybrano: zadziała po restarcie gry.
+Needs a restart.	Wymaga restartu.
+1 more option below	jeszcze 1 opcja niżej
+more options below	opcji niżej
+CREDITS	KREDYTY
+Price:	Cena:
+credits.	kr.
+You need	Brakuje
+more.	kr.
+Press ACCEPT to buy it.	Naciśnij AKCEPTUJ, aby kupić.
+(unsupported)	(nieobsługiwane)
+Secret achievement	Tajne osiągnięcie
+Keep playing to find out.	Graj dalej, aby się dowiedzieć.
+Race with up to 4 players on this device, in split screen.	Do 4 graczy na podzielonym ekranie.
+Garage	Garaż
+GARAGE	GARAŻ
+Pick a boat	Wybierz łódź
+See your boats, change their paint and upgrade each one.	Oglądaj swoje łodzie, zmieniaj malowanie i ulepszaj je.
+Upgrades	Ulepszenia
+GAIN	ZYSK
+COST	KOSZT
+NOTICE	UWAGA
+UPGRADE	ULEPSZ
+All the options	Wszystkie opcje
+Video, graphics, sound, controls, language, cheats and help.	Obraz, grafika, dźwięk, sterowanie, język, kody i pomoc.
+CHANGE THE KEY	ZMIEŃ KLAWISZ
+Restart needed	Potrzebny restart
+Restart the game	Uruchom grę ponownie
+Waiting for a restart:	Czekają na restart:
+No option is waiting for a restart.	Żadna opcja nie czeka na restart.
+DEFAULTS	DOMYŚLNE
+Could not save. Check that the settings folder can be written to.	Nie udało się zapisać. Sprawdź, czy folder ustawień pozwala na zapis.
+Everything on this screen is back to the default.	Wszystko na tym ekranie ma wartości domyślne.
+PRIZES	NAGRODY
+See the achievements still to do and those you have done.	Zobacz osiągnięcia zdobyte i te do zdobycia.
+DLC installed	DLC zainstalowane
+DLC not installed	DLC niezainstalowane
+The Tempest Pack is active. It adds new tracks, boats, skins and achievements to the game. Everything is already in the races.	Tempest Pack jest aktywny. Dodaje trasy, łodzie, malowania i osiągnięcia. Wszystko jest już w grze.
+We recommend installing the Tempest Pack DLC: it adds new tracks, boats, skins and achievements. Use the launcher, in Extra content (DLC).	Polecamy DLC Tempest Pack: nowe trasy, łodzie, malowania i osiągnięcia. W launcherze: Extra content (DLC).
+Not enough credits	Za mało kredytów
+. Your balance:	. Masz:
+. You need	. Brakuje
+more. Race on the tracks you own to earn more.	kr. Ścigaj się, aby zarobić więcej.
+Buy	Kupić
+for	za
+credits?	kr.?
+Balance:	Stan konta:
+. After buying:	. Po zakupie:
+The boats and tracks already open stay open.	Odblokowane łodzie i trasy pozostaną odblokowane.
+and others	i inne
+Restart the game now?	Uruchomić grę ponownie teraz?
+If not, it is already saved and applies the next time you open it.	Jeśli nie, zmiany są zapisane i zadziałają przy następnym uruchomieniu.
+The game closes and opens again with the new options. A race in progress is lost. Restart now?	Gra zamknie się i otworzy z nowymi opcjami. Trwający wyścig przepadnie. Uruchomić ponownie?
+The old screen mode is back.	Wrócił poprzedni tryb ekranu.
+Keep this screen mode? Without an answer the old one returns in	Zachować ten tryb ekranu? Bez odpowiedzi poprzedni wróci za
+Saved	Zapisano
+The options were saved.	Opcje zapisane.
+Prizes off: the achievements pay nothing.	Nagrody wyłączone: osiągnięcia nic nie dają.
+Prizes on.	Nagrody włączone.
+Buy this boat to open its garage.	Kup tę łódź, aby otworzyć jej garaż.
+English	Angielski
+Japanese	Japoński
+Korean	Koreański
+Chinese (Traditional)	Chiński (tradycyjny)
+Russian	Rosyjski
+Chinese (Simplified)	Chiński (uproszczony)
+Top speed	Prędkość
+Acceleration	Przyspieszenie
+Handling	Sterowność
+Stability	Stabilność
+Speed limit	Limit prędkości
+Engine thrust	Ciąg silnika
+Turning speed	Szybkość skrętu
+Steadiness on waves and jumps	Stabilność na falach i w skokach
+Boost strength	Siła turbo
+MAX	MAKS.
+1 point	1 punkt
+points	pkt
+Use the upgrades	Użyj ulepszeń
+Use it as factory	Wersja fabryczna
+The boat races as it left the factory. The upgrades are kept.	Łódź ściga się w wersji fabrycznej. Ulepszenia zostają.
+Races with the factory boat without losing what you bought.	Ścigasz się fabryczną łodzią, nie tracąc zakupów.
+Already at its best.	Już na maksimum.
+This is the limit of this boat: it is not one of its strengths.	To limit tej łodzi: nie jest to jej mocna strona.
+Free points:	Wolne punkty:
+Costs	Kosztuje
+Statistics	Statystyki
+Races, wins, distance and credits of this boat.	Wyścigi, wygrane, dystans i kredyty tej łodzi.
+Use 1 free point? You have	Użyć 1 punktu? Masz
+Upgrade for	Ulepszyć za
+. After:	. Zostanie:
+more. Race to earn more.	kr. Ścigaj się, aby zarobić.
+Bars	Słupki
+Lines	Linie
+This skin already has 2 paints of yours.\nPick one of them on the list of skins to change it, or give one its original look to make room.	To malowanie ma już 2 twoje wersje.\nWybierz jedną z listy, aby ją zmienić, lub przywróć jednej oryginalny wygląd.
+My paint	Moje malowanie
+It could not be saved.\nCheck the free space on the disk.	Nie udało się zapisać.\nSprawdź wolne miejsce na dysku.
+Main	Główny
+Secondary	Drugi
+Details	Detale
+Effects	Efekty
+Tattoos	Tatuaże
+Symbols	Symbole
+Flags	Flagi
+Letters	Litery
+My pictures	Moje obrazki
+None	Brak
+Hull	Kadłub
+Plain	Gładki
+Original keeps the drawing of the skin. Plain paints it all in the main colour, for stickers.	Oryginalne zachowuje wzór. Gładki maluje całość głównym kolorem, pod naklejki.
+Part	Część
+Which of the three colours of the paint changes.	Który z trzech kolorów się zmienia.
+Colour	Kolor
+Ready colours. The original one is before white.	Gotowe kolory. Oryginalny jest przed białym.
+Recent	Ostatnie
+The last colours you saved.	Ostatnio zapisane kolory.
+Hue	Odcień
+Turns the colour around the rainbow.	Przesuwa kolor po całej tęczy.
+Saturation	Nasycenie
+From grey to vivid.	Od szarego do żywego.
+Brightness	Jasność
+From dark to light.	Od ciemnego do jasnego.
+Sticker	Naklejka
+Picks which sticker of the hull you change.	Którą naklejkę na kadłubie zmieniasz.
+Kind	Rodzaj
+Your pictures: PNG with a clear background in the ADESIVOS folder, beside the game.	Twoje obrazki: PNG z przezroczystym tłem w folderze ADESIVOS obok gry.
+Picture	Obrazek
+Changes the picture, shown on the boat at once.	Zmienia obrazek, od razu widać go na łodzi.
+Tints the picture. White ones take the whole colour.	Barwi obrazek. Białe przyjmują cały kolor.
+Size	Rozmiar
+Width of the sticker.	Szerokość naklejki.
+Turn	Obrót
+Turns 5 degrees at a time.	Obraca co 5 stopni.
+Opacity	Krycie
+Less opacity lets the paint show through.	Mniejsze krycie odsłania malowanie.
+Mirror	Odbicie
+Turns the picture the other way.	Odwraca obrazek w drugą stronę.
+Layer	Warstwa
+To the right, the sticker goes over the others.	W prawo: naklejka nad innymi.
+Paint	Malowanie
+On the boat	Na łodzi
+None kept yet. Use Save as.	Jeszcze nic. Użyj Zapisz jako.
+Pick one and see it on the boat. It only counts after SAVE.	Wybierz i zobacz na łodzi. Liczy się dopiero po ZAPISZ.
+Your pictures	Twoje obrazki
+Go along	Dołącz
+Name only	Tylko nazwa
+When exporting: send along only pictures you may share.	Przy eksporcie: dołączaj tylko obrazki, które możesz udostępnić.
+Boat name	Nazwa łodzi
+Goes along	Dołączona
+Left out	Pominięta
+When exporting: the name you gave the boat may go or not.	Przy eksporcie: nazwa łodzi może zostać dołączona.
+SPACE	SPACJA
+DELETE	USUŃ
+Your boat	Twoja łódź
+The colours of the boat, ready made or your own.	Kolory łodzi, gotowe lub własne.
+Stickers	Naklejki
+Tattoos, effects, flags, letters and your own pictures.	Tatuaże, efekty, flagi, litery i własne obrazki.
+Speed, acceleration, handling, stability and nitro.	Prędkość, przyspieszenie, sterowność, stabilność i turbo.
+The name shown in the lists, in the race and in the results.	Nazwa na listach, w wyścigu i w wynikach.
+Paint name	Nazwa malowania
+The name of your paint on the list of skins.	Nazwa twojego malowania na liście.
+Name on the hull	Nazwa na kadłubie
+Writes the name on both sides. Then move it like any sticker.	Pisze nazwę na obu burtach. Przesuwasz ją jak naklejkę.
+See the boat	Obejrzyj łódź
+Turn it, zoom in and see the turbo open.	Obróć, przybliż i zobacz otwarte turbo.
+New sticker	Nowa naklejka
+Puts a sticker on the side of the boat in view.	Nakleja na widoczną burtę.
+Write	Napis
+A sticker with any words you like.	Naklejka z dowolnym tekstem.
+Move it	Przesuń
+Drag it over the hull with the stick. LB and RB turn it, LT and RT change the size.	Przesuwaj gałką. LB i RB obracają, LT i RT zmieniają rozmiar.
+Picture and settings	Obrazek i ustawienia
+Picture, colour, size, turn, opacity and layer.	Obrazek, kolor, rozmiar, obrót, krycie i warstwa.
+Duplicate	Powiel
+Another one like it, a little to the side.	Druga taka sama, trochę obok.
+Copy to the other side	Kopiuj na drugą burtę
+The same sticker on the other side of the hull. Words can still be read.	Ta sama naklejka po drugiej stronie. Napis pozostaje czytelny.
+Delete	Usuń
+Takes this sticker off. Undo brings it back.	Zdejmuje naklejkę. Cofnij ją przywraca.
+My paints	Moje malowania
+Keep several paints, switch between them, send and receive.	Przechowuj malowania, przełączaj, wysyłaj i odbieraj.
+Save as	Zapisz jako
+Keeps the paint on the boat under a new name.	Zapisuje malowanie łodzi pod nową nazwą.
+Update this one	Aktualizuj to
+Replaces the picked paint with the one the boat had.	Zastępuje wybrane malowanie tym z łodzi.
+Replace the kept paint	Zastąpić malowanie
+with the one the boat had?	tym z łodzi?
+Export paint	Eksportuj malowanie
+Makes a ZIP in the PINTURAS folder, beside the game. Nothing is published.	Tworzy ZIP w folderze PINTURAS obok gry. Nic nie jest publikowane.
+Import paint	Importuj malowanie
+Takes in the paint ZIPs that are in the PINTURAS folder, beside the game.	Wczytuje pliki ZIP z folderu PINTURAS obok gry.
+Take off the list	Usuń z listy
+Takes the picked paint off the list. The boat stays the same.	Usuwa malowanie z listy. Łódź się nie zmienia.
+Take off the kept paint	Usunąć malowanie
+Pick a kept paint first.	Najpierw wybierz zapisane malowanie.
+Undo	Cofnij
+Redo	Ponów
+Goes one change back.	Cofa jedną zmianę.
+Does the undone change again.	Przywraca cofniętą zmianę.
+Original look	Oryginalny wygląd
+Takes the colours and stickers off this skin. The upgrades stay.	Usuwa kolory i naklejki. Ulepszenia zostają.
+SAVE	ZAPISZ
+UNDO	COFNIJ
+Original skin back.	Przywrócono oryginalne malowanie.
+Saved on the list of skins:	Zapisano na liście:
+Pick or make a sticker first.	Najpierw wybierz lub zrób naklejkę.
+The hull already has 24 stickers, the limit.	Na kadłubie są już 24 naklejki, to limit.
+You changed the paint. Save it?	Malowanie zmienione. Zapisać?
+Up to 20 letters.	Do 20 liter.
+Up to 20 letters. Empty goes back to the original name.	Do 20 liter. Puste przywraca oryginalną nazwę.
+MIRROR	ODBICIE
+NEXT PICTURE	NASTĘPNY
+Grid	Siatka
+White	Biały
+Silver	Srebrny
+Graphite	Grafitowy
+Black	Czarny
+Red	Czerwony
+Wine	Bordowy
+Orange	Pomarańczowy
+Amber	Bursztynowy
+Yellow	Żółty
+Gold	Złoty
+Lime	Limonkowy
+Green	Zielony
+Dark green	Ciemnozielony
+Turquoise	Turkusowy
+Light blue	Błękitny
+Blue	Niebieski
+Navy	Granatowy
+Purple	Fioletowy
+Pink	Różowy
+Brown	Brązowy
+The name could not be saved.	Nie udało się zapisać nazwy.
+Paint kept:	Zapisano malowanie:
+Paint updated:	Zaktualizowano malowanie:
+Paint taken off the list:	Usunięto z listy:
+Could not write in the PINTURAS folder.	Nie można zapisać w folderze PINTURAS.
+Ready in PINTURAS:	Gotowe w PINTURAS:
+No paint in the PINTURAS folder, beside the game.	Brak malowań w folderze PINTURAS obok gry.
+Paints:	Malowania:
+This is a skin of the game, and its name stays.\nChange the colours or add stickers and save: your paint goes on the list of skins under the name you give it.	To malowanie z gry i jego nazwa zostaje.\nZmień kolory lub dodaj naklejki i zapisz: twoje malowanie trafi na listę pod własną nazwą.
+Paint saved	Malowanie zapisane
+Field of view	Pole widzenia
+Fewer degrees bring it closer, more show more of the scene.	Mniej stopni przybliża, więcej pokazuje większą scenę.
+Exposure	Ekspozycja
+Makes only the picture brighter or darker.	Rozjaśnia lub przyciemnia tylko zdjęcie.
+Blur	Rozmycie
+Puts out of focus what is far from the chosen point.	Rozmywa to, co daleko od wybranego punktu.
+Focus	Ostrość
+The boat	Łódź
+The distance that stays sharp when the blur is on.	Odległość, która pozostaje ostra przy rozmyciu.
+Of the screen	Jak ekran
+Photo mode	Tryb foto
+Walk the camera around the paused race and keep pictures.	Poruszaj kamerą po zatrzymanym wyścigu i rób zdjęcia.
+Take the picture	Zrób zdjęcie
+Keeps a PNG in the FOTOS folder, beside the game.	Zapisuje PNG w folderze FOTOS obok gry.
+Reset the camera	Resetuj kamerę
+Puts the camera back where the race stopped.	Przywraca kamerę tam, gdzie zatrzymał się wyścig.
+Open the folder	Otwórz folder
+Shows the FOTOS folder on the computer.	Pokazuje folder FOTOS na komputerze.
+PHOTO	ZDJĘCIE
+HIDE	UKRYJ
+Boat	Łódź
+of	z
+Left and right change the boat.	Lewo i prawo zmienia łódź.
+Get boats in Community boats or install a ZIP.	Pobierz łodzie społeczności lub zainstaluj ZIP.
+No boat in this list.	Brak łodzi na liście.
+Category	Kategoria
+All	Wszystkie
+What inspired the boat. Only the ones with a boat are here.	Co zainspirowało łódź. Tylko kategorie z łodziami.
+Best rated	Najlepiej oceniane
+Yes: best rated first. No: newest first.	Tak: najlepsze najpierw. Nie: najnowsze najpierw.
+File	Plik
+Looking...	Szukam...
+Put the ZIP in Downloads, on the desktop or beside the game.	Umieść ZIP w Pobranych, na pulpicie lub obok gry.
+The newest come first.	Najnowsze najpierw.
+The boats you take out of the selection stay in this list.	Łodzie usunięte z wyboru zostają na tej liście.
+Model	Model
+This ZIP brings more than one model.	Ten ZIP zawiera kilka modeli.
+Name, paint, upgrades and points of this boat go to the new version.	Nazwa, malowanie, ulepszenia i punkty przejdą na nową wersję.
+Front	Przód
+Length	Długość
+Height on water	Wysokość na wodzie
+View	Widok
+Stern	Rufa
+Bow	Dziób
+Side	Bok
+Top	Z góry
+The right stick turns it. RT comes closer and LT goes away.	Prawa gałka obraca. RT przybliża, LT oddala.
+Shows the water in the picture.	Pokazuje wodę na obrazie.
+1 m grid	Siatka 1 m
+Shows squares of 1 metre, to compare the size.	Pokazuje kwadraty 1 m do porównania rozmiaru.
+Turbo opening	Otwarcie turbo
+Nozzle	Dysza
+Pick one	Wybierz
+Height	Wysokość
+Tilt	Nachylenie
+Ready, with your corrections	Gotowa, z twoimi poprawkami
+Ready	Gotowe
+It works, but check the thrusters in Set up	Działa, ale sprawdź dysze w Ustawieniach
+Turned off	Wyłączona
+Another version of this boat is in use	Używana jest inna wersja tej łodzi
+It cannot be used	Nie można użyć
+Version	Wersja
+There is a new version on the site:	Na stronie jest nowa wersja:
+From the site	Ze strony
+Looking for boats on the site...	Szukam łodzi na stronie...
+No connection to the site. The installed boats keep working.	Brak połączenia ze stroną. Zainstalowane łodzie działają.
+The site sent only part of the list.	Strona wysłała tylko część listy.
+The changes apply after a restart of the game.	Zmiany zadziałają po restarcie gry.
+Install, update and set up new boats, all with the pad.	Instaluj, aktualizuj i ustawiaj łodzie samym padem.
+Installed boats	Zainstalowane łodzie
+Turn on, update, set up or remove the boats you have.	Włączaj, aktualizuj, ustawiaj lub usuwaj łodzie.
+Community boats	Łodzie społeczności
+See and install the boats published on the site.	Oglądaj i instaluj łodzie ze strony.
+Install a ZIP	Zainstaluj ZIP
+Boats and paints in ZIPs that are on your device.	Łodzie i malowania z plików ZIP na urządzeniu.
+Removed	Usunięte
+The list of the boats you took out of the selection.	Lista łodzi usuniętych z wyboru.
+Open the MODS folder	Otwórz folder MODS
+You can also copy a ZIP into it; the game notices by itself.	Możesz też skopiować tam ZIP; gra sama go zauważy.
+The boats changed: restart to race with them.	Łodzie się zmieniły: uruchom grę ponownie.
+Nothing waits for a restart now.	Nic nie czeka na restart.
+The boats changed and come up after a restart of the game.	Łodzie się zmieniły i pojawią się po restarcie gry.
+The race in progress is lost.	Trwający wyścig przepadnie.
+Restart now?	Uruchomić ponownie teraz?
+A download is under way. Cancel it and leave?	Trwa pobieranie. Anulować i wyjść?
+Your mod boats	Twoje łodzie z modów
+in use	w użyciu
+with a problem	z problemem
+with a new version on the site	z nową wersją na stronie
+boats on the site	łodzi na stronie
+OPTIONS	OPCJE
+No boat installed	Brak zainstalowanych łodzi
+Get ready boats in Community boats or install a ZIP.	Pobierz gotowe łodzie lub zainstaluj ZIP.
+Update to	Aktualizuj do
+Downloads the new version from the site. This one is kept.	Pobiera nową wersję ze strony. Ta zostaje.
+Choose the model	Wybierz model
+Set up in 3D	Ustaw w 3D
+Correct the front, the size, the height on the water and the thrusters.	Popraw przód, rozmiar, wysokość na wodzie i dysze.
+Turn on	Włącz
+Turn off	Wyłącz
+Turned off, it stays in the folder but is not in the selection.	Wyłączona zostaje w folderze, ale nie w wyborze.
+Go back a version	Wróć do poprzedniej wersji
+Brings back the version from before the last change.	Przywraca wersję sprzed ostatniej zmiany.
+Remove	Usuń
+Takes the boat out of the selection or deletes all of it. You choose.	Usuwa łódź z wyboru lub całkowicie. Ty decydujesz.
+Delete the file	Usunąć plik
+Remove the boat	Usuń łódź
+Only from the selection	Tylko z wyboru
+Deletes the ZIP. Paint, upgrades and settings wait for its return.	Usuwa ZIP. Malowanie, ulepszenia i ustawienia czekają na jej powrót.
+Remove for good	Usuń na stałe
+Deletes all of the boat: ZIP, paint, upgrades, settings, statistics.	Usuwa wszystko: ZIP, malowanie, ulepszenia, ustawienia, statystyki.
+Delete all of	Usunąć całkowicie
+Paint, upgrades and statistics do not come back, nor the credits spent on it.	Malowanie, ulepszenia, statystyki i wydane kredyty nie wrócą.
+Use this model	Użyj tego modelu
+No boat in this list	Brak łodzi na liście
+Not installed yet	Jeszcze niezainstalowana
+Installed, with a new version	Zainstalowana, jest nowa wersja
+Installed	Zainstalowana
+Cancel the download	Anuluj pobieranie
+Install	Zainstaluj
+Update	Aktualizuj
+Downloads and makes the boat ready. You can go on looking at the others.	Pobiera i przygotowuje łódź. Możesz dalej oglądać inne.
+See in 3D	Zobacz w 3D
+Turn the boat and see it with and without the turbo.	Obracaj łódź, z turbo i bez.
+VIEW	WIDOK
+Search by name	Szukaj po nazwie
+Searching:	Szukane:
+Search a boat	Szukaj łodzi
+Open on the site	Otwórz na stronie
+Opens the browser at the boat, with all there is about it.	Otwiera stronę łodzi w przeglądarce.
+No ZIP found	Nie znaleziono ZIP
+Install this one	Zainstaluj ten
+Look again	Szukaj ponownie
+Download again	Pobierz ponownie
+Thrusters	Dysze
+Restore detection	Przywróć wykrywanie
+Save	Zapisz
+Add	Dodaj
+You changed the boat. Save it?	Łódź zmieniona. Zapisać?
+No flame	Bez płomienia
+Nothing to undo.	Nie ma czego cofać.
+Nothing changed.	Nic się nie zmieniło.
+No picture	Brak obrazka
+Loading...	Wczytywanie...
+No boat	Brak łodzi
+Preparing the picture...	Przygotowuję obraz...
+Analysing...	Analizuję...
+turbo nozzle	dysza turbo
+turbo nozzles	dysz turbo
+Player names, boost, skins, credits and intro.	Imiona graczy, turbo, malowania, kredyty i wstęp.
+Player names	Imiona graczy
+Player	Gracz
+Press ACCEPT to type the name shown in split screen.	Naciśnij AKCEPTUJ, aby wpisać imię na podzielony ekran.
+Name of player	Imię gracza
+Up to 15 letters. Empty goes back to the factory name.	Do 15 liter. Puste przywraca domyślne imię.
+Your name	Twoje imię
+Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.	Wybrać teraz imię gracza 1? Możesz je zmienić później w Reworked, Gra i kody.

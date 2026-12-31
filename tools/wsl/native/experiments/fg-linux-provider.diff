@@ -1,0 +1,33 @@
+--- a/nxr/src/framegen.cpp
++++ b/nxr/src/framegen.cpp
+@@ -17,6 +17,8 @@
+ #define NOMINMAX
+ #endif
+ #include <windows.h>
++#elif defined(__linux__)
++#include <dlfcn.h>
+ #endif
+ // DiligentCore's Vulkan interfaces need the Vulkan types first.
+ #include <vulkan/vulkan.h>
+@@ -127,6 +129,21 @@
+                 "point");
+     return false;
+   }
++#ifdef __linux__
++  // The upscaling-only Linux runtime also exports all five API functions.
++  ffxQueryDescGetVersions versions{};
++  versions.header.type = FFX_API_QUERY_DESC_TYPE_GET_VERSIONS;
++  versions.createDescType = FFX_API_CREATE_CONTEXT_DESC_TYPE_FRAMEGENERATION;
++  uint64_t count = 0;
++  versions.outputCount = &count;
++  const auto status = reinterpret_cast<PfnFfxQuery>(query_)(nullptr, &versions.header);
++  if (status != FFX_API_RETURN_OK || !count) {
++    REXLOG_WARN("[native_x_renderer] frame generation: off, no Linux FidelityFX frame generation provider "
++                "(query status {}, count {})", status, count);
++    dlclose(module);
++    return false;
++  }
++#endif
+   module_ = module;
+   return true;
+ #else

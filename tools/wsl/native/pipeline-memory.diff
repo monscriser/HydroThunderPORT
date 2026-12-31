@@ -1,0 +1,740 @@
+diff -ruN a/src/draw.cpp b/src/draw.cpp
+--- a/src/draw.cpp	2026-12-25 07:02:11.338714728 -0300
++++ b/src/draw.cpp	2026-12-25 07:43:56.338439309 -0300
+@@ -1,6 +1,8 @@
+ // NativeXRenderer - see draw.h.
+ 
+ #include "draw.h"
++
++#include "race_pipelines.h"
+ #include "gpu_passes.h"
+ 
+ #include "device.h"
+@@ -78,6 +80,8 @@
+ 
+ REXCVAR_DEFINE_BOOL(native_x_renderer_clip_planes, true, "NativeXRenderer",
+                     "Cut draws at the game's user clip planes (reflections at the water level)");
++REXCVAR_DEFINE_BOOL(native_x_renderer_log_race_pipelines, false, "NativeXRenderer",
++                    "Log the key of each pipeline a draw makes while the game is not loading (race_pipelines.h)");
+ REXCVAR_DEFINE_INT32(native_x_renderer_draw_log, 0, "NativeXRenderer",
+                      "Bring-up: log the first N draws NativeXRenderer processes (primitive, indices, shaders)");
+ REXCVAR_DEFINE_STRING(native_x_renderer_alpha_to_coverage, "auto", "NativeXRenderer",
+@@ -424,7 +428,7 @@
+   for (const auto& record : pipelines) {
+     Stored stored{shaders_->Find(xenos::ShaderType::kVertex, record.vertex_hash), record.vertex_modification,
+                   record.pixel_hash ? shaders_->Find(xenos::ShaderType::kPixel, record.pixel_hash) : nullptr,
+-                  record.pixel_modification, record.state};
++                  record.pixel_modification, record.state, IsRacePipeline(record)};
+     if (!stored.vertex_shader || (record.pixel_hash && !stored.pixel_shader)) continue;
+     if (!depth_unorm24 && stored.state.dsv_format == TEX_FORMAT_D24_UNORM_S8_UINT) {
+       stored.state.dsv_format = TEX_FORMAT_D32_FLOAT_S8X24_UINT;
+@@ -437,6 +441,8 @@
+   shaders_->SetStorage(storage_.get());
+   stored_total_ = uint32_t(stored_.size());
+   stored_start_ = std::chrono::steady_clock::now();
++  REXLOG_INFO("[native_x_renderer] pipeline storage: {} of the pipelines stay after their compilation (race_pipelines.h)",
++              std::count_if(stored_.begin(), stored_.end(), [](const Stored& stored) { return stored.keep; }));
+   REXLOG_INFO("[native_x_renderer] pipeline storage {}: {} shaders, {} translations and {} pipelines from earlier runs; "
+               "pipeline cache {} KB",
+               records.string(), shaders.size(), translations.size(), pipelines.size(), blob.size() >> 10);
+@@ -446,8 +452,10 @@
+   if (stored_.empty()) return;
+   // A bounded number per frame: each creation is quick (DiligentCore compiles them on its threads).
+   constexpr uint32_t kPerFrame = 64;
++  // And a bounded number at a time: each compiled one is let go (SettleStored).
++  constexpr size_t kAtOnce = 192;
+   uint32_t created = 0;
+-  for (size_t i = 0; i < stored_.size() && created < kPerFrame;) {
++  for (size_t i = 0; i < stored_.size() && created < kPerFrame && compiling_.size() < kAtOnce;) {
+     Stored& s = stored_[i];
+     bool vertex_pending = false, pixel_pending = false;
+     IShader* vertex = shaders_->GetHostShader(*s.vertex_shader, s.vertex_modification, vertex_pending);
+@@ -460,8 +468,13 @@
+     if (vertex && (pixel || !s.pixel_shader)) {
+       s.state.vertex_shader = vertex;
+       s.state.pixel_shader = pixel;
+-      Pipeline* made = pipelines_->Get(s.state, *s.vertex_shader, s.pixel_shader);
+-      if (made && !prepared_) compiling_.push_back(made);
++      if (!pipelines_->WasParked(s.state)) {  // two records may give one state
++        bool made_now = false;
++        pipelines_->SetStoring(true);
++        Pipeline* made = pipelines_->Get(s.state, *s.vertex_shader, s.pixel_shader, &made_now);
++        pipelines_->SetStoring(false);
++        if (made && made_now) compiling_.push_back({s.state, made, s.keep});
++      }
+       ++created;
+     }
+     s = stored_.back();
+@@ -476,9 +489,19 @@
+   }
+ }
+ 
++void DrawPath::SettleStored() {
++  std::erase_if(compiling_, [this](const Compiling& made) {
++    if (made.pipeline->pso->GetStatus() == PIPELINE_STATE_STATUS_COMPILING) return false;
++    if (made.keep) return true;
++    if (made.pipeline == last_pipeline_) last_pipeline_ = nullptr;
++    pipelines_->Park(made.state);
++    return true;
++  });
++}
++
+ bool DrawPath::Prepare(uint32_t& done, uint32_t& total) {
++  SettleStored();
+   PrepareStored();
+-  std::erase_if(compiling_, [](const Pipeline* p) { return p->pso->GetStatus() != PIPELINE_STATE_STATUS_COMPILING; });
+   total = stored_total_;
+   done = stored_total_ - uint32_t(stored_.size() + compiling_.size());
+   prepared_ = stored_.empty() && compiling_.empty();
+@@ -1158,8 +1181,15 @@
+                              pixel_shader ? pixel_shader->ucode_data_hash() : 0,
+                              pixel_modification_value, state});
+     }
+-    ++pipelines_unsaved_;
+-    frames_since_created_ = 0;
++    if (REXCVAR_GET(native_x_renderer_log_race_pipelines) && steady_frames_ >= 30) {
++      REXLOG_INFO("[nxr-race] {:016X}",
++                  RacePipelineKey({vertex_shader->ucode_data_hash(), vertex_modification.value,
++                                   pixel_shader ? pixel_shader->ucode_data_hash() : 0, pixel_modification_value, state}));
++    }
++    if (!pipelines_->WasParked(state)) {
++      ++pipelines_unsaved_;
++      frames_since_created_ = 0;
++    }
+   }
+   if (!pipeline) {
+     NATIVE_X_RENDERER_WARN_ONCE("[native_x_renderer] pipeline creation failed (more failures are not logged)");
+@@ -2228,6 +2258,10 @@
+   // cache saved, on a thread of its own (D45), once nothing new was compiled for 10 s (at 60 FPS), and at
+   // most every 5 minutes (D52): new areas bring pipelines every few seconds, and each save writes tens of
+   // MB. What is not saved yet is in the records, compiled again at the next start.
++  const auto now = std::chrono::steady_clock::now();
++  steady_frames_ = now - last_frame_end_ > std::chrono::milliseconds(100) ? 0 : steady_frames_ + 1;
++  last_frame_end_ = now;
++  if (!compiling_.empty()) SettleStored();
+   PrepareStored();
+   if (storage_) storage_->Flush();
+   if (save_failed_.exchange(false)) {
+@@ -2285,6 +2319,12 @@
+     }
+   }
+   if (pipelines_ && frame % 600 == 0) {
++    if (const internal::CreationTime& again = pipelines_->parked_time(); again.count != parked_logged_) {
++      parked_logged_ = again.count;
++      REXLOG_INFO("[native_x_renderer] frame {}: {} of the {} pipelines let go after their compilation were drawn with, "
++                  "made again from the cache in {:.1f} ms in all, {:.2f} ms at most; {} pipelines held",
++                  frame, again.count, pipelines_->parked_count(), again.ms, again.max_ms, pipelines_->count());
++    }
+     PipelineCache::Released released = pipelines_->ReleaseTextures(frame, 600);
+     if (released.sets) committed_ = nullptr;  // the last committed set may be gone (D111)
+     if (released.pipelines || released.sets) {
+diff -ruN a/src/draw.h b/src/draw.h
+--- a/src/draw.h	2026-12-25 07:02:11.338651565 -0300
++++ b/src/draw.h	2026-12-25 07:33:19.878130147 -0300
+@@ -301,9 +301,21 @@
+     rex::graphics::SpirvShader* pixel_shader;
+     uint64_t pixel_modification;
+     PipelineState state;
++    bool keep = false;  // drawn with during a race (race_pipelines.h): not let go
+   };
+   std::vector<Stored> stored_;  // stored pipelines not created yet
+-  std::vector<Pipeline*> compiling_;  // stored pipelines created, not seen compiled yet (Prepare)
++  struct Compiling {
++    PipelineState state;
++    Pipeline* pipeline;
++    bool keep;
++  };
++  std::vector<Compiling> compiling_;  // stored pipelines created, not seen compiled yet
++  // Those of compiling_ that finished are let go (PipelineCache::Park).
++  void SettleStored();
++  uint32_t parked_logged_ = 0;
++  // Frames since the last one that took over 0.1 s (the game loading).
++  uint32_t steady_frames_ = 0;
++  std::chrono::steady_clock::time_point last_frame_end_;
+   uint32_t stored_total_ = 0;
+   bool prepared_ = false;
+   std::chrono::steady_clock::time_point stored_start_;
+diff -ruN a/src/pipelines.cpp b/src/pipelines.cpp
+--- a/src/pipelines.cpp	2026-12-25 07:02:11.337484336 -0300
++++ b/src/pipelines.cpp	2026-12-25 07:43:56.340207865 -0300
+@@ -8,6 +8,7 @@
+ #include <rex/logging.h>
+ 
+ #include <algorithm>
++#include <chrono>
+ #include <string>
+ #include <string_view>
+ 
+@@ -173,7 +174,8 @@
+   create_info.PSODesc.Name = name.c_str();
+   create_info.PSODesc.PipelineType = PIPELINE_TYPE_GRAPHICS;
+   create_info.Flags = PSO_CREATE_FLAG_IGNORE_MISSING_VARIABLES;
+-  if (!REXCVAR_GET(native_x_renderer_sync_pipelines)) create_info.Flags |= PSO_CREATE_FLAG_ASYNCHRONOUS;
++  const bool parked = parked_.count(s) != 0;  // in the driver's cache: made on the spot, whole
++  if (!REXCVAR_GET(native_x_renderer_sync_pipelines) && !parked) create_info.Flags |= PSO_CREATE_FLAG_ASYNCHRONOUS;
+   create_info.pPSOCache = cache_;
+   create_info.pVS = const_cast<IShader*>(s.vertex_shader);
+   create_info.pPS = const_cast<IShader*>(s.pixel_shader);
+@@ -242,7 +244,7 @@
+     create_info.ppResourceSignatures = signatures;
+     create_info.ResourceSignaturesCount = 1;
+     // D132: linked from the device's parts at once, the whole pipeline compiled behind it.
+-    if (link_from_libraries_) create_info.Flags |= PSO_CREATE_FLAG_VK_LINK_FROM_LIBRARIES;
++    if (link_from_libraries_ && !parked && !storing_) create_info.Flags |= PSO_CREATE_FLAG_VK_LINK_FROM_LIBRARIES;
+   }
+   // The buffers: static, per stage (the two XeFloatConstants differ; the others are kept apart too, so
+   // DiligentCore never has to merge a resource across stages).
+@@ -272,7 +274,11 @@
+                 vertex_shader.ucode_data_hash(), pixel_shader ? pixel_shader->ucode_data_hash() : 0,
+                 s.render_target_count, s.topology, s.samples, signature && link_from_libraries_ ? " libraries" : "");
+   }
++  const auto creation_start = std::chrono::steady_clock::now();
+   device_->CreateGraphicsPipelineState(create_info, &pipeline->pso);
++  if (parked) {
++    parked_time_.Add(std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - creation_start).count());
++  }
+   if (!pipeline->pso) {
+     REXLOG_ERROR("[native_x_renderer] could not create {} (VS {:016X}, PS {:016X})", name,
+                  vertex_shader.ucode_data_hash(), pixel_shader ? pixel_shader->ucode_data_hash() : 0);
+@@ -313,6 +319,15 @@
+   return slot.get();
+ }
+ 
++void PipelineCache::Park(const PipelineState& state) {
++  auto it = pipelines_.find(state);
++  if (it == pipelines_.end() || !cache_) return;
++  const Pipeline& p = *it->second;
++  if (p.ready || p.failed || p.pso->GetStatus() != PIPELINE_STATE_STATUS_READY) return;
++  pipelines_.erase(it);
++  parked_.insert(state);
++}
++
+ bool PipelineCache::Ready(Pipeline& p) {
+   if (p.ready) return true;
+   if (p.failed) return false;
+diff -ruN a/src/pipelines.h b/src/pipelines.h
+--- a/src/pipelines.h	2026-12-25 07:02:11.337516390 -0300
++++ b/src/pipelines.h	2026-12-25 07:43:56.342037345 -0300
+@@ -36,6 +36,7 @@
+ #include <functional>
+ #include <memory>
+ #include <unordered_map>
++#include <unordered_set>
+ #include <vector>
+ 
+ #include "Buffer.h"
+@@ -181,6 +182,16 @@
+   // the compilation finished sets up its resources.
+   bool Ready(Pipeline& pipeline);
+ 
++  // Hydro Thunder: a stored pipeline, compiled before the game's first picture so that the driver's cache has it, is let
++  // go right after: over a thousand of them held 0.9 GB in the driver, and a race draws with some hundreds. A draw
++  // that needs one makes it again from the cache, at once. Nothing happens to one a draw already used.
++  void Park(const PipelineState& state);
++  // While on, pipelines are not linked from parts first: nothing waits for a stored one, and its parts stay in memory.
++  void SetStoring(bool on) { storing_ = on; }
++  bool WasParked(const PipelineState& state) const { return parked_.count(state) != 0; }
++  size_t parked_count() const { return parked_.size(); }
++  const internal::CreationTime& parked_time() const { return parked_time_; }
++
+   size_t count() const { return pipelines_.size(); }
+   // D131: the pipelines made with the resource signature, and those with a layout of their own (a shader with more
+   // textures or samplers than the signature has, or the signature off; motion pipelines not counted).
+@@ -232,10 +243,12 @@
+   Diligent::RefCntAutoPtr<Diligent::IPipelineResourceSignature> signature_;  // D131; null when off
+   bool binding_cache_ = false;  // D111
+   bool link_from_libraries_ = false;  // D132
++  bool storing_ = false;
+   uint32_t binding_set_count_ = 0, set_variables_ = 0;
+   uint32_t signature_count_ = 0, own_layout_count_ = 0;
+-  internal::CreationTime time_;
++  internal::CreationTime time_, parked_time_;
+   std::unordered_map<PipelineState, std::unique_ptr<Pipeline>, PipelineStateHash> pipelines_;
++  std::unordered_set<PipelineState, PipelineStateHash> parked_;
+ };
+ 
+ }  // namespace native_x_renderer
+diff -ruN a/src/primitives.cpp b/src/primitives.cpp
+--- a/src/primitives.cpp	2026-12-25 07:02:11.337546545 -0300
++++ b/src/primitives.cpp	2026-12-25 07:12:02.243906372 -0300
+@@ -29,7 +29,7 @@
+   desc.Usage = USAGE_DEFAULT;
+   desc.BindFlags = BIND_INDEX_BUFFER;
+   device_->CreateBuffer(desc, nullptr, &converted_);
+-  arena_ = std::make_unique<uint8_t[]>(kConvertedBufferSize);
++  arena_ = std::make_unique_for_overwrite<uint8_t[]>(kConvertedBufferSize);
+   return converted_ != nullptr;
+ }
+ 
+diff -ruN a/src/race_pipelines.h b/src/race_pipelines.h
+--- a/src/race_pipelines.h	1969-12-31 21:00:00.000000000 -0300
++++ b/src/race_pipelines.h	2026-12-25 07:33:19.860869797 -0300
+@@ -0,0 +1,34 @@
++// NativeXRenderer - Hydro Thunder: the stored pipelines that stay after their compilation (PipelineCache::Park).
++//
++// The ones the game first draws with during a race, not while it loads: a burst of them made again from the cache took
++// 11 ms at a start. RacePipelineKey of each, collected on the 11 tracks with native_x_renderer_log_race_pipelines.
++
++#pragma once
++
++#include <algorithm>
++#include <cstdint>
++#include <iterator>
++
++#include <xxhash.h>
++
++#include "storage.h"
++
++namespace native_x_renderer {
++
++inline constexpr uint64_t kRacePipelines[] = {
++#include "race_pipelines.inc"
++};
++
++// The record's hash, the same for every antialiasing.
++inline uint64_t RacePipelineKey(PipelineStorage::PipelineRecord record) {
++  record.state.vertex_shader = nullptr;
++  record.state.pixel_shader = nullptr;
++  record.state.samples = 0;
++  return XXH3_64bits(&record, sizeof(record));
++}
++
++inline bool IsRacePipeline(const PipelineStorage::PipelineRecord& record) {
++  return std::binary_search(std::begin(kRacePipelines), std::end(kRacePipelines), RacePipelineKey(record));
++}
++
++}  // namespace native_x_renderer
+diff -ruN a/src/race_pipelines.inc b/src/race_pipelines.inc
+--- a/src/race_pipelines.inc	1969-12-31 21:00:00.000000000 -0300
++++ b/src/race_pipelines.inc	2026-12-25 07:40:44.090796014 -0300
+@@ -0,0 +1,418 @@
++0x0005DD5D09D240F8,
++0x011C9424CB22F0FF,
++0x01B2BC163E6260C4,
++0x021700D3FE6EAB48,
++0x02D0DF3E589C2E58,
++0x03107A0183B5AD13,
++0x0465EFEEEFC210E7,
++0x04AD97D9CEFC0A51,
++0x04B6CDEB47DFE15A,
++0x04B772AEEA634867,
++0x04D07206E10141AF,
++0x0625701C89D89B36,
++0x065DA6DE10D2292D,
++0x0742D578DCE666D9,
++0x0764B2239F16DC5B,
++0x0853ED479B2E8929,
++0x091ACE9ACCB64AEE,
++0x093B2994CC6162CD,
++0x096242C8D9EDD161,
++0x09DA82036889510A,
++0x0B985937B41FD30C,
++0x0BA1C8F096DC902B,
++0x0CCD7F74641E99E1,
++0x0D41288AB59776B4,
++0x0DDED6EFA996F19D,
++0x0E492D03BB11A470,
++0x0EE90857F7D2C98D,
++0x1052BF75758F6326,
++0x109193AF53A1F23B,
++0x112F295BCB7171F6,
++0x113439055FA81DF4,
++0x1195736F6EB718DA,
++0x11AE7CE4EC09D7C3,
++0x11E17A0D5F256EAA,
++0x12644E088E579BF5,
++0x12871386DEC61CDE,
++0x128C2A7AEF6C673F,
++0x136DB005B9ACFF22,
++0x1443EE66F1FBF7AB,
++0x153B4DDD20328EFC,
++0x15A9AB54505A817E,
++0x160F1C0F96891963,
++0x164FA82E4BBA76CF,
++0x166B300CA0313CB9,
++0x16E681323268504C,
++0x17171FB8526926A6,
++0x173E60601ECF3F36,
++0x1844F082440CAD37,
++0x189CBC1660C91A18,
++0x1A355A1862562756,
++0x1A475495F81F0288,
++0x1B60FC49F1160C62,
++0x1BD8E2D0EB7106D5,
++0x1BFB4C4FFD72D6D1,
++0x1C4B2C6C2C39C6BA,
++0x1D369581BBC5FF17,
++0x1DAF523ABE39B7CA,
++0x1DC265F5F993C1B0,
++0x1DDDC64FC0881856,
++0x1E6A75CA706E73BC,
++0x1EA71FC2CD169E37,
++0x1F0A079A291B75C0,
++0x1F6493F744D0C1DA,
++0x1F71A213D13311E1,
++0x200255969FED8CD6,
++0x20313A30B29B52F5,
++0x207C2288B3EA6872,
++0x213D44C6C4DFBB87,
++0x22874252AD211395,
++0x22D9C70DB40BA4B3,
++0x22DF75D6736BBC42,
++0x22FE60F4E5427F37,
++0x230635C321EF9A20,
++0x2587CE90D1E6362F,
++0x260A3E3AD263E354,
++0x264AC9433AF09FEE,
++0x2674174392CA6945,
++0x267DE1461F0772D3,
++0x26CA55E9943BD8EF,
++0x27B8363D86C2B26A,
++0x28E7C1762C1FBE5C,
++0x2949261DE3598773,
++0x29ADCC1A0D08C4CC,
++0x2A0221C49BEB3F44,
++0x2A2BA7D4326BC764,
++0x2B2B8CB66CE0953D,
++0x2B49CCA12B69097C,
++0x2B777906328420F5,
++0x2C89E19EBFC47CE8,
++0x2F36D6B2A086DBE7,
++0x2F65099B34DA3246,
++0x3056F3F712EF647A,
++0x320B49218AF7805F,
++0x33F9DFEAFC8229A3,
++0x35919684E79BDFD4,
++0x3599356AA4407734,
++0x35B5208454019FA3,
++0x35DA74EDB8F98A82,
++0x3855F70CA8388468,
++0x38C57B446E3233F0,
++0x3942DB9986EB16BE,
++0x39664C84EF092762,
++0x3991477C68BDAC15,
++0x39F0000A98DA1315,
++0x39FF5727D3D10D6E,
++0x3A462C0DEA77186E,
++0x3AB77BA9DD16DB35,
++0x3B56A92B3CB6792D,
++0x3B7B15620796B9B4,
++0x3DC4ED11673E4154,
++0x3DF3BAF3FE44C9C8,
++0x3E26B2BAB44B4695,
++0x3EAC6492A757F83F,
++0x3FCF0ABF9981252C,
++0x3FF7E518A082000F,
++0x4069BC5E0A1BBAC1,
++0x40E4362F44292721,
++0x410011BDE6233D19,
++0x4159D2872C6CB083,
++0x41EDB2D475F92B40,
++0x42759E4089197687,
++0x430F7747B6E64374,
++0x43104C1757FECFD4,
++0x4315BF2C05F6BCE6,
++0x4348FAF31814108E,
++0x436EDDC96E10E8CF,
++0x43BFE7E0B3441A57,
++0x440D596FFAECC589,
++0x44D0FF5E0A6796D8,
++0x453533F6C62CC92D,
++0x455EDAF5F252EAD0,
++0x45A7F91B4B49DD36,
++0x45B834074751E95E,
++0x46885F367E0F3386,
++0x46A319106C8CA9FE,
++0x47B7CC5D955C18DB,
++0x48CA5F28C9B6A612,
++0x4947DB8213C7E99B,
++0x49CF88EBCAED9516,
++0x4B6AB24CD7379B50,
++0x4CE1F12A2437145E,
++0x4CFEE2A30BFE83FD,
++0x4DFE3E69C8F83748,
++0x4EC8543766140A9D,
++0x4F0CDE6A30566953,
++0x504E9691BB29B1AB,
++0x5179FF04635751CB,
++0x519DEB16D1CC1449,
++0x51FB428375EA417E,
++0x5239E175010958A5,
++0x547B5BD32CE1DED5,
++0x54BFC299C9B115D6,
++0x55C0969390D3577F,
++0x55E7D5C39330337C,
++0x560792E046668013,
++0x563CA24180185B22,
++0x5736175B9AB8A1C8,
++0x57377E2726485949,
++0x5755AC3686EF3D43,
++0x577EE825C29FF208,
++0x57BA3C401A88C733,
++0x587BF825E0BBB63E,
++0x5942214E3C917B26,
++0x5ABB13E5ED7CF38D,
++0x5B1262F807636DDE,
++0x5D4454915658C7EB,
++0x5DA862C5453F111F,
++0x5E10D0600585D442,
++0x5E6D41CC1BE92A79,
++0x5E8514284EECE3B9,
++0x5EAA8BDD50F84B16,
++0x5F61ABEECF6E2199,
++0x5F9FD084DD3FC8E7,
++0x5FC2037BD5C2DED1,
++0x5FDF1D4C20303F3A,
++0x6026C96C88654746,
++0x604EFDB9A83AAB70,
++0x6193BDF2D4921E74,
++0x62181CF804F36ED5,
++0x6389B2E1AFA271E5,
++0x64245AF3798AE288,
++0x64A5C57E42621741,
++0x65E178BE9AC80232,
++0x664C176EFBA3939A,
++0x6654F21A51EA1A26,
++0x6751268EEC907BA0,
++0x675D260AC39450BA,
++0x6765C78746E83D35,
++0x67BF48BD24886BF7,
++0x6831170F0A550A6A,
++0x68578DF9E0C680C9,
++0x68FDE552BEC00766,
++0x69FFD835C2A7BC03,
++0x6C32F201E9118F1A,
++0x6D365774A8787B94,
++0x6D7529C41952CB98,
++0x6D7FF7B3F497A1AA,
++0x6DFB2DAA8E5B5235,
++0x6E184A4BA1E7168A,
++0x6E1FA029A639CA78,
++0x6F1A299B0B2AE998,
++0x6F9FD1326DF37240,
++0x6FAAF358F51D4BBF,
++0x6FB8FC8A6F7052D4,
++0x71A2D3E319E285BD,
++0x7291F3C22E99C8D1,
++0x7297C3367DC18B8A,
++0x72D2B7DB5912FE1F,
++0x7322FCED4464C3F6,
++0x738C7FEAF1034E91,
++0x73A5ACF638EE0D41,
++0x73D3D4EA3B4C793D,
++0x7606C083B34A1319,
++0x761CE1B7CFFFFDE7,
++0x76981C13AAF02327,
++0x76A757E21562EB5A,
++0x7778348D27610B24,
++0x7865BC59218981E9,
++0x79234DA4BF6C5D70,
++0x7941230A74BEDC8B,
++0x7C543BFED12C25BF,
++0x7D3FB8A1C530D331,
++0x7D5C62CCBCD3B29E,
++0x7E20757B26491B2A,
++0x7E3D506FDCA77B8F,
++0x7F082DF867C2CEF6,
++0x7F7596EAC97C1D79,
++0x804B510624C1F1DA,
++0x80BCEA4135DA9566,
++0x80E7D196A3DBCDA6,
++0x81B5D6616CD095C1,
++0x8266D601D8CBF5D9,
++0x830463082AE94DB9,
++0x83F3AC8F7E3E4787,
++0x8500A6009A8298C2,
++0x85B97C6707456A7E,
++0x87948F5CD9D0B19A,
++0x87A7E1893751BBAE,
++0x8830D9A00FCEE85C,
++0x889BDC83E238B847,
++0x892F526E76134F0D,
++0x8ABB946ACBDCAAFB,
++0x8B0E28193DEE16FE,
++0x8E00459388EF52F6,
++0x8E36AB493326EB70,
++0x8E5E1D147C9B3502,
++0x8EB7A61CA199FE00,
++0x8EF55CE2A855769A,
++0x8F000B94025883F0,
++0x8F5EBE14BF192407,
++0x8FF819A46DF9440A,
++0x91C071EB3DFBC7C5,
++0x923C0FBE4937B2D4,
++0x9326AF2D51B816F9,
++0x9369A12AA59966D9,
++0x95B96767F1F06B09,
++0x95BA0DDB0C760DEB,
++0x95CCD5566FDCAF48,
++0x95FD52023225EB4D,
++0x987C35D02407C366,
++0x98DC20927066B6DF,
++0x99287669731A547E,
++0x99873AE88D365363,
++0x99893BBA8EFA55E8,
++0x9A1762C722B5EA72,
++0x9A21837BD77F8174,
++0x9AAEB11FD65254E8,
++0x9BB13ED69CDC4FC7,
++0x9BD1563F212E5434,
++0x9C61637B7FFB3B00,
++0x9E11FE9BD215D543,
++0x9EBA65270301F660,
++0xA061513BC3A528B8,
++0xA2872A8AE480F87A,
++0xA311D3F9FA4BC91F,
++0xA52133365E9FB82A,
++0xA53D2427923D0038,
++0xA64C9B66CA77B0CF,
++0xA66638CBC3D47616,
++0xA66EC7E2AC8E196E,
++0xA8A18F3387D58154,
++0xA9319B389BE8F343,
++0xA9BE4ECFA88D68B8,
++0xA9C848F60E229377,
++0xA9D08ACDA165A298,
++0xA9F9C777482ED7A6,
++0xAA3B2C787361877E,
++0xAA8FCC2E8D11F64B,
++0xAAB7E6C0532154A4,
++0xAAF9E8D9363D0E6F,
++0xAD24739AC78663B8,
++0xAD397667A2BCF81A,
++0xAD42CBF6892651C2,
++0xAD8E53DAE0939828,
++0xAEA65E8EE85DA165,
++0xB1DE6DE804DC088F,
++0xB28EE510A8A0FC13,
++0xB2939189ECCC9AE5,
++0xB31DD807D43159F2,
++0xB3EDD534E6E0B645,
++0xB4EAA9F4FCA13A29,
++0xB559023F54D70A3C,
++0xB567965897FD5A14,
++0xB5A7E9F3CBF31014,
++0xB6762ACFA7CE7A2F,
++0xB70CF501F7569D86,
++0xB73CA2462FE8497E,
++0xB7DF987F9345774C,
++0xB8613A41C9172125,
++0xB896A53898705498,
++0xB8F1286BFDB9DC56,
++0xB96DF08DB5C8BD69,
++0xB9872BC19AA7CD78,
++0xBB80A167112BC17C,
++0xBB986AF4CE652824,
++0xBC254892512AC95B,
++0xBD725C6CB32DDA66,
++0xBD91FE8EB140F18B,
++0xBE9C2FF87FDE7E71,
++0xBFFA14F6C736FB5E,
++0xC0543AF0DC2754BC,
++0xC086D79D1BE8C5DE,
++0xC284D93EF0F0A064,
++0xC297B1D64637C37F,
++0xC2FDDA3F0DE41719,
++0xC3797CB344041A0F,
++0xC40E90DA13295ABE,
++0xC4FF32B104863D68,
++0xC50F7D2F56AD9E78,
++0xC6285EBD0CF963F1,
++0xC64938DB17EBD847,
++0xC75356D73D66E2C1,
++0xC7D95333ECC82CA0,
++0xC91F47058E07BF40,
++0xC9D8F616E69F38A0,
++0xCA238FD1140D5EDF,
++0xCA275EAA0BECA0BA,
++0xCB3DE13B76CB3DE0,
++0xCB765A23C82A559F,
++0xCC438EB0CB49CD12,
++0xCD2B538C7B8C870D,
++0xCDF0C5F651CE8D08,
++0xCE2F8F33BE578414,
++0xCF70005B3C23DBA1,
++0xD064302F65CAEA5A,
++0xD15B9504A00936FC,
++0xD20A51AD3141509D,
++0xD22E27D338E65A75,
++0xD2E709C5E27D2CCC,
++0xD40E094D4C23ACE0,
++0xD4E40DAC422986F7,
++0xD5DFCA9E33D2672F,
++0xD6059972AD266696,
++0xD68D993541D2E2AB,
++0xD6BDA1E1325058BF,
++0xD6E0316D668DBD92,
++0xD773B0AF67FB478F,
++0xD85DA0A18EC25AF1,
++0xD877886F6943012B,
++0xD8B21F21E85D5E4C,
++0xD8CC0E26D0BD7DAD,
++0xD9EE047DB5247E28,
++0xDAD1B907FD210609,
++0xDB45018DA5406F97,
++0xDB4E30F04A683A09,
++0xDBF5A2F2ECB3D5D1,
++0xDC0BC6328983E169,
++0xDCF29844DD3BDDA3,
++0xDD898DE9D7F300B1,
++0xDD9441D817FCD8B8,
++0xDDA498009659A6CC,
++0xDDE2FC8843BF518C,
++0xDE27C0CD8D11D260,
++0xDE2A05C78D0318F7,
++0xDE958DF91D9E3C1A,
++0xDEEE681329083596,
++0xDF2231017A741DD4,
++0xE01CD8FBD4EE5570,
++0xE08F9A8001263F42,
++0xE392505F92D94406,
++0xE394E0C35D24D0EC,
++0xE40955DDA759DDDE,
++0xE44676C5975F4D59,
++0xE45C318D5573FBBF,
++0xE65BDBD942E2E0D8,
++0xE78064FDB95C979E,
++0xE96002F3CE1EDE93,
++0xE9B21DAA99F653EA,
++0xE9B9FF53D174AFF8,
++0xEA1EED25DD6B5DE4,
++0xEC3ED2CD1B7DC441,
++0xED2DB06EB0739D35,
++0xED5269F2C91163C2,
++0xED73DF7406309857,
++0xEE93D4D04A3C7CF3,
++0xF086DD914A6F066E,
++0xF12DEC94740318CB,
++0xF1D7FB106F7801DA,
++0xF1E62111825FEBEC,
++0xF2F460FD48909CDB,
++0xF40F1F19B9F8B6AF,
++0xF4916D4503AFB085,
++0xF4CD47459CED7299,
++0xF5D4D07DFBA92BD5,
++0xF91A5284BB4F62D6,
++0xFA7562CE26A956BF,
++0xFAA4B3872B7DE1E8,
++0xFBA201849522AF71,
++0xFBB9BF780AEF2256,
++0xFC1F4FE5A734D02D,
++0xFC227B8B0360E021,
++0xFC7C9B97193C2574,
++0xFCCF2A98EF791FB3,
++0xFD4B346BD6509D57,
++0xFD6299F71EE7915B,
++0xFDB9B51C382E6AB6,
++0xFE00ACFB1908DCD5,
++0xFF2DE0A1D9A60530,
+diff -ruN a/src/shaders.cpp b/src/shaders.cpp
+--- a/src/shaders.cpp	2026-12-25 07:02:11.337905388 -0300
++++ b/src/shaders.cpp	2026-12-25 07:12:02.244192150 -0300
+@@ -284,6 +284,8 @@
+     REXLOG_ERROR("[native_x_renderer] {}: DiligentCore did not accept the SPIR-V ({} bytes)", name, spirv.size() * 4);
+     return finish(kFailed);
+   }
++  // DiligentCore keeps the SPIR-V; the translator's is only read again for a motion vertex shader.
++  if (!vertex) translation->ReleaseTranslatedBinary();
+   finish(kReady);
+ }
+ 

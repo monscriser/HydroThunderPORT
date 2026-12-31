@@ -1,0 +1,245 @@
+--- a/src/core/threading_posix.cpp
++++ b/src/core/threading_posix.cpp
+@@ -63,6 +63,8 @@
+ #endif
+ 
+ #include <rex/cvar.h>
++REXCVAR_DEFINE_BOOL(ht_wait_asleep, false, "Hydro Thunder",
++                    "WaitMultiple sleeps until one of its objects is signaled instead of looking every millisecond");
+ REXCVAR_DEFINE_BOOL(ht_wait_precise_sleep, true, "CPU",
+                     "WaitMultiple sleeps the exact remaining time (no 0 ms busy spin)");
+ 
+@@ -245,6 +247,26 @@
+   }
+ }
+ 
++static std::atomic<uint32_t> guest_progress_{0}, guest_waiters_{0};
++static std::mutex guest_progress_mutex_;
++static std::condition_variable guest_progress_wake_;
++
++uint32_t GuestProgress() { return guest_progress_.load(); }
++
++void NotifyGuestProgress() {
++  guest_progress_.fetch_add(1);
++  if (!guest_waiters_.load()) return;
++  { std::lock_guard<std::mutex> lock(guest_progress_mutex_); }
++  guest_progress_wake_.notify_all();
++}
++
++void WaitGuestProgress(uint32_t seen, std::chrono::microseconds at_most) {
++  std::unique_lock<std::mutex> lock(guest_progress_mutex_);
++  guest_waiters_.fetch_add(1);
++  guest_progress_wake_.wait_for(lock, at_most, [&] { return guest_progress_.load() != seen; });
++  guest_waiters_.fetch_sub(1);
++}
++
+ TlsHandle AllocateTlsHandle() {
+   auto key = static_cast<pthread_key_t>(-1);
+   auto res = pthread_key_create(&key, nullptr);
+@@ -285,6 +307,13 @@
+ }
+ #endif  // __APPLE__
+ 
++// A thread in WaitMultiple, as its objects know it. Shared: a thread ended in the middle of its wait leaves it behind.
++struct MultiWaiter {
++  std::mutex mutex;
++  std::condition_variable wake;
++  bool woken = false;
++};
++
+ class PosixConditionBase {
+  public:
+   PosixConditionBase() {
+@@ -422,13 +451,31 @@
+         return std::make_pair(WaitResult::kSuccess, first_signaled);
+       }
+ 
+-      locks.clear();
+-
+-      auto now = std::chrono::steady_clock::now();
++      const auto now = std::chrono::steady_clock::now();
+       if (now >= end_time) {
+         return std::make_pair<WaitResult, size_t>(WaitResult::kTimeout, 0);
+       }
+ 
++      if (REXCVAR_GET(ht_wait_asleep)) {
++        // Known to every object before the locks go, so that no signal is missed. The time is only a net.
++        thread_local const auto self = std::make_shared<MultiWaiter>();
++        self->woken = false;
++        for (auto* handle : handles) handle->multi_waiters_.push_back(self);
++        locks.clear();
++        {
++          std::unique_lock<std::mutex> lock(self->mutex);
++          self->wake.wait_until(lock, std::min(end_time, now + std::chrono::milliseconds(50)),
++                                [&] { return self->woken; });
++        }
++        for (auto* handle : handles) {
++          const auto lock = handle->LockRobust();
++          auto& waiters = handle->multi_waiters_;
++          if (const auto it = std::find(waiters.begin(), waiters.end(), self); it != waiters.end()) waiters.erase(it);
++        }
++        continue;
++      }
++      locks.clear();
++
+       if (timeout == std::chrono::milliseconds::max()) {
+         std::this_thread::sleep_for(std::chrono::milliseconds(1));
+       } else {
+@@ -454,6 +501,27 @@
+  protected:
+   inline virtual bool signaled() const = 0;
+   inline virtual void post_execution() = 0;
++  // Under mutex_, once the object is signaled.
++  void NotifyAll() {
++    cond_.notify_all();
++    for (const auto& waiter : multi_waiters_) {
++      {
++        std::lock_guard<std::mutex> lock(waiter->mutex);
++        waiter->woken = true;
++      }
++      waiter->wake.notify_one();
++    }
++  }
++  std::unique_lock<std::mutex> LockRobust() {
++#if REX_PLATFORM_LINUX
++    auto native_mutex = static_cast<pthread_mutex_t*>(mutex_.native_handle());
++    if (pthread_mutex_lock(native_mutex) == EOWNERDEAD) pthread_mutex_consistent(native_mutex);
++    return std::unique_lock<std::mutex>(mutex_, std::adopt_lock);
++#else
++    return std::unique_lock<std::mutex>(mutex_);
++#endif
++  }
++  std::vector<std::shared_ptr<MultiWaiter>> multi_waiters_;  // under mutex_
+   std::condition_variable cond_;
+   std::mutex mutex_;
+ };
+@@ -475,7 +543,7 @@
+   bool Signal() override {
+     auto lock = std::unique_lock<std::mutex>(mutex_);
+     signal_ = true;
+-    cond_.notify_all();
++    NotifyAll();
+     return true;
+   }
+ 
+@@ -512,7 +580,7 @@
+       *out_previous_count = count_;
+     }
+     count_ += release_count;
+-    cond_.notify_all();
++    NotifyAll();
+     return true;
+   }
+ 
+@@ -520,7 +588,7 @@
+   inline bool signaled() const override { return count_ > 0; }
+   inline void post_execution() override {
+     count_--;
+-    cond_.notify_all();
++    NotifyAll();
+   }
+   uint32_t count_;
+   const uint32_t maximum_count_;
+@@ -544,7 +612,7 @@
+       --count_;
+       // Free to be acquired by another thread
+       if (count_ == 0) {
+-        cond_.notify_all();
++        NotifyAll();
+       }
+       return true;
+     }
+@@ -576,7 +644,7 @@
+   bool Signal() override {
+     std::lock_guard<std::mutex> lock(mutex_);
+     signal_ = true;
+-    cond_.notify_all();
++    NotifyAll();
+     return true;
+   }
+ 
+@@ -1004,7 +1072,7 @@
+ 
+       exit_code_ = exit_code;
+       signaled_ = true;
+-      cond_.notify_all();
++      NotifyAll();
+     }
+     if (is_current_thread) {
+       pthread_exit(reinterpret_cast<void*>(exit_code));
+@@ -1474,7 +1542,7 @@
+     std::unique_lock<std::mutex> lock(thread->handle_.mutex_);
+     thread->handle_.exit_code_ = 0;
+     thread->handle_.signaled_ = true;
+-    thread->handle_.cond_.notify_all();
++    thread->handle_.NotifyAll();
+   }
+ 
+   current_thread_ = nullptr;
+--- a/include/rex/thread.h
++++ b/include/rex/thread.h
+@@ -111,6 +111,12 @@
+ // High-precision relative sleep (100 ns units on Win32 via NtDelayExecution).
+ void NanoSleep(int64_t ns);
+ 
++// Hydro Thunder: the emulated GPU wrote something the guest may be waiting for. A wait of the guest for the GPU reads
++// GuestProgress() before it looks, and sleeps until the count is another one or the time is over.
++uint32_t GuestProgress();
++void NotifyGuestProgress();
++void WaitGuestProgress(uint32_t seen, std::chrono::microseconds at_most);
++
+ // Raise the OS timer resolution / scheduling class for the process (Win32: NtSetTimerResolution + MMCSS).
+ void RequestHighPerformanceScheduling();
+ 
+--- a/src/graphics/command_processor.cpp
++++ b/src/graphics/command_processor.cpp
+@@ -281,6 +281,9 @@
+       PassSignalGate();
+       memory::store_and_swap<uint32_t>(memory_->TranslatePhysical(read_ptr_writeback_ptr_),
+                                        read_ptr_index_);
++#if REX_PLATFORM_LINUX
++  rex::thread::NotifyGuestProgress();
++#endif
+     }
+ 
+     // FIXME: We're supposed to process the WAIT_UNTIL register at this point,
+@@ -409,6 +412,9 @@
+       uint32_t scratch_addr = regs.values[XE_GPU_REG_SCRATCH_ADDR];
+       uint32_t mem_addr = scratch_addr + (scratch_reg * 4);
+       memory::store_and_swap<uint32_t>(memory_->TranslatePhysical(mem_addr), value);
++#if REX_PLATFORM_LINUX
++  rex::thread::NotifyGuestProgress();
++#endif
+     }
+   } else {
+     switch (index) {
+@@ -1180,6 +1186,9 @@
+   mem_addr &= ~0x3;
+   reg_val = GpuSwap(reg_val, endianness);
+   memory::store(memory_->TranslatePhysical(mem_addr), reg_val);
++#if REX_PLATFORM_LINUX
++  rex::thread::NotifyGuestProgress();
++#endif
+ 
+   return true;
+ }
+@@ -1196,6 +1205,9 @@
+     memory::store(memory_->TranslatePhysical(addr), write_data);
+     write_addr += 4;
+   }
++#if REX_PLATFORM_LINUX
++  rex::thread::NotifyGuestProgress();
++#endif
+ 
+   return true;
+ }
+@@ -1300,6 +1312,9 @@
+   address &= ~0x3;
+   data_value = GpuSwap(data_value, endianness);
+   memory::store(memory_->TranslatePhysical(address), data_value);
++#if REX_PLATFORM_LINUX
++  rex::thread::NotifyGuestProgress();
++#endif
+   return true;
+ }
+ 

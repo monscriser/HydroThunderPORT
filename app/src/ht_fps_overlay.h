@@ -13,6 +13,7 @@
 #include <array>
 #include <chrono>
 #include <cstddef>
+#include <string>
 
 #include <rex/ui/imgui_dialog.h>
 
@@ -33,4 +34,5 @@ class HtFpsOverlay : public rex::ui::ImGuiDialog {
   std::chrono::steady_clock::time_point window_start_{};
   int window_frames_ = 0;
   float fps_ = 0.0f;
+  std::string scene_;  // lines of the scene and anti-aliasing
 };

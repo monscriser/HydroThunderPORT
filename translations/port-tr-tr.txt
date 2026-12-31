@@ -1,0 +1,624 @@
+# Menus of the port: English<TAB>text. Made by tools/languages/make_game.py.
+Cheats	Hileler
+Infinite boost	Sınırsız turbo
+The boost tank never empties. Works at once, even during a race.	Turbo hiç bitmez. Yarış sırasında bile hemen çalışır.
+Your boost tank stays full.	Turbo deposu hep dolu kalır.
+Opens every skin of every boat.	Tüm teknelerin tüm boyalarını açar.
+Skins from feats can be bought with credits.	Marifet boyaları krediyle alınabilir.
+Every credit prize pays twice.	Her kredi ödülü iki katı öder.
+Opens at the title, without the logos.	Logolar olmadan başlık ekranında açılır.
+Double credits	Çift kredi
+Every prize in credits pays twice. Works from the next race on.	Her kredi ödülü iki katı öder. Sonraki yarıştan itibaren geçerlidir.
+Skip the intro	Girişi atla
+The game opens straight at the title, without the logos of the companies.	Oyun, şirket logoları olmadan doğrudan başlık ekranında açılır.
+Buy the special skins	Özel boyaları satın al
+Skins that need a special feat can also be bought with credits. They cost more than the common ones.	Özel marifet isteyen boyalar krediyle de alınabilir. Sıradanlardan daha pahalıdır.
+All boat skins	Tüm tekne boyaları
+Every skin of every boat can be picked. Turn it on before opening the boat screen.	Her teknenin her boyası seçilebilir. Tekne ekranını açmadan önce açın.
+Diagnostics	Tanılama
+Graphics	Grafik
+Audio	Ses
+Input	Kontroller
+Game	Oyun
+Trophies	Başarımlar
+Custom	Özel
+restart	yeniden başlatınca
+Windows only	yalnızca Windows
+not included in this version	bu sürümde yok
+needs Microsoft Visual C++ 2015-2022 (x64)	Microsoft Visual C++ 2015-2022 (x64) gerekir
+Size of the picture and of the window. Applies the next time the game starts.	Görüntünün ve pencerenin boyutu. Oyun yeniden açılınca geçerli olur.
+Output resolution	Çıkış çözünürlüğü
+Aspect ratio	En boy oranı
+Automatic follows the screen. A wider picture shows more to the sides, a taller one more above and below. Applies the next time the game starts.	Otomatik, ekrana uyar. Geniş görüntü yanlardan, uzun görüntü üstten ve alttan daha çok gösterir. Oyun yeniden açılınca geçerli olur.
+Display mode	Görüntü modu
+Windowed	Pencere
+Borderless	Kenarlıksız
+Fullscreen	Tam ekran
+Borderless switches to other windows faster. Applies the next time the game starts.	Kenarlıksız modda diğer pencerelere daha hızlı geçilir. Oyun yeniden açılınca geçerli olur.
+FPS limit	FPS sınırı
+Without a limit the game goes up to the Hz of the screen, or past them with V-Sync off. Race speed does not change. Applies the next time the game starts.	Sınırsızken oyun ekranın Hz değerine, V-Sync kapalıysa üstüne çıkar. Yarış hızı değişmez. Oyun yeniden açılınca geçerli olur.
+Other value	Başka değer
+Buttons on screen	Ekrandaki düğmeler
+Automatic follows the controller or the keyboard in use.	Otomatik, kullanılan kumandaya ya da klavyeye uyar.
+Automatic	Otomatik
+Keyboard	Klavye
+Keyboard keys	Klavye tuşları
+Monitor	Monitör
+0 lets the OS decide. 1 is the primary display.	0 seçimi sisteme bırakır. 1 ana ekrandır.
+Profile	Profil
+Sets the resolution, the anti-aliasing and the filter at once. Applies the next time the game starts.	Çözünürlüğü, kenar yumuşatmayı ve filtreyi birlikte ayarlar. Oyun yeniden açılınca geçerli olur.
+Maximum quality	En yüksek kalite
+Balanced (default)	Dengeli (varsayılan)
+Balanced	Dengeli
+Performance (Deck, Ally, weak GPU)	Performans (Deck, Ally, zayıf GPU)
+Performance	Performans
+Quality	Kalite
+Frame generation	Kare üretimi
+Makes a new frame between each two of the game's. The game draws at most half of the screen's Hz: on 120 Hz, 60 drawn become 120.	Oyunun her iki karesi arasına yeni bir kare ekler. Oyun, ekran Hz'inin en çok yarısını çizer: 120 Hz'de 60 kare 120 olur.
+Same as the output	Çıkışla aynı
+Internal resolution	İç çözünürlük
+Size the 3D scene is drawn at.	3B sahnenin çizildiği boyut.
+Off	Kapalı
+On	Açık
+No	Hayır
+Yes	Evet
+Open	Aç
+Native	Doğal
+Anything but the native size draws the scene smaller.	Doğal boyut dışındakiler sahneyi daha küçük çizer.
+Anti-aliasing	Kenar yumuşatma
+0 leaves the picture as drawn.	0, görüntüyü olduğu gibi bırakır.
+Shadows	Gölgeler
+Light is the Xbox 360's size. High has sharper edges and uses more video memory.	Hafif, Xbox 360 boyutudur. Yüksek daha keskin kenarlıdır ve daha çok ekran belleği kullanır.
+Original	Orijinal
+Intermediate	Orta
+Maximum	En yüksek
+Same as the internal resolution	İç çözünürlükle aynı
+Light	Hafif
+High	Yüksek
+HD textures	HD dokular
+Anisotropic filtering	Anizotropik filtreleme
+Sharpens the track surface ahead of you. Nearly free, and the best value here.	Önünüzdeki parkur yüzeyini netleştirir. Neredeyse bedavadır.
+Game default (no override)	Oyunun varsayılanı
+Hide idle cursor	Boştaki imleci gizle
+Lets the game see the Guide button of the controller.	Oyunun kumandadaki Guide düğmesini görmesini sağlar.
+Mouse & keyboard mode	Fare ve klavye modu
+Keyboard and mouse as a controller. Steering is all-or-nothing, so harsh for driving.	Klavye ve fare kumanda yerine geçer. Dümen ya tam ya hiçtir, sürüş serttir.
+Mouse sensitivity	Fare hassasiyeti
+Scales mouse movement into right-stick travel.	Fare hareketini sağ çubuğa çevirir.
+Controller slot	Kumanda yuvası
+Which of the four pad slots the keyboard occupies.	Klavyenin dört kumanda yuvasından hangisini kullandığı.
+Achievement notices	Başarım bildirimleri
+Shown during play when the game unlocks one.	Oyunda bir başarım açılınca gösterilir.
+Career bonus!	Kariyer bonusu!
+Career bonus	Kariyer bonusu
+Achievement prizes	Başarım ödülleri
+Each achievement pays credits, the hardest also boat points. Those already done are paid when the game opens.	Her başarım kredi, en zorları puan da verir. Önceden kazanılanlar oyun açılınca ödenir.
+Each achievement pays credits; the hardest, upgrade points too.	Her başarım kredi verir; en zorları yükseltme puanı da.
+Achievement sound	Başarım sesi
+A short chime with the notice.	Bildirimle birlikte kısa bir ses.
+Language	Dil
+60 FPS (original)	60 FPS (orijinal)
+30 FPS (maximum GPU savings)	30 FPS (en çok GPU tasarrufu)
+40 FPS (Steam Deck / 40 Hz screen)	40 FPS (Steam Deck / 40 Hz ekran)
+Unlimited (experimental)	Sınırsız (deneysel)
+MSAA does not work together with frame generation. The game is using SMAA.	MSAA, kare üretimiyle birlikte çalışmaz. Oyun SMAA kullanıyor.
+MSAA is on. The first time, the scenery may come in little by little for a few seconds.	MSAA açık. İlk seferde manzara birkaç saniye boyunca yavaş yavaş gelebilir.
+On. In use now.	Açık. Şu an kullanılıyor.
+This screen has too few Hz for the FPS limit in use. Use the 30 FPS limit.	Ekranın Hz değeri bu FPS sınırı için az. 30 FPS sınırını kullanın.
+It could not start on this graphics card. The game goes on without it.	Bu ekran kartında başlatılamadı. Oyun onsuz devam ediyor.
+needs an NVIDIA RTX card	NVIDIA RTX kart gerekir
+needs an NVIDIA RTX 40 card or newer	NVIDIA RTX 40 veya yenisi gerekir
+Video and graphics	Video ve grafik
+Screen, resolution, frames per second, textures and graphics effects.	Ekran, çözünürlük, kare hızı, dokular ve grafik efektleri.
+Unlimited	Sınırsız
+Whole pictures, at the pace of the screen. Off, the controls answer a little sooner, but the picture may tear. With frame generation it is always on.	Ekranın hızında, bütün kareler. Kapalıyken kontroller biraz daha çabuk yanıt verir ama görüntü yırtılabilir. Kare üretiminde hep açıktır.
+FPS counter	FPS sayacı
+Shows the frames per second and the time of each frame in the corner.	Köşede kare hızını ve her karenin süresini gösterir.
+Video	Video
+Upscaling	Ölçek yükseltme
+Combines several frames: smooth edges and, below the native size, more FPS. Its quality is picked in the line below.	Birkaç kareyi birleştirir: yumuşak kenarlar ve doğal boyutun altında daha çok FPS. Kalitesi alttaki satırdan seçilir.
+Upscaling quality	Yükseltme kalitesi
+No upscaling	Yükseltme yok
+SMAA is nearly free. MSAA draws every edge with more samples. With FSR, DLSS or XeSS on, that one smooths the edges.	SMAA neredeyse bedavadır. MSAA her kenarı daha çok örnekle çizer. FSR, DLSS ya da XeSS açıksa kenarları o yumuşatır.
+By the upscaling	Yükseltme ile
+Sharpness	Keskinlik
+Draw distance	Çizim mesafesi
+From how far the scenery and its details appear. Intermediate and Maximum use the GPU more.	Manzara ve ayrıntıların ne kadar uzaktan göründüğü. Orta ve En yüksek GPU'yu daha çok kullanır.
+They are downloaded once, in the launcher.	Başlatıcıdan bir kez indirilir.
+Graphics effects: image	Efektler: görüntü
+Graphics effects: scene	Efektler: sahne
+Graphics effects: camera	Efektler: kamera
+Effects, one by one	Efektler, tek tek
+What the groups above put together, apart.	Yukarıdaki grupların birleştirdikleri, ayrı ayrı.
+Scene	Sahne
+Camera	Kamera
+Preset for each track	Her parkura ayrı ayar
+A heavier track can have a preset of its own.	Ağır bir parkurun kendi ayarı olabilir.
+Tracks of the game	Oyunun parkurları
+Tracks of the DLC	DLC parkurları
+Graphics effects: details	Efektler: ayrıntılar
+Sound and languages	Ses ve diller
+Language of the game, volumes, subtitles and units.	Oyunun dili, ses düzeyleri, altyazılar ve birimler.
+For the whole game: texts, subtitles, menus and launcher.	Tüm oyun için: metinler, altyazılar ve menüler. Hemen değişir.
+Buttons on screen, keys, mouse and the commands of the game.	Ekrandaki düğmeler, tuşlar, fare ve oyunun komutları.
+Move the mouse to show it again.	Yeniden göstermek için fareyi oynatın.
+Guide button in game	Oyunda Guide düğmesi
+Pick the keyboard key of each action.	Her eylemin klavye tuşunu seçin.
+Controller commands	Kumanda komutları
+See what each button of the controller does.	Kumandadaki her düğmenin ne yaptığını görün.
+Press accept and then the new key. Esc cancels. If another action used it, the two swap.	Kabul'e, sonra yeni tuşa basın. Esc iptal eder. Tuş başka eylemdeyse ikisi yer değiştirir.
+Driving	Sürüş
+Buttons	Düğmeler
+Game and cheats	Oyun ve hileler
+Achievement notices, boost, skins, credits and intro.	Başarım bildirimleri, turbo, boyalar, kredi ve giriş.
+First turn on FSR, DLSS or XeSS in Upscaling, in the line above.	Önce üst satırdan FSR, DLSS ya da XeSS'i açın.
+Press the key...	Tuşa basın...
+none	yok
+minimal	çok az
+low	düşük
+medium	orta
+high	yüksek
+very high	çok yüksek
+. Appears on the next track that opens.	. Açılan sonraki parkurda görünür.
+Handheld	Taşınabilir
+Low	Düşük
+Medium	Orta
+Cinematic	Sinematik
+Ultra	Ultra
+The game's	Oyununki
+Strong	Güçlü
+Effects preset	Efekt ayarı
+Sets all the effects at once. Original is the picture of the game, with no change at all.	Tüm efektleri birden ayarlar. Orijinal, oyunun hiç değişmemiş görüntüsüdür.
+Colours	Renkler
+The game's keeps the original saturation with any preset. Livelier makes the colours stronger, also the same with all of them.	Oyununki, her ayarda özgün doygunluğu korur. Daha canlı, renkleri güçlendirir.
+Livelier	Daha canlı
+Lighting and materials	Işık ve malzemeler
+Medium: highlights and reflections by angle. High: also relief, wet rock, varnish on the boats and stronger lamps.	Orta: açıya göre parlama ve yansımalar. Yüksek: ayrıca kabartma, ıslak kaya, tekne verniği ve güçlü lambalar.
+Shadow softness	Gölge yumuşaklığı
+Shadows of the sun with a soft edge, without steps.	Güneş gölgeleri yumuşak kenarlı, basamaksız.
+Ambient occlusion	Ortam örtmesi
+Darkens corners and where surfaces meet, in place of the game's own.	Oyununkinin yerine köşeleri ve yüzey birleşimlerini koyulaştırır.
+Water	Su
+Ripples, glint of the sun, light through the waves, dancing reflections and wet shores.	Dalgacıklar, güneş parıltısı, dalgalardan geçen ışık, oynaşan yansımalar ve ıslak kıyılar.
+Fog and sun shafts	Sis ve güneş huzmeleri
+Fog that follows height and the sun, and shafts of light when it is in view.	Yüksekliğe ve güneşe uyan sis; güneş görününce ışık huzmeleri.
+Post-processing	Son işleme
+Light that spills from what is bright, film contrast and automatic exposure.	Parlak yerlerden taşan ışık, film kontrastı ve otomatik pozlama.
+Motion blur	Hareket bulanıklığı
+Blurs what goes by fast. The boat stays sharp.	Hızla geçenleri bulanıklaştırır. Tekne net kalır.
+Vignette	Vinyet
+Darkens the corners of the picture a little.	Görüntünün köşelerini biraz koyulaştırır.
+Film grain	Film greni
+A fine texture, as in a film.	Filmdeki gibi ince bir doku.
+Chromatic aberration	Renk sapması
+Splits the colours near the edges, as an old lens does.	Eski bir mercek gibi kenarlarda renkleri ayırır.
+Water surface	Su yüzeyi
+Fine ripples, glint and light through the waves. High: more waves, sky reflected by angle and foam with volume.	İnce dalgacıklar, parıltı ve dalgadan geçen ışık. Yüksek: daha çok dalga, açıya göre gök yansıması ve hacimli köpük.
+Water light on rocks	Kayalarda su ışığı
+The light of the waves dances on what is near the water.	Dalgaların ışığı suya yakın yüzeylerde oynaşır.
+Wet shore	Islak kıyı
+Darker, shinier ground and rock beside the water.	Su kenarında daha koyu, parlak zemin ve kaya.
+Fog	Sis
+Fog that follows height and brightens towards the sun.	Yüksekliğe uyan, güneşe doğru aydınlanan sis.
+Sun shafts	Güneş huzmeleri
+Shafts of light between the rocks when the sun is ahead.	Güneş öndeyken kayaların arasında ışık huzmeleri.
+Bloom	Işık taşması
+Light spills from what is very bright.	Çok parlak yerlerden ışık taşar.
+Film contrast	Film kontrastı
+Deeper darks and stronger lights, without changing the colours.	Renkleri değiştirmeden daha derin karanlıklar, daha güçlü ışıklar.
+Automatic exposure	Otomatik pozlama
+Brightens dark places and holds back very bright ones, as the eye does.	Göz gibi, karanlık yerleri aydınlatır, çok parlakları kısar.
+A preset for this track alone. Used when it opens.	Yalnızca bu parkur için ayar. Parkur açılınca kullanılır.
+Same as the others	Diğerleriyle aynı
+Throttle	Hızlan
+Brake	Fren
+Boost / confirm	Turbo / onayla
+Jump	Zıpla
+Steer left	Sola dön
+Steer right	Sağa dön
+Up (menus)	Yukarı (menüler)
+Down (menus)	Aşağı (menüler)
+Back	Geri
+Y button	Y düğmesi
+Start / pause	Başlat / duraklat
+Applies the next time the game starts.	Oyun yeniden açılınca geçerli olur.
+Chosen: it applies when the game restarts.	Seçildi: oyun yeniden başlayınca geçerli olur.
+Needs a restart.	Yeniden başlatma gerekir.
+1 more option below	aşağıda 1 seçenek daha
+more options below	seçenek daha aşağıda
+CREDITS	KREDİ
+Price:	Fiyat:
+credits.	kredi.
+You need	Eksik:
+more.	kredi.
+Press ACCEPT to buy it.	Satın almak için KABUL'e basın.
+(unsupported)	(desteklenmiyor)
+Secret achievement	Gizli başarım
+Keep playing to find out.	Öğrenmek için oynamaya devam edin.
+Race with up to 4 players on this device, in split screen.	Bölünmüş ekranda 4 oyuncuya kadar yarışın.
+Garage	Garaj
+GARAGE	GARAJ
+Pick a boat	Tekne seçin
+See your boats, change their paint and upgrade each one.	Teknelerinizi görün, boyasını değiştirin ve yükseltin.
+Upgrades	Yükseltmeler
+GAIN	KAZANÇ
+COST	BEDEL
+NOTICE	BİLDİRİM
+UPGRADE	YÜKSELT
+All the options	Tüm seçenekler
+Video, graphics, sound, controls, language, cheats and help.	Video, grafik, ses, kontroller, dil, hileler ve yardım.
+CHANGE THE KEY	TUŞU DEĞİŞTİR
+Restart needed	Yeniden başlatma gerekli
+Restart the game	Oyunu yeniden başlat
+Waiting for a restart:	Yeniden başlatmayı bekleyenler:
+No option is waiting for a restart.	Yeniden başlatma bekleyen seçenek yok.
+DEFAULTS	VARSAYILAN
+Could not save. Check that the settings folder can be written to.	Kaydedilemedi. Ayar klasörüne yazılabildiğini denetleyin.
+Everything on this screen is back to the default.	Bu ekrandaki her şey varsayılana döndü.
+PRIZES	ÖDÜLLER
+See the achievements still to do and those you have done.	Kazandığınız ve kalan başarımları görün.
+DLC installed	DLC yüklü
+DLC not installed	DLC yüklü değil
+The Tempest Pack is active. It adds new tracks, boats, skins and achievements to the game. Everything is already in the races.	Tempest Pack etkin. Oyuna yeni parkur, tekne, boya ve başarım ekler. Hepsi yarışlarda hazır.
+We recommend installing the Tempest Pack DLC: it adds new tracks, boats, skins and achievements. Use the launcher, in Extra content (DLC).	Tempest Pack DLC'sini öneririz: yeni parkur, tekne, boya ve başarımlar. Başlatıcıda: Extra content (DLC).
+Not enough credits	Yetersiz kredi
+. Your balance:	. Bakiyeniz:
+. You need	. Eksik:
+more. Race on the tracks you own to earn more.	kredi. Daha çok kazanmak için yarışın.
+Buy	Satın alınsın mı:
+for	, bedeli
+credits?	kredi?
+Balance:	Bakiye:
+. After buying:	. Alımdan sonra:
+The boats and tracks already open stay open.	Açılmış tekne ve parkurlar açık kalır.
+and others	ve diğerleri
+Restart the game now?	Oyun şimdi yeniden başlatılsın mı?
+If not, it is already saved and applies the next time you open it.	Hayır derseniz de kaydedildi; oyunu bir sonraki açışınızda geçerli olur.
+The game closes and opens again with the new options. A race in progress is lost. Restart now?	Oyun kapanıp yeni seçeneklerle açılır. Süren yarış kaybolur. Yeniden başlatılsın mı?
+The old screen mode is back.	Eski ekran moduna dönüldü.
+Keep this screen mode? Without an answer the old one returns in	Bu ekran modu kalsın mı? Yanıt gelmezse eskisine dönülür:
+Saved	Kaydedildi
+The options were saved.	Seçenekler kaydedildi.
+Prizes off: the achievements pay nothing.	Ödüller kapalı: başarımlar ödeme yapmaz.
+Prizes on.	Ödüller açık.
+Buy this boat to open its garage.	Garajını açmak için bu tekneyi alın.
+English	İngilizce
+Japanese	Japonca
+Korean	Korece
+Chinese (Traditional)	Çince (Geleneksel)
+Russian	Rusça
+Chinese (Simplified)	Çince (Basitleştirilmiş)
+Top speed	Azami hız
+Acceleration	Hızlanma
+Handling	Kontrol
+Stability	Denge
+Speed limit	Hız sınırı
+Engine thrust	Motor itişi
+Turning speed	Dönüş hızı
+Steadiness on waves and jumps	Dalga ve atlayışlarda denge
+Boost strength	Turbo gücü
+MAX	EN ÇOK
+1 point	1 puan
+points	puan
+Use the upgrades	Yükseltmeleri kullan
+Use it as factory	Fabrika hâliyle kullan
+The boat races as it left the factory. The upgrades are kept.	Tekne fabrikadan çıktığı gibi yarışır. Yükseltmeler saklanır.
+Races with the factory boat without losing what you bought.	Satın aldıklarınızı kaybetmeden fabrika teknesiyle yarışır.
+Already at its best.	Zaten en iyi hâlinde.
+This is the limit of this boat: it is not one of its strengths.	Bu teknenin sınırı bu: güçlü yanlarından değil.
+Free points:	Boş puan:
+Costs	Bedeli:
+Statistics	İstatistikler
+Races, wins, distance and credits of this boat.	Bu teknenin yarışları, zaferleri, mesafesi ve kredisi.
+Use 1 free point? You have	1 boş puan kullanılsın mı? Elinizde:
+Upgrade for	Yükseltme bedeli:
+. After:	. Sonra:
+more. Race to earn more.	kredi. Kazanmak için yarışın.
+Bars	Çubuklar
+Lines	Çizgiler
+This skin already has 2 paints of yours.\nPick one of them on the list of skins to change it, or give one its original look to make room.	Bu boyanın zaten 2 sürümü sizin.\nDeğiştirmek için listeden birini seçin ya da birini özgün hâline döndürün.
+My paint	Benim boyam
+It could not be saved.\nCheck the free space on the disk.	Kaydedilemedi.\nDiskteki boş alanı denetleyin.
+Main	Ana
+Secondary	İkincil
+Details	Ayrıntılar
+Effects	Efektler
+Tattoos	Dövmeler
+Symbols	Simgeler
+Flags	Bayraklar
+Letters	Harfler
+My pictures	Resimlerim
+None	Yok
+Hull	Gövde
+Plain	Düz
+Original keeps the drawing of the skin. Plain paints it all in the main colour, for stickers.	Orijinal, boyanın desenini korur. Düz, çıkartmalar için hepsini ana renge boyar.
+Part	Bölüm
+Which of the three colours of the paint changes.	Boyanın üç renginden hangisinin değişeceği.
+Colour	Renk
+Ready colours. The original one is before white.	Hazır renkler. Özgün renk beyazdan önce.
+Recent	Son kullanılan
+The last colours you saved.	Son kaydettiğiniz renkler.
+Hue	Ton
+Turns the colour around the rainbow.	Rengi gökkuşağı boyunca değiştirir.
+Saturation	Doygunluk
+From grey to vivid.	Griden canlıya.
+Brightness	Parlaklık
+From dark to light.	Koyudan açığa.
+Sticker	Çıkartma
+Picks which sticker of the hull you change.	Gövdedeki hangi çıkartmanın değişeceğini seçer.
+Kind	Tür
+Your pictures: PNG with a clear background in the ADESIVOS folder, beside the game.	Resimleriniz: oyunun yanındaki ADESIVOS klasöründe saydam arka planlı PNG.
+Picture	Resim
+Changes the picture, shown on the boat at once.	Resmi değiştirir; teknede hemen görünür.
+Tints the picture. White ones take the whole colour.	Resmi boyar. Beyaz olanlar rengi tam alır.
+Size	Boyut
+Width of the sticker.	Çıkartmanın genişliği.
+Turn	Döndür
+Turns 5 degrees at a time.	Her seferinde 5 derece döndürür.
+Opacity	Opaklık
+Less opacity lets the paint show through.	Azaldıkça altındaki boya görünür.
+Mirror	Aynala
+Turns the picture the other way.	Resmi ters yöne çevirir.
+Layer	Katman
+To the right, the sticker goes over the others.	Sağa doğru, çıkartma diğerlerinin üstüne çıkar.
+Paint	Boya
+On the boat	Teknedeki
+None kept yet. Use Save as.	Henüz kayıt yok. Farklı kaydet'i kullanın.
+Pick one and see it on the boat. It only counts after SAVE.	Birini seçip teknede görün. KAYDET'e basınca geçerli olur.
+Your pictures	Resimleriniz
+Go along	Birlikte gitsin
+Name only	Yalnızca adı
+When exporting: send along only pictures you may share.	Dışa aktarırken: yalnızca paylaşabileceğiniz resimleri ekleyin.
+Boat name	Tekne adı
+Goes along	Birlikte gider
+Left out	Eklenmez
+When exporting: the name you gave the boat may go or not.	Dışa aktarırken: tekneye verdiğiniz ad eklenebilir.
+SPACE	BOŞLUK
+DELETE	SİL
+Your boat	Tekneniz
+The colours of the boat, ready made or your own.	Teknenin renkleri: hazır ya da size özel.
+Stickers	Çıkartmalar
+Tattoos, effects, flags, letters and your own pictures.	Dövmeler, efektler, bayraklar, harfler ve kendi resimleriniz.
+Speed, acceleration, handling, stability and nitro.	Hız, hızlanma, kontrol, denge ve turbo.
+The name shown in the lists, in the race and in the results.	Listelerde, yarışta ve sonuçlarda görünen ad.
+Paint name	Boya adı
+The name of your paint on the list of skins.	Boyanızın listedeki adı.
+Name on the hull	Gövdede ad
+Writes the name on both sides. Then move it like any sticker.	Adı iki yana yazar. Sonra çıkartma gibi taşıyın.
+See the boat	Tekneyi gör
+Turn it, zoom in and see the turbo open.	Döndürün, yaklaşın, turbonun açılışını görün.
+New sticker	Yeni çıkartma
+Puts a sticker on the side of the boat in view.	Teknenin görünen yanına çıkartma koyar.
+Write	Yaz
+A sticker with any words you like.	İstediğiniz sözlerle bir çıkartma.
+Move it	Taşı
+Drag it over the hull with the stick. LB and RB turn it, LT and RT change the size.	Çubukla gövdede sürükleyin. LB ve RB döndürür, LT ve RT boyutu değiştirir.
+Picture and settings	Resim ve ayarlar
+Picture, colour, size, turn, opacity and layer.	Resim, renk, boyut, açı, opaklık ve katman.
+Duplicate	Çoğalt
+Another one like it, a little to the side.	Aynısından biraz yana bir tane daha.
+Copy to the other side	Öbür yana kopyala
+The same sticker on the other side of the hull. Words can still be read.	Aynı çıkartma öbür yanda. Yazı okunur kalır.
+Delete	Sil
+Takes this sticker off. Undo brings it back.	Bu çıkartmayı kaldırır. Geri al geri getirir.
+My paints	Boyalarım
+Keep several paints, switch between them, send and receive.	Birkaç boya saklayın, değiştirin, gönderin ve alın.
+Save as	Farklı kaydet
+Keeps the paint on the boat under a new name.	Teknedeki boyayı yeni adla saklar.
+Update this one	Bunu güncelle
+Replaces the picked paint with the one the boat had.	Seçilen boyayı teknedekiyle değiştirir.
+Replace the kept paint	Saklanan boya değişsin mi:
+with the one the boat had?	(teknedekiyle)?
+Export paint	Boyayı dışa aktar
+Makes a ZIP in the PINTURAS folder, beside the game. Nothing is published.	Oyunun yanındaki PINTURAS klasöründe ZIP oluşturur. Hiçbir şey yayımlanmaz.
+Import paint	Boya içe aktar
+Takes in the paint ZIPs that are in the PINTURAS folder, beside the game.	Oyunun yanındaki PINTURAS klasöründeki ZIP'leri alır.
+Take off the list	Listeden çıkar
+Takes the picked paint off the list. The boat stays the same.	Seçilen boyayı listeden çıkarır. Tekne aynı kalır.
+Take off the kept paint	Listeden çıkarılsın mı:
+Pick a kept paint first.	Önce saklanan bir boya seçin.
+Undo	Geri al
+Redo	Yinele
+Goes one change back.	Bir değişikliği geri alır.
+Does the undone change again.	Geri alınan değişikliği yineler.
+Original look	Özgün görünüm
+Takes the colours and stickers off this skin. The upgrades stay.	Bu boyadaki renk ve çıkartmaları kaldırır. Yükseltmeler kalır.
+SAVE	KAYDET
+UNDO	GERİ AL
+Original skin back.	Özgün boyaya dönüldü.
+Saved on the list of skins:	Boya listesine kaydedildi:
+Pick or make a sticker first.	Önce bir çıkartma seçin ya da yapın.
+The hull already has 24 stickers, the limit.	Gövdede sınır olan 24 çıkartma var.
+You changed the paint. Save it?	Boyayı değiştirdiniz. Kaydedilsin mi?
+Up to 20 letters.	En çok 20 harf.
+Up to 20 letters. Empty goes back to the original name.	En çok 20 harf. Boş bırakılırsa özgün ada döner.
+MIRROR	AYNALA
+NEXT PICTURE	SONRAKİ RESİM
+Grid	Izgara
+White	Beyaz
+Silver	Gümüş
+Graphite	Grafit
+Black	Siyah
+Red	Kırmızı
+Wine	Bordo
+Orange	Turuncu
+Amber	Kehribar
+Yellow	Sarı
+Gold	Altın
+Lime	Misket limonu
+Green	Yeşil
+Dark green	Koyu yeşil
+Turquoise	Turkuaz
+Light blue	Açık mavi
+Blue	Mavi
+Navy	Lacivert
+Purple	Mor
+Pink	Pembe
+Brown	Kahverengi
+The name could not be saved.	Ad kaydedilemedi.
+Paint kept:	Boya saklandı:
+Paint updated:	Boya güncellendi:
+Paint taken off the list:	Listeden çıkarıldı:
+Could not write in the PINTURAS folder.	PINTURAS klasörüne yazılamadı.
+Ready in PINTURAS:	PINTURAS içinde hazır:
+No paint in the PINTURAS folder, beside the game.	Oyunun yanındaki PINTURAS klasöründe boya yok.
+Paints:	Boyalar:
+This is a skin of the game, and its name stays.\nChange the colours or add stickers and save: your paint goes on the list of skins under the name you give it.	Bu oyunun kendi boyasıdır, adı değişmez.\nRenkleri değiştirin ya da çıkartma ekleyip kaydedin: boyanız verdiğiniz adla listeye girer.
+Paint saved	Boya kaydedildi
+Field of view	Görüş alanı
+Fewer degrees bring it closer, more show more of the scene.	Az derece yaklaştırır, çok derece daha geniş gösterir.
+Exposure	Pozlama
+Makes only the picture brighter or darker.	Yalnızca fotoğrafı aydınlatır ya da karartır.
+Blur	Bulanıklık
+Puts out of focus what is far from the chosen point.	Seçilen noktadan uzaktakileri bulanıklaştırır.
+Focus	Odak
+The boat	Tekne
+The distance that stays sharp when the blur is on.	Bulanıklık açıkken net kalan mesafe.
+Of the screen	Ekranınki
+Photo mode	Fotoğraf modu
+Walk the camera around the paused race and keep pictures.	Duraklatılmış yarışta kamerayı gezdirip fotoğraf çekin.
+Take the picture	Fotoğraf çek
+Keeps a PNG in the FOTOS folder, beside the game.	Oyunun yanındaki FOTOS klasörüne PNG kaydeder.
+Reset the camera	Kamerayı sıfırla
+Puts the camera back where the race stopped.	Kamerayı yarışın durduğu yere döndürür.
+Open the folder	Klasörü aç
+Shows the FOTOS folder on the computer.	Bilgisayardaki FOTOS klasörünü gösterir.
+PHOTO	FOTOĞRAF
+HIDE	GİZLE
+Boat	Tekne
+of	/
+Left and right change the boat.	Sol ve sağ tekneyi değiştirir.
+Get boats in Community boats or install a ZIP.	Topluluk teknelerinden indirin ya da ZIP kurun.
+No boat in this list.	Bu listede tekne yok.
+Category	Kategori
+All	Tümü
+What inspired the boat. Only the ones with a boat are here.	Tekneye ilham veren şey. Yalnızca teknesi olanlar.
+Best rated	En beğenilenler
+Yes: best rated first. No: newest first.	Evet: en beğenilenler önce. Hayır: en yeniler önce.
+File	Dosya
+Looking...	Aranıyor...
+Put the ZIP in Downloads, on the desktop or beside the game.	ZIP'i İndirilenler'e, masaüstüne ya da oyunun yanına koyun.
+The newest come first.	En yeniler önce gelir.
+The boats you take out of the selection stay in this list.	Seçimden çıkardığınız tekneler bu listede kalır.
+Model	Model
+This ZIP brings more than one model.	Bu ZIP birden çok model içeriyor.
+Name, paint, upgrades and points of this boat go to the new version.	Bu teknenin adı, boyası, yükseltmeleri ve puanları yeni sürüme geçer.
+Front	Ön
+Length	Uzunluk
+Height on water	Su üstü yüksekliği
+View	Görünüm
+Stern	Kıç
+Bow	Pruva
+Side	Yan
+Top	Üst
+The right stick turns it. RT comes closer and LT goes away.	Sağ çubuk döndürür. RT yaklaştırır, LT uzaklaştırır.
+Shows the water in the picture.	Resimde suyu gösterir.
+1 m grid	1 m ızgara
+Shows squares of 1 metre, to compare the size.	Boyutu karşılaştırmak için 1 metrelik kareler gösterir.
+Turbo opening	Turbo açılışı
+Nozzle	Meme
+Pick one	Birini seçin
+Height	Yükseklik
+Tilt	Eğim
+Ready, with your corrections	Hazır, düzeltmelerinizle
+Ready	Hazır
+It works, but check the thrusters in Set up	Çalışıyor ama iticileri denetleyin
+Turned off	Kapalı
+Another version of this boat is in use	Bu teknenin başka sürümü kullanılıyor
+It cannot be used	Kullanılamaz
+Version	Sürüm
+There is a new version on the site:	Sitede yeni sürüm var:
+From the site	Siteden
+Looking for boats on the site...	Sitede tekneler aranıyor...
+No connection to the site. The installed boats keep working.	Siteye bağlanılamadı. Yüklü tekneler çalışmaya devam eder.
+The site sent only part of the list.	Site listenin yalnızca bir kısmını gönderdi.
+The changes apply after a restart of the game.	Değişiklikler oyun yeniden başlayınca geçerli olur.
+Install, update and set up new boats, all with the pad.	Yeni tekneleri kumandayla kurun, güncelleyin ve ayarlayın.
+Installed boats	Yüklü tekneler
+Turn on, update, set up or remove the boats you have.	Teknelerinizi açın, güncelleyin, ayarlayın ya da kaldırın.
+Community boats	Topluluk tekneleri
+See and install the boats published on the site.	Sitede yayımlanan tekneleri görün ve kurun.
+Install a ZIP	ZIP kur
+Boats and paints in ZIPs that are on your device.	Cihazınızdaki ZIP'lerdeki tekne ve boyalar.
+Removed	Kaldırılanlar
+The list of the boats you took out of the selection.	Seçimden çıkardığınız teknelerin listesi.
+Open the MODS folder	MODS klasörünü aç
+You can also copy a ZIP into it; the game notices by itself.	İçine ZIP de kopyalayabilirsiniz; oyun kendisi fark eder.
+The boats changed: restart to race with them.	Tekneler değişti: yarışmak için yeniden başlatın.
+Nothing waits for a restart now.	Yeniden başlatma bekleyen bir şey yok.
+The boats changed and come up after a restart of the game.	Tekneler değişti, oyun yeniden başlayınca görünür.
+The race in progress is lost.	Süren yarış kaybolur.
+Restart now?	Şimdi yeniden başlatılsın mı?
+A download is under way. Cancel it and leave?	İndirme sürüyor. İptal edip çıkılsın mı?
+Your mod boats	Mod tekneleriniz
+in use	kullanımda
+with a problem	sorunlu
+with a new version on the site	sitede yeni sürümü var
+boats on the site	tekne sitede
+OPTIONS	SEÇENEKLER
+No boat installed	Yüklü tekne yok
+Get ready boats in Community boats or install a ZIP.	Hazır tekneleri topluluktan alın ya da ZIP kurun.
+Update to	Güncelle:
+Downloads the new version from the site. This one is kept.	Yeni sürümü siteden indirir. Bu da saklanır.
+Choose the model	Modeli seçin
+Set up in 3D	3B ayarla
+Correct the front, the size, the height on the water and the thrusters.	Önü, boyutu, su yüksekliğini ve iticileri düzeltin.
+Turn on	Aç
+Turn off	Kapat
+Turned off, it stays in the folder but is not in the selection.	Kapatılınca klasörde kalır ama seçimde görünmez.
+Go back a version	Önceki sürüme dön
+Brings back the version from before the last change.	Son değişiklikten önceki sürümü geri getirir.
+Remove	Kaldır
+Takes the boat out of the selection or deletes all of it. You choose.	Tekneyi seçimden çıkarır ya da tümüyle siler. Karar sizin.
+Delete the file	Dosya silinsin mi:
+Remove the boat	Tekneyi kaldır
+Only from the selection	Yalnızca seçimden
+Deletes the ZIP. Paint, upgrades and settings wait for its return.	ZIP'i siler. Boya, yükseltmeler ve ayarlar dönüşünü bekler.
+Remove for good	Tümüyle kaldır
+Deletes all of the boat: ZIP, paint, upgrades, settings, statistics.	Her şeyi siler: ZIP, boya, yükseltmeler, ayarlar, istatistikler.
+Delete all of	Tümü silinsin mi:
+Paint, upgrades and statistics do not come back, nor the credits spent on it.	Boya, yükseltmeler, istatistikler ve harcanan krediler geri gelmez.
+Use this model	Bu modeli kullan
+No boat in this list	Bu listede tekne yok
+Not installed yet	Henüz yüklü değil
+Installed, with a new version	Yüklü, yeni sürümü var
+Installed	Yüklü
+Cancel the download	İndirmeyi iptal et
+Install	Kur
+Update	Güncelle
+Downloads and makes the boat ready. You can go on looking at the others.	Tekneyi indirip hazırlar. Diğerlerine bakmaya devam edebilirsiniz.
+See in 3D	3B gör
+Turn the boat and see it with and without the turbo.	Tekneyi turbolu ve turbosuz döndürüp görün.
+VIEW	GÖRÜNÜM
+Search by name	Ada göre ara
+Searching:	Aranan:
+Search a boat	Tekne ara
+Open on the site	Sitede aç
+Opens the browser at the boat, with all there is about it.	Teknenin sayfasını tarayıcıda açar.
+No ZIP found	ZIP bulunamadı
+Install this one	Bunu kur
+Look again	Yeniden ara
+Download again	Yeniden indir
+Thrusters	İticiler
+Restore detection	Algılamayı geri yükle
+Save	Kaydet
+Add	Ekle
+You changed the boat. Save it?	Tekneyi değiştirdiniz. Kaydedilsin mi?
+No flame	Alev yok
+Nothing to undo.	Geri alınacak bir şey yok.
+Nothing changed.	Hiçbir şey değişmedi.
+No picture	Resim yok
+Loading...	Yükleniyor...
+No boat	Tekne yok
+Preparing the picture...	Resim hazırlanıyor...
+Analysing...	İnceleniyor...
+turbo nozzle	turbo memesi
+turbo nozzles	turbo memesi
+Player names, boost, skins, credits and intro.	Oyuncu adları, turbo, boyalar, krediler ve giriş.
+Player names	Oyuncu adları
+Player	Oyuncu
+Press ACCEPT to type the name shown in split screen.	Bölünmüş ekranda görünen adı yazmak için KABUL tuşuna basın.
+Name of player	Oyuncu adı
+Up to 15 letters. Empty goes back to the factory name.	En çok 15 harf. Boş bırakılırsa ilk ada döner.
+Your name	Adın
+Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.	1. oyuncunun adını şimdi seçmek ister misin? Sonra Reworked, Oyun ve hileler bölümünden değiştirebilirsin.

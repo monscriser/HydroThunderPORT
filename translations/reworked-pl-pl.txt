@@ -1,0 +1,34 @@
+# Texts of Reworked: key<TAB>value. Made by tools/languages/make_game.py.
+Option_Difficulty	POZIOM TRUDNOŚCI
+Common_DifficultyI	SZALEŃSTWO
+Option_Championship_ChampC1_Info	Poziom: nowicjusz. Dowolna łódź. Zawody: 2.
+Option_Championship_ChampC2_Info	Poziom: nowicjusz. Dowolna łódź. Zawody: 3.
+Option_Championship_ChampB1_Info	Poziom: zawodowiec. Dowolna łódź. Zawody: 3.
+Option_Championship_ChampB2_Info	Poziom: zawodowiec. Dowolna łódź. Zawody: 4.
+Option_Championship_ChampB3_Info	Poziom: zawodowiec. Dowolna łódź. Zawody: 4.
+Option_Championship_ChampA1_Info	Poziom: ekspert. Dowolna łódź. Zawody: 5.
+Option_Championship_ChampA2_Info	Poziom: ekspert. Dowolna łódź. Zawody: 6.
+Option_Championship_ChampA3_Info	Poziom: ekspert. Dowolna łódź. Zawody: 8, same wyścigi.
+Option_Championship_ChampA4_Info	Poziom: ekspert. Dowolna łódź. Zawody: 8, same Mistrz bramek.
+Option_Championship_ChampA5_Info	Poziom: ekspert. Dowolna łódź. Zawody: 8, same Tory przeszkód.
+HowToPlayBoats_001	ŁODZIE. Każda łódź ma własne przyspieszenie, prędkość maksymalną, sterowność i kontrolę w powietrzu. Każda może wystartować w dowolnych zawodach.\n\nTRUDNOŚĆ. Wybierz poziom tuż pod łodzią: nowicjusz, zawodowiec lub ekspert. Od niego zależy prędkość rywali i liczba kredytów. Trudno ci ukończyć wyścig? Spróbuj niższego poziomu. Szaleństwo ma rywali eksperta, ale łódź wybucha, gdy dotknie ściany.\n\nRODZAJE. Łodzie płaskodenne, jak Banshee, ślizgają się w zakrętach, wielokadłubowce, jak Thresher, trzymają się wody, a kadłuby w kształcie V, jak Razorback, łączą moc z kontrolą. Eksperymentuj. Jak powiedział pewien mędrzec: każda łódź ma swoje zawody, a każde zawody swoją łódź.
+ProTip_007	Wskazówka:\nTrudno ci ukończyć Wyścig lub Tor przeszkód? Wybierz poziom nowicjusza. Zarobisz mniej, ale łatwiej wygrasz.
+ProTip_008	Wskazówka:\nPoziomy zawodowca i eksperta dają więcej kredytów, ale konkurencja jest silniejsza.
+BoatBody_Vector_Info	Dobry wybór na początek: kadłub w kształcie V szybko rusza i jest bardzo stabilny, ale w powietrzu słabo się nim steruje.
+BoatBody_Dam_Info	Dobrze wyważony ślizgacz z nietypowym podwójnym kadłubem. W zakrętach ucieka bokiem, ale nadrabia na prostych.
+BoatBody_Cutthroat_Info	Świetna przyczepność i imponujące parametry: jedna z najprzystępniejszych szybkich łodzi.
+Unlock_Thresher	Thresher jest już dostępna.\nPoziom zawodowca jest trudniejszy, ale daje więcej kredytów.
+Unlock_Cutthroat	Cutthroat jest już dostępna.\nPoziom eksperta jest trudny, ale nagrody są wielkie!
+HowToPlayUnlocking_001	KREDYTY. To pieniądze. Wybierz zablokowaną łódź, trasę lub mistrzostwa i naciśnij przycisk akceptacji, aby kupić; cena jest na kłódce, a stan konta w lewym dolnym rogu. Nic nie odblokowuje się samo, więc ty decydujesz, co będzie pierwsze. Specjalne malowania gry zdobywa się wyczynami; niektóre łodzie z modów sprzedają swoje.\n\t\nZDOBYWANIE KREDYTÓW. W Wyścigu płacą tylko pierwszej trójce. Mistrz bramek, Tor przeszkód i Mistrzostwa płacą za trofea. Wygrane już zawody płacą ponownie, więc graj, jak chcesz.\n\t\nWIĘKSZE RYZYKO, WIĘKSZA NAGRODA. Poziomy zawodowca i eksperta płacą więcej. Ale są trudniejsze. Coś za coś.\n\t
+HowToPlaySP_001	WYŚCIG. Przebij się przez stawkę 15 rywali. Trofea i kredyty dostaje pierwsza trójka.\n\t\nMISTRZ BRAMEK. Każda zaliczona bramka dodaje turbo. Każda ominięta opróżnia wskaźnik i dolicza karę czasową. Nagroda zależy od czasu.\n\t\nTOR PRZESZKÓD. Zwykła jazda na czas... z wybuchającymi beczkami. Nagroda zależy od czasu.\n\t\nMISTRZOSTWA. Seria różnych zawodów z 15 rywalami. W każdych zdobywasz punkty, a ich suma decyduje o wygranej.
+HowToPlayMP_001	WYŚCIG. Seria wyścigów do 4 graczy. Punkty (i prawo do przechwałek) zależą od miejsca. Trofea i kredyty dostaje pierwsza trójka.\n\t\nGUMOWA KACZUSZKA. Gracze dzielą się na drużyny czerwoną i niebieską. Każda wybiera gracza, który prowadzi kaczuszkę. Trzeba przeprowadzić swoją kaczkę przez metę przed kaczką rywali. Wszelkimi sposobami.\n\t\nPODZIELONY EKRAN. Do 4 graczy na jednym ekranie, każdy z własnym padem.\n\t
+ProTip_011	Wskazówka:\nKredyty są do wydawania. Wybierz zablokowaną łódź lub trasę, aby zobaczyć cenę i ją kupić. Wygrane już zawody płacą ponownie.
+BoatBody_RubberDucky_Info	Nie jest szybka. Ani zwrotna. Ani fajna. Ale jeśli pokonasz kogoś Gumową Kaczką, możesz się z niego śmiać do końca życia.
+Reworked_Word_1_Title	Tryb Reworked (1/3)
+Reworked_Word_1	Postępy są oddzielne od Original i zaczynają się od zera. Osiągnięcia zdobywasz od nowa.\nKredyty dostaje tylko podium. Wydawaj je na łodzie, trasy i ulepszenia.
+Reworked_Word_2_Title	Tryb Reworked (2/3)
+Reworked_Word_2	W Garażu maluj łodzie, nadawaj im nazwy i ulepszaj do granic.\nGumowa Kaczka też się ściga. Łodzie społeczności znajdziesz w launcherze.
+Reworked_Word_3_Title	Tryb Reworked (3/3)
+Reworked_Word_3	Na poziomie Szaleństwo ściany wysadzają łódź. Tryb foto jest w menu pauzy.\nGrafika, sterowanie i kody: w Reworked. Tekstury HD: w launcherze.
+Reworked_Try_Title	WYPRÓBUJ REWORKED
+Reworked_Try	Reworked to nowa wersja gry: garaż, ulepszenia, malowania i poziom Szaleństwo.\nTwoje postępy tutaj się nie zmienią. Aby spróbować, wybierz Reworked w launcherze.

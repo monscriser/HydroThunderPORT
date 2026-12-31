@@ -1,0 +1,151 @@
+--- a/src/core/logging.cpp
++++ b/src/core/logging.cpp
+@@ -12,11 +12,17 @@
+ #include <algorithm>
+ #include <cctype>
+ #include <charconv>
++#include <chrono>
++#include <condition_variable>
++#include <deque>
+ #include <filesystem>
++#include <memory>
+ #include <mutex>
++#include <thread>
+ #include <unordered_map>
+ #include <vector>
+ 
++#include <spdlog/details/log_msg_buffer.h>
+ #include <spdlog/sinks/rotating_file_sink.h>
+ #include <spdlog/sinks/stdout_color_sinks.h>
+ 
+@@ -56,13 +62,91 @@
+     .range(1, 100)
+     .lifecycle(rex::cvar::Lifecycle::kInitOnly);
+ 
++REXCVAR_DEFINE_BOOL(log_background, true, "Log",
++                    "Write the log file on its own thread, so a slow disk never holds a frame")
++    .lifecycle(rex::cvar::Lifecycle::kInitOnly);
++
+ namespace rex {
+ 
+ namespace {
+ 
++// Every info line flushes the file, and a disk that takes 100-250 ms to answer held whichever thread logged: the
++// render thread's periodic report froze the picture. The lines are queued here instead and written in order.
++class BackgroundFileSink final : public spdlog::sinks::sink {
++ public:
++  explicit BackgroundFileSink(spdlog::sink_ptr file) : state_(std::make_shared<State>()) {
++    state_->file = std::move(file);
++    // Detached: at process exit the OS may already have ended the thread, and the state outlives both sides.
++    std::thread([state = state_] { Run(*state); }).detach();
++  }
++  ~BackgroundFileSink() override {
++    std::unique_lock lock(state_->mutex, std::try_to_lock);
++    if (lock) state_->stop = true;
++    state_->wake.notify_one();
++  }
++  void log(const spdlog::details::log_msg& msg) override {
++    std::unique_lock lock(state_->mutex);
++    // A full queue waits rather than lose lines.
++    state_->done.wait_for(lock, kTimeout, [&] { return state_->queue.size() < kMaxLines; });
++    state_->queue.emplace_back(msg);
++    ++state_->queued;
++    state_->wake.notify_one();
++    // An error may be the last line before a crash: it is in the file when this returns.
++    if (msg.level >= spdlog::level::err) Wait(lock);
++  }
++  void flush() override {}  // the writer flushes whenever the queue is empty
++  void Drain() {
++    std::unique_lock lock(state_->mutex);
++    Wait(lock);
++  }
++  void set_pattern(const std::string& pattern) override { state_->file->set_pattern(pattern); }
++  void set_formatter(std::unique_ptr<spdlog::formatter> formatter) override {
++    state_->file->set_formatter(std::move(formatter));
++  }
++
++ private:
++  static constexpr size_t kMaxLines = 65536;
++  static constexpr std::chrono::seconds kTimeout{2};
++  struct State {
++    std::mutex mutex;
++    std::condition_variable wake, done;
++    std::deque<spdlog::details::log_msg_buffer> queue;
++    uint64_t queued = 0, written = 0;
++    bool stop = false;
++    spdlog::sink_ptr file;
++  };
++  void Wait(std::unique_lock<std::mutex>& lock) {
++    const uint64_t target = state_->queued;
++    state_->done.wait_for(lock, kTimeout, [&] { return state_->written >= target; });
++  }
++  static void Run(State& state) {
++    std::unique_lock lock(state.mutex);
++    for (;;) {
++      state.wake.wait(lock, [&] { return state.stop || !state.queue.empty(); });
++      if (state.queue.empty()) return;
++      std::deque<spdlog::details::log_msg_buffer> lines;
++      lines.swap(state.queue);
++      lock.unlock();
++      try {
++        for (const auto& line : lines) state.file->log(line);
++        state.file->flush();
++      } catch (const std::exception&) {
++        // A full disk or a removed folder: the game goes on without these lines.
++      }
++      const size_t count = lines.size();
++      lines.clear();  // freed outside the lock
++      lock.lock();
++      state.written += count;
++      state.done.notify_all();
++    }
++  }
++  std::shared_ptr<State> state_;
++};
++
+ std::vector<LogCategoryEntry> g_registry;
+ spdlog::sink_ptr g_console_sink;
+ spdlog::sink_ptr g_file_sink;
++std::shared_ptr<BackgroundFileSink> g_background_sink;  // g_file_sink, when it has its own thread
+ spdlog::sink_ptr g_early_sink;
+ std::vector<spdlog::sink_ptr> g_extra_sinks;
+ bool g_early_initialized = false;
+@@ -238,7 +322,13 @@
+           static_cast<size_t>(REXCVAR_GET(log_max_files)), false);
+       sink->set_level(spdlog::level::trace);
+       sink->set_pattern(config.file_pattern);
+-      g_file_sink = sink;
++      if (REXCVAR_GET(log_background)) {
++        g_background_sink = std::make_shared<BackgroundFileSink>(sink);
++        g_background_sink->set_level(spdlog::level::trace);
++        g_file_sink = g_background_sink;
++      } else {
++        g_file_sink = sink;
++      }
+     } catch (const std::exception&) {
+       // Same as above: no file log is better than no game.
+     }
+@@ -287,11 +377,14 @@
+   for (auto& entry : g_registry)
+     if (entry.logger)
+       entry.logger->flush();
++  if (g_background_sink)
++    g_background_sink->Drain();
+ 
+   spdlog::shutdown();
+   g_registry.clear();
+   g_console_sink.reset();
+   g_file_sink.reset();
++  g_background_sink.reset();
+   g_early_sink.reset();
+   g_extra_sinks.clear();
+   g_initialized = false;
+@@ -303,6 +396,8 @@
+   for (auto& entry : g_registry)
+     if (entry.logger)
+       entry.logger->flush();
++  if (g_background_sink)
++    g_background_sink->Drain();
+ }
+ 
+ LogCategoryId RegisterLogCategory(const char* name) {

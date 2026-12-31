@@ -1,0 +1,228 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 9b3cdf5..96f836c 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -117,10 +117,10 @@ endfunction()
+ if(NOT WIN32)
+     # Use appropriate code model based on architecture
+     if(CMAKE_SYSTEM_PROCESSOR MATCHES "AMD64|x86_64" AND NOT APPLE)
+-        # Large code model on Linux x86_64 for linking with very large recompiled executables (35MB+).
++        # The small model reaches 2 GB; the large one made every call of the 35 MB program an indirect one.
+         # macOS uses small: the ld64 linker on macOS 15+ rejects text relocations produced
+         # by -mcmodel=large, and macOS maps binaries in the low address space so ±2GB is sufficient.
+-        add_compile_options(-mcmodel=large)
++        add_compile_options(-mcmodel=small)
+     else()
+         add_compile_options(-mcmodel=small)
+     endif()
+diff --git a/cmake/rexglue_helpers.cmake b/cmake/rexglue_helpers.cmake
+index 41e6dce..929be20 100644
+--- a/cmake/rexglue_helpers.cmake
++++ b/cmake/rexglue_helpers.cmake
+@@ -48,8 +48,8 @@ function(rexglue_apply_target_settings target_name)
+     if(UNIX AND NOT APPLE)
+         # Large executable support
+         if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64")
+-            target_link_options(${target_name} PRIVATE -Wl,--no-relax)
+-            target_compile_options(${target_name} PRIVATE -mcmodel=large)
++            # The program is 35 MB: the large model made every call an indirect one.
++            target_compile_options(${target_name} PRIVATE -mcmodel=small)
+         elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|ARM64")
+             target_compile_options(${target_name} PRIVATE -march=armv8-a)
+         endif()
+diff --git a/include/rex/input/input_driver.h b/include/rex/input/input_driver.h
+index 52116f1..9431ede 100644
+--- a/include/rex/input/input_driver.h
++++ b/include/rex/input/input_driver.h
+@@ -46,6 +46,9 @@ class InputDriver {
+ 
+   virtual void OnWindowAvailable(rex::ui::Window* /*window*/) {}
+ 
++  /// Keyboard and mouse, which a host panel with text boxes keeps for itself.
++  virtual bool is_keyboard() const { return false; }
++
+   void set_is_active_callback(std::function<bool()> is_active_callback) {
+     is_active_callback_ = is_active_callback;
+   }
+diff --git a/include/rex/input/input_system.h b/include/rex/input/input_system.h
+index 1cb3faa..f9ae857 100644
+--- a/include/rex/input/input_system.h
++++ b/include/rex/input/input_system.h
+@@ -10,6 +10,7 @@
+  * @modified    Tom Clay, 2026 - Adapted for ReXGlue runtime
+  */
+ 
++#include <functional>
+ #include <memory>
+ #include <vector>
+ 
+@@ -38,6 +39,8 @@ class InputSystem : public system::IInputSystem {
+   void AddDriver(std::unique_ptr<InputDriver> driver);
+   void AttachWindow(rex::ui::Window* window);
+   void SetActiveCallback(std::function<bool()> callback);
++  /// The controllers' own answer, in place of SetActiveCallback's: a host panel can read them while it is open.
++  void SetPadActiveCallback(std::function<bool()> callback);
+ 
+   /// Replaces any previous assignment. Call before the guest starts polling.
+   void SetDeviceAssignment(std::unique_ptr<DeviceAssignment> assignment);
+@@ -57,6 +60,8 @@ class InputSystem : public system::IInputSystem {
+   rex::ui::Window* window_ = nullptr;
+ 
+   std::vector<std::unique_ptr<InputDriver>> drivers_;
++  std::function<bool()> active_callback_;
++  std::function<bool()> pad_active_callback_;
+ 
+   std::unique_ptr<DeviceAssignment> assignment_;
+   ActiveDeviceTracker active_devices_;
+diff --git a/include/rex/input/mnk/mnk_input_driver.h b/include/rex/input/mnk/mnk_input_driver.h
+index c8751b7..42d2952 100644
+--- a/include/rex/input/mnk/mnk_input_driver.h
++++ b/include/rex/input/mnk/mnk_input_driver.h
+@@ -33,6 +33,7 @@ class MnkInputDriver final : public InputDriver,
+   ~MnkInputDriver() override;
+ 
+   X_STATUS Setup() override;
++  bool is_keyboard() const override { return true; }
+ 
+   void EnumerateDevices(std::vector<DeviceInfo>& out) override;
+   X_RESULT GetDeviceState(DeviceId id, X_INPUT_STATE* out_state) override;
+diff --git a/src/core/memory_posix.cpp b/src/core/memory_posix.cpp
+index b52bf39..6cf6d05 100644
+--- a/src/core/memory_posix.cpp
++++ b/src/core/memory_posix.cpp
+@@ -9,6 +9,7 @@
+  * @modified    Tom Clay & Rien Gupta, 2026 - Adapted for ReXGlue runtime (POSIX + macOS)
+  */
+ 
++#include <atomic>
+ #include <cerrno>
+ #include <cstddef>
+ #include <cstdio>
+@@ -25,6 +26,7 @@
+ #include <mach/vm_region.h>
+ #endif  // REX_PLATFORM_MAC
+ 
++#include <sys/ioctl.h>
+ #include <sys/mman.h>
+ #include <sys/stat.h>
+ #include <unistd.h>
+@@ -173,6 +175,32 @@ static bool ParseProcMapsLine(const std::string& line, LinuxMapEntry& out) {
+ // Find the mapping entry in /proc/self/maps that contains the given address
+ static bool FindEntryForAddress(void* address, LinuxMapEntry& out_entry) {
+   const uintptr_t addr = reinterpret_cast<uintptr_t>(address);
++  // Linux 6.11 and newer answer for one address (PROCMAP_QUERY); the headers may be older than the system.
++  struct ProcmapQuery {
++    uint64_t size, query_flags, query_addr, vma_start, vma_end, vma_flags, vma_page_size, vma_offset, inode;
++    uint32_t dev_major, dev_minor, vma_name_size, build_id_size;
++    uint64_t vma_name_addr, build_id_addr;
++  };
++  static_assert(sizeof(ProcmapQuery) == 104);
++  static const int query_fd = open("/proc/self/maps", O_RDONLY | O_CLOEXEC);
++  static std::atomic<bool> query_works{query_fd >= 0};
++  if (query_works.load(std::memory_order_relaxed)) {
++    ProcmapQuery query = {};
++    query.size = sizeof(query);
++    query.query_addr = addr;
++    if (!ioctl(query_fd, _IOWR(0x9F, 17, ProcmapQuery), &query)) {
++      out_entry = LinuxMapEntry{};
++      out_entry.start = uintptr_t(query.vma_start);
++      out_entry.end = uintptr_t(query.vma_end);
++      std::memcpy(out_entry.perms, "---p", 5);
++      if (query.vma_flags & 1) out_entry.perms[0] = 'r';
++      if (query.vma_flags & 2) out_entry.perms[1] = 'w';
++      if (query.vma_flags & 4) out_entry.perms[2] = 'x';
++      return true;
++    }
++    if (errno == ENOENT) return false;
++    query_works.store(false, std::memory_order_relaxed);
++  }
+   std::ifstream maps("/proc/self/maps");
+   if (!maps.is_open())
+     return false;
+diff --git a/src/input/input_system.cpp b/src/input/input_system.cpp
+index 813bb1c..aac54b2 100644
+--- a/src/input/input_system.cpp
++++ b/src/input/input_system.cpp
+@@ -55,6 +55,8 @@ void InputSystem::Shutdown() {
+ }
+ 
+ void InputSystem::AddDriver(std::unique_ptr<InputDriver> driver) {
++  driver->set_is_active_callback(
++      pad_active_callback_ && !driver->is_keyboard() ? pad_active_callback_ : active_callback_);
+   drivers_.push_back(std::move(driver));
+ }
+ 
+@@ -66,8 +68,20 @@ void InputSystem::AttachWindow(rex::ui::Window* window) {
+ }
+ 
+ void InputSystem::SetActiveCallback(std::function<bool()> callback) {
++  active_callback_ = callback;
+   for (auto& driver : drivers_) {
+-    driver->set_is_active_callback(callback);
++    if (!pad_active_callback_ || driver->is_keyboard()) {
++      driver->set_is_active_callback(callback);
++    }
++  }
++}
++
++void InputSystem::SetPadActiveCallback(std::function<bool()> callback) {
++  pad_active_callback_ = callback;
++  for (auto& driver : drivers_) {
++    if (!driver->is_keyboard()) {
++      driver->set_is_active_callback(callback);
++    }
+   }
+ }
+ 
+diff --git a/src/system/mmio_handler.cpp b/src/system/mmio_handler.cpp
+index 2b93005..8789a6f 100644
+--- a/src/system/mmio_handler.cpp
++++ b/src/system/mmio_handler.cpp
+@@ -406,6 +406,12 @@ bool MMIOHandler::ExceptionCallback(arch::Exception* ex) {
+     // clears the watch we just hit).
+     // Do this under the lock so we don't introduce another race condition.
+     auto lock = global_critical_region_.Acquire();
++    // Write watches are by far the most common reason, and the watch flags answer it under the same lock. The callback
++    // asks the system for the protection itself if the page isn't watched (on Linux that's costly).
++    if (is_write && access_violation_callback_ && ex->fault_address() < uint64_t(physical_membase_)) {
++      return access_violation_callback_(std::move(lock), access_violation_callback_context_,
++                                        fault_host_address, is_write);
++    }
+     memory::PageAccess cur_access;
+     size_t page_length = memory::page_size();
+     memory::QueryProtect(fault_host_address, page_length, cur_access);
+diff --git a/src/system/xmemory.cpp b/src/system/xmemory.cpp
+index 76cc877..8a382e4 100644
+--- a/src/system/xmemory.cpp
++++ b/src/system/xmemory.cpp
+@@ -541,8 +541,20 @@ bool Memory::AccessViolationCallback(std::unique_lock<std::recursive_mutex> glob
+     return false;
+   }
+   uint32_t virtual_address = HostToGuestVirtual(host_address);
++  // MMIOHandler leaves this check to here for writes: another thread may have cleared the watch that was just hit.
++  auto accessible_now = [this, host_address]() {
++    auto lock = global_critical_region_.Acquire();
++    size_t length = rex::memory::page_size();
++    rex::memory::PageAccess access;
++    return rex::memory::QueryProtect(host_address, length, access) &&
++           access != rex::memory::PageAccess::kNoAccess &&
++           access != rex::memory::PageAccess::kReadOnly;
++  };
+   BaseHeap* heap = LookupHeap(virtual_address);
+   if (!heap || heap->heap_type() != memory::HeapType::kGuestPhysical) {
++    if (is_write && accessible_now()) {
++      return true;
++    }
+     REXSYS_ERROR(
+         "Unhandled guest access violation: {} of guest 0x{:08X} (host 0x{:016X}) on thread 0x{:X}",
+         is_write ? "write" : "read", virtual_address, reinterpret_cast<uintptr_t>(host_address),
+@@ -560,6 +572,9 @@ bool Memory::AccessViolationCallback(std::unique_lock<std::recursive_mutex> glob
+                                       is_write, false)) {
+     return true;
+   }
++  if (is_write && accessible_now()) {
++    return true;
++  }
+ 
+   // Recovery path for stale host protection state in physical memory:
+   // if guest metadata says the page is writable but host protection is still

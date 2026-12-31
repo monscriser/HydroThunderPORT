@@ -1,52 +1,18 @@
 #include "ht_fps_overlay.h"
-#include "ht_lossless.h"
+#include "ht_theme.h"
+#include "ht_ui_text.h"
+#include "ht_nxr_trace.h"
 
 #include <algorithm>
+#include <cctype>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <string>
 
 #include <imgui.h>
 #include <rex/cvar.h>
 #include <rex/logging.h>
-#include <rex/ui/presenter.h>
-
-#if defined(_WIN32)
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#include <windows.h>
-#include <dwmapi.h>
-
-namespace {
-// Lossless Scaling does not expose its counter to other processes, so the game
-// overlay shows what LS will deliver from our measured FPS, the multiplier and
-// the display refresh. Checked against the real LS counter in a race:
-// 60 FPS x2 on 75 Hz showed "38 / 75" (capped) and "60 / 120" (above refresh).
-struct LosslessProbe {
-  bool running = false;
-  bool active = false;
-  double refresh_hz = 0.0;
-  std::chrono::steady_clock::time_point next;
-};
-
-double DisplayRefreshHz() {
-  // DWM's composition rate is the exact refresh (e.g. 74.97), unlike the
-  // rounded value from EnumDisplaySettings. Loaded on demand: no link change.
-  using Fn = HRESULT(WINAPI*)(HWND, DWM_TIMING_INFO*);
-  static const Fn fn = [] {
-    HMODULE dwm = LoadLibraryW(L"dwmapi.dll");
-    return dwm ? reinterpret_cast<Fn>(GetProcAddress(dwm, "DwmGetCompositionTimingInfo")) : nullptr;
-  }();
-  if (fn) {
-    DWM_TIMING_INFO info{};
-    info.cbSize = sizeof(info);
-    if (SUCCEEDED(fn(nullptr, &info)) && info.rateRefresh.uiDenominator)
-      return double(info.rateRefresh.uiNumerator) / info.rateRefresh.uiDenominator;
-  }
-  DEVMODEW mode{};
-  mode.dmSize = sizeof(mode);
-  return EnumDisplaySettingsW(nullptr, ENUM_CURRENT_SETTINGS, &mode) && mode.dmDisplayFrequency > 1 ? mode.dmDisplayFrequency : 0.0;
-}
-}  // namespace
-#endif
 
 HtFpsOverlay::HtFpsOverlay(rex::ui::ImGuiDrawer* imgui_drawer)
     : rex::ui::ImGuiDialog(imgui_drawer) {
@@ -54,7 +20,9 @@ HtFpsOverlay::HtFpsOverlay(rex::ui::ImGuiDrawer* imgui_drawer)
 }
 
 void HtFpsOverlay::OnDraw(ImGuiIO& io) {
-  (void)io;
+  const auto tr = ht::UiText();
+  // Readable from the couch on a 4K screen, the same size as always up to 1080p.
+  const float scale = std::clamp(io.DisplaySize.y / 1080.0f, 1.0f, 3.0f);
   // Measured from our own draws: the overlay is passive, so each draw is one
   // frame delivered by the game (not a host repaint at the monitor rate).
   using Clock = std::chrono::steady_clock;
@@ -98,6 +66,8 @@ void HtFpsOverlay::OnDraw(ImGuiIO& io) {
 
   ImGui::SetNextWindowPos(ImVec2(10.0f, 10.0f), ImGuiCond_FirstUseEver);
   ImGui::SetNextWindowBgAlpha(0.45f);
+  const float saved_scale = ImGui::GetStyle().FontScaleMain;
+  ImGui::GetStyle().FontScaleMain = scale;
   const ImGuiWindowFlags flags = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_AlwaysAutoResize |
                                  ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoNav |
                                  ImGuiWindowFlags_NoMove;
@@ -105,80 +75,27 @@ void HtFpsOverlay::OnDraw(ImGuiIO& io) {
     // Average over the same 0.5 s window as the FPS: a per-frame number changes
     // every frame, and frame generation smears such text into ghosts.
     ImGui::Text("%.0f FPS   %.2f ms", fps_, fps_ > 0.0f ? 1000.0f / fps_ : 0.0f);
-#if defined(_WIN32)
-    // Also detects LS when the player turned it on by hand.
-    static LosslessProbe probe;
-    if (now >= probe.next) {
-      probe.running = ht::lossless::LosslessRunning();
-      probe.active = probe.running && ht::lossless::LosslessActive();
-      probe.refresh_hz = DisplayRefreshHz();
-      probe.next = now + std::chrono::seconds(1);
-    }
-    const auto& ls = ht::lossless::session_status;
-    if (ls.requested || probe.active) {
-      const ImVec4 green(0.45f, 0.9f, 0.55f, 1.0f), warn(1.0f, 0.7f, 0.3f, 1.0f);
-      if (!probe.running) {
-        ImGui::TextColored(warn, "Lossless %dx: Lossless Scaling nao esta aberto", ls.multiplier);
-      } else if (!probe.active) {
-        ImGui::TextColored(warn, "Lossless %dx: aberto, aguardando ativar", ls.multiplier);
-      } else if (!ls.requested) {
-        // Started outside the launcher: its multiplier and sync are unknown.
-        ImGui::TextColored(green, "Lossless Scaling ATIVO");
-      } else {
-        double shown = fps_ * ls.multiplier;
-        const bool capped = !ls.above_refresh && probe.refresh_hz > 0.0 && shown > probe.refresh_hz + 1.0;
-        if (capped) shown = probe.refresh_hz;
-        ImGui::TextColored(green, "Lossless %dx ATIVO: ~%.0f FPS na tela", ls.multiplier, shown);
-        if (capped)
-          ImGui::TextColored(warn, "Limite %.0f Hz: usa ~%.0f dos %.0f FPS do jogo", probe.refresh_hz,
-                             shown / ls.multiplier, fps_);
-        else if (ls.above_refresh && probe.refresh_hz > 0.0 && shown > probe.refresh_hz + 1.0)
-          ImGui::TextDisabled("Acima dos %.0f Hz da tela", probe.refresh_hz);
-        ImGui::TextDisabled("Estimado: jogo x %d", ls.multiplier);
-      }
-    }
-#else
-    if(ht::lossless::session_status.requested){
-      ImGui::TextColored(ImVec4(.4f,.8f,1,1),"Framegen: lsfg-vk %dx solicitado",ht::lossless::session_status.multiplier);
-      ImGui::TextDisabled("FPS acima: jogo. Gerados dependem da ordem do overlay Vulkan.");
-    }
-#endif
+    // Written by the renderer once a second: "60 + 60", the game's frames and the generated ones. Empty with none made.
+    const std::string rates = rex::cvar::GetFlagByName("native_x_renderer_frame_rates");
+    int drawn = 0, made = 0;
+    if (std::sscanf(rates.c_str(), "%d + %d", &drawn, &made) == 2)
+      ImGui::TextColored(ht::theme::kReady, tr("%d na tela (%d gerados)", "%d on screen (%d generated)", "%d en pantalla (%d generados)"), drawn + made, made);
+    else if (rex::cvar::GetFlagByName("native_x_renderer_frame_generation") == "double")
+      ImGui::TextColored(ht::theme::kAttention, "%s", tr("Geração de quadros parada", "Frame generation is not running", "Generación de cuadros detenida"));
     ImGui::PlotLines("##ht_fps_graph", frame_ms_.data(), static_cast<int>(kHistory),
                      static_cast<int>(history_index_), nullptr, 0.0f,
-                     std::max(33.4f, worst * 1.1f), ImVec2(180.0f, 32.0f));
-    ImGui::TextDisabled("worst %.1f ms", worst);
-    // What the presenter really did on its last paint: FSR 3.1 is reported as
-    // active only after a successful dispatch, not just because it was chosen.
-    using Kind = rex::ui::HtUpscaleStatus::Kind;
-    const rex::ui::HtUpscaleStatus up = rex::ui::GetHtUpscaleStatus();
-    const ImVec4 green(0.45f, 0.9f, 0.55f, 1.0f), orange(1.0f, 0.7f, 0.3f, 1.0f);
-    switch (up.kind) {
-      case Kind::kFsr3:
-        if (up.fsr3_ok) {
-          ImGui::TextColored(green, "FSR 3.1 ativo  %ux%u -> %ux%u", up.input_width,
-                             up.input_height, up.output_width, up.output_height);
-        } else {
-          ImGui::TextColored(orange, "FSR 3.1 indisponivel - usando FSR 1");
-        }
-        break;
-      case Kind::kFsr1:
-        ImGui::Text("FSR 1  %ux%u -> %ux%u", up.input_width, up.input_height, up.output_width,
-                    up.output_height);
-        break;
-      case Kind::kBilinear:
-        ImGui::TextDisabled("Bilinear  %ux%u -> %ux%u", up.input_width, up.input_height,
-                            up.output_width, up.output_height);
-        break;
-      case Kind::kDownscale:
-        ImGui::TextDisabled("Nativa  %ux%u -> %ux%u", up.input_width, up.input_height,
-                            up.output_width, up.output_height);
-        break;
-      case Kind::kNative:
-        ImGui::TextDisabled("Sem ampliacao  %ux%u", up.input_width, up.input_height);
-        break;
-      default:
-        break;
+                     std::max(33.4f, worst * 1.1f), ImVec2(180.0f * scale, 32.0f * scale));
+    ImGui::TextDisabled(tr("pior quadro %.1f ms", "worst frame %.1f ms", "peor cuadro %.1f ms"), worst);
+    // What the renderer was started with: a change in the panel waits for the next start.
+    if (window_frames_ == 0) {
+      const double lines = 720 * std::atof(rex::cvar::GetFlagByName("native_x_renderer_resolution_scale").c_str()) / std::min(ht::AspectFactor(), 1.0);
+      scene_ = lines > 0 ? std::to_string(int(lines + 0.5)) + "p  " : "";
+      std::string edges = rex::cvar::GetFlagByName("native_x_renderer_antialiasing");
+      if (edges.starts_with("msaa") && rex::cvar::GetFlagByName("native_x_renderer_frame_generation_state") == "on") edges = "smaa";  // what is drawn
+      for (char c : edges) scene_ += c == '_' ? ' ' : char(std::toupper((unsigned char)c));
     }
+    if (!scene_.empty()) ImGui::TextDisabled("%s", scene_.c_str());
   }
   ImGui::End();
+  ImGui::GetStyle().FontScaleMain = saved_scale;
 }

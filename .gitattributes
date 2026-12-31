@@ -1,1 +1,5 @@
 *.patch filter=lfs diff=lfs merge=lfs -text
+tools/wsl/native/*.diff text eol=lf
+tools/wsl/build_200.sh text eol=lf
+*.sh text eol=lf
+tools/wsl/packages.txt text eol=lf

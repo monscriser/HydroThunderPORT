@@ -1,0 +1,151 @@
+--- a/src/core/threading_win.cpp
++++ b/src/core/threading_win.cpp
+@@ -116,6 +116,21 @@
+     MaybeYield();
+     return;
+   }
++  // A high-resolution timer keeps its accuracy whatever the other timers of the system are doing.
++  struct PreciseTimer {
++    HANDLE handle = CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,
++                                           TIMER_MODIFY_STATE | SYNCHRONIZE);
++    ~PreciseTimer() {
++      if (handle) CloseHandle(handle);
++    }
++  };
++  static thread_local PreciseTimer timer;
++  LARGE_INTEGER due;
++  due.QuadPart = -std::max<int64_t>(1, ns / 100);
++  if (timer.handle && SetWaitableTimer(timer.handle, &due, 0, nullptr, nullptr, FALSE) &&
++      WaitForSingleObject(timer.handle, INFINITE) == WAIT_OBJECT_0) {
++    return;
++  }
+   auto fn = GetNtDelayExecution();
+   if (!fn) {
+     ::Sleep(static_cast<DWORD>((ns + 999999) / 1000000));
+--- a/src/core/timer_queue.cpp
++++ b/src/core/timer_queue.cpp
+@@ -10,7 +10,9 @@
+  */
+ 
+ #include <algorithm>
++#include <condition_variable>
+ #include <forward_list>
++#include <mutex>
+ 
+ #include <disruptorplus/multi_threaded_claim_strategy.hpp>
+ #include <disruptorplus/ring_buffer.hpp>
+@@ -21,12 +23,82 @@
+ #include <rex/thread.h>
+ #include <rex/thread/timer_queue.h>
+ 
++#if REX_PLATFORM_WIN32
++#include <windows.h>
++#endif
++
+ namespace dp = disruptorplus;
+ 
+ namespace rex::thread {
+ 
+ using WaitItem = TimerQueueWaitItem;
+ 
++// Puts the dispatch thread to sleep until a deadline or until Wake. A Wake that comes first is kept,
++// so a timer queued between the check and the sleep is never missed. It replaces a spin that polled the
++// clock about every millisecond, with nothing to do, for the whole life of the process.
++class DispatchSleep {
++ public:
++  using clock = WaitItem::clock;
++#if REX_PLATFORM_WIN32
++  DispatchSleep() {
++    event_ = CreateEventW(nullptr, FALSE, FALSE, nullptr);
++    timer_ = CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,
++                                    TIMER_MODIFY_STATE | SYNCHRONIZE);
++    if (!timer_) {  // before Windows 10 1803
++      timer_ = CreateWaitableTimerExW(nullptr, nullptr, 0, TIMER_MODIFY_STATE | SYNCHRONIZE);
++    }
++  }
++  ~DispatchSleep() {
++    if (timer_) CloseHandle(timer_);
++    if (event_) CloseHandle(event_);
++  }
++  void Wake() { SetEvent(event_); }
++  void Until(clock::time_point due) {
++    const auto now = clock::now();
++    if (due <= now) return;
++    if (due - now > std::chrono::seconds(1)) {  // also "no timer at all"
++      WaitForSingleObject(event_, 1000);
++      return;
++    }
++    // Rounded up: waking early would mean going around again for nothing.
++    LARGE_INTEGER relative;
++    relative.QuadPart =
++        -((std::chrono::duration_cast<std::chrono::nanoseconds>(due - now).count() + 99) / 100);
++    const HANDLE handles[] = {event_, timer_};
++    if (timer_ && SetWaitableTimer(timer_, &relative, 0, nullptr, nullptr, FALSE)) {
++      WaitForMultipleObjects(2, handles, FALSE, 1000);
++    } else {
++      WaitForSingleObject(event_, 1);
++    }
++  }
++
++ private:
++  HANDLE event_ = nullptr;
++  HANDLE timer_ = nullptr;
++#else
++  void Wake() {
++    {
++      std::lock_guard<std::mutex> lock(mutex_);
++      awake_ = true;
++    }
++    condition_.notify_one();
++  }
++  void Until(clock::time_point due) {
++    const auto now = clock::now();
++    if (due <= now) return;
++    due = due - now > std::chrono::seconds(1) ? now + std::chrono::seconds(1) : due;
++    std::unique_lock<std::mutex> lock(mutex_);
++    condition_.wait_until(lock, due, [this] { return awake_; });
++    awake_ = false;
++  }
++
++ private:
++  std::mutex mutex_;
++  std::condition_variable condition_;
++  bool awake_ = false;
++#endif
++};
++
+ class TimerQueue {
+  public:
+   using clock = WaitItem::clock;
+@@ -67,9 +139,11 @@
+     while (!stop_token.stop_requested()) {
+       {
+         // Consume new wait items and add them to sorted wait queue
+-        dp::sequence_t available = claim_strategy_.wait_until_published(
+-            next_sequence, next_sequence - 1,
+-            wait_queue_.empty() ? clock::time_point::max() : wait_queue_.front()->due_);
++        dp::sequence_t available = claim_strategy_.last_published_after(next_sequence - 1);
++        if (available == next_sequence - 1) {
++          sleep_.Until(wait_queue_.empty() ? clock::time_point::max() : wait_queue_.front()->due_);
++          available = claim_strategy_.last_published_after(next_sequence - 1);
++        }
+ 
+         // Check for timeout
+         if (available != next_sequence - 1) {
+@@ -132,6 +206,7 @@
+     auto sequence = claim_strategy_.claim_one();
+     buffer_[sequence] = std::move(wait_item);
+     claim_strategy_.publish(sequence);
++    sleep_.Wake();
+ 
+     return wait_item_weak;
+   }
+@@ -146,6 +221,8 @@
+   dp::multi_threaded_claim_strategy<dp::spin_wait_strategy> claim_strategy_;
+   dp::sequence_barrier<dp::spin_wait_strategy> consumed_;
+ 
++  DispatchSleep sleep_;
++
+   // This is a _sorted_ (ascending due_) list of active timers managed by a
+   // dedicated thread
+   std::forward_list<std::shared_ptr<WaitItem>> wait_queue_;

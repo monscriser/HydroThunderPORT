@@ -10,32 +10,44 @@
    per memory heap (device-local = VRAM; on the Steam Deck APU also the GTT heap).
 
 Both observers are plain atomic function pointers, null by default: with no
-observer the cost is one relaxed atomic load per file open / frame.
-usage: patch_diag_hooks.py <sdk root>
+observer the cost is one atomic load per file open / frame.
+Use --without-draw-traces on SDKs without the optional per-draw trace patches.
 """
+import argparse
 import pathlib
-import sys
 
-root = pathlib.Path(sys.argv[1])
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("sdk_root", type=pathlib.Path)
+parser.add_argument("--without-draw-traces", action="store_true")
+args = parser.parse_args()
+root = args.sdk_root
 MARK = "ht_diag hooks"
+DRAW_MODE = "draw traces disabled" if args.without_draw_traces else "draw traces enabled"
+pending_writes = {}
 
 
 def patch(rel, pairs):
     f = root / rel
     s = f.read_text()
     if MARK in s:
+        if rel == "src/graphics/vulkan/command_processor.cpp":
+            draw_traces_disabled = "draw traces disabled" in s
+            if draw_traces_disabled != args.without_draw_traces:
+                parser.error("restore command_processor.cpp before changing the draw trace mode")
         print(f"{rel}: already patched")
         return
     for old, new in pairs:
-        assert s.count(old) == 1, f"{rel}: anchor not unique/missing: {old[:60]!r}"
+        if s.count(old) != 1:
+            parser.error(f"{rel}: anchor not unique/missing: {old[:60]!r}")
         s = s.replace(old, new)
-    f.write_text(s)
-    print(f"{rel}: patched")
+    pending_writes[f] = s
 
 
-(root / "include/rex/ht_diag_hooks.h").write_text(
+pending_writes[root / "include/rex/ht_diag_hooks.h"] = (
     "// " + MARK + " (diagnostic build). Defined in src/filesystem/virtual_file_system.cpp.\n"
-    "#pragma once\n#include <string_view>\n\nnamespace rex::ht_diag {\n"
+    "#pragma once\n#include <string_view>\n\n"
+    + ("#define REX_HT_DIAG_WITHOUT_DRAW_TRACES 1\n\n" if args.without_draw_traces else "") +
+    "namespace rex::ht_diag {\n"
     "using FileOpenObserver = void (*)(std::string_view guest_path);\n"
     "using SwapObserver = void (*)();\n"
     "void SetFileOpenObserver(FileOpenObserver observer);\n"
@@ -47,7 +59,6 @@ def patch(rel, pairs):
     "void RequestTraceFrame();\n"
     "bool ConsumeTraceRequest();\n"
     "}  // namespace rex::ht_diag\n")
-print("include/rex/ht_diag_hooks.h: written")
 
 patch("src/filesystem/virtual_file_system.cpp", [
     ("#include <rex/filesystem/vfs.h>\n",
@@ -72,9 +83,7 @@ patch("src/filesystem/virtual_file_system.cpp", [
      "  // TODO(gibbed): should 'is_directory' remain as a bool or should it be\n"),
 ])
 
-patch("src/graphics/vulkan/command_processor.cpp", [
-    ("#include <rex/graphics/vulkan/command_processor.h>\n",
-     "#include <rex/graphics/vulkan/command_processor.h>\n#include <rex/ht_diag_hooks.h>  // " + MARK + "\n"),
+draw_trace_patches = [
     # Frame traces on request (needs patch_draw_timing.py + patch_barrier_trace.py first):
     # the timestamp query pool always exists, and a request starts a trace like HT_TRACE_FRAME.
     ("  if (std::getenv(\"HT_TRACE_FRAME\")) {\n    pool_info.queryCount = kHtTq;\n",
@@ -82,6 +91,13 @@ patch("src/graphics/vulkan/command_processor.cpp", [
     ("    if (ht_trace_frame && ht_swaps == ht_trace_frame) {\n",
      "    if ((ht_trace_frame && ht_swaps == ht_trace_frame) ||\n"
      "        (!ht_trace_active && !ht_tq_done_submission_ && rex::ht_diag::ConsumeTraceRequest())) {\n"),
+]
+
+patch("src/graphics/vulkan/command_processor.cpp", [
+    ("#include <rex/graphics/vulkan/command_processor.h>\n",
+     "#include <rex/graphics/vulkan/command_processor.h>\n#include <rex/ht_diag_hooks.h>  // "
+     + MARK + ": " + DRAW_MODE + "\n"),
+    *([] if args.without_draw_traces else draw_trace_patches),
     ("void VulkanCommandProcessor::PerfOnSwap() {\n  if (!perf_enabled_) {\n",
      "void VulkanCommandProcessor::PerfOnSwap() {\n"
      "  if (auto ht_observer = rex::ht_diag::GetSwapObserver()) {\n    ht_observer();\n  }\n"
@@ -119,3 +135,7 @@ patch("src/graphics/vulkan/command_processor.cpp", [
      "  }\n"
      "  ++perf_reports_;\n  const uint64_t pipelines_total = c.pipelines_created;\n"),
 ])
+
+for path, source in pending_writes.items():
+    path.write_text(source)
+    print(f"{path.relative_to(root)}: written")

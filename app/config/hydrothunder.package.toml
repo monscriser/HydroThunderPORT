@@ -1,0 +1,45 @@
+# HydroThunderPORT Reworked. First settings of a new installation.
+# The launcher and the options of the game change these and keep your own lines. An existing file is never replaced.
+
+# Display
+ht_output_width = 1280
+resolution = "1280x720"
+fullscreen_mode = "borderless"
+video_mode_refresh_rate = 60.0
+fps_limit = 60
+vsync = true
+ht_show_fps = false
+
+# Game
+user_language = 9
+ht_import_on_start = true
+license_mask = 4294967295
+gpu_allow_invalid_fetch_constants = true
+store_shaders = true
+
+# Reports
+log_level = "warn"
+log_noisy = false
+
+# Keyboard
+mnk_mode = true
+mnk_mouse = false
+mnk_user_index = 0
+keybind_lstick_up = "W,Up"
+keybind_lstick_down = "S,Down"
+keybind_lstick_left = "A,Left"
+keybind_lstick_right = "D,Right"
+keybind_rstick_up = "I"
+keybind_rstick_down = "K"
+keybind_rstick_left = "J"
+keybind_rstick_right = "L"
+keybind_a = "Space"
+keybind_b = "Backspace"
+keybind_x = "X"
+keybind_y = "Y"
+keybind_start = "Return"
+keybind_back = "Tab"
+keybind_right_trigger = "E"
+keybind_left_trigger = "Q"
+keybind_right_shoulder = "R"
+keybind_left_shoulder = "F"

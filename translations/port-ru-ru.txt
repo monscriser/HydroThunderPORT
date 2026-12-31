@@ -1,0 +1,624 @@
+# Menus of the port: English<TAB>text. Made by tools/languages/make_game.py.
+Cheats	Читы
+Infinite boost	Бесконечное турбо
+The boost tank never empties. Works at once, even during a race.	Турбо никогда не кончается. Действует сразу, даже в гонке.
+Your boost tank stays full.	Шкала турбо всегда полна.
+Opens every skin of every boat.	Открывает все раскраски всех лодок.
+Skins from feats can be bought with credits.	Раскраски за подвиги можно купить за кредиты.
+Every credit prize pays twice.	Все призы в кредитах удваиваются.
+Opens at the title, without the logos.	Сразу титульный экран, без логотипов.
+Double credits	Двойные кредиты
+Every prize in credits pays twice. Works from the next race on.	Все призы в кредитах удваиваются. Со следующей гонки.
+Skip the intro	Пропускать заставку
+The game opens straight at the title, without the logos of the companies.	Игра начинается сразу с титульного экрана, без логотипов компаний.
+Buy the special skins	Покупка особых раскрасок
+Skins that need a special feat can also be bought with credits. They cost more than the common ones.	Раскраски за особые подвиги можно купить за кредиты. Они дороже обычных.
+All boat skins	Все раскраски лодок
+Every skin of every boat can be picked. Turn it on before opening the boat screen.	Можно выбрать любую раскраску любой лодки. Включите до экрана лодок.
+Diagnostics	Диагностика
+Graphics	Графика
+Audio	Звук
+Input	Управление
+Game	Игра
+Trophies	Достижения
+Custom	Свой вариант
+restart	после перезапуска
+Windows only	только Windows
+not included in this version	нет в этой версии
+needs Microsoft Visual C++ 2015-2022 (x64)	нужен Microsoft Visual C++ 2015-2022 (x64)
+Size of the picture and of the window. Applies the next time the game starts.	Размер картинки и окна. Применится при следующем запуске.
+Output resolution	Разрешение вывода
+Aspect ratio	Соотношение сторон
+Automatic follows the screen. A wider picture shows more to the sides, a taller one more above and below. Applies the next time the game starts.	Авто: как у экрана. Широкая картинка показывает больше по бокам, высокая - сверху и снизу. Применится при следующем запуске.
+Display mode	Режим экрана
+Windowed	В окне
+Borderless	Без рамки
+Fullscreen	Полный экран
+Borderless switches to other windows faster. Applies the next time the game starts.	Без рамки быстрее переключаться на другие окна. Применится при следующем запуске.
+FPS limit	Лимит FPS
+Without a limit the game goes up to the Hz of the screen, or past them with V-Sync off. Race speed does not change. Applies the next time the game starts.	Без лимита FPS доходит до частоты экрана, а без V-Sync и выше. Скорость гонки не меняется. Применится при следующем запуске.
+Other value	Другое значение
+Buttons on screen	Кнопки на экране
+Automatic follows the controller or the keyboard in use.	Авто: по используемому геймпаду или клавиатуре.
+Automatic	Авто
+Keyboard	Клавиатура
+Keyboard keys	Клавиши
+Monitor	Монитор
+0 lets the OS decide. 1 is the primary display.	0: выбирает система. 1: основной экран.
+Profile	Профиль
+Sets the resolution, the anti-aliasing and the filter at once. Applies the next time the game starts.	Сразу задаёт разрешение, сглаживание и фильтр. Применится при следующем запуске.
+Maximum quality	Максимальное качество
+Balanced (default)	Баланс (по умолчанию)
+Balanced	Баланс
+Performance (Deck, Ally, weak GPU)	Производительность (Deck, Ally, слабая видеокарта)
+Performance	Производительность
+Quality	Качество
+Frame generation	Генерация кадров
+Makes a new frame between each two of the game's. The game draws at most half of the screen's Hz: on 120 Hz, 60 drawn become 120.	Создаёт новый кадр между каждыми двумя. Игра рисует не больше половины частоты экрана: на 120 Гц из 60 кадров получается 120.
+Same as the output	Как у вывода
+Internal resolution	Внутреннее разрешение
+Size the 3D scene is drawn at.	Размер, в котором рисуется 3D-сцена.
+Off	Выкл.
+On	Вкл.
+No	Нет
+Yes	Да
+Open	Открыть
+Native	Родное
+Anything but the native size draws the scene smaller.	Всё, кроме родного размера, рисует сцену меньше.
+Anti-aliasing	Сглаживание
+0 leaves the picture as drawn.	0 оставляет картинку как есть.
+Shadows	Тени
+Light is the Xbox 360's size. High has sharper edges and uses more video memory.	«Лёгкие»: размер как на Xbox 360. «Высокие» чётче, но требуют больше видеопамяти.
+Original	Оригинал
+Intermediate	Средняя
+Maximum	Максимум
+Same as the internal resolution	Как внутреннее разрешение
+Light	Лёгкие
+High	Высокое
+HD textures	HD-текстуры
+Anisotropic filtering	Анизотропная фильтрация
+Sharpens the track surface ahead of you. Nearly free, and the best value here.	Делает трассу впереди чётче. Почти ничего не стоит.
+Game default (no override)	Как в игре
+Hide idle cursor	Скрывать курсор
+Lets the game see the Guide button of the controller.	Игра видит кнопку Guide геймпада.
+Mouse & keyboard mode	Мышь и клавиатура
+Keyboard and mouse as a controller. Steering is all-or-nothing, so harsh for driving.	Клавиатура и мышь вместо геймпада. Руль только до упора, поэтому управлять резковато.
+Mouse sensitivity	Чувствительность мыши
+Scales mouse movement into right-stick travel.	Переводит движение мыши в правый стик.
+Controller slot	Номер геймпада
+Which of the four pad slots the keyboard occupies.	Какой из четырёх геймпадов заменяет клавиатура.
+Achievement notices	Уведомления о достижениях
+Shown during play when the game unlocks one.	Появляются в игре при получении.
+Career bonus!	Бонус карьеры!
+Career bonus	Бонус карьеры
+Achievement prizes	Призы за достижения
+Each achievement pays credits, the hardest also boat points. Those already done are paid when the game opens.	Каждое достижение даёт кредиты, а трудные ещё и очки. За уже полученные платят при запуске.
+Each achievement pays credits; the hardest, upgrade points too.	Каждое достижение даёт кредиты, а самые трудные ещё и очки улучшений.
+Achievement sound	Звук достижения
+A short chime with the notice.	Короткий сигнал вместе с уведомлением.
+Language	Язык
+60 FPS (original)	60 FPS (оригинал)
+30 FPS (maximum GPU savings)	30 FPS (максимум экономии)
+40 FPS (Steam Deck / 40 Hz screen)	40 FPS (Steam Deck / экран 40 Гц)
+Unlimited (experimental)	Без лимита (эксперимент)
+MSAA does not work together with frame generation. The game is using SMAA.	MSAA не работает вместе с генерацией кадров. Сейчас используется SMAA.
+MSAA is on. The first time, the scenery may come in little by little for a few seconds.	MSAA включено. В первый раз окружение может появляться постепенно несколько секунд.
+On. In use now.	Включено и работает.
+This screen has too few Hz for the FPS limit in use. Use the 30 FPS limit.	Частоты экрана мало для этого лимита. Выберите лимит 30 FPS.
+It could not start on this graphics card. The game goes on without it.	Не запустилось на этой видеокарте. Игра продолжается без него.
+needs an NVIDIA RTX card	нужна видеокарта NVIDIA RTX
+needs an NVIDIA RTX 40 card or newer	нужна NVIDIA RTX 40 или новее
+Video and graphics	Видео и графика
+Screen, resolution, frames per second, textures and graphics effects.	Экран, разрешение, кадры в секунду, текстуры и эффекты.
+Unlimited	Без лимита
+Whole pictures, at the pace of the screen. Off, the controls answer a little sooner, but the picture may tear. With frame generation it is always on.	Кадры целиком, в темпе экрана. Без неё управление чуть быстрее, но картинка может рваться. С генерацией кадров всегда включена.
+FPS counter	Счётчик FPS
+Shows the frames per second and the time of each frame in the corner.	Показывает в углу кадры в секунду и время кадра.
+Video	Видео
+Upscaling	Масштабирование
+Combines several frames: smooth edges and, below the native size, more FPS. Its quality is picked in the line below.	Объединяет несколько кадров: гладкие края, а ниже родного размера ещё и больше FPS. Качество выбирается строкой ниже.
+Upscaling quality	Качество масштабирования
+No upscaling	Без масштабирования
+SMAA is nearly free. MSAA draws every edge with more samples. With FSR, DLSS or XeSS on, that one smooths the edges.	SMAA почти бесплатно. MSAA рисует края с большим числом выборок. С FSR, DLSS или XeSS края сглаживают они.
+By the upscaling	Через масштабирование
+Sharpness	Резкость
+Draw distance	Дальность прорисовки
+From how far the scenery and its details appear. Intermediate and Maximum use the GPU more.	С какого расстояния видно окружение и детали. «Средняя» и «Максимум» сильнее нагружают видеокарту.
+They are downloaded once, in the launcher.	Скачиваются один раз, в лаунчере.
+Graphics effects: image	Эффекты: изображение
+Graphics effects: scene	Эффекты: сцена
+Graphics effects: camera	Эффекты: камера
+Effects, one by one	Эффекты по отдельности
+What the groups above put together, apart.	То, что объединяют группы выше, по отдельности.
+Scene	Сцена
+Camera	Камера
+Preset for each track	Набор для каждой трассы
+A heavier track can have a preset of its own.	У тяжёлой трассы может быть свой набор.
+Tracks of the game	Трассы игры
+Tracks of the DLC	Трассы DLC
+Graphics effects: details	Эффекты: подробно
+Sound and languages	Звук и языки
+Language of the game, volumes, subtitles and units.	Язык игры, громкость, субтитры и единицы.
+For the whole game: texts, subtitles, menus and launcher.	Для всей игры: тексты, субтитры и меню. Меняется сразу.
+Buttons on screen, keys, mouse and the commands of the game.	Кнопки на экране, клавиши, мышь и команды игры.
+Move the mouse to show it again.	Двиньте мышь, чтобы показать его снова.
+Guide button in game	Кнопка Guide в игре
+Pick the keyboard key of each action.	Выберите клавишу для каждого действия.
+Controller commands	Команды геймпада
+See what each button of the controller does.	Что делает каждая кнопка геймпада.
+Press accept and then the new key. Esc cancels. If another action used it, the two swap.	Нажмите «принять», затем новую клавишу. Esc отменяет. Если она уже занята, действия поменяются.
+Driving	Вождение
+Buttons	Кнопки
+Game and cheats	Игра и читы
+Achievement notices, boost, skins, credits and intro.	Уведомления, турбо, раскраски, кредиты и заставка.
+First turn on FSR, DLSS or XeSS in Upscaling, in the line above.	Сначала включите FSR, DLSS или XeSS строкой выше.
+Press the key...	Нажмите клавишу...
+none	нет
+minimal	минимум
+low	низкая
+medium	средняя
+high	высокая
+very high	очень высокая
+. Appears on the next track that opens.	. Появится на следующей трассе.
+Handheld	Портативный
+Low	Низкое
+Medium	Среднее
+Cinematic	Кинематограф
+Ultra	Ультра
+The game's	Как в игре
+Strong	Сильно
+Effects preset	Набор эффектов
+Sets all the effects at once. Original is the picture of the game, with no change at all.	Задаёт все эффекты сразу. «Оригинал» - картинка игры без изменений.
+Colours	Цвета
+The game's keeps the original saturation with any preset. Livelier makes the colours stronger, also the same with all of them.	«Как в игре» сохраняет исходную насыщенность. «Ярче» усиливает цвета при любом наборе.
+Livelier	Ярче
+Lighting and materials	Свет и материалы
+Medium: highlights and reflections by angle. High: also relief, wet rock, varnish on the boats and stronger lamps.	Среднее: блики и отражения под углом. Высокое: ещё рельеф, мокрый камень, лак на лодках и яркие лампы.
+Shadow softness	Мягкость теней
+Shadows of the sun with a soft edge, without steps.	Тени от солнца с мягким краем, без ступенек.
+Ambient occlusion	Фоновое затенение
+Darkens corners and where surfaces meet, in place of the game's own.	Затемняет углы и стыки поверхностей вместо эффекта игры.
+Water	Вода
+Ripples, glint of the sun, light through the waves, dancing reflections and wet shores.	Рябь, блеск солнца, свет сквозь волны, игра отражений и мокрые берега.
+Fog and sun shafts	Туман и лучи солнца
+Fog that follows height and the sun, and shafts of light when it is in view.	Туман зависит от высоты и солнца; лучи, когда оно в кадре.
+Post-processing	Постобработка
+Light that spills from what is bright, film contrast and automatic exposure.	Свечение ярких мест, киношный контраст и автоэкспозиция.
+Motion blur	Размытие в движении
+Blurs what goes by fast. The boat stays sharp.	Размывает то, что быстро мелькает. Лодка остаётся чёткой.
+Vignette	Виньетка
+Darkens the corners of the picture a little.	Слегка затемняет углы картинки.
+Film grain	Зерно плёнки
+A fine texture, as in a film.	Мелкая фактура, как в кино.
+Chromatic aberration	Хроматическая аберрация
+Splits the colours near the edges, as an old lens does.	Разводит цвета у краёв, как старый объектив.
+Water surface	Поверхность воды
+Fine ripples, glint and light through the waves. High: more waves, sky reflected by angle and foam with volume.	Мелкая рябь, блеск и свет сквозь волны. Высокое: больше волн, отражение неба и объёмная пена.
+Water light on rocks	Свет воды на скалах
+The light of the waves dances on what is near the water.	Блики волн играют на том, что рядом с водой.
+Wet shore	Мокрый берег
+Darker, shinier ground and rock beside the water.	Земля и камни у воды темнее и блестят.
+Fog	Туман
+Fog that follows height and brightens towards the sun.	Туман зависит от высоты и светлеет к солнцу.
+Sun shafts	Лучи солнца
+Shafts of light between the rocks when the sun is ahead.	Лучи между скалами, когда солнце впереди.
+Bloom	Свечение
+Light spills from what is very bright.	Очень яркое светится вокруг.
+Film contrast	Киношный контраст
+Deeper darks and stronger lights, without changing the colours.	Глубже тени и сильнее свет, без изменения цветов.
+Automatic exposure	Автоэкспозиция
+Brightens dark places and holds back very bright ones, as the eye does.	Осветляет тёмные места и сдерживает яркие, как глаз.
+A preset for this track alone. Used when it opens.	Набор только для этой трассы. Применяется при её открытии.
+Same as the others	Как у остальных
+Throttle	Газ
+Brake	Тормоз
+Boost / confirm	Турбо / принять
+Jump	Прыжок
+Steer left	Влево
+Steer right	Вправо
+Up (menus)	Вверх (меню)
+Down (menus)	Вниз (меню)
+Back	Назад
+Y button	Кнопка Y
+Start / pause	Старт / пауза
+Applies the next time the game starts.	Применится при следующем запуске.
+Chosen: it applies when the game restarts.	Выбрано: применится после перезапуска.
+Needs a restart.	Нужен перезапуск.
+1 more option below	ещё 1 пункт ниже
+more options below	пунктов ниже
+CREDITS	КРЕДИТЫ
+Price:	Цена:
+credits.	кр.
+You need	Не хватает
+more.	кр.
+Press ACCEPT to buy it.	Нажмите «ПРИНЯТЬ», чтобы купить.
+(unsupported)	(не поддерживается)
+Secret achievement	Секретное достижение
+Keep playing to find out.	Играйте дальше, чтобы узнать.
+Race with up to 4 players on this device, in split screen.	До 4 игроков на одном экране.
+Garage	Гараж
+GARAGE	ГАРАЖ
+Pick a boat	Выберите лодку
+See your boats, change their paint and upgrade each one.	Смотрите свои лодки, меняйте раскраску и улучшайте их.
+Upgrades	Улучшения
+GAIN	ПРИРОСТ
+COST	ЦЕНА
+NOTICE	ВНИМАНИЕ
+UPGRADE	УЛУЧШИТЬ
+All the options	Все настройки
+Video, graphics, sound, controls, language, cheats and help.	Видео, графика, звук, управление, язык, читы и помощь.
+CHANGE THE KEY	СМЕНИТЬ КЛАВИШУ
+Restart needed	Нужен перезапуск
+Restart the game	Перезапустить игру
+Waiting for a restart:	Ждут перезапуска:
+No option is waiting for a restart.	Ничто не ждёт перезапуска.
+DEFAULTS	СБРОС
+Could not save. Check that the settings folder can be written to.	Не удалось сохранить. Проверьте доступ к папке настроек.
+Everything on this screen is back to the default.	Всё на этом экране сброшено.
+PRIZES	ПРИЗЫ
+See the achievements still to do and those you have done.	Полученные и ещё не полученные достижения.
+DLC installed	DLC установлено
+DLC not installed	DLC не установлено
+The Tempest Pack is active. It adds new tracks, boats, skins and achievements to the game. Everything is already in the races.	Tempest Pack активен. Он добавляет трассы, лодки, раскраски и достижения. Всё уже в игре.
+We recommend installing the Tempest Pack DLC: it adds new tracks, boats, skins and achievements. Use the launcher, in Extra content (DLC).	Советуем установить DLC Tempest Pack: новые трассы, лодки, раскраски и достижения. В лаунчере: Extra content (DLC).
+Not enough credits	Не хватает кредитов
+. Your balance:	. На счету:
+. You need	. Не хватает
+more. Race on the tracks you own to earn more.	кр. Участвуйте в гонках, чтобы заработать.
+Buy	Купить
+for	за
+credits?	кр.?
+Balance:	На счету:
+. After buying:	. После покупки:
+The boats and tracks already open stay open.	Открытые лодки и трассы останутся открытыми.
+and others	и другие
+Restart the game now?	Перезапустить игру сейчас?
+If not, it is already saved and applies the next time you open it.	Если нет, всё уже сохранено и применится при следующем запуске.
+The game closes and opens again with the new options. A race in progress is lost. Restart now?	Игра закроется и откроется с новыми настройками. Текущая гонка пропадёт. Перезапустить?
+The old screen mode is back.	Вернулся прежний режим экрана.
+Keep this screen mode? Without an answer the old one returns in	Оставить этот режим экрана? Без ответа прежний вернётся через
+Saved	Сохранено
+The options were saved.	Настройки сохранены.
+Prizes off: the achievements pay nothing.	Призы выключены: достижения ничего не дают.
+Prizes on.	Призы включены.
+Buy this boat to open its garage.	Купите лодку, чтобы открыть её гараж.
+English	Английский
+Japanese	Японский
+Korean	Корейский
+Chinese (Traditional)	Китайский (традиц.)
+Russian	Русский
+Chinese (Simplified)	Китайский (упрощ.)
+Top speed	Скорость
+Acceleration	Ускорение
+Handling	Управляемость
+Stability	Устойчивость
+Speed limit	Предел скорости
+Engine thrust	Тяга двигателя
+Turning speed	Скорость поворота
+Steadiness on waves and jumps	Устойчивость на волнах и в прыжках
+Boost strength	Сила турбо
+MAX	МАКС.
+1 point	1 очко
+points	очков
+Use the upgrades	С улучшениями
+Use it as factory	Заводской вариант
+The boat races as it left the factory. The upgrades are kept.	Лодка едет в заводском виде. Улучшения сохраняются.
+Races with the factory boat without losing what you bought.	Заводская лодка без потери купленного.
+Already at its best.	Уже на максимуме.
+This is the limit of this boat: it is not one of its strengths.	Это предел этой лодки: не её сильная сторона.
+Free points:	Свободные очки:
+Costs	Стоит
+Statistics	Статистика
+Races, wins, distance and credits of this boat.	Гонки, победы, расстояние и кредиты этой лодки.
+Use 1 free point? You have	Потратить 1 очко? У вас
+Upgrade for	Улучшить за
+. After:	. Останется:
+more. Race to earn more.	кр. Участвуйте в гонках.
+Bars	Столбцы
+Lines	Линии
+This skin already has 2 paints of yours.\nPick one of them on the list of skins to change it, or give one its original look to make room.	У этой раскраски уже есть 2 ваших варианта.\nВыберите один из них в списке или верните одному исходный вид.
+My paint	Моя раскраска
+It could not be saved.\nCheck the free space on the disk.	Не удалось сохранить.\nПроверьте место на диске.
+Main	Основной
+Secondary	Второй
+Details	Детали
+Effects	Эффекты
+Tattoos	Тату
+Symbols	Символы
+Flags	Флаги
+Letters	Буквы
+My pictures	Мои картинки
+None	Нет
+Hull	Корпус
+Plain	Однотонный
+Original keeps the drawing of the skin. Plain paints it all in the main colour, for stickers.	«Оригинал» сохраняет рисунок. «Однотонный» красит всё основным цветом, под наклейки.
+Part	Часть
+Which of the three colours of the paint changes.	Какой из трёх цветов меняется.
+Colour	Цвет
+Ready colours. The original one is before white.	Готовые цвета. Исходный стоит перед белым.
+Recent	Недавние
+The last colours you saved.	Последние сохранённые цвета.
+Hue	Оттенок
+Turns the colour around the rainbow.	Проводит цвет по всей радуге.
+Saturation	Насыщенность
+From grey to vivid.	От серого до яркого.
+Brightness	Яркость
+From dark to light.	От тёмного до светлого.
+Sticker	Наклейка
+Picks which sticker of the hull you change.	Какую наклейку на корпусе менять.
+Kind	Вид
+Your pictures: PNG with a clear background in the ADESIVOS folder, beside the game.	Ваши картинки: PNG с прозрачным фоном в папке ADESIVOS рядом с игрой.
+Picture	Картинка
+Changes the picture, shown on the boat at once.	Меняет картинку, сразу видно на лодке.
+Tints the picture. White ones take the whole colour.	Окрашивает картинку. Белые принимают цвет полностью.
+Size	Размер
+Width of the sticker.	Ширина наклейки.
+Turn	Поворот
+Turns 5 degrees at a time.	Поворачивает на 5 градусов.
+Opacity	Непрозрачность
+Less opacity lets the paint show through.	Меньше - сквозь неё видна краска.
+Mirror	Отразить
+Turns the picture the other way.	Разворачивает картинку в другую сторону.
+Layer	Слой
+To the right, the sticker goes over the others.	Вправо: наклейка поверх других.
+Paint	Раскраска
+On the boat	На лодке
+None kept yet. Use Save as.	Пока ничего нет. Нажмите «Сохранить как».
+Pick one and see it on the boat. It only counts after SAVE.	Выберите и посмотрите на лодке. Действует только после «СОХРАНИТЬ».
+Your pictures	Ваши картинки
+Go along	Приложить
+Name only	Только имя
+When exporting: send along only pictures you may share.	При экспорте: только те, которыми можно делиться.
+Boat name	Имя лодки
+Goes along	Приложить
+Left out	Не прилагать
+When exporting: the name you gave the boat may go or not.	При экспорте: прикладывать ли имя лодки.
+SPACE	ПРОБЕЛ
+DELETE	УДАЛИТЬ
+Your boat	Ваша лодка
+The colours of the boat, ready made or your own.	Цвета лодки: готовые или свои.
+Stickers	Наклейки
+Tattoos, effects, flags, letters and your own pictures.	Тату, эффекты, флаги, буквы и свои картинки.
+Speed, acceleration, handling, stability and nitro.	Скорость, ускорение, управляемость, устойчивость и турбо.
+The name shown in the lists, in the race and in the results.	Имя в списках, в гонке и в итогах.
+Paint name	Название раскраски
+The name of your paint on the list of skins.	Название вашей раскраски в списке.
+Name on the hull	Имя на корпусе
+Writes the name on both sides. Then move it like any sticker.	Пишет имя на обоих бортах. Двигается как наклейка.
+See the boat	Осмотреть лодку
+Turn it, zoom in and see the turbo open.	Поверните, приблизьте, посмотрите турбо.
+New sticker	Новая наклейка
+Puts a sticker on the side of the boat in view.	Клеит на видимый борт.
+Write	Надпись
+A sticker with any words you like.	Наклейка с любыми словами.
+Move it	Переместить
+Drag it over the hull with the stick. LB and RB turn it, LT and RT change the size.	Двигайте стиком. LB и RB поворачивают, LT и RT меняют размер.
+Picture and settings	Картинка и настройки
+Picture, colour, size, turn, opacity and layer.	Картинка, цвет, размер, поворот, прозрачность, слой.
+Duplicate	Дублировать
+Another one like it, a little to the side.	Ещё одна такая же, чуть в стороне.
+Copy to the other side	Копия на другой борт
+The same sticker on the other side of the hull. Words can still be read.	Та же наклейка на другом борту. Надпись читается.
+Delete	Удалить
+Takes this sticker off. Undo brings it back.	Снимает наклейку. «Отмена» вернёт её.
+My paints	Мои раскраски
+Keep several paints, switch between them, send and receive.	Храните, переключайте, отправляйте и получайте раскраски.
+Save as	Сохранить как
+Keeps the paint on the boat under a new name.	Сохраняет раскраску под новым именем.
+Update this one	Обновить эту
+Replaces the picked paint with the one the boat had.	Заменяет выбранную раскраску той, что на лодке.
+Replace the kept paint	Заменить раскраску
+with the one the boat had?	той, что на лодке?
+Export paint	Экспорт раскраски
+Makes a ZIP in the PINTURAS folder, beside the game. Nothing is published.	Создаёт ZIP в папке PINTURAS рядом с игрой. Ничего не публикуется.
+Import paint	Импорт раскраски
+Takes in the paint ZIPs that are in the PINTURAS folder, beside the game.	Загружает ZIP из папки PINTURAS рядом с игрой.
+Take off the list	Убрать из списка
+Takes the picked paint off the list. The boat stays the same.	Убирает раскраску из списка. Лодка не меняется.
+Take off the kept paint	Убрать раскраску
+Pick a kept paint first.	Сначала выберите сохранённую раскраску.
+Undo	Отмена
+Redo	Повтор
+Goes one change back.	Отменяет последнее изменение.
+Does the undone change again.	Возвращает отменённое.
+Original look	Исходный вид
+Takes the colours and stickers off this skin. The upgrades stay.	Убирает цвета и наклейки. Улучшения остаются.
+SAVE	СОХРАНИТЬ
+UNDO	ОТМЕНА
+Original skin back.	Исходная раскраска возвращена.
+Saved on the list of skins:	Сохранено в списке:
+Pick or make a sticker first.	Сначала выберите или создайте наклейку.
+The hull already has 24 stickers, the limit.	На корпусе уже 24 наклейки, это предел.
+You changed the paint. Save it?	Раскраска изменена. Сохранить?
+Up to 20 letters.	До 20 букв.
+Up to 20 letters. Empty goes back to the original name.	До 20 букв. Пусто: исходное имя.
+MIRROR	ОТРАЗИТЬ
+NEXT PICTURE	ДАЛЕЕ
+Grid	Сетка
+White	Белый
+Silver	Серебристый
+Graphite	Графитовый
+Black	Чёрный
+Red	Красный
+Wine	Винный
+Orange	Оранжевый
+Amber	Янтарный
+Yellow	Жёлтый
+Gold	Золотой
+Lime	Лаймовый
+Green	Зелёный
+Dark green	Тёмно-зелёный
+Turquoise	Бирюзовый
+Light blue	Голубой
+Blue	Синий
+Navy	Тёмно-синий
+Purple	Фиолетовый
+Pink	Розовый
+Brown	Коричневый
+The name could not be saved.	Не удалось сохранить имя.
+Paint kept:	Раскраска сохранена:
+Paint updated:	Раскраска обновлена:
+Paint taken off the list:	Раскраска убрана из списка:
+Could not write in the PINTURAS folder.	Нет доступа к папке PINTURAS.
+Ready in PINTURAS:	Готово, в PINTURAS:
+No paint in the PINTURAS folder, beside the game.	В папке PINTURAS рядом с игрой нет раскрасок.
+Paints:	Раскраски:
+This is a skin of the game, and its name stays.\nChange the colours or add stickers and save: your paint goes on the list of skins under the name you give it.	Это раскраска игры, её имя не меняется.\nИзмените цвета или добавьте наклейки и сохраните: ваша версия появится в списке под своим именем.
+Paint saved	Раскраска сохранена
+Field of view	Угол обзора
+Fewer degrees bring it closer, more show more of the scene.	Меньше градусов - ближе, больше - шире.
+Exposure	Экспозиция
+Makes only the picture brighter or darker.	Меняет яркость только снимка.
+Blur	Размытие
+Puts out of focus what is far from the chosen point.	Размывает всё, что далеко от выбранной точки.
+Focus	Фокус
+The boat	Лодка
+The distance that stays sharp when the blur is on.	Расстояние, на котором при размытии остаётся чётко.
+Of the screen	Как у экрана
+Photo mode	Фоторежим
+Walk the camera around the paused race and keep pictures.	Двигайте камеру по гонке на паузе и делайте снимки.
+Take the picture	Сделать снимок
+Keeps a PNG in the FOTOS folder, beside the game.	Сохраняет PNG в папке FOTOS рядом с игрой.
+Reset the camera	Сбросить камеру
+Puts the camera back where the race stopped.	Возвращает камеру на место остановки.
+Open the folder	Открыть папку
+Shows the FOTOS folder on the computer.	Показывает папку FOTOS на компьютере.
+PHOTO	СНИМОК
+HIDE	СКРЫТЬ
+Boat	Лодка
+of	из
+Left and right change the boat.	Влево и вправо: другая лодка.
+Get boats in Community boats or install a ZIP.	Скачайте лодки сообщества или установите ZIP.
+No boat in this list.	В списке нет лодок.
+Category	Категория
+All	Все
+What inspired the boat. Only the ones with a boat are here.	Чем вдохновлена лодка. Только категории с лодками.
+Best rated	По рейтингу
+Yes: best rated first. No: newest first.	Да: сначала лучшие. Нет: сначала новые.
+File	Файл
+Looking...	Поиск...
+Put the ZIP in Downloads, on the desktop or beside the game.	Положите ZIP в «Загрузки», на рабочий стол или рядом с игрой.
+The newest come first.	Сначала новые.
+The boats you take out of the selection stay in this list.	Лодки, убранные из выбора, остаются здесь.
+Model	Модель
+This ZIP brings more than one model.	В этом ZIP несколько моделей.
+Name, paint, upgrades and points of this boat go to the new version.	Имя, раскраска, улучшения и очки перейдут к новой версии.
+Front	Перёд
+Length	Длина
+Height on water	Посадка на воде
+View	Вид
+Stern	Корма
+Bow	Нос
+Side	Борт
+Top	Сверху
+The right stick turns it. RT comes closer and LT goes away.	Правый стик вращает. RT ближе, LT дальше.
+Shows the water in the picture.	Показывает воду.
+1 m grid	Сетка 1 м
+Shows squares of 1 metre, to compare the size.	Клетки по 1 метру для сравнения размера.
+Turbo opening	Раскрытие турбо
+Nozzle	Сопло
+Pick one	Выберите
+Height	Высота
+Tilt	Наклон
+Ready, with your corrections	Готова, с вашими правками
+Ready	Готово
+It works, but check the thrusters in Set up	Работает, но проверьте сопла в настройке
+Turned off	Выключена
+Another version of this boat is in use	Используется другая версия этой лодки
+It cannot be used	Нельзя использовать
+Version	Версия
+There is a new version on the site:	На сайте есть новая версия:
+From the site	С сайта
+Looking for boats on the site...	Ищем лодки на сайте...
+No connection to the site. The installed boats keep working.	Нет связи с сайтом. Установленные лодки работают.
+The site sent only part of the list.	Сайт прислал только часть списка.
+The changes apply after a restart of the game.	Изменения вступят в силу после перезапуска.
+Install, update and set up new boats, all with the pad.	Установка, обновление и настройка лодок прямо с геймпада.
+Installed boats	Установленные лодки
+Turn on, update, set up or remove the boats you have.	Включайте, обновляйте, настраивайте и удаляйте лодки.
+Community boats	Лодки сообщества
+See and install the boats published on the site.	Смотрите и ставьте лодки с сайта.
+Install a ZIP	Установить ZIP
+Boats and paints in ZIPs that are on your device.	Лодки и раскраски из ZIP на вашем устройстве.
+Removed	Убранные
+The list of the boats you took out of the selection.	Список лодок, убранных из выбора.
+Open the MODS folder	Открыть папку MODS
+You can also copy a ZIP into it; the game notices by itself.	Можно скопировать туда ZIP: игра заметит сама.
+The boats changed: restart to race with them.	Лодки изменились: перезапустите игру.
+Nothing waits for a restart now.	Ничто не ждёт перезапуска.
+The boats changed and come up after a restart of the game.	Лодки изменились и появятся после перезапуска.
+The race in progress is lost.	Текущая гонка пропадёт.
+Restart now?	Перезапустить сейчас?
+A download is under way. Cancel it and leave?	Идёт загрузка. Отменить и выйти?
+Your mod boats	Ваши лодки из модов
+in use	используется
+with a problem	с ошибкой
+with a new version on the site	с новой версией на сайте
+boats on the site	лодок на сайте
+OPTIONS	ОПЦИИ
+No boat installed	Нет установленных лодок
+Get ready boats in Community boats or install a ZIP.	Скачайте готовые лодки или установите ZIP.
+Update to	Обновить до
+Downloads the new version from the site. This one is kept.	Скачивает новую версию с сайта. Эта сохранится.
+Choose the model	Выбрать модель
+Set up in 3D	Настроить в 3D
+Correct the front, the size, the height on the water and the thrusters.	Поправьте перёд, размер, посадку на воде и сопла.
+Turn on	Включить
+Turn off	Выключить
+Turned off, it stays in the folder but is not in the selection.	Выключенная лодка остаётся в папке, но не в выборе.
+Go back a version	Вернуть прошлую версию
+Brings back the version from before the last change.	Возвращает версию до последнего изменения.
+Remove	Убрать
+Takes the boat out of the selection or deletes all of it. You choose.	Убирает из выбора или удаляет полностью. Решаете вы.
+Delete the file	Удалить файл
+Remove the boat	Убрать лодку
+Only from the selection	Только из выбора
+Deletes the ZIP. Paint, upgrades and settings wait for its return.	Удаляет ZIP. Раскраска, улучшения и настройки сохранятся.
+Remove for good	Удалить навсегда
+Deletes all of the boat: ZIP, paint, upgrades, settings, statistics.	Удаляет всё: ZIP, раскраску, улучшения, настройки, статистику.
+Delete all of	Удалить полностью
+Paint, upgrades and statistics do not come back, nor the credits spent on it.	Раскраска, улучшения, статистика и потраченные кредиты не вернутся.
+Use this model	Взять эту модель
+No boat in this list	В списке нет лодок
+Not installed yet	Не установлена
+Installed, with a new version	Установлена, есть новая версия
+Installed	Установлена
+Cancel the download	Отменить загрузку
+Install	Установить
+Update	Обновить
+Downloads and makes the boat ready. You can go on looking at the others.	Скачает и подготовит лодку. Можно смотреть остальные.
+See in 3D	Посмотреть в 3D
+Turn the boat and see it with and without the turbo.	Вращайте лодку, с турбо и без.
+VIEW	ВИД
+Search by name	Поиск по имени
+Searching:	Поиск:
+Search a boat	Найти лодку
+Open on the site	Открыть на сайте
+Opens the browser at the boat, with all there is about it.	Открывает страницу лодки в браузере.
+No ZIP found	ZIP не найден
+Install this one	Установить этот
+Look again	Искать снова
+Download again	Скачать снова
+Thrusters	Сопла
+Restore detection	Вернуть автонастройку
+Save	Сохранить
+Add	Добавить
+You changed the boat. Save it?	Лодка изменена. Сохранить?
+No flame	Без пламени
+Nothing to undo.	Нечего отменять.
+Nothing changed.	Ничего не изменилось.
+No picture	Нет картинки
+Loading...	Загрузка...
+No boat	Нет лодки
+Preparing the picture...	Готовим картинку...
+Analysing...	Проверка...
+turbo nozzle	сопло турбо
+turbo nozzles	сопел турбо
+Player names, boost, skins, credits and intro.	Имена игроков, турбо, раскраски, кредиты и заставка.
+Player names	Имена игроков
+Player	Игрок
+Press ACCEPT to type the name shown in split screen.	Нажмите ПРИНЯТЬ, чтобы ввести имя для разделённого экрана.
+Name of player	Имя игрока
+Up to 15 letters. Empty goes back to the factory name.	До 15 букв. Пусто: исходное имя.
+Your name	Ваше имя
+Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.	Выбрать имя игрока 1 сейчас? Его можно изменить позже: Reworked, «Игра и читы».

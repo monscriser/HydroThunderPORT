@@ -7,6 +7,7 @@
 #include <rex/filesystem.h>
 #include <rex/filesystem/devices/stfs_container_device.h>
 #include <rex/filesystem/entry.h>
+#include <rex/filesystem/devices/disc_image_device.h>
 #include <rex/filesystem/file.h>
 #include <rex/logging.h>
 #include <rex/system.h>
@@ -91,9 +92,13 @@ bool WriteEntry(rex::filesystem::Entry* entry, const std::filesystem::path& dest
     return false;
   }
 
-  std::FILE* out = std::fopen(dest.string().c_str(), "wb");
+#if defined(_WIN32)
+  std::FILE* out = _wfopen(dest.c_str(), L"wb");
+#else
+  std::FILE* out = std::fopen(dest.c_str(), "wb");
+#endif
   if (!out) {
-    REXLOG_ERROR("[ht-setup] could not create '{}'", dest.string());
+    REXLOG_ERROR("[ht-setup] could not create '{}'", rex::path_to_utf8(dest));
     file->Destroy();
     return false;
   }
@@ -112,14 +117,14 @@ bool WriteEntry(rex::filesystem::Entry* entry, const std::filesystem::path& dest
       break;
     }
     if (std::fwrite(chunk.data(), 1, got, out) != got) {
-      REXLOG_ERROR("[ht-setup] write failed for '{}' - is the disk full?", dest.string());
+      REXLOG_ERROR("[ht-setup] write failed for '{}' - is the disk full?", rex::path_to_utf8(dest));
       ok = false;
       break;
     }
     offset += got;
   }
 
-  std::fclose(out);
+  if (std::fclose(out) != 0) ok = false;
   file->Destroy();
   return ok;
 }
@@ -232,7 +237,11 @@ int RepairFlattenedNames(const std::filesystem::path& root) {
 // encryption type and a u16 compression type.
 bool ReadXexFormat(const std::filesystem::path& xex, uint16_t* encryption,
                    uint16_t* compression) {
-  std::FILE* f = std::fopen(xex.string().c_str(), "rb");
+#if defined(_WIN32)
+  std::FILE* f = _wfopen(xex.c_str(), L"rb");
+#else
+  std::FILE* f = std::fopen(xex.c_str(), "rb");
+#endif
   if (!f) {
     return false;
   }
@@ -455,8 +464,8 @@ bool ExtractPackage(const std::filesystem::path& package, const std::filesystem:
           "delete the folder and try again. See the log for details.");
     return false;
   }
-  REXLOG_INFO("[ht-setup] extracted {} file(s) from '{}' to '{}'", files, package.string(),
-              dest.string());
+  REXLOG_INFO("[ht-setup] extracted {} file(s) from '{}' to '{}'", files, rex::path_to_utf8(package),
+              rex::path_to_utf8(dest));
   const int repaired = RepairFlattenedNames(dest);
   if (repaired) {
     REXLOG_INFO("[ht-setup] repaired {} file(s) with flattened names", repaired);
@@ -493,6 +502,24 @@ bool ImportOptionalDlc(const std::filesystem::path& exe_dir) {
 }
 
 }  // namespace
+
+bool ReadGameDisc(const std::filesystem::path& image, const std::filesystem::path& dest) {
+  std::error_code ec;
+  auto bytes = std::filesystem::file_size(image, ec);
+  if (ec || bytes < 34 * 2048 || bytes % 2048 != 0) return false;
+  rex::filesystem::DiscImageDevice disc("\\SETUP", image);
+  if (!disc.Initialize()) return false;
+  auto* root = disc.ResolvePath("");
+  auto* exe = disc.ResolvePath("default.xex");
+  auto* data = disc.ResolvePath("Base.apf");
+  if (!root || !exe || !data || !exe->size() || !data->size() ||
+      ((exe->attributes() | data->attributes()) & rex::filesystem::kFileAttributeDirectory))
+    return false;
+  if (dest.empty()) return true;
+  if (!std::filesystem::create_directory(dest, ec)) return false;
+  int files = 0;
+  return ExtractTree(root, dest, &files, "") && files >= 2;
+}
 
 bool ExtractPackageTo(const std::filesystem::path& package, const std::filesystem::path& dest) {
   return ExtractPackage(package, dest, false);

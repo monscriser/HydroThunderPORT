@@ -1,0 +1,309 @@
+--- a/nxr/src/fsr.cpp
++++ b/nxr/src/fsr.cpp
+@@ -85,6 +85,7 @@
+     case TEX_FORMAT_R11G11B10_FLOAT: return FFX_API_SURFACE_FORMAT_R11G11B10_FLOAT;
+     case TEX_FORMAT_RGB10A2_UNORM: return FFX_API_SURFACE_FORMAT_R10G10B10A2_UNORM;
+     case TEX_FORMAT_RG16_FLOAT: return FFX_API_SURFACE_FORMAT_R16G16_FLOAT;
++    case TEX_FORMAT_R8_UNORM: return FFX_API_SURFACE_FORMAT_R8_UNORM;
+     case TEX_FORMAT_R32_FLOAT: return FFX_API_SURFACE_FORMAT_R32_FLOAT;
+     default: return FFX_API_SURFACE_FORMAT_UNKNOWN;
+   }
+@@ -247,6 +248,63 @@
+ #endif
+ }
+ 
++ITexture* Fsr::GenerateReactive(IDeviceContext* context, const UpscaleInputs& in) {
++#if NATIVE_X_RENDERER_FSR
++  const TextureDesc& color = in.color->GetDesc();
++  if (!in.opaque || in.opaque->GetDesc().Width != color.Width || in.opaque->GetDesc().Height != color.Height) {
++    return nullptr;
++  }
++  if (!reactive_ || reactive_->GetDesc().Width != color.Width || reactive_->GetDesc().Height != color.Height) {
++    if (reactive_) device_->IdleGPU();
++    reactive_.Release();
++    TextureDesc desc;
++    desc.Name = "NativeXRenderer FSR reactive mask";
++    desc.Type = RESOURCE_DIM_TEX_2D;
++    desc.Width = color.Width;
++    desc.Height = color.Height;
++    desc.Format = TEX_FORMAT_R8_UNORM;
++    desc.BindFlags = BIND_SHADER_RESOURCE | BIND_UNORDERED_ACCESS;
++    device_->CreateTexture(desc, nullptr, &reactive_);
++    if (!reactive_) return nullptr;
++  }
++  StateTransitionDesc barriers[] = {
++      {in.opaque, RESOURCE_STATE_UNKNOWN, RESOURCE_STATE_SHADER_RESOURCE, STATE_TRANSITION_FLAG_UPDATE_STATE},
++      {reactive_, RESOURCE_STATE_UNKNOWN, RESOURCE_STATE_UNORDERED_ACCESS, STATE_TRANSITION_FLAG_UPDATE_STATE},
++  };
++  context->TransitionResourceStates(uint32_t(std::size(barriers)), barriers);
++  RefCntAutoPtr<IDeviceContextVk> context_vk(context, IID_DeviceContextVk);
++  if (!context_vk) return nullptr;
++  ffxDispatchDescUpscaleGenerateReactiveMask mask{};
++  mask.header.type = FFX_API_DISPATCH_DESC_TYPE_UPSCALE_GENERATEREACTIVEMASK;
++  mask.commandList = context_vk->GetVkCommandBuffer();
++  mask.colorOpaqueOnly = Resource(in.opaque, FFX_API_RESOURCE_STATE_COMPUTE_READ, false);
++  mask.colorPreUpscale = Resource(in.color, FFX_API_RESOURCE_STATE_COMPUTE_READ, false);
++  mask.outReactive = Resource(reactive_, FFX_API_RESOURCE_STATE_UNORDERED_ACCESS, true);
++  mask.renderSize = {color.Width, color.Height};
++  // The largest channel's change, scaled: AMD's guide keeps the mask under 1, so some history still antialiases.
++  mask.scale = in.reactive_scale;
++  mask.cutoffThreshold = 0.0f;
++  mask.binaryValue = in.reactive_max;
++  mask.flags = FFX_UPSCALE_AUTOREACTIVEFLAGS_USE_COMPONENTS_MAX;
++  ffxContext ffx = context_;
++  ffxReturnCode_t result = reinterpret_cast<PfnFfxDispatch>(dispatch_)(&ffx, &mask.header);
++  if (result != FFX_API_RETURN_OK) {
++    static bool logged = false;
++    if (!logged) REXLOG_ERROR("[native_x_renderer] FSR 3.1: no reactive mask (FidelityFX error {})", result);
++    logged = true;
++    return nullptr;
++  }
++  StateTransitionDesc read{reactive_, RESOURCE_STATE_UNORDERED_ACCESS, RESOURCE_STATE_SHADER_RESOURCE,
++                           STATE_TRANSITION_FLAG_UPDATE_STATE};
++  context->TransitionResourceStates(1, &read);
++  return reactive_;
++#else
++  (void)context;
++  (void)in;
++  return nullptr;
++#endif
++}
++
+ bool Fsr::Dispatch(IDeviceContext* context, const UpscaleInputs& in) {
+ #if NATIVE_X_RENDERER_FSR
+   if (!module_ || !in.color || !in.depth || !in.motion || !in.output) return false;
+@@ -272,6 +330,7 @@
+ 
+   // FSR puts them back in these states when it is done.
+   PrepareUpscale(context, in);
++  ITexture* reactive = GenerateReactive(context, in);
+   RefCntAutoPtr<IDeviceContextVk> context_vk(context, IID_DeviceContextVk);
+   if (!context_vk) return false;
+ 
+@@ -287,6 +346,7 @@
+   dispatch.color = Resource(in.color, FFX_API_RESOURCE_STATE_COMPUTE_READ, false);
+   dispatch.depth = Resource(in.depth, FFX_API_RESOURCE_STATE_COMPUTE_READ, false);
+   dispatch.motionVectors = Resource(in.motion, FFX_API_RESOURCE_STATE_COMPUTE_READ, false);
++  if (reactive) dispatch.reactive = Resource(reactive, FFX_API_RESOURCE_STATE_COMPUTE_READ, false);
+   dispatch.output = Resource(in.output, FFX_API_RESOURCE_STATE_UNORDERED_ACCESS, true);
+   dispatch.jitterOffset = {in.jitter_x, in.jitter_y};
+   dispatch.motionVectorScale = {1.0f, 1.0f};
+--- a/nxr/src/fsr.h
++++ b/nxr/src/fsr.h
+@@ -11,6 +11,7 @@
+ #include <chrono>
+ #include <cstdint>
+ 
++#include "RefCntAutoPtr.hpp"
+ #include "upscale_provider.h"
+ 
+ namespace native_x_renderer {
+@@ -25,6 +26,14 @@
+   bool CreateContext(uint32_t render_width, uint32_t render_height, uint32_t output_width, uint32_t output_height,
+                      uint32_t flags);
+   void DestroyContext();
++  // The reactive mask (R8, the input size) from what the transparent draws changed. Null when it could not be made.
++  Diligent::ITexture* GenerateReactive(Diligent::IDeviceContext* context, const UpscaleInputs& in);
++  Diligent::RefCntAutoPtr<Diligent::ITexture> reactive_;
++
++ public:
++  Diligent::ITexture* reactive() const { return reactive_; }
++
++ private:
+ 
+   Diligent::IRenderDevice* device_ = nullptr;
+   void* module_ = nullptr;  // amd_fidelityfx_vk.dll (never unloaded)
+--- a/nxr/src/renderer.cpp
++++ b/nxr/src/renderer.cpp
+@@ -92,6 +92,14 @@
+                     "DLSS and FSR 3.1: the camera's motion found by a vote of the main view's draws (their "
+                     "world-view-projection this frame and the last, D118) instead of the matrix the game's view hook "
+                     "gives (read at startup); the log compares the two where the game has the hook");
++REXCVAR_DEFINE_BOOL(native_x_renderer_reactive_mask, false, "NativeXRenderer",
++                    "FSR 3.1: a reactive mask from the view's transparent draws (spray, foam), which have no motion of their own");
++REXCVAR_DEFINE_DOUBLE(native_x_renderer_reactive_scale, 1.0, "NativeXRenderer", "Tests: the reactive mask's scale");
++REXCVAR_DEFINE_DOUBLE(native_x_renderer_reactive_max, 0.9, "NativeXRenderer", "Tests: the reactive mask's largest value");
++REXCVAR_DEFINE_STRING(native_x_renderer_reactive_from, "", "NativeXRenderer",
++                      "Tests: the pixel shader (hex) whose first draw ends the opaque part; empty: the first blended draw");
++REXCVAR_DEFINE_STRING(native_x_renderer_test_reactive_pair, "", "NativeXRenderer",
++                      "Tests: a folder for the same frame upscaled without and with the mask, every 120th frame");
+ REXCVAR_DEFINE_STRING(native_x_renderer_views, "", "NativeXRenderer",
+                       "DLSS and FSR 3.1: where the main 3D view starts and ends (read at startup): hooks (the game's "
+                       "BeginView / EndViewGeometry, D47), auto (found from the draws, up to the profile's "
+@@ -997,6 +1005,18 @@
+     return;
+   }
+   ApplySplitAntialiasing(c);
++  // The view's transparent draws follow its opaque ones and write no depth: they have no motion vectors, and the camera's
++  // under them is the surface's behind. The color before the first is kept for FSR 3.1's reactive mask.
++  if (g_temporal && g_scene_view && targets[0] && targets[0] == g_scene_color && g_upscaler.reactive_on() &&
++      g_upscaler.wants_opaque() && c.programs[1] && !(g_queries_on && g_queries.open())) {
++    const uint32_t blend = g_registers->values[rex::graphics::XE_GPU_REG_RB_BLENDCONTROL0];
++    const uint32_t depth = g_registers->values[rex::graphics::XE_GPU_REG_RB_DEPTHCONTROL];
++    const std::string& from = REXCVAR_GET(native_x_renderer_reactive_from);
++    if (from.empty() ? blend != 0x00010001 && !(depth & 4) : from == fmt::format("{:016x}", c.programs[1]->hash)) {
++      g_upscaler.KeepOpaque(g_device->context(), targets[0]->texture);
++      g_draw->TargetsChanged();
++    }
++  }
+   const bool drawn = g_draw->Draw(c.programs[0] ? *c.programs[0] : StateTracker::kNoProgram,
+                                   c.programs[1] ? *c.programs[1] : StateTracker::kNoProgram,
+                                   std::span(copies.data(), c.copy_count), targets, g_tiling,
+@@ -1819,6 +1839,14 @@
+                                           g_draw ? g_draw->jittered_z_max() : 1.0f, [](ITextureView* motion) {
+                                             if (g_draw) g_draw->DrawObjectMotion(motion, g_scene_depth->view);
+                                           }, voted ? &vote : nullptr);
++    if (const std::string& dir = REXCVAR_GET(native_x_renderer_test_reactive_pair);
++        upscaled && !dir.empty() && g_frames_presented >= 1200 && g_frames_presented % 120 == 0 && g_upscaler.pair_output()) {
++      const std::string path = fmt::format("{}/{:06d}", dir, g_frames_presented);
++      DumpTexture(g_upscaler.pair_input(), 0, 0, path + "-input.ppm", false);
++      DumpTexture(output->texture, 0, 0, path + "-plain.ppm", false);
++      DumpTexture(g_upscaler.pair_output(), 0, 0, path + "-mask.ppm", false);
++      if (g_upscaler.pair_mask()) DumpTexture(g_upscaler.pair_mask(), 0, 0, path + "-reactive.ppm", false);
++    }
+     if (upscaled && g_frame_log && !REXCVAR_GET(native_x_renderer_dump_upscale).empty()) {
+       static uint32_t frame = 0, view = 0;
+       if (frame != g_frames_presented) {
+@@ -2925,6 +2953,10 @@
+       uint32_t width = g_scale.HostWidth(guest_width), height = g_scale.HostHeight(guest_height);
+       g_upscaler.SetFrameGenerationInputs(g_frame_generation);
+       g_temporal = g_upscaler.Initialize(device->device(), width, height, entry.mode, entry.provider);
++      g_upscaler.SetReactive(REXCVAR_GET(native_x_renderer_reactive_mask),
++                             float(REXCVAR_GET(native_x_renderer_reactive_scale)),
++                             float(REXCVAR_GET(native_x_renderer_reactive_max)),
++                             !REXCVAR_GET(native_x_renderer_test_reactive_pair).empty());
+       const char* provider = Upscaler::ProviderName(entry.provider);
+       name = g_temporal ? "off" : "smaa";
+       g_object_motion = g_temporal && REXCVAR_GET(native_x_renderer_object_motion);
+@@ -3281,6 +3313,10 @@
+     }
+     if (g_temporal) {
+       uint32_t applied = g_upscaler.TakeApplied();
++      if (g_upscaler.reactive_on()) {
++        REXLOG_INFO("[native_x_renderer] renderer: frame {}: reactive mask applied {} times", frame,
++                    g_upscaler.TakeReactive());
++      }
+       double n = std::max(double(applied), 1.0);
+       REXLOG_INFO("[native_x_renderer] renderer: frame {}: {} applied {} times in {} frames; object motion (D48), "
+                   "per application: {:.0f} draws matched with the last frame's, {:.0f} moved, {:.0f} motion draws "
+--- a/nxr/src/upscale_provider.h
++++ b/nxr/src/upscale_provider.h
+@@ -20,6 +20,8 @@
+   Diligent::ITexture* color = nullptr;   // the input size
+   Diligent::ITexture* depth = nullptr;   // R32_FLOAT, the input size, 0 at the near plane
+   Diligent::ITexture* motion = nullptr;  // RG16F, input pixels, from this frame's position to the last's
++  Diligent::ITexture* opaque = nullptr;  // optional: the color before the transparent draws, for a reactive mask
++  float reactive_scale = 1.0f, reactive_max = 0.9f;
+   Diligent::ITexture* output = nullptr;  // the output size, an unordered access texture
+   int quality = 0;                       // Upscaler::Mode's order
+   float jitter_x = 0.0f, jitter_y = 0.0f;  // input pixels, the picture's shift (x right, y down)
+--- a/nxr/src/upscaler.cpp
++++ b/nxr/src/upscaler.cpp
+@@ -423,6 +423,25 @@
+   context->SetRenderTargets(0, nullptr, nullptr, RESOURCE_STATE_TRANSITION_MODE_NONE);
+ }
+ 
++void Upscaler::KeepOpaque(IDeviceContext* context, ITexture* color) {
++  const TextureDesc& desc = color->GetDesc();
++  if (desc.SampleCount != 1) return;
++  if (!opaque_ || opaque_->GetDesc().Width != desc.Width || opaque_->GetDesc().Height != desc.Height ||
++      opaque_->GetDesc().Format != desc.Format) {
++    opaque_ = CreateTexture(device_, "NativeXRenderer upscaler opaque color", desc.Width, desc.Height, desc.Format,
++                            BIND_SHADER_RESOURCE);
++    if (!opaque_) return;
++  }
++  CopyTextureAttribs copy{color, RESOURCE_STATE_TRANSITION_MODE_TRANSITION, opaque_,
++                          RESOURCE_STATE_TRANSITION_MODE_TRANSITION};
++  context->CopyTexture(copy);
++  opaque_frame_ = frame_;
++}
++
++ITexture* Upscaler::pair_mask() const {
++  return pair_library_ ? static_cast<Fsr*>(pair_library_.get())->reactive() : nullptr;
++}
++
+ bool Upscaler::Apply(IDeviceContext* context, ITexture* color, ITexture* depth, ITextureView* depth_srv,
+                      ITexture* output, const std::array<float, 16>& view_projection, float z_min, float z_max,
+                      const std::function<void(ITextureView*)>& object_motion, const Mat4d* camera_reprojection) {
+@@ -524,6 +543,36 @@
+   in.jitter_y = jitter_[1];
+   in.reset = reset;
+   CameraFromViewProjection(view_projection, in.camera_near, in.camera_far, in.fov_y);
++  const bool has_opaque = opaque_ && opaque_frame_ == frame_;
++  in.reactive_scale = reactive_scale_;
++  in.reactive_max = reactive_max_;
++  if (has_opaque && reactive_on_) {
++    in.opaque = opaque_;
++    ++reactive_applied_;
++  }
++  if (pair_ && provider_ == Provider::kFsr) {
++    const TextureDesc& out_desc = output_->GetDesc();
++    if (!pair_library_) {
++      pair_library_ = std::make_unique<Fsr>();
++      if (!pair_library_->Load(device_)) pair_ = false;
++    }
++    if (!pair_output_ || pair_output_->GetDesc().Width != out_desc.Width || pair_output_->GetDesc().Height != out_desc.Height) {
++      pair_output_ = CreateTexture(device_, "NativeXRenderer upscaler pair output", out_desc.Width, out_desc.Height,
++                                   out_desc.Format, BIND_SHADER_RESOURCE | BIND_UNORDERED_ACCESS);
++      pair_input_ = CreateTexture(device_, "NativeXRenderer upscaler pair input", desc.Width, desc.Height, desc.Format,
++                                  BIND_SHADER_RESOURCE);
++    }
++    if (pair_ && pair_output_ && pair_input_) {
++      CopyTextureAttribs keep{color, RESOURCE_STATE_TRANSITION_MODE_TRANSITION, pair_input_,
++                              RESOURCE_STATE_TRANSITION_MODE_TRANSITION};
++      context->CopyTexture(keep);
++      UpscaleInputs with_mask = in;
++      with_mask.opaque = has_opaque ? opaque_.RawPtr() : nullptr;
++      with_mask.output = pair_output_;
++      pair_library_->Dispatch(context, with_mask);
++      context->InvalidateState();
++    }
++  }
+   bool ok = !library_ || library_->Dispatch(context, in);
+   g_pass_timestamps.Mark(device_, context, 4);
+   // The vendors' libraries record their own compute pipelines and bindings into the command buffer, behind DiligentCore's
+--- a/nxr/src/upscaler.h
++++ b/nxr/src/upscaler.h
+@@ -17,6 +17,7 @@
+ #include <cstdint>
+ #include <functional>
+ #include <memory>
++#include <utility>
+ 
+ #include "Buffer.h"
+ #include "DeviceContext.h"
+@@ -101,6 +102,22 @@
+   void SetFrameGenerationInputs(bool on) { frame_inputs_on_ = on; }
+   const FrameInputs& frame_inputs() const { return frame_inputs_; }
+ 
++  // The color before the view's transparent draws, kept once a frame for the reactive mask (FSR 3.1, E06).
++  bool wants_opaque() const { return library_ && provider_ == Provider::kFsr && available_ && opaque_frame_ != frame_; }
++  void KeepOpaque(Diligent::IDeviceContext* context, Diligent::ITexture* color);
++  void SetReactive(bool on, float scale, float maximum, bool pair) {
++    reactive_on_ = on;
++    reactive_scale_ = scale;
++    reactive_max_ = maximum;
++    pair_ = pair;
++  }
++  bool reactive_on() const { return reactive_on_ || pair_; }
++  uint32_t TakeReactive() { return std::exchange(reactive_applied_, 0u); }
++  // Tests: the same frame's input, and the output of a second FSR 3.1 that always has the mask, with its own history.
++  Diligent::ITexture* pair_input() const { return pair_input_; }
++  Diligent::ITexture* pair_output() const { return pair_output_; }
++  Diligent::ITexture* pair_mask() const;
++
+   // Applications since the last call, for the log.
+   uint32_t TakeApplied() {
+     uint32_t applied = applied_;
+@@ -132,6 +149,11 @@
+   Diligent::RefCntAutoPtr<Diligent::ITexture> motion_;
+   Diligent::RefCntAutoPtr<Diligent::ITexture> output_;  // DLSS's result, copied to the output
+ 
++  Diligent::RefCntAutoPtr<Diligent::ITexture> opaque_, pair_input_, pair_output_;
++  std::unique_ptr<UpscaleProvider> pair_library_;
++  uint32_t opaque_frame_ = UINT32_MAX, reactive_applied_ = 0;
++  bool reactive_on_ = false, pair_ = false;
++  float reactive_scale_ = 1.0f, reactive_max_ = 0.9f;
+   uint32_t frame_ = 0;
+   // The jitter's phases: at least the 8 per output pixel per input pixel NVIDIA recommends, 64 at least.
+   uint32_t jitter_phases_ = 64;

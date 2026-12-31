@@ -1,0 +1,133 @@
+--- a/src/commands.h
++++ b/src/commands.h
+@@ -63,12 +63,11 @@
+   const StateTracker::Program* programs[2] = {};
+   struct Copy {
+     uint32_t address = 0;  // GPU address
+-    uint32_t offset = 0;   // in `data`
+     uint32_t size = 0;
++    const uint8_t* data = nullptr;  // CommandQueue::Allocate
+   };
+   std::array<Copy, 2> copies{};
+   uint32_t copy_count = 0;
+-  std::vector<uint8_t> data;
+ 
+   // Clear: its color (when given), and its rectangle when given (x1, y1, x2, y2; D78: a rectangle that covers a
+   // target clears it whole; D80: a smaller one is filled). Resolve: the color it clears its source with afterwards.
+@@ -108,7 +107,6 @@
+     registers.clear();
+     programs[0] = programs[1] = nullptr;
+     copy_count = 0;
+-    data.clear();
+     has_color = has_rect = has_texture = has_source_rect = has_dest_point = scene_caller = false;
+     clear_stencil = 0;
+     caller = 0;
+@@ -143,6 +141,11 @@
+   // a fence, so the last command before the game's thread stops (Present) is never left waiting.
+   Command& Next();
+   void Publish(bool urgent = true);
++  // Memory for the command being filled (between Next and Publish), valid until it has run; `size` at most kBlockSize.
++  // The bytes live in blocks shared by all the commands and used again as soon as their commands have run: kept in the
++  // slots, each of the kSlots held on to the largest draw it ever had (655 MB in a Hydro Thunder race).
++  uint8_t* Allocate(uint32_t size);
++  static constexpr uint32_t kBlockSize = 2u << 20;
+   // Returns once every command published before the call has run: the command processor's signal gate.
+   void WaitIdle();
+ 
+@@ -168,6 +171,15 @@
+   static Waits Take(std::atomic<uint64_t>& waits, std::atomic<uint64_t>& wait_ns);
+ 
+   std::vector<Command> slots_;
++  // Allocate, the producer only: used in a circle, starting with the one after `block_`.
++  struct Block {
++    std::unique_ptr<uint8_t[]> bytes;
++    uint32_t used = 0;
++    uint64_t last = 0;  // the last command with bytes in it
++  };
++  static constexpr size_t kKeptBlocks = 8;  // above this, blocks a burst needed are given back
++  std::vector<Block> blocks_;
++  size_t block_ = 0;
+   Executor execute_ = nullptr;
+   Poller poll_ = nullptr;
+   bool threaded_ = false;
+--- a/src/commands.cpp
++++ b/src/commands.cpp
+@@ -6,6 +6,7 @@
+ #include <rex/logging.h>
+ #include <rex/thread.h>
+ 
++#include <algorithm>
+ #include <chrono>
+ 
+ #if defined(_M_X64) || defined(__x86_64__)
+@@ -86,6 +87,29 @@
+   return command;
+ }
+ 
++uint8_t* CommandQueue::Allocate(uint32_t size) {
++  const uint64_t command = produced_.load(std::memory_order_relaxed);
++  if (blocks_.empty() || kBlockSize - blocks_[block_].used < size) {
++    const uint64_t consumed = consumed_.load(std::memory_order_acquire);
++    auto free = [&](size_t i) { return blocks_[i].last < consumed; };
++    size_t next = blocks_.empty() ? 0 : (block_ + 1) % blocks_.size();
++    if (blocks_.empty() || !free(next)) {
++      next = blocks_.empty() ? 0 : block_ + 1;
++      blocks_.insert(blocks_.begin() + next, Block{std::make_unique_for_overwrite<uint8_t[]>(kBlockSize)});
++    } else if (blocks_.size() > kKeptBlocks && free((next + 1) % blocks_.size())) {
++      blocks_.erase(blocks_.begin() + next);
++      next %= blocks_.size();
++    }
++    block_ = next;
++    blocks_[block_].used = 0;
++  }
++  Block& block = blocks_[block_];
++  uint8_t* bytes = block.bytes.get() + block.used;
++  block.used += std::min((size + 15) & ~15u, kBlockSize - block.used);
++  block.last = command;
++  return bytes;
++}
++
+ void CommandQueue::Publish(bool urgent) {
+   uint64_t produced = produced_.load(std::memory_order_relaxed);
+   if (!threaded_) {
+--- a/src/renderer.cpp
++++ b/src/renderer.cpp
+@@ -1080,7 +1080,7 @@
+   g_draw->SetCameraVote(g_camera_vote);
+   std::array<DrawPath::Copy, 2> copies;
+   for (uint32_t i = 0; i < c.copy_count; ++i) {
+-    copies[i] = {c.copies[i].address, c.data.data() + c.copies[i].offset, c.copies[i].size};
++    copies[i] = {c.copies[i].address, c.copies[i].data, c.copies[i].size};
+   }
+   const uint64_t hudless_shader = g_frame_generation ? g_profile->hudless_composite_shader : 0;
+   if (g_frame_generation && !hudless_shader) KeepHudless(c, targets[0]);
+@@ -1101,7 +1101,7 @@
+       uint32_t stride = count ? copy.size / count : 0;
+       if (count && count <= 8 && stride >= 8 && stride <= 64) {
+         std::string text;
+-        const uint8_t* data = c.data.data() + copy.offset;
++        const uint8_t* data = copy.data;
+         for (uint32_t v = 0; v < count; ++v) {
+           text += v ? " |" : "";
+           for (uint32_t w = 0; w < stride / 4; ++w) {
+@@ -1195,7 +1195,7 @@
+     uint32_t stride = count ? copy.size / count : 0;
+     if (stride >= 8) {
+       g_overlay_positions.resize(size_t(count) * 2);
+-      const uint8_t* data = c.data.data() + copy.offset;
++      const uint8_t* data = copy.data;
+       for (uint32_t i = 0; i < count * 2; ++i) {
+         uint32_t word;
+         std::memcpy(&word, data + size_t(i / 2) * stride + (i & 1) * 4, 4);
+@@ -2806,8 +2806,9 @@
+     constexpr uint32_t kMaxSize = 1u << 20;
+     if (!size || size > kMaxSize || c.copy_count >= c.copies.size()) return;
+     const uint8_t* source = base + (0xA0000000u | (address & 0x1FFFFFFFu));
+-    c.copies[c.copy_count++] = {address, uint32_t(c.data.size()), size};
+-    c.data.insert(c.data.end(), source, source + size);
++    uint8_t* data = g_queue.Allocate(size);
++    std::memcpy(data, source, size);
++    c.copies[c.copy_count++] = {address, size, data};
+   };
+   uint32_t fetch0, fetch1;
+   if (tracker.LastWrite(rg::XE_GPU_REG_SHADER_CONSTANT_FETCH_00_0 + 31 * 6 + 4, fetch0) &&

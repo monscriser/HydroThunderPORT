@@ -1,0 +1,1105 @@
+# Texts of the game in a language it never had: key<TAB>value. Made by tools/languages/make_game.py.
+Common_Accept	KABUL ET
+Common_Back	GERİ
+Common_Next	İLERİ
+Common_ChangeBoat	TEKNEYİ DEĞİŞTİR
+Common_ChangeTrack	PARKURU DEĞİŞTİR
+Common_Select	SEÇ
+Common_ShowGamerCard	OYUNCU KARTI
+Common_KickPlayer	OYUNCUYU AT
+Common_InviteParty	XBOX LIVE GRUBUNU DAVET ET
+Common_InviteFriends	ARKADAŞLARI DAVET ET
+Common_Loading	Yükleniyor...\nOyunu kapatmayın.
+Common_Saving	Kaydediliyor...
+Common_Ready	HAZIR
+Common_NotReady	HAZIR DEĞİL
+Common_Spectator	İZLEYİCİ
+Common_Waiting	BEKLİYOR
+Common_Playing	OYNUYOR
+Common_Unknown_Boat	DLC TEKNESİ
+Common_Unknown_Track	DLC PARKURU
+Common_Unknown_Class	DLC SINIFI
+Common_AToJoin	{(A)} Katıl
+Common_BToLeave	{(B)} Ayrıl
+Common_Refresh	YENİLE
+Common_SignInChange	Oturum değişti. Başlık ekranına dönülüyor.
+Common_PlayAgain	TEKRAR OYNA
+Common_Play	OYNA
+Common_SwitchBoat	TEKNE DEĞİŞTİR
+Common_ToggleResults	SONUÇLAR
+Common_Continue	DEVAM
+Common_Unlock	TAM SÜRÜMÜ AÇ
+Common_Restart	Baştan başlamak istiyor musunuz? Kaydedilmemiş ilerleme kaybolur.
+Common_Quit	Oyundan çıkmak istiyor musunuz? Kaydedilmemiş ilerleme kaybolur.
+Common_NoResults	Ölçütlerinize uyan oyun yok.
+Common_Pause	DURAKLATILDI
+Common_DifficultyA	UZMAN
+Common_DifficultyB	PROFESYONEL
+Common_DifficultyC	ACEMİ
+Common_PageUp	ÖNCEKİ SAYFA
+Common_PageDown	SONRAKİ SAYFA
+Common_RankedHostName	Dereceli
+Common_New	YENİ!
+Common_BackToStart	Başlık ekranına dönmek istiyor musunuz? Tüm ilerlemeniz kaybolur.
+Common_DeviceNotAvailable	Seçilen depolama aygıtı kullanılamıyor. Başka bir aygıt seçilsin mi?
+Common_DeviceNotSelected	Depolama aygıtı seçmediniz. İlerlemeyi kaydetmek için bir aygıt gerekir. Şimdi seçmek ister misiniz?
+Common_DeviceFull	Seçilen aygıtta yeterli boş alan yok. Yer açmak ya da başka bir aygıt seçmek ister misiniz?
+Common_SaveOverwrite	Bu kaydın üzerine yazılsın mı? Önceki kayıt kaybolur.
+Common_SaveGameLoadFail	Kayıt yüklenemedi.
+Common_SaveGameStoreFail	Oyun kaydedilemedi. Yeniden denensin mi?
+Common_SaveGameCorrupt	Kayıt dosyası bozuk ve yüklenemiyor. Yerine yeni bir kayıt dosyası yazılsın mı?
+Common_SaveGameLoadNoFiles	Bu aygıtta kayıt yok. Yeni bir kayıt oluşturulsun mu?
+Common_CorruptDLC	İndirilen içerik bozuk ve yüklenemiyor. Lütfen yeniden indirin.
+Common_ProfileDeviceNotAvailable	Depolama aygıtı olmadığı için oyuncu profiline erişilemedi.
+Common_AchievementDeviceNotAvailable	Depolama aygıtı olmadığı için başarım kaydedilemedi.
+Common_AwardDeviceNotAvailable	Depolama aygıtı olmadığı için ödül kaydedilemedi.
+Common_PurchaseInfo	Bu içerik yalnızca tam sürümde bulunur.
+Common_ReadError	Gerekli içeriğin bulunduğu aygıt çıkarıldı. Lütfen yeniden takın.
+Common_ReadErrorOnline	Gerekli içeriğin bulunduğu aygıt çıkarıldı.
+Common_Label_OK	TAMAM
+Common_Label_Cancel	İPTAL
+Common_Label_Yes	EVET
+Common_Label_No	HAYIR
+Common_Label_Continue	DEVAM
+Common_Label_Back	GERİ
+Common_Label_Unlock	AÇ
+Common_Label_NoThanks	HAYIR, TEŞEKKÜRLER
+Common_Label_Retry	YENİDEN DENE
+Common_Label_Abort	VAZGEÇ
+Common_Numeric_Separator	.
+Heading_Warning	UYARI
+Heading_Error	HATA
+Heading_Saving	KAYDEDİLİYOR
+Heading_Loading	YÜKLENİYOR
+Heading_Unlocked	AÇILDI
+Heading_Purchase	AÇ
+Heading_Confirm	ONAYLA
+Heading_SignedOut	OTURUM KAPATILDI
+Heading_Required	GEREKLİ
+Start_000	START'A BASIN
+MainMenu_000	ANA MENÜ
+MainMenu_010	Tek Oyuncu
+MainMenu_011	Çok Oyunculu
+MainMenu_012	Sıralama Tabloları
+MainMenu_013	Başarımlar
+MainMenu_014a	Tam Sürümü Aç
+MainMenu_014b	Satın Alınan İçerik
+MainMenu_015	Yardım ve Seçenekler
+MainMenu_016	Oyundan Çık
+MainMenu_InfoSP	Hydro Thunder Yarış Ligi'ne hoş geldiniz! Yarışlara ve şampiyonalara katılın. Engel Parkuru ve Kapı Ustası'nda en iyi süreleri yapın.
+MainMenu_InfoMP	Omuz omuza yarışın: bölünmüş ekranda dört oyuncuya kadar.
+MainMenu_InfoLeader	En iyi derecelerinizi diğerleriyle karşılaştırın.
+MainMenu_InfoAchievements	Başarımları tamamlayın. Arkadaşlarınız nasıl yaptığınızı sorunca hiç önemsemiyormuş gibi davranın.
+MainMenu_InfoPurchase	Şöhrete giden her yol tek bir adımla başlar. Bu düğme o adımdır.
+MainMenu_InfoDLC	Oyunun ek içeriği.
+MainMenu_InfoHO	Oyun ayarlarını değiştirin, kontrollere bakın, Nasıl Oynanır bölümünde ipuçlarını öğrenin.
+MainMenu_InfoReturn	Kasırgadan çıkıp karaya dönün.
+SinglePlayer_000	TEK OYUNCU
+SinglePlayer_010	Yarış
+SinglePlayer_011	Şampiyona
+SinglePlayer_012	Kapı Ustası
+SinglePlayer_013	Engel Parkuru
+SinglePlayer_020	Kupalar
+SinglePlayer_InfoRace	Dünyanın dört bir yanındaki tek yarışlarda dalgaları yarın.
+SinglePlayer_InfoChamp	Birden çok etkinlikten oluşan bu şampiyonalarda daha derine dalın.
+SinglePlayer_InfoSlalom	Giderek zorlaşan slalom parkurlarında kıvrılın ve zıplayın. Art arda geçilen kapılar turbo kazandırır. Kaçırılan her kapı süre ekler. Bir de utanç.
+SinglePlayer_InfoTT	Saf bir beceri testi. Yalnızca siz, dalgalar ve işleyen saat. Ha, bir de bir sürü patlayan varil.
+SinglePlayer_190	Kayıtlı şampiyonanız hâlâ sürüyor. Kaldığınız yerden devam etmek ister misiniz?
+SinglePlayer_191	Yeni bir şampiyonaya başlıyorsunuz. Önceki şampiyona kaydınızın üzerine yazılacak.
+SinglePlayer_192	Bölünmüş ekran için en az iki oyuncu katılmalı.
+Staging_000	OTURUM AÇ
+Staging_001	YEREL OYUNCULAR
+Staging_002	Her yerel oyuncu katılmak için kendi kumandasında A düğmesine basmalı.
+Staging_003	Her yerel oyuncu katılmak için kendi kumandasında A düğmesine basmalı.
+Staging_004	En çok 4 oyuncu katılabilir.
+Local_000	BÖLÜNMÜŞ EKRAN
+MultiPlayer_000	ÇOK OYUNCULU
+MultiPlayer_010	Hızlı Maç
+MultiPlayer_011	Maç Ara
+MultiPlayer_012	Maç Oluştur
+MultiPlayer_013	Yerel Bölünmüş Ekran
+MultiPlayer_InfoLocal	Aynı ekranda 4 oyuncuya kadar yarış.
+Leaderboard_000	SKOR TABLOSU
+Leaderboard_002	OYUNCU
+Leaderboard_003	TEKNE
+Leaderboard_004	SÜRE
+HelpOptions_000	YARDIM VE SEÇENEKLER
+HelpOptions_010	Nasıl Oynanır
+HelpOptions_011	Kontroller
+HelpOptions_012	Ayarlar
+HelpOptions_013	Yapımcılar
+HelpOptions_InfoHow	Dünyanın dört bir yanındaki yasa dışı parkurlarda ileri teknoloji bir süper tekneyi çılgın hızlarda sürmeyi öğrenin.
+HelpOptions_InfoControls	Düğme düzenini ve titreşim ayarlarını görün ya da değiştirin.
+HelpOptions_InfoSettings	Ses ve hız göstergesi ayarları.
+HelpOptions_InfoCredits	Bu oyunu geliştirenlerin şaşırtıcı derecede kısa listesi.
+CheatOptions_000	HİLELER
+CheatOptions_010	HEPSİNİ AÇ
+CheatOptions_011	BİTİR
+HowToPlay_000	NASIL OYNANIR
+HowToPlay_010	Temel Bilgiler
+HowToPlay_011	Yeni Şeyler Açmak
+HowToPlay_012	Tekneler
+HowToPlay_013	Tek Oyuncu
+HowToPlay_014	Çok Oyunculu
+HowToPlay_015	Ekstralar
+HowToPlay_Info010	Hydro Thunder'a giriş. Ders başlıyor.
+HowToPlay_Info011	Aaa! Yeterince teknem yok! Aaa! Şşş, sakin olun. Okuyun yeter.
+HowToPlay_Info012	Hydro Thunder'da tekne kullanmayı öğrenmek size ehliyet kazandırmaz. Ama belki varmış gibi yaparsınız. (Aslında hayır... avukatımız yapamayacağınızı söylememizi istedi.)
+HowToPlay_Info013	Hydro Thunder, Yarış modunda birinciliğe sıçramaktan ibaret değil.
+HowToPlay_Info014	Koltuğunuzdaki insanlar -- keşke hepsini ateş, su ve hızın vahşi yarışında buluşturmanın bir yolu olsa. Durun, var!
+HowToPlay_Info015	Diğer Nasıl Oynanır ekranlarına sığmayan çok önemli bilgiler.
+HowToPlayBasics_000	TEMEL BİLGİLER
+HowToPlayBasics_001	TURBO. Turbo güçlerinin üzerinden geçerek göstergeyi doldurun ve teknenizin motorlarını dönüştürün. Dönüşümden sonra ani hızlanma ya da havada yön değiştirmek için Turbo düğmesini basılı tutun.\n\t\nTURBO ZIPLAYIŞI. Tekneniz turbo modundayken X'e basarak zıplayabilirsiniz. Böylece alçak engellerin ve diğer teknelerin üzerinden atlarsınız.\n\t\nHAVA BOŞLUĞU. Gücünü küçümsemeyin. Öndeki teknenin köpüklü izine girin. Ne kadar yakınsanız o kadar hızlı gidersiniz.\n\t\nKESTİRMELER. Her parkurda kestirmeler ve farklı yollar vardır. Bazılarının girişi gizlidir, bazılarına yalnızca turbo zıplayışıyla ulaşılır.
+HowToPlayUnlocking_000	YENİ ŞEYLER AÇMAK
+HowToPlayUnlocking_001	KREDİLER VE MARİFETLER. Kredi kazanarak yeni tekneler ve etkinlikler açın; krediniz ekranın sol alt köşesinde görünür. Tekne boyaları gibi bazı şeyler yalnızca özel marifetlerle açılır. Kilitli her şeyin nasıl açılacağı ekranın altında yazar.\n\t\nKREDİ KAZANMAK. Etkinliklerde kupa kazanarak kredi alın. Daha önce bitirdiğiniz etkinlikler de kredi verir; istediğiniz gibi, istediğiniz sırayla oynayın.\n\t\nDAHA ÇOK RİSK, DAHA ÇOK ÖDÜL. Hızlı tekne sınıfları daha çok kredi kazandırır. Ama daha zordur. Yani, bilirsiniz, her şeyin bir bedeli var.\n\t
+HowToPlayBoats_000	TEKNELER
+HowToPlayBoats_001	TEKNE SINIFLARI. Acemi tekneleri o kadar hızlı değildir ama kontrolü kolaydır. Profesyonel tekneler hız ile kontrol arasında iyi bir denge kurar. Uzman tekneleri gerçekten hızlıdır, ama enkaza dönmek istemiyorsanız dümeni sıkı tutun.\n\t\nZORLUK. Tek oyunculu modda zorluk seçtiğiniz tekne sınıfına bağlıdır. Yarışı bitirmekte zorlanıyor musunuz? Daha düşük sınıftan bir tekne seçin.\n\t\nTEKNE TÜRLERİ. Banshee gibi düz tabanlı tekneler virajlarda kayar, Thresher gibi çok gövdeliler suya tutunur, Razorback gibi V gövdeliler güç ve kontrol dengesi sunar. Deneyin. Bilge birinin dediği gibi, her teknenin bir etkinliği, her etkinliğin de bir teknesi vardır.
+HowToPlaySP_000	TEK OYUNCU
+HowToPlaySP_001	YARIŞ. 15 rakip teknenin arasından hızla sıyrılın. Kupa ve kredi için 3. veya daha iyi bitirin.\n\t\nKAPI USTASI. Geçtiğiniz her kapı göstergenize turbo ekler. Kaçırdığınız her kapı göstergeyi boşaltır ve ceza süresi ekler. Kupa ve krediler bitirme sürenize göre verilir.\n\t\nENGEL PARKURU. Sıradan bir zamana karşı yarış... patlayan varillerle. Kupa ve krediler bitirme sürenize göre verilir.\n\t\nŞAMPİYONA. Karışık etkinliklerden oluşan bir seride 15 sürücüyle yarışın. Her etkinlikteki derecenize göre puan alırsınız, kazancınızı toplam puan belirler.
+HowToPlayMP_000	ÇOK OYUNCULU
+HowToPlayMP_001	YARIŞ. 4 oyuncuya kadar serbest bir yarış serisi. Her yarıştaki derecenize göre puan (ve hava atma hakkı) kazanın. 3. veya daha iyi bitirdiğiniz her yarış kredi verir.\n\t\nLASTİK ÖRDEK. Oyuncular Kırmızı ve Mavi takımlara ayrılır. Her takım Lastik Ördek'i kullanacak bir oyuncu seçer. Amaç, takımınızın ördeğini rakip ördekten önce bitişe ulaştırmaktır. Ne pahasına olursa olsun.\n\t\nBÖLÜNMÜŞ EKRAN. Aynı ekranda, her biri kendi kumandasıyla 4 oyuncuya kadar oynayın.
+HowToPlayExtras_000	EKSTRALAR
+HowToPlayExtras_001	GİZLİ PAKETLER. Her mekânda gözden uzak yerlere saklanmış, dönen 10 Hydro Thunder logosu vardır. Bir parkurdaki 10'unu da toplayınca özel bir şey açılır. Oyunda 80 tane toplamak bir başarım kazandırır.\n\t\nTABLO RAKİBİ. Tek oyunculu etkinliklerde en iyi sürelere karşı yarışın. Ekranın üstündeki ara süreler hedefin ne kadar önünde ya da gerisinde olduğunuzu gösterir. Onu yenmek bir şey kazandırmaz, ama içten içe daha iyi olduğunuzu bilirsiniz.
+Controls_000	KONTROLLER
+Controls_001	Fren
+Controls_002	Arkaya Bak
+Controls_003	Kamerayı Değiştir
+Controls_004	Dümen
+Controls_005	Müziği Değiştir
+Controls_006	Gaz
+Controls_007	Tekneyi Düzelt
+Controls_008	Turbo Zıplayışı
+Controls_009	Turbo
+Controls_010	Duraklat
+Controls_011	Kullanılmıyor
+Controls_Info	Gaz ve fren tercihlerini Ayarlar ekranından değiştirin.
+Settings_000	AYARLAR
+Settings_011	Efekt Sesi
+Settings_012	Müzik Sesi
+Settings_013	Birimler
+Settings_014	Gaz
+Settings_015	Fren
+Settings_016	Titreşim
+Settings_017	Altyazılar
+Settings_Default	VARSAYILANA DÖN
+Settings_Units_Metric	KM/SA
+Settings_Units_Imperial	MİL/SA
+Settings_Control_Trigger	TETİK
+Settings_Control_Button	DÜĞME
+Settings_On	AÇIK
+Settings_Off	KAPALI
+Credits_000	KREDİ
+BoatConfig_000	TEKNE SEÇ
+BoatConfig_020	KONTROL
+BoatConfig_021	HIZLANMA
+BoatConfig_022	AZAMİ HIZ
+BoatConfig_023	HAVA KONTROLÜ
+GameConfigRace_000	PARKUR SEÇ
+GameConfigRace_001	YARIŞ
+GameConfigChampionship_000	Seç
+GameConfigSlalom_000	PARKUR SEÇ
+GameConfigSlalom_001	KAPI USTASI
+GameConfigTimeTrial_000	PARKUR SEÇ
+GameConfigTimeTrial_001	ENGEL PARKURU
+JoinGame_001	OYUNCU
+JoinGame_002	PARKUR
+Lobby_001	OYUNCU
+Lobby_002	TEKNE
+Lobby_004	PUAN
+Championship_000	ŞAMPİYONA
+Championship_001	PUAN DURUMU
+Championship_LoadingInfo	Krediler son etkinlikten sonra verilir.
+Loading_000	Yükleniyor...
+Loading_001	ALTIN
+Loading_002	GÜMÜŞ
+Loading_003	BRONZ
+Loading_004	ETKİNLİK
+Loading_005	PARKUR
+Loading_006	KREDİ
+Loading_Slalom	KAÇAN KAPI CEZASI
+Loading_Slalom_Penalty1	1 sn
+Loading_Slalom_Penalty2	2 sn
+Loading_Slalom_Penalty3	3 sn
+Loading_Slalom_Penalty4	4 sn
+Loading_Slalom_Penalty5	5 sn
+Place_000	1.
+Place_001	2.
+Place_002	3.
+Place_003	4.
+Place_004	5.
+Place_005	6.
+Place_006	7.
+Place_007	8.
+Place_008	9.
+Place_009	10.
+Place_010	11.
+Place_011	12.
+Place_012	13.
+Place_013	14.
+Place_014	15.
+Place_015	16.
+Team_000	Mavi Takım
+Team_001	Kırmızı Takım
+WinningTeam	Kazanan Takım
+TeamLoad	Ne pahasına olursa olsun takımınızın Lastik Ördek'inin bitişe ilk ulaşmasına yardım edin!
+Win_000	Galibiyet
+Lose_000	Mağlubiyet
+RaceResults_000	YARIŞ SONUCU
+RaceResults_002	SÜRÜCÜ
+RaceResults_003	TEKNE
+RaceResults_004	EN İYİ TUR
+RaceResults_005	BİTİŞ
+RaceResults_006	BİTİREMEDİ
+RaceResults_007	PUAN
+TeamResults_000	TAKIM SONUCU
+PauseMenu_000	DURAKLATILDI
+PauseMenu_010	Oyuna Devam Et
+PauseMenu_011	Baştan Başla
+PauseMenu_012	Yardım ve Seçenekler
+PauseMenu_013	Sıralama Tabloları
+PauseMenu_014	Başarımlar
+PauseMenu_015	Etkinlikten Çık
+ProTip_000	USTA TAVSİYESİ
+ProTip_001	Usta Tavsiyesi:\nMavi ve kırmızı turbo güçleri, hız göstergesinin yanındaki turbo göstergesini doldurur.
+ProTip_002	Usta Tavsiyesi:\nTurbo güçleri teknenizin motorlarını dönüştürür. Dönüşümden sonra ani hızlanma için Turbo düğmesini basılı tutun.
+ProTip_003	Usta Tavsiyesi:\nTeknenizin yönünü değiştirmek için havadayken turboyu kullanın.
+ProTip_004	Usta Tavsiyesi:\nTekneniz turbo modundayken X'e basarak turbo zıplayışı yapabilirsiniz.
+ProTip_005	Usta Tavsiyesi:\nFazladan hız için diğer teknelerin arkasındaki köpüklü suya girin. Ne kadar yakınsanız o kadar hızlı gidersiniz.
+ProTip_006	Usta Tavsiyesi:\nHer parkurda gizli kestirmeler ve farklı yollar vardır. Açıklıklara ve üzerinden zıplayabileceğiniz engellere dikkat edin.
+ProTip_007	Usta Tavsiyesi:\nYarış ya da Engel Parkuru'nu bitirmekte zorlanıyor musunuz? Bir Acemi teknesi deneyin. Daha az kredi kazanırsınız ama kazanmak kolaylaşır.
+ProTip_008	Usta Tavsiyesi:\nProfesyonel ve Uzman tekneleri daha çok kredi kazandırır, ama rekabet daha zorludur.
+ProTip_009	Usta Tavsiyesi:\nHer teknenin güçlü ve zayıf yanları vardır. Oyun tarzınızı etkinliğe uydurmak için deneyin.
+ProTip_010	Usta Tavsiyesi:\nSavruldunuz mu? Karaya mı oturdunuz? Patladınız mı? Teknenizi doğru yöne çevirmek için BACK düğmesine basın.
+ProTip_011	Usta Tavsiyesi:\nEtkinliklerde kupa kazanarak kredi alın; daha önce kazandığınız etkinlikler de sayılır.
+ProTip_012	Usta Tavsiyesi:\nAceleniz mi var? Geri sayımdan sonraki GO! ile aynı anda kalkmayı deneyin. Sizin için küçük bir sürpriz var.
+ProTip_013	Usta Tavsiyesi:\nHydro Thunder artık yalnızca yarış değil. Kapı Ustası ve Engel Parkuru'nda becerinizi sınayın ya da Şampiyonaları deneyin.
+ProTip_014	Usta Tavsiyesi:\nHer parkurda 10 Hydro Thunder madalyonu gizlidir. Yeni tekne boyaları açmak ve başarım kazanmak için toplayın.
+ProTip_015	Usta Tavsiyesi:\nBaşka bir müzikle kafa sallamak mı istiyorsunuz? Oyun sırasında yön tuşlarında sola ya da sağa basın.
+Tutorial_001	EĞİTİM 1/4
+Tutorial_002	EĞİTİM 2/4
+Tutorial_003	EĞİTİM 3/4
+Tutorial_004	EĞİTİM 4/4
+Tutorial_Boost	Hız göstergenizin yanındaki turbo göstergesini doldurmak ve motorlarınızı dönüştürmek için turbo güçlerini toplayın.
+Tutorial_BoostButton	Motorlarınız dönüşünce ani hızlanma için A düğmesini basılı tutun.
+Tutorial_BoostTrigger	Motorlarınız dönüşünce ani hızlanma için sağ tetiği basılı tutun.
+Tutorial_BoostPaddle	Motorlarınız dönüşünce ani hızlanma için sağ kulakçığı basılı tutun.
+Tutorial_BoostJumpX	Turbonuz varken X'e basarak alçak engellerin ve diğer teknelerin üzerinden zıplayabilirsiniz.
+Tutorial_BoostJumpPaddle	Turbonuz varken sol kulakçığa basarak alçak engellerin ve diğer teknelerin üzerinden zıplayabilirsiniz.
+Tutorial_Drafting	Son bir ipucu: Fazladan hız için önünüzdeki teknelerin köpüklü izine girin.
+PauseMenu_InfoResume	Etkinliğe kaldığınız yerden devam edin.
+PauseMenu_InfoRestart	Etkinliği en baştan başlatın.
+PauseMenu_InfoQuit	Etkinlikten çıkıp Ana Menü'ye dönün. Bu etkinlik için kredi almazsınız.
+BoatBody_Vector_Info	Başlangıç için sağlam bir seçim: Bu V gövde, diğer Acemi teknelerinden daha hızlı kalkar ve daha dengelidir, ama hava kontrolü pek iyi değildir.
+BoatBody_Banshee_Info	Banshee'nin klasik hidroplan tasarımı çevik kaymalar sağlar. Kontrolü zordur, ama virajlarda ustalaşan karşılığını alır.
+BoatBody_TidalBlade_Info	Tidal Blade'in harika hızlanması ve çevik tasarımı dalgaları paramparça eder. İnce profili ve uzun gövdesi usta bir el ister.
+BoatBody_Razorback_Info	Ligin en yüksek azami hızı Razorback'i cazip kılar. Ama zıplayışlarınızı önceden hesaplayın; havadaki kontrolü berbattır.
+BoatBody_Dam_Info	Benzersiz çift gövdeli, dengeli bir başlangıç hidroplanı. Virajlarda yan gider, ama sınıfının en yüksek azami hızına sahiptir.
+BoatBody_MissB_Info	İkinci Dünya Savaşı uçaklarının parçalarından yapılan Miss Behave havada ligdeki her tekneyle boy ölçüşür. Suda ise ayakları yere çok daha sağlam basar.
+BoatBody_Thresher_Info	Thresher'ın devasa kütlesi hızını düşürür, ama kazandırdığı denge buna değer. Rüya gibi yol tutar ve ligde turboyu en hızlı devreye sokan teknedir.
+BoatBody_RadHazard_Info	Kısa, geniş, kaygan ve hızlı olan bu tuhaf küçük melezde ustalaşmak zordur. Virajlarda sıkı tutun, ödülünü havada alın.
+BoatBody_Cutthroat_Info	Harika tutuşu ve etkileyici değerleri Cutthroat'ı en üst sınıfın kullanması en kolay teknelerinden biri yapar.
+BoatBody_RubberDucky	LASTİK ÖRDEK
+BoatBody_RubberDucky_Info	Hızlı değil. Çevik de değil. Havalı hiç değil. Ama Lastik Ördek'le birini yenerseniz ömrünüzün sonuna dek onunla dalga geçebilirsiniz.
+BoatSkin_RedTeam	KIRMIZI TAKIM
+BoatSkin_BlueTeam	MAVİ TAKIM
+HUD_Position	Sıra
+HUD_TotalTime	Süre
+HUD_LapTime	Şimdiki
+HUD_LapCount	Tur
+HUD_GatesMissed	Kaçan Kapılar
+HUD_GateHit	Geçti!
+HUD_GateMissed	Kaçtı!
+HUD_TimeOut	Kalan Süre
+HUD_PackageFound	Paket Bulundu!
+HUD_PlayerLeft	Oyuncu Ayrıldı:
+HUD_WrongWay	Ters Yön
+HUD_AsyncOpponent	Tablo Rakibi
+HUD_AsyncSuccess	Tablo rakibinin önünde bitirdiniz!
+HUD_AsyncFailure	Tablo rakibinin gerisinde bitirdiniz.
+HUD_RespawnHint	Toparlanmak için {(Z)} düğmesine basın!
+HUD_Speedometer_Metric	KM/SA
+HUD_Speedometer_Imperial	MİL/SA
+HUD_SpectatorTitle	İzleniyor
+HUD_SpectatorInstructions	Tekne değiştirmek için {(DLR)} kullanın.
+HUD_Place_000	1. sıra!
+HUD_Place_001	2. sıra!
+HUD_Place_002	3. sıra!
+HUD_Place_003	4. sıra!
+HUD_Place_004	5. sıra!
+HUD_Place_005	6. sıra!
+HUD_Place_006	7. sıra!
+HUD_Place_007	8. sıra!
+HUD_Place_008	9. sıra!
+HUD_Place_009	10. sıra!
+HUD_Place_010	11. sıra!
+HUD_Place_011	12. sıra!
+HUD_Place_012	13. sıra!
+HUD_Place_013	14. sıra!
+HUD_Place_014	15. sıra!
+HUD_Place_015	16. sıra!
+HUD_Tier_000	Altın madalya\nkazandınız
+HUD_Tier_001	Gümüş madalya\nkazandınız
+HUD_Tier_002	Bronz madalya\nkazandınız
+HUD_Tier_Fail	Madalya\nkazanamadınız
+Results_Tier_000	ALTIN
+Results_Tier_001	GÜMÜŞ
+Results_Tier_002	BRONZ
+Option_Track	PARKUR
+Option_Track_Hydroelectric_Info	Powell Gölü'nün safir mavisi suları ve kıvrımlı kanyonları hızlı ve çekişmeli bir doğal yarış parkuru oluşturur.
+Option_Track_Tropical_Info	Bermuda Şeytan Üçgeni'nin ortasındaki bu tropik ada plajları, antik kalıntıları ve gizemli kayboluşlarıyla ünlüdür. Yine de muhtemelen tamamen güvenlidir.
+Option_Track_Stadium_Info	Japonlar özel yapım su parkı stadyumuyla sürat teknesi yarışını bambaşka bir düzeye taşıdı. Çalıştırılabilen dalga makinelerine ve kestirmelere dikkat edin!
+Option_Track_Asgard_Info	İskandinav fiyortları yükselen kaya duvarları, etkileyici buzulları ve ne zaman geleceği belli olmayan fırtınalarıyla bilinir.
+Option_Track_Area51_Info	Nevada'daki bu çok gizli askerî araştırma üssünde bir şeyler oluyor. Güvenlik telaşta, çevre koruması çökmüş. Yani yasak bölgede yarışmak için kusursuz bir fırsat.
+Option_Track_Sewers_Info	Bu dar küçük parkurda Işıklar Şehri'nin altındaki eski sanayi kanallarını keşfedin ve Seine'in açık sularında iş teknelerinden kaçının.
+Option_Track_Babylon_Info	Bir arkeolog ekibi antik bir kentin girişini keşfetti -- burası kayıp şehir Babil olabilir mi?
+Option_Track_City_Info	Güney Kore'nin başkenti su yollarını halka açık bir parka çevirdi ve farkında olmadan inanmak için sürülmesi gereken kaçak bir yarış alanı yarattı.
+Option_Championship	ŞAMPİYONA
+Option_Championship_ChampC1_Info	Yalnızca Acemi tekneleri. 2 etkinlik.
+Option_Championship_ChampC2_Info	Yalnızca Acemi tekneleri. 3 etkinlik.
+Option_Championship_ChampB1_Info	Yalnızca Profesyonel tekneler. 3 etkinlik.
+Option_Championship_ChampB2_Info	Yalnızca Profesyonel tekneler. 4 etkinlik.
+Option_Championship_ChampB3_Info	Yalnızca Profesyonel tekneler. 4 etkinlik.
+Option_Championship_ChampA1_Info	Yalnızca Uzman tekneleri. 5 etkinlik.
+Option_Championship_ChampA2_Info	Yalnızca Uzman tekneleri. 6 etkinlik.
+Option_Championship_ChampA3_Info	Yalnızca Uzman tekneleri. 8 etkinlik, hepsi Yarış.
+Option_Championship_ChampA4_Info	Yalnızca Uzman tekneleri. 8 etkinlik, hepsi Kapı Ustası.
+Option_Championship_ChampA5_Info	Yalnızca Uzman tekneleri. 8 etkinlik, hepsi Engel Parkuru.
+Option_Course	PARKUR
+Option_Course_SlalomA	UZMAN
+Option_Course_SlalomB	PROFESYONEL
+Option_Course_SlalomC	ACEMİ
+Option_Mode	MOD
+Option_Mode_Race	YARIŞ
+Option_Mode_Slalom	KAPI USTASI
+Option_Mode_TimeTrial	ENGEL PARKURU
+Option_Mode_RubberDucky	LASTİK ÖRDEK
+Option_MatchType	MAÇ TÜRÜ
+Option_MatchType_Player	OYUNCU
+Option_MatchType_Ranked	DERECELİ
+Option_MatchType_Private	ÖZEL
+Option_Body	TEKNE
+Option_Skin	BOYA
+Champ_Completed	Tamamlandı
+ChampC1_Done_Info	Tebrikler, Milk Run Şampiyonasını tamamladınız!
+ChampC1_Event1	Tur 1/2\nLake Powell\nKapı Ustası
+ChampC1_Event2	Tur 2/2\nStorming Asgard\nYarış
+ChampC2_Done_Info	Tebrikler, Crunchy Mouse Şampiyonasını tamamladınız!
+ChampC2_Event1	Tur 1/3\nStorming Asgard\nKapı Ustası
+ChampC2_Event2	Tur 2/3\nLake Powell\nEngel Parkuru
+ChampC2_Event3	Tur 3/3\nMonster Island\nYarış
+ChampB1_Done_Info	Tebrikler, Supatomic GP Şampiyonasını tamamladınız!
+ChampB1_Event1	Tur 1/3\nMonster Island\nKapı Ustası
+ChampB1_Event2	Tur 2/3\nStorming Asgard\nEngel Parkuru
+ChampB1_Event3	Tur 3/3\nTsunami Bowl\nYarış
+ChampB2_Done_Info	Tebrikler, Hammer Şampiyonasını tamamladınız!
+ChampB2_Event1	Tur 1/4\nMonster Island\nEngel Parkuru
+ChampB2_Event2	Tur 2/4\nLake Powell\nYarış
+ChampB2_Event3	Tur 3/4\nStorming Asgard\nKapı Ustası
+ChampB2_Event4	Tur 4/4\nLost Babylon\nYarış
+ChampB3_Done_Info	Tebrikler, Vector Unit GP Şampiyonasını tamamladınız!
+ChampB3_Event1	Tur 1/4\nLost Babylon\nEngel Parkuru
+ChampB3_Event2	Tur 2/4\nTsunami Bowl\nKapı Ustası
+ChampB3_Event3	Tur 3/4\nMonster Island\nYarış
+ChampB3_Event4	Tur 4/4\nParis Sewers\nYarış
+ChampA1_Done_Info	Tebrikler, Experts Only Şampiyonasını tamamladınız!
+ChampA1_Event1	Tur 1/5\nLost Babylon\nYarış
+ChampA1_Event2	Tur 2/5\nLake Powell\nKapı Ustası
+ChampA1_Event3	Tur 3/5\nParis Sewers\nEngel Parkuru
+ChampA1_Event4	Tur 4/5\nMonster Island\nKapı Ustası
+ChampA1_Event5	Tur 5/5\nTsunami Bowl\nYarış
+ChampA2_Done_Info	Tebrikler, Bull Man Şampiyonasını tamamladınız!
+ChampA2_Event1	Tur 1/6\nParis Sewers\nYarış
+ChampA2_Event2	Tur 2/6\nSeoul Stream\nYarış
+ChampA2_Event3	Tur 3/6\nLost Babylon\nKapı Ustası
+ChampA2_Event4	Tur 4/6\nTsunami Bowl\nEngel Parkuru
+ChampA2_Event5	Tur 5/6\nStorming Asgard\nYarış
+ChampA2_Event6	Tur 6/6\nArea 51\nYarış
+ChampA3_Done_Info	Tebrikler, Hurricane GP Şampiyonasını tamamladınız!
+ChampA3_Event1	Tur 1/8\nLake Powell\nYarış
+ChampA3_Event2	Tur 2/8\nStorming Asgard\nYarış
+ChampA3_Event3	Tur 3/8\nMonster Island\nYarış
+ChampA3_Event4	Tur 4/8\nTsunami Bowl\nYarış
+ChampA3_Event5	Tur 5/8\nLost Babylon\nYarış
+ChampA3_Event6	Tur 6/8\nParis Sewers\nYarış
+ChampA3_Event7	Tur 7/8\nSeoul Stream\nYarış
+ChampA3_Event8	Tur 8/8\nArea 51\nYarış
+ChampA4_Done_Info	Tebrikler, Needle GP Şampiyonasını tamamladınız!
+ChampA4_Event1	Tur 1/8\nLake Powell\nKapı Ustası
+ChampA4_Event2	Tur 2/8\nStorming Asgard\nKapı Ustası
+ChampA4_Event3	Tur 3/8\nMonster Island\nKapı Ustası
+ChampA4_Event4	Tur 4/8\nTsunami Bowl\nKapı Ustası
+ChampA4_Event5	Tur 5/8\nLost Babylon\nKapı Ustası
+ChampA4_Event6	Tur 6/8\nParis Sewers\nKapı Ustası
+ChampA4_Event7	Tur 7/8\nSeoul Stream\nKapı Ustası
+ChampA4_Event8	Tur 8/8\nArea 51\nKapı Ustası
+ChampA5_Done_Info	Tebrikler, Boom Boom GP Şampiyonasını tamamladınız!
+ChampA5_Event1	Tur 1/8\nLake Powell\nEngel Parkuru
+ChampA5_Event2	Tur 2/8\nStorming Asgard\nEngel Parkuru
+ChampA5_Event3	Tur 3/8\nMonster Island\nEngel Parkuru
+ChampA5_Event4	Tur 4/8\nTsunami Bowl\nEngel Parkuru
+ChampA5_Event5	Tur 5/8\nLost Babylon\nEngel Parkuru
+ChampA5_Event6	Tur 6/8\nParis Sewers\nEngel Parkuru
+ChampA5_Event7	Tur 7/8\nSeoul Stream\nEngel Parkuru
+ChampA5_Event8	Tur 8/8\nArea 51\nEngel Parkuru
+Leaderboard_Enumerating	Alınıyor...
+Leaderboard_NoOneRanked	Bu tabloda henüz kimse yok
+Leaderboard_YoureNotRanked	Bu tabloda henüz yeriniz yok
+Leaderboard_TotalEntries	Toplam kayıt:
+Leaderboard_Filter_Friends	Arkadaşlar
+Leaderboard_Filter_MyScore	Skorum
+Leaderboard_Filter_Overall	Genel
+Leaderboard_Filter_Personal	Kişisel en iyi
+Leaderboard_Mode_Race	Yarış
+Leaderboard_Mode_SlalomC	Kapı Ustası Acemi
+Leaderboard_Mode_SlalomB	Kapı Ustası Profesyonel
+Leaderboard_Mode_SlalomA	Kapı Ustası Uzman
+Leaderboard_Mode_TimeTrial	Engel Parkuru
+Award_Title	KAZANILAN KREDİ
+Award_NoviceGold	Acemi Altın Kupası kazandınız!
+Award_NoviceSilver	Acemi Gümüş Kupası kazandınız!
+Award_NoviceBronze	Acemi Bronz Kupası kazandınız!
+Award_ProGold	Profesyonel Altın Kupası kazandınız!
+Award_ProSilver	Profesyonel Gümüş Kupası kazandınız!
+Award_ProBronze	Profesyonel Bronz Kupası kazandınız!
+Award_ExpertGold	Uzman Altın Kupası kazandınız!
+Award_ExpertSilver	Uzman Gümüş Kupası kazandınız!
+Award_ExpertBronze	Uzman Bronz Kupası kazandınız!
+Award_SpecialGold	Özel Altın Kupa kazandınız!
+Award_SpecialSilver	Özel Gümüş Kupa kazandınız!
+Award_SpecialBronze	Özel Bronz Kupa kazandınız!
+Award_TeamWin	Bir kupa kazandınız!
+Award_TeamLose	Kaybettiniz!
+Unlock_Body	Yeni bir tekne açtınız!
+Unlock_Skin	Yeni bir tekne boyası açtınız!
+Unlock_Race	Yeni bir Yarış açtınız!
+Unlock_TimeTrial	Yeni bir Engel Parkuru açtınız!
+Unlock_Slalom	Yeni bir Kapı Ustası etkinliği açtınız!
+Unlock_Championship	Yeni bir Şampiyona açtınız!
+Unlock_AvatarAward	Yeni bir avatar ödülü açtınız!
+Unlock_GamerPic	Yeni bir oyuncu resmi açtınız!
+Unlock_Dam_Info	Açmak için 300 kredi kazanın.
+Unlock_Dam_Info_Short	300\nKREDİ
+Unlock_MissB_Info	Açmak için 1,250 kredi kazanın.
+Unlock_MissB_Info_Short	1,250\nKREDİ
+Unlock_Banshee_Info	Açmak için 6,000 kredi kazanın.
+Unlock_Banshee_Info_Short	6,000\nKREDİ
+Unlock_Thresher	Thresher, Profesyonel sınıfı bir teknedir.\nProfesyonel etkinlikler daha zordur ama daha çok kredi kazandırır.
+Unlock_Thresher_Info	Açmak için 3,000 kredi kazanın.
+Unlock_Thresher_Info_Short	3,000\nKREDİ
+Unlock_TidalBlade_Info	Açmak için 4,000 kredi kazanın.
+Unlock_TidalBlade_Info_Short	4,000\nKREDİ
+Unlock_RadHazard_Info	Açmak için 24,000 kredi kazanın.
+Unlock_RadHazard_Info_Short	24,000\nKREDİ
+Unlock_Razorback_Info	Açmak için 18,000 kredi kazanın.
+Unlock_Razorback_Info_Short	18,000\nKREDİ
+Unlock_Cutthroat	Cutthroat, Uzman sınıfı bir teknedir.\nUzman yarışları zordur ama ödülleri büyüktür!
+Unlock_Cutthroat_Info	Açmak için 15,000 kredi kazanın.
+Unlock_Cutthroat_Info_Short	15,000\nKREDİ
+Unlock_VectorSkin02	Vector için\nyeni bir boya açtınız!
+Unlock_VectorSkin02_Info	Bu tekneyle altın kazanın: Tsunami Bowl, Kapı Ustası.
+Unlock_VectorSkin02_Info_Short	ÖZEL
+Unlock_VectorSkin03	Vector için\nyeni bir boya açtınız!
+Unlock_VectorSkin03_Info	Lake Powell parkurundaki tüm gizli paketleri bulun.
+Unlock_VectorSkin03_Info_Short	ÖZEL
+Unlock_DamSkin02	Damn the Torpedoes için\nyeni bir boya açtınız!
+Unlock_DamSkin02_Info	Bu tekneyle altın kazanın: Lake Powell, Yarış.
+Unlock_DamSkin02_Info_Short	ÖZEL
+Unlock_DamSkin03	Damn the Torpedoes için\nyeni bir boya açtınız!
+Unlock_DamSkin03_Info	Tsunami Bowl parkurundaki tüm gizli paketleri bulun.
+Unlock_DamSkin03_Info_Short	ÖZEL
+Unlock_MissBSkin02	Miss Behave için\nyeni bir boya açtınız!
+Unlock_MissBSkin02_Info	Bu tekneyle altın kazanın: Storming Asgard, Engel Parkuru.
+Unlock_MissBSkin02_Info_Short	ÖZEL
+Unlock_MissBSkin03	Miss Behave için\nyeni bir boya açtınız!
+Unlock_MissBSkin03_Info	Storming Asgard parkurundaki tüm gizli paketleri bulun.
+Unlock_MissBSkin03_Info_Short	ÖZEL
+Unlock_ThresherSkin02	Thresher için\nyeni bir boya açtınız!
+Unlock_ThresherSkin02_Info	Bu tekneyle altın kazanın: Storming Asgard, Yarış.
+Unlock_ThresherSkin02_Info_Short	ÖZEL
+Unlock_ThresherSkin03	Thresher için\nyeni bir boya açtınız!
+Unlock_ThresherSkin03_Info	Bu tekneyle altın kazanın: Tsunami Bowl, Engel Parkuru.
+Unlock_ThresherSkin03_Info_Short	ÖZEL
+Unlock_TidalBladeSkin02	Tidal Blade için\nyeni bir boya açtınız!
+Unlock_TidalBladeSkin02_Info	Bu tekneyle altın kazanın: Seoul Stream, Kapı Ustası, Profesyonel.
+Unlock_TidalBladeSkin02_Info_Short	ÖZEL
+Unlock_TidalBladeSkin03	Tidal Blade için\nyeni bir boya açtınız!
+Unlock_TidalBladeSkin03_Info	Paris Sewers parkurundaki tüm gizli paketleri bulun.
+Unlock_TidalBladeSkin03_Info_Short	ÖZEL
+Unlock_BansheeSkin02	Banshee için\nyeni bir boya açtınız!
+Unlock_BansheeSkin02_Info	Bu tekneyle altın kazanın: Paris Sewers, Engel Parkuru.
+Unlock_BansheeSkin02_Info_Short	ÖZEL
+Unlock_BansheeSkin03	Banshee için\nyeni bir boya açtınız!
+Unlock_BansheeSkin03_Info	Seoul Stream parkurundaki tüm gizli paketleri bulun.
+Unlock_BansheeSkin03_Info_Short	ÖZEL
+Unlock_CutthroatSkin02	Cutthroat için\nyeni bir boya açtınız!
+Unlock_CutthroatSkin02_Info	Bu tekneyle çok oyunculu yarışta altın kazanın: Paris Sewers.
+Unlock_CutthroatSkin02_Info_Short	ÖZEL
+Unlock_CutthroatSkin03	Cutthroat için\nyeni bir boya açtınız!
+Unlock_CutthroatSkin03_Info	Bu tekneyle altın kazanın: Storming Asgard, Kapı Ustası, Uzman.
+Unlock_CutthroatSkin03_Info_Short	ÖZEL
+Unlock_CutthroatSkin04	Cutthroat için\nyeni bir boya açtınız!
+Unlock_CutthroatSkin04_Info	Monster Island parkurundaki tüm gizli paketleri bulun.
+Unlock_CutthroatSkin04_Info_Short	ÖZEL
+Unlock_RazorbackSkin02	Razorback için\nyeni bir boya açtınız!
+Unlock_RazorbackSkin02_Info	Bu tekneyle çok oyunculu yarışta altın kazanın: Area 51.
+Unlock_RazorbackSkin02_Info_Short	ÖZEL
+Unlock_RazorbackSkin03	Razorback için\nyeni bir boya açtınız!
+Unlock_RazorbackSkin03_Info	Bu tekneyle altın kazanın: Lake Powell, Kapı Ustası, Uzman.
+Unlock_RazorbackSkin03_Info_Short	ÖZEL
+Unlock_RazorbackSkin04	Razorback için\nyeni bir boya açtınız!
+Unlock_RazorbackSkin04_Info	Lost Babylon parkurundaki tüm gizli paketleri bulun.
+Unlock_RazorbackSkin04_Info_Short	ÖZEL
+Unlock_RadHazardSkin02	Rad Hazard için\nyeni bir boya açtınız!
+Unlock_RadHazardSkin02_Info	Bu tekneyle çok oyunculu yarışta altın kazanın: Seoul Stream.
+Unlock_RadHazardSkin02_Info_Short	ÖZEL
+Unlock_RadHazardSkin03	Rad Hazard için\nyeni bir boya açtınız!
+Unlock_RadHazardSkin03_Info	Bu tekneyle altın kazanın: Lost Babylon, Kapı Ustası, Uzman.
+Unlock_RadHazardSkin03_Info_Short	ÖZEL
+Unlock_RadHazardSkin04	Rad Hazard için\nyeni bir boya açtınız!
+Unlock_RadHazardSkin04_Info	Area 51 parkurundaki tüm gizli paketleri bulun.
+Unlock_RadHazardSkin04_Info_Short	ÖZEL
+Unlock_Race_Area51	Area 51\nartık Yarış modunda.
+Unlock_Race_Area51_Info	Açmak için 23,000 kredi kazanın.
+Unlock_Race_Area51_Info_Short	23,000\nKREDİ
+Unlock_Race_Asgard	Storming Asgard\nartık Yarış modunda.
+Unlock_Race_Tropical_Info	Açmak için 1,750 kredi kazanın.
+Unlock_Race_Tropical_Info_Short	1,750\nKREDİ
+Unlock_Race_Babylon	Lost Babylon\nartık Yarış modunda.
+Unlock_Race_City_Info	Açmak için 16,000 kredi kazanın.
+Unlock_Race_City_Info_Short	16,000\nKREDİ
+Unlock_Race_City	Seoul Stream\nartık Yarış modunda.
+Unlock_Race_Babylon_Info	Açmak için 8,000 kredi kazanın.
+Unlock_Race_Babylon_Info_Short	8,000\nKREDİ
+Unlock_Race_Sewers	Paris Sewers\nartık Yarış modunda.
+Unlock_Race_Stadium_Info	Açmak için 5,000 kredi kazanın.
+Unlock_Race_Stadium_Info_Short	5,000\nKREDİ
+Unlock_Race_Stadium	Tsunami Bowl\nartık Yarış modunda.
+Unlock_Race_Asgard_Info	Açmak için 500 kredi kazanın.
+Unlock_Race_Asgard_Info_Short	500\nKREDİ
+Unlock_Race_Tropical	Monster Island\nartık Yarış modunda.
+Unlock_Race_Sewers_Info	Açmak için 10,500 kredi kazanın.
+Unlock_Race_Sewers_Info_Short	10,500\nKREDİ
+Unlock_TimeTrial_Area51	Area 51\nartık Engel Parkuru modunda.
+Unlock_TimeTrial_Area51_Info	Açmak için 36,000 kredi kazanın.
+Unlock_TimeTrial_Area51_Info_Short	36,000\nKREDİ
+Unlock_TimeTrial_Asgard	Storming Asgard\nartık Engel Parkuru modunda.
+Unlock_TimeTrial_Tropical_Info	Açmak için 6,500 kredi kazanın.
+Unlock_TimeTrial_Tropical_Info_Short	6,500\nKREDİ
+Unlock_TimeTrial_Babylon	Lost Babylon\nartık Engel Parkuru modunda.
+Unlock_TimeTrial_City_Info	Açmak için 26,000 kredi kazanın.
+Unlock_TimeTrial_City_Info_Short	26,000\nKREDİ
+Unlock_TimeTrial_City	Seoul Stream\nartık Engel Parkuru modunda.
+Unlock_TimeTrial_Babylon_Info	Açmak için 11,500 kredi kazanın.
+Unlock_TimeTrial_Babylon_Info_Short	11,500\nKREDİ
+Unlock_TimeTrial_Hydroelectric	Lake Powell\nartık Engel Parkuru modunda.
+Unlock_TimeTrial_Hydroelectric_Info	Açmak için 600 kredi kazanın.
+Unlock_TimeTrial_Hydroelectric_Info_Short	600\nKREDİ
+Unlock_TimeTrial_Sewers	Paris Sewers\nartık Engel Parkuru modunda.
+Unlock_TimeTrial_Stadium_Info	Açmak için 9,000 kredi kazanın.
+Unlock_TimeTrial_Stadium_Info_Short	9,000\nKREDİ
+Unlock_TimeTrial_Stadium	Tsunami Bowl\nartık Engel Parkuru modunda.
+Unlock_TimeTrial_Asgard_Info	Açmak için 2,250 kredi kazanın.
+Unlock_TimeTrial_Asgard_Info_Short	2,250\nKREDİ
+Unlock_TimeTrial_Tropical	Monster Island\nartık Engel Parkuru modunda.
+Unlock_TimeTrial_Sewers_Info	Açmak için 17,000 kredi kazanın.
+Unlock_TimeTrial_Sewers_Info_Short	17,000\nKREDİ
+Unlock_Slalom_CourseA_Area51	Area 51 (Uzman)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseA_Area51_Info	Açmak için 55,000 kredi kazanın.
+Unlock_Slalom_CourseA_Area51_Info_Short	55,000\nKREDİ
+Unlock_Slalom_CourseA_Asgard	Storming Asgard (Uzman)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseA_Tropical_Info	Açmak için 22,000 kredi kazanın.
+Unlock_Slalom_CourseA_Tropical_Info_Short	22,000\nKREDİ
+Unlock_Slalom_CourseA_Babylon	Lost Babylon (Uzman)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseA_City_Info	Açmak için 46,000 kredi kazanın.
+Unlock_Slalom_CourseA_City_Info_Short	46,000\nKREDİ
+Unlock_Slalom_CourseA_City	Seoul Stream (Uzman)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseA_Babylon_Info	Açmak için 30,000 kredi kazanın.
+Unlock_Slalom_CourseA_Babylon_Info_Short	30,000\nKREDİ
+Unlock_Slalom_CourseA_Hydroelectric	Lake Powell (Uzman)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseA_Hydroelectric_Info	Açmak için 15,500 kredi kazanın.
+Unlock_Slalom_CourseA_Hydroelectric_Info_Short	15,500\nKREDİ
+Unlock_Slalom_CourseA_Sewers	Paris Sewers (Uzman)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseA_Stadium_Info	Açmak için 27,000 kredi kazanın.
+Unlock_Slalom_CourseA_Stadium_Info_Short	27,000\nKREDİ
+Unlock_Slalom_CourseA_Stadium	Tsunami Bowl (Uzman)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseA_Asgard_Info	Açmak için 19,000 kredi kazanın.
+Unlock_Slalom_CourseA_Asgard_Info_Short	19,000\nKREDİ
+Unlock_Slalom_CourseA_Tropical	Monster Island (Uzman)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseA_Sewers_Info	Açmak için 34,000 kredi kazanın.
+Unlock_Slalom_CourseA_Sewers_Info_Short	34,000\nKREDİ
+Unlock_Slalom_CourseB_Area51	Area 51 (Profesyonel)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseB_Area51_Info	Açmak için 42,000 kredi kazanın.
+Unlock_Slalom_CourseB_Area51_Info_Short	42,000\nKREDİ
+Unlock_Slalom_CourseB_Asgard	Storming Asgard (Profesyonel)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseB_Tropical_Info	Açmak için 7,500 kredi kazanın.
+Unlock_Slalom_CourseB_Tropical_Info_Short	7,500\nKREDİ
+Unlock_Slalom_CourseB_Babylon	Lost Babylon (Profesyonel)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseB_City_Info	Açmak için 28,000 kredi kazanın.
+Unlock_Slalom_CourseB_City_Info_Short	28,000\nKREDİ
+Unlock_Slalom_CourseB_City	Seoul Stream (Profesyonel)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseB_Babylon_Info	Açmak için 12,000 kredi kazanın.
+Unlock_Slalom_CourseB_Babylon_Info_Short	12,000\nKREDİ
+Unlock_Slalom_CourseB_Hydroelectric	Lake Powell (Profesyonel)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseB_Hydroelectric_Info	Açmak için 3,500 kredi kazanın.
+Unlock_Slalom_CourseB_Hydroelectric_Info_Short	3,500\nKREDİ
+Unlock_Slalom_CourseB_Sewers	Paris Sewers (Profesyonel)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseB_Stadium_Info	Açmak için 9,500 kredi kazanın.
+Unlock_Slalom_CourseB_Stadium_Info_Short	9,500\nKREDİ
+Unlock_Slalom_CourseB_Stadium	Tsunami Bowl (Profesyonel)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseB_Asgard_Info	Açmak için 4,500 kredi kazanın.
+Unlock_Slalom_CourseB_Asgard_Info_Short	4,500\nKREDİ
+Unlock_Slalom_CourseB_Tropical	Monster Island (Profesyonel)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseB_Sewers_Info	Açmak için 17,500 kredi kazanın.
+Unlock_Slalom_CourseB_Sewers_Info_Short	17,500\nKREDİ
+Unlock_Slalom_CourseC_Area51	Area 51 (Acemi)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseC_Area51_Info	Açmak için 31,000 kredi kazanın.
+Unlock_Slalom_CourseC_Area51_Info_Short	31,000\nKREDİ
+Unlock_Slalom_CourseC_Asgard	Storming Asgard (Acemi)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseC_Tropical_Info	Açmak için 5,500 kredi kazanın.
+Unlock_Slalom_CourseC_Tropical_Info_Short	5,500\nKREDİ
+Unlock_Slalom_CourseC_Babylon	Lost Babylon (Acemi)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseC_City_Info	Açmak için 25,000 kredi kazanın.
+Unlock_Slalom_CourseC_City_Info_Short	25,000\nKREDİ
+Unlock_Slalom_CourseC_City	Seoul Stream (Acemi)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseC_Babylon_Info	Açmak için 11,000 kredi kazanın.
+Unlock_Slalom_CourseC_Babylon_Info_Short	11,000\nKREDİ
+Unlock_Slalom_CourseC_Hydroelectric	Lake Powell (Acemi)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseC_Hydroelectric_Info	Açmak için 200 kredi kazanın.
+Unlock_Slalom_CourseC_Hydroelectric_Info_Short	200\nKREDİ
+Unlock_Slalom_CourseC_Sewers	Paris Sewers (Acemi)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseC_Stadium_Info	Açmak için 8,500 kredi kazanın.
+Unlock_Slalom_CourseC_Stadium_Info_Short	8,500\nKREDİ
+Unlock_Slalom_CourseC_Stadium	Tsunami Bowl (Acemi)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseC_Asgard_Info	Açmak için 2,000 kredi kazanın.
+Unlock_Slalom_CourseC_Asgard_Info_Short	2,000\nKREDİ
+Unlock_Slalom_CourseC_Tropical	Monster Island (Acemi)\nartık Kapı Ustası modunda.
+Unlock_Slalom_CourseC_Sewers_Info	Açmak için 16,500 kredi kazanın.
+Unlock_Slalom_CourseC_Sewers_Info_Short	16,500\nKREDİ
+Unlock_ChampC1	Milk Run Şampiyonası\nartık oynanabilir.
+Unlock_ChampC1_Info	Açmak için 1,000 kredi kazanın.
+Unlock_ChampC1_Info_Short	1,000\nKREDİ
+Unlock_ChampC2	Crunchy Mouse Şampiyonası\nartık oynanabilir.
+Unlock_ChampC2_Info	Açmak için 2,500 kredi kazanın.
+Unlock_ChampC2_Info_Short	2,500\nKREDİ
+Unlock_ChampB1	Supatomic GP Şampiyonası\nartık oynanabilir.
+Unlock_ChampB1_Info	Açmak için 7,000 kredi kazanın.
+Unlock_ChampB1_Info_Short	7,000\nKREDİ
+Unlock_ChampB2	Hammer Şampiyonası\nartık oynanabilir.
+Unlock_ChampB2_Info	Açmak için 10,000 kredi kazanın.
+Unlock_ChampB2_Info_Short	10,000\nKREDİ
+Unlock_ChampB3	Vector Unit GP Şampiyonası\nartık oynanabilir.
+Unlock_ChampB3_Info	Açmak için 13,000 kredi kazanın.
+Unlock_ChampB3_Info_Short	13,000\nKREDİ
+Unlock_ChampA1	Experts Only Şampiyonası\nartık oynanabilir.
+Unlock_ChampA1_Info	Açmak için 20,000 kredi kazanın.
+Unlock_ChampA1_Info_Short	20,000\nKREDİ
+Unlock_ChampA2	Bull Man Şampiyonası\nartık oynanabilir.
+Unlock_ChampA2_Info	Açmak için 32,000 kredi kazanın.
+Unlock_ChampA2_Info_Short	32,000\nKREDİ
+Unlock_ChampA3	Hurricane GP Şampiyonası\nartık oynanabilir.
+Unlock_ChampA3_Info	Açmak için 40,000 kredi kazanın.
+Unlock_ChampA3_Info_Short	40,000\nKREDİ
+Unlock_ChampA4	Needle GP Şampiyonası\nartık oynanabilir.
+Unlock_ChampA4_Info	Açmak için 50,000 kredi kazanın.
+Unlock_ChampA4_Info_Short	50,000\nKREDİ
+Unlock_ChampA5	Boom Boom GP Şampiyonası\nartık oynanabilir.
+Unlock_ChampA5_Info	Açmak için 60,000 kredi kazanın.
+Unlock_ChampA5_Info_Short	60,000\nKREDİ
+Copilot_000	Burası yat kulübü değil.
+Copilot_001	Turbo bitmek üzere!
+Copilot_002	Bir dahaki sefer hep vardır, değil mi?
+Copilot_003	Turbo devrede.
+Copilot_004	Turbo devrede.
+Copilot_005	Turbo devrede.
+Copilot_006	Zafer turboyla gelir!
+Copilot_007	Zafer turboyla gelir!
+Copilot_008	Turbo bitmek üzere!
+Copilot_009	Turbo devrede.
+Copilot_010	Bu kadarı da iş görür.
+Copilot_011	Yolcu gemilerinin adam aradığını duydum.
+Copilot_012	Her zaman bir yolcu gemisinde iş bulabilirsin.
+Copilot_013	Esneme... a, a... bitirdik mi?
+Copilot_014	Bunun görünüşü hiç hoşuma gitmedi!
+Copilot_015	Bunun görünüşü hiç hoşuma gitmedi!
+Copilot_016	Kapı açıldı.
+Copilot_017	Kapı açıldı.
+Copilot_018	Harika iş!
+Copilot_019	Harika iş!
+Copilot_020	Vay canına!
+Copilot_021	Vay canına!
+Copilot_022	Vay canına!
+Copilot_023	Tamam, buna razıyım.
+Copilot_024	Bayıldım!
+Copilot_025	Bayıldım!
+Copilot_026	Albuquerque'de sola dönmememiz gerektiğini biliyordum.
+Copilot_027	İzi güzel kullandın.
+Copilot_028	İzi güzel kullandın.
+Copilot_029	İzi güzel kullandın.
+Copilot_030	Güzel sürüş.
+Copilot_031	Güzel sürüş.
+Copilot_032	Fena değil, fena değil.
+Copilot_033	Fena değil, fena değil.
+Copilot_034	Rampa geliyor.
+Copilot_035	Rampa geliyor.
+Copilot_036	Rampa kalktı.
+Copilot_037	Rampa kalktı.
+Copilot_038	Rampa kalktı.
+Copilot_039	Kesinlikle geliştirilecek yanları var.
+Copilot_040	Turbo bitmek üzere!
+Copilot_041	Turbo bitmek üzere!
+Copilot_042	Vay, ucuz atlattık!
+Copilot_043	Vay, ucuz atlattık!
+Copilot_044	Bu acıtacak!
+Copilot_045	Bu acıtacak!
+Copilot_046	Bu acıtacak!
+Copilot_047	Bu acıtacak!
+Copilot_048	Dalgalar çalışıyor.
+Copilot_049	Dalgalar çalışıyor.
+Copilot_050	Dalgalar çalışıyor.
+Copilot_051	Dalgalar çalışıyor.
+Copilot_052	Dalgalar çalışıyor.
+Copilot_053	Neredeyse yakalamıştık.
+Copilot_054	Turbo hazır.
+Copilot_055	Turbo hazır.
+Copilot_056	Turbo bitmek üzere!
+Copilot_057	Turbo bitmek üzere!
+Copilot_058	Tamam, izin içindeyiz.
+Copilot_059	Ne bitiriş ama!
+Copilot_060	Ne bitiriş ama!
+Copilot_061	Yuuhu!
+Copilot_062	Yuuhu!
+Copilot_063	Evet!
+Copilot_064	Evet!
+Copilot_065	Kapı açıldı.
+Copilot_066	Bir kapı açtın.
+Copilot_067	Dalga makinelerini çalıştırdın.
+Copilot_068	Dalga makinelerini çalıştırdın.
+Copilot_069	Kazandın!
+Copilot_070	Haha! Kazandın!
+Copilot_071	Haha! Kazandın!
+Copilot_072	Zıplamadan önce turbo lazım.
+Copilot_073	Turbo yoksa zıplama da yok.
+Copilot_074	Turbo yoksa zıplama da yok.
+Copilot_075	Turbo yoksa zıplama da yok.
+Copilot_076	Zıplamadan önce turbo lazım.
+Copilot_077	Turbo yoksa zıplama da yok.
+Copilot_078	Oraya turbo zıplayışıyla ulaşabiliriz.
+Copilot_079	Oraya turbo zıplayışıyla ulaşabiliriz.
+Copilot_080	Oraya turbo zıplayışıyla ulaşabiliriz.
+Copilot_081	Bir turbo gücü almamız lazım.
+Copilot_082	Bir turbo gücü almamız lazım.
+Copilot_083	Bir turbo gücü almamız lazım.
+Copilot_084	Turbo almadan bu işe yaramaz.
+Copilot_085	Turbo almadan bu işe yaramaz.
+Copilot_086	Turbo zıplayışıyla onu alabilirdik.
+Copilot_087	Turbo almadan bu işe yaramaz.
+Copilot_088	Bir kapı açtın.
+Copilot_089	Yiiii-huuu!
+Copilot_090	Yiiii-huuu!
+Copilot_091	Yiiii-haaa!
+Copilot_092	Yiiii-haaa!
+Copilot_093	Hım... acaba bu ne işe yarıyor.
+Copilot_094	Hım... acaba bu ne işe yarıyor.
+Copilot_095	Hey hey... kim birinci oldu? Aa... sen değil.
+Copilot_096	Hey hey... kim birinci oldu? Aa... sen değil.
+Copilot_097	Vay!
+Copilot_098	Vay!
+Copilot_099	Vay!
+Copilot_100	Vay!
+Copilot_101	Bu da ne ****?
+Copilot_102	Bu da ne...
+Copilot_103	Ah! Bu da ne...
+Copilot_104	Bu da ne...
+Copilot_105	Az önce aldığın şeyin ne olduğunu biliyor musun?
+Copilot_106	Hey, kazan... eh, kaybettik.
+Copilot_107	He he, güzel, kazandık... eh, kazanamadık.
+Copilot_108	Hey, kazandık! ... eh, pek sayılmaz.
+Copilot_109	Of, berbatız.
+Copilot_110	Şey, patlamış mısır ister misin?
+Copilot_111	Zafer!
+Copilot_112	Zafer!
+Copilot_113	Bir daha deneyelim. Ama bu sefer turboyu kullan.
+Copilot_114	Bir daha deneyelim. Ama bu sefer turboyu kullan.
+Copilot_115	Ah... onları geçtin sanmıştım!
+Copilot_116	Bu çılgınlık!
+Copilot_117	Bu çılgınlık!
+Copilot_118	Bu çılgınlık!
+Copilot_119	Bu delilik, bu delilik, bu delilik!
+Copilot_120	Bu delilik!
+Copilot_121	Bu delilik!
+Copilot_122	Bu delilik!
+Copilot_123	Bu çılgıncaydı!
+Copilot_124	Bu harikaydı!
+Copilot_125	Bu inanılmazdı.
+Copilot_126	Yok, sorun değil. Eminim "teknede" bir şey vardır.
+Copilot_127	Aşağısı epey uzak.
+Copilot_128	Aşağısı epey uzak.
+Copilot_129	Aşağısı epey uzak.
+Copilot_130	Bu inanılmazdı.
+Copilot_131	Ahhh... tatlı, tatlı altın.
+Copilot_132	Hâlâ ilk üçteyiz.
+Copilot_133	Eh, sağlığımız yerinde ya.
+Copilot_134	Eh, sağlığımız yerinde ya.
+Copilot_135	Parlıyor. Önemli olmalı.
+Copilot_136	Parlıyor. Önemli olmalı.
+Copilot_137	Parlıyor. Önemli olmalı.
+Copilot_138	Oooo... parlak.
+Copilot_139	Oooo... parlak.
+Copilot_140	Peki, turboyu neden kullanmadığına dair tek bir iyi neden söyle.
+Copilot_141	Bir kapı açtın.
+Copilot_142	İşte bu tarihe geçer.
+Copilot_143	Aman, aman, aman, aman!
+Copilot_144	Aman, aman, aman, aman!
+Copilot_145	Olamaaaz!
+Copilot_146	Artık her şeyi gördüm.
+Copilot_147	Artık her şeyi gördüm.
+Copilot_148	Artık her şeyi gördüm.
+Copilot_149	İyi iş.
+Copilot_150	Tebrikler. İlk içkiler benden.
+Copilot_151	Bir fikrim var: Bir dahaki sefere turbonu kullan.
+Copilot_152	Sorun değil, bir planım var: Bir dahaki sefere daha az kaybedelim.
+Copilot_153	Bir dahaki sefere ben sürerim.
+Copilot_154	Bir fikrim var: Bir dahaki sefere turbonu kullan.
+Copilot_155	Mmm... birincilik... bayılıyorum.
+Copilot_156	Mmm... güzel, parlak şey.
+Copilot_157	Kürsüye çıktın.
+Copilot_158	Biliyor musun, altının rengine bayılıyorum.
+Copilot_159	Şu şey önemli görünüyor. Alalım.
+Copilot_160	Şu şey önemli görünüyor. Alalım.
+Copilot_161	Bak, bir madalyon.
+Copilot_162	Bak, bir madalyon.
+Copilot_163	Şu madalyonu alalım.
+Copilot_164	Mmm... birincilik... bayılıyorum.
+Copilot_165	Ben buna razı olmamıştım!
+Copilot_166	Ben buna razı olmamıştım!
+Copilot_167	Ben buna razı olmamıştım!
+Copilot_168	Hey, buradan evim görünüyor.
+Copilot_169	Hey, buradan evim görünüyor.
+Copilot_170	Ha ha... berbatız.
+Copilot_171	Evet... kay... bettik.
+Copilot_172	Evet... kay... bettik.
+Copilot_173	Bir fikrim var: Bir dahaki sefere turbonu kullan.
+Copilot_174	Bir fikrim var: Bir dahaki sefere turbonu kullan.
+Copilot_175	Oh... bittiğine sevindim.
+Copilot_176	Tamam, anahtarları ver. Ben sürüyorum.
+Copilot_177	Şu madalyonu alalım.
+Copilot_178	Güzel, gizli bir... şey buldun.
+Copilot_179	Güzel, gizli bir... şey buldun.
+Copilot_180	Üzülme, eminim suç teknededir.
+Copilot_181	Üzülme, eminim suç teknededir.
+Copilot_182	Turbonu kullansan daha iyi olurduk.
+Copilot_183	Tebrikler. İlk içkiler benden.
+Copilot_184	Geri dönebilir miyiz? Galiba çarpmayı unuttuğumuz birkaç duvar kaldı.
+Copilot_185	Geri dönebilir miyiz? Galiba çarpmayı unuttuğumuz birkaç duvar kaldı.
+Copilot_186	Geri dönebilir miyiz? Galiba çarpmayı unuttuğumuz birkaç duvar kaldı.
+Copilot_187	Geri dönebilir miyiz? Galiba cüzdanımı düşürdüm.
+Copilot_188	Geri dönebilir miyiz? Galiba anahtarlarımı düşürdüm.
+Copilot_189	Geri dönebilir miyiz? Galiba anahtarlarımı düşürdüm.
+Copilot_190	Bir dahaki sefere ben sürebilir miyim?
+Copilot_191	Bir dahaki sefere ben sürebilir miyim?
+Copilot_192	Turbonu kullansaydın süremiz çok daha iyi olurdu.
+Copilot_193	Müthiş. Tek kelimeyle müthiş.
+Copilot_194	Müthiş. Tek kelimeyle müthiş.
+Copilot_195	Sen istifçi misin? O şeyin ne işe yaradığını biliyor musun?
+Copilot_196	Sen istifçi misin? O şeyin ne işe yaradığını biliyor musun?
+Copilot_197	Sen istifçi misin? O şeyin ne işe yaradığını biliyor musun?
+Copilot_198	Bayanlar baylar, bu muhteşemdi!
+Copilot_199	Bayanlar baylar, bu muhteşemdi!
+Copilot_200	Bayanlar baylar, bu muhteşemdi!
+Copilot_201	Topladığımız turbo ancak kullanırsan işe yarar.
+Copilot_202	Topladığımız turbo ancak kullanırsan işe yarar.
+Copilot_203	Aman anam!
+Copilot_204	Aman anam!
+Copilot_205	Neyse, kazanmak her şey değil.
+Copilot_206	Üçüncülük. O da bir kupa.
+Copilot_207	Üçüncülük. Eh, kürsüye çıktık.
+Copilot_208	İkincilik! Onları geçtin sanmıştım.
+Copilot_209	İkincilik! Onları geçtin sanmıştım.
+Copilot_210	İkincilik, fena değil...
+Copilot_211	Eh, bu her gün görülecek bir şey değil.
+Copilot_212	Hey, sesime ne oldu?
+Copilot_213	Hey, sesime ne oldu?
+Copilot_214	Hey, sesime ne oldu?
+Copilot_215	Hey, sesime ne oldu?
+Copilot_216	Toto, artık Kansas'ta değiliz.
+Copilot_217	Iıı... bu tuhaf.
+Copilot_218	Iıı... bu tuhaf.
+Copilot_219	Iıı... bu tuhaf.
+Copilot_220	Hey, sesime ne oldu?
+Copilot_221	Toto, artık Kansas'ta değiliz.
+Copilot_222	Hey, sesime ne oldu?
+Copilot_223	Bu arada, dünyada...
+Copilot_224	Oh, her şey normale döndü.
+Copilot_225	Oh, her şey normale döndü.
+Copilot_226	Turbomuz var, kullanalım.
+Copilot_227	Turbomuz var.
+Copilot_228	Turbo hazır.
+Copilot_229	Turbomuz var, kullanalım.
+Copilot_230	Turbo hazır.
+Copilot_231	Turbo hazır.
+Copilot_232	Turbo devrede.
+Copilot_233	Turbo hazır.
+Copilot_234	Turbo hazır.
+Copilot_235	Turbo hazır.
+Option_Track_Pack01Track01_Info	Bütün o teknelerin ve uçakların nereye kaybolduğunu hiç merak ettiniz mi? Öğrenmek üzeresiniz.
+Unlock_Race_Pack01Track01	Bermuda Triangle: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_Race_Pack01Track01_Info	Açmak için 48,000 kredi kazanın.
+Unlock_Race_Pack01Track01_Info_Short	48,000\nKREDİ
+Unlock_Slalom_CourseC_Pack01Track01	Bermuda Triangle: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_Slalom_CourseC_Pack01Track01_Info	Açmak için 52,000 kredi kazanın.
+Unlock_Slalom_CourseC_Pack01Track01_Info_Short	52,000\nKREDİ
+Unlock_Slalom_CourseB_Pack01Track01	Bermuda Triangle: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_Slalom_CourseB_Pack01Track01_Info	Açmak için 53,000 kredi kazanın.
+Unlock_Slalom_CourseB_Pack01Track01_Info_Short	53,000\nKREDİ
+Unlock_Slalom_CourseA_Pack01Track01	Bermuda Triangle: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_Slalom_CourseA_Pack01Track01_Info	Açmak için 58,000 kredi kazanın.
+Unlock_Slalom_CourseA_Pack01Track01_Info_Short	58,000\nKREDİ
+Unlock_TimeTrial_Pack01Track01	Bermuda Triangle: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_TimeTrial_Pack01Track01_Info	Açmak için 56,000 kredi kazanın.
+Unlock_TimeTrial_Pack01Track01_Info_Short	56,000\nKREDİ
+Option_Track_Pack01Track02_Info	Kaleleri, yel değirmenlerini, dalgaları, topları, patlayan mayınları ve kafa kafaya çarpışmaları karıştırınca ne çıkar? Doğru. Müthiş bir şey çıkar.
+Unlock_Race_Pack01Track02	Castle Von Boom: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_Race_Pack01Track02_Info	Açmak için 37,000 kredi kazanın.
+Unlock_Race_Pack01Track02_Info_Short	37,000\nKREDİ
+Unlock_Slalom_CourseC_Pack01Track02	Castle Von Boom: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_Slalom_CourseC_Pack01Track02_Info	Açmak için 43,000 kredi kazanın.
+Unlock_Slalom_CourseC_Pack01Track02_Info_Short	43,000\nKREDİ
+Unlock_Slalom_CourseB_Pack01Track02	Castle Von Boom: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_Slalom_CourseB_Pack01Track02_Info	Açmak için 45,000 kredi kazanın.
+Unlock_Slalom_CourseB_Pack01Track02_Info_Short	45,000\nKREDİ
+Unlock_Slalom_CourseA_Pack01Track02	Castle Von Boom: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_Slalom_CourseA_Pack01Track02_Info	Açmak için 49,000 kredi kazanın.
+Unlock_Slalom_CourseA_Pack01Track02_Info_Short	49,000\nKREDİ
+Unlock_TimeTrial_Pack01Track02	Castle Von Boom: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_TimeTrial_Pack01Track02_Info	Açmak için 44,000 kredi kazanın.
+Unlock_TimeTrial_Pack01Track02_Info_Short	44,000\nKREDİ
+Option_Track_Pack01Track03_Info	Volkanik sarsıntılar kayıp Atlantis kentini Ege Denizi'nin bulanık derinliklerinden yükseltti. Dikkatli olun, bölge hâlâ çok hareketli.
+Unlock_Race_Pack01Track03	Atlantis: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_Race_Pack01Track03_Info	Açmak için 29,000 kredi kazanın.
+Unlock_Race_Pack01Track03_Info_Short	29,000\nKREDİ
+Unlock_Slalom_CourseC_Pack01Track03	Atlantis: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_Slalom_CourseC_Pack01Track03_Info	Açmak için 32,500 kredi kazanın.
+Unlock_Slalom_CourseC_Pack01Track03_Info_Short	32,500\nKREDİ
+Unlock_Slalom_CourseB_Pack01Track03	Atlantis: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_Slalom_CourseB_Pack01Track03_Info	Açmak için 35,000 kredi kazanın.
+Unlock_Slalom_CourseB_Pack01Track03_Info_Short	35,000\nKREDİ
+Unlock_Slalom_CourseA_Pack01Track03	Atlantis: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_Slalom_CourseA_Pack01Track03_Info	Açmak için 41,000 kredi kazanın.
+Unlock_Slalom_CourseA_Pack01Track03_Info_Short	41,000\nKREDİ
+Unlock_TimeTrial_Pack01Track03	Atlantis: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_TimeTrial_Pack01Track03_Info	Açmak için 39,000 kredi kazanın.
+Unlock_TimeTrial_Pack01Track03_Info_Short	39,000\nKREDİ
+Unlock_Pack01Boat01Skin02	Whiplash için\nyeni bir boya açtınız!
+Unlock_Pack01Boat01Skin02_Info	Bu tekneyle altın kazanın: Castle Von Boom, Engel Parkuru.
+Unlock_Pack01Boat01Skin02_Info_Short	ÖZEL
+Unlock_Pack01Boat01Skin03	Whiplash için\nyeni bir boya açtınız!
+Unlock_Pack01Boat01Skin03_Info	Bu tekneyle çok oyunculu yarışta altın kazanın: Atlantis.
+Unlock_Pack01Boat01Skin03_Info_Short	ÖZEL
+Unlock_Pack01Boat01Skin04	Whiplash için\nyeni bir boya açtınız!
+Unlock_Pack01Boat01Skin04_Info	Bermuda Triangle parkurundaki tüm gizli paketleri bulun.
+Unlock_Pack01Boat01Skin04_Info_Short	ÖZEL
+Unlock_Pack01Boat02Skin02	Psyclone için\nyeni bir boya açtınız!
+Unlock_Pack01Boat02Skin02_Info	Bu tekneyle altın kazanın: Bermuda Triangle, Yarış.
+Unlock_Pack01Boat02Skin02_Info_Short	ÖZEL
+Unlock_Pack01Boat02Skin03	Psyclone için\nyeni bir boya açtınız!
+Unlock_Pack01Boat02Skin03_Info	Bu tekneyle çok oyunculu yarışta altın kazanın: Castle Von Boom.
+Unlock_Pack01Boat02Skin03_Info_Short	ÖZEL
+Unlock_Pack01Boat02Skin04	Psyclone için\nyeni bir boya açtınız!
+Unlock_Pack01Boat02Skin04_Info	Atlantis parkurundaki tüm gizli paketleri bulun.
+Unlock_Pack01Boat02Skin04_Info_Short	ÖZEL
+Unlock_VectorSkin04	Vector için\nyeni bir boya açtınız!
+Unlock_VectorSkin04_Info	Bu tekneyle altın kazanın: Atlantis, Kapı Ustası, Acemi.
+Unlock_VectorSkin04_Info_Short	ÖZEL
+Unlock_DamSkin04	Damn the Torpedoes için\nyeni bir boya açtınız!
+Unlock_DamSkin04_Info	Bu tekneyle altın kazanın: Castle Von Boom, Kapı Ustası, Acemi.
+Unlock_DamSkin04_Info_Short	ÖZEL
+Unlock_MissBSkin04	Miss Behave için\nyeni bir boya açtınız!
+Unlock_MissBSkin04_Info	Bu tekneyle altın kazanın: Bermuda Triangle, Kapı Ustası, Acemi.
+Unlock_MissBSkin04_Info_Short	ÖZEL
+Unlock_ThresherSkin04	Thresher için\nyeni bir boya açtınız!
+Unlock_ThresherSkin04_Info	Bu tekneyle altın kazanın: Castle Von Boom, Kapı Ustası, Profesyonel.
+Unlock_ThresherSkin04_Info_Short	ÖZEL
+Unlock_TidalBladeSkin04	Tidal Blade için\nyeni bir boya açtınız!
+Unlock_TidalBladeSkin04_Info	Bu tekneyle altın kazanın: Bermuda Triangle, Kapı Ustası, Profesyonel.
+Unlock_TidalBladeSkin04_Info_Short	ÖZEL
+Unlock_BansheeSkin04	Banshee için\nyeni bir boya açtınız!
+Unlock_BansheeSkin04_Info	Bu tekneyle altın kazanın: Atlantis, Kapı Ustası, Profesyonel.
+Unlock_BansheeSkin04_Info_Short	ÖZEL
+Unlock_CutthroatSkin05	Cutthroat için\nyeni bir boya açtınız!
+Unlock_CutthroatSkin05_Info	Bu tekneyle altın kazanın: Atlantis, Yarış.
+Unlock_CutthroatSkin05_Info_Short	ÖZEL
+Unlock_RazorbackSkin05	Razorback için\nyeni bir boya açtınız!
+Unlock_RazorbackSkin05_Info	Bu tekneyle altın kazanın: Bermuda Triangle, Engel Parkuru.
+Unlock_RazorbackSkin05_Info_Short	ÖZEL
+Unlock_RadHazardSkin05	Rad Hazard için\nyeni bir boya açtınız!
+Unlock_RadHazardSkin05_Info	Castle Von Boom parkurundaki tüm gizli paketleri bulun.
+Unlock_RadHazardSkin05_Info_Short	ÖZEL
+BoatBody_Pack01Boat01_Info	"Bu şey nasıl yüzüyor ki?!" diye sorabilirsiniz. Önemli değil. Bilmeniz gereken tek şey hızlı ve çevik olduğu, virajları da kahvaltıda yediği.
+Unlock_Pack01Boat01	Whiplash: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_Pack01Boat01_Info	Açmak için 27,500 kredi kazanın.
+Unlock_Pack01Boat01_Info_Short	27,500\nKREDİ
+BoatBody_Pack01Boat02_Info	Eski bir kaçakçılık işinden kurtarılan Psyclone'un 8000 beygirlik pervanesi hortumların gücünü emrinize verir. Suda da havada da delice hızlıdır... kontrol edebilirseniz.
+Unlock_Pack01Boat02	Psyclone: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_Pack01Boat02_Info	Açmak için 33,000 kredi kazanın.
+Unlock_Pack01Boat02_Info_Short	33,000\nKREDİ
+BoatBody_VectorX_Info	Vector teknesinin baştan aşağı değiştirilmiş hâli.
+Unlock_VectorX	Vector X: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_VectorX_Info	Açmak için 100,000 kredi kazanın.
+Unlock_VectorX_Info_Short	100,000\nKREDİ
+BoatBody_DamX_Info	Damn the Torpedoes teknesinin baştan aşağı değiştirilmiş hâli.
+Unlock_DamX	DT X: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_DamX_Info	Açmak için 120,000 kredi kazanın.
+Unlock_DamX_Info_Short	120,000\nKREDİ
+BoatBody_MissBX_Info	Miss Behave teknesinin baştan aşağı değiştirilmiş hâli.
+Unlock_MissBX	Miss Behave X: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_MissBX_Info	Açmak için 140,000 kredi kazanın.
+Unlock_MissBX_Info_Short	140,000\nKREDİ
+BoatBody_ThresherX_Info	Thresher teknesinin baştan aşağı değiştirilmiş hâli.
+Unlock_ThresherX	Thresher X: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_ThresherX_Info	Açmak için 160,000 kredi kazanın.
+Unlock_ThresherX_Info_Short	160,000\nKREDİ
+BoatBody_TidalBladeX_Info	Tidal Blade teknesinin baştan aşağı değiştirilmiş hâli.
+Unlock_TidalBladeX	Tidal Blade X: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_TidalBladeX_Info	Açmak için 180,000 kredi kazanın.
+Unlock_TidalBladeX_Info_Short	180,000\nKREDİ
+BoatBody_BansheeX_Info	Banshee teknesinin baştan aşağı değiştirilmiş hâli.
+Unlock_BansheeX	Banshee X: yalnızca Tempest Pack tam sürüm sahipleri için!
+Unlock_BansheeX_Info	Açmak için 200,000 kredi kazanın.
+Unlock_BansheeX_Info_Short	200,000\nKREDİ
+Option_Championship_Pack01ChampA1_Info	Yalnızca Uzman tekneleri. 5 etkinlik, hepsi kapalı parkur.
+Pack01ChampA1_Done_Info	Tebrikler, Lap It Up Şampiyonasını tamamladınız!
+Pack01ChampA1_Event1	Tur 1/5\nCastle Von Boom\nEngel Parkuru
+Pack01ChampA1_Event2	Tur 2/5\nTsunami Bowl\nKapı Ustası
+Pack01ChampA1_Event3	Tur 3/5\nMonster Island\nYarış
+Pack01ChampA1_Event4	Tur 4/5\nParis Sewers\nKapı Ustası
+Pack01ChampA1_Event5	Tur 5/5\nAtlantis\nYarış
+Unlock_Pack01ChampA1	Lap It Up Şampiyonası\nartık oynanabilir.
+Unlock_Pack01ChampA1_Info	Bu Şampiyonayı açmak için Castle Von Boom Yarışında Psyclone ile altın kazanın.
+Unlock_Pack01ChampA1_Info_Short	ÖZEL
+Option_Championship_Pack01ChampA2_Info	Yalnızca Uzman tekneleri. 6 etkinlik, hepsi noktadan noktaya.
+Pack01ChampA2_Done_Info	Tebrikler, Mad Dash Şampiyonasını tamamladınız!
+Pack01ChampA2_Event1	Tur 1/6\nLost Babylon\nYarış
+Pack01ChampA2_Event2	Tur 2/6\nStorming Asgard\nEngel Parkuru
+Pack01ChampA2_Event3	Tur 3/6\nSeoul Stream\nKapı Ustası
+Pack01ChampA2_Event4	Tur 4/6\nArea 51\nYarış
+Pack01ChampA2_Event5	Tur 5/6\nLake Powell\nEngel Parkuru
+Pack01ChampA2_Event6	Tur 6/6\nBermuda Triangle\nYarış
+Unlock_Pack01ChampA2	Mad Dash Şampiyonası\nartık oynanabilir.
+Unlock_Pack01ChampA2_Info	Bu Şampiyonayı açmak için Bermuda Triangle Yarışında Whiplash ile altın kazanın.
+Unlock_Pack01ChampA2_Info_Short	ÖZEL
+Option_Championship_Pack01ChampA3_Info	Yalnızca Uzman tekneleri. 11 etkinlik, hepsi Yarış.
+Pack01ChampA3_Done_Info	Tebrikler, Tempest Şampiyonasını tamamladınız!
+Pack01ChampA3_Event1	Tur 1/11\nAtlantis\nYarış
+Pack01ChampA3_Event2	Tur 2/11\nSeoul Stream\nYarış
+Pack01ChampA3_Event3	Tur 3/11\nStorming Asgard\nYarış
+Pack01ChampA3_Event4	Tur 4/11\nLost Babylon\nYarış
+Pack01ChampA3_Event5	Tur 5/11\nBermuda Triangle\nYarış
+Pack01ChampA3_Event6	Tur 6/11\nMonster Island\nYarış
+Pack01ChampA3_Event7	Tur 7/11\nArea 51\nYarış
+Pack01ChampA3_Event8	Tur 8/11\nParis Sewers\nYarış
+Pack01ChampA3_Event9	Tur 9/11\nTsunami Bowl\nYarış
+Pack01ChampA3_Event10	Tur 10/11\nLake Powell\nYarış
+Pack01ChampA3_Event11	Tur 11/11\nCastle Von Boom\nYarış
+Unlock_Pack01ChampA3	Tempest Şampiyonası\nartık oynanabilir.
+Unlock_Pack01ChampA3_Info	Bu Şampiyonayı açmak için Lap It Up ve Mad Dash Şampiyonalarını açın.
+Unlock_Pack01ChampA3_Info_Short	ÖZEL

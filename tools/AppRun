@@ -1,10 +1,31 @@
 #!/bin/sh
 # Hydro Thunder Hurricane (recompilado) - AppRun
 # Nada e gravado dentro da imagem (somente leitura): configuracao, logs e cache
-# ficam em ${XDG_DATA_HOME:-~/.local/share}/HydroThunderRecompiled.
+# ficam em ${XDG_DATA_HOME:-~/.local/share}/HydroThunderRecompiled, ou na pasta
+# que o RecompLauncher der.
 APPDIR="${APPDIR:-$(dirname -- "$(readlink -f -- "$0")")}"
 export APPDIR
-DATA="${XDG_DATA_HOME:-$HOME/.local/share}/HydroThunderRecompiled"
+# A Steam fecha o jogo mandando SIGTERM a todos os processos de uma vez, inclusive ao que mantem
+# esta imagem montada: o jogo perdia os proprios arquivos no meio da saida e congelava. Aqui a imagem
+# e aberta de novo por um processo que ignora esse sinal e so termina depois do jogo; os sinais
+# voltam ao normal no AppRun de dentro, que os repassa ao jogo.
+if [ -z "${HTH_HELD:-}" ] && [ -f "${APPIMAGE:-}" ] && grep -q " $APPDIR fuse" /proc/mounts 2>/dev/null &&
+   env --default-signal=TERM true 2>/dev/null; then
+  export HTH_HELD=1
+  trap '' TERM INT HUP
+  exec "$APPIMAGE" "$@"
+elif [ "${HTH_HELD:-}" = 1 ]; then
+  export HTH_HELD=2
+  exec env --default-signal=TERM,INT,HUP "$APPDIR/AppRun" "$@"
+fi
+# RecompLauncher prepara os arquivos do jogo por aqui, sem janela: as linhas de progresso saem na saida padrao.
+if [ "${1:-}" = "--prepare" ]; then
+  exec "$APPDIR/usr/bin/ht-import" "$@"
+fi
+held=${HTH_HELD:-}
+unset HTH_HELD
+
+DATA="${RECOMPLAUNCHER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/HydroThunderRecompiled}"
 LOGDIR="$DATA/logs"
 mkdir -p "$LOGDIR" 2>/dev/null || LOGDIR="${TMPDIR:-/tmp}"
 LOG="$LOGDIR/appimage-launch.log"
@@ -29,6 +50,8 @@ child=$!
 trap 'kill -TERM "$child" 2>/dev/null' TERM INT HUP
 wait "$child"
 rc=$?
+# O sinal interrompe o wait: espera o jogo terminar de fechar antes de soltar a imagem.
+while kill -0 "$child" 2>/dev/null; do wait "$child"; rc=$?; done
 trap - TERM INT HUP
 if [ "$rc" -ne 0 ] && [ $(( $(date +%s) - start )) -lt 15 ]; then
   msg="Hydro Thunder fechou ao iniciar (codigo $rc).
@@ -37,5 +60,9 @@ Detalhes em: $LOG"
   elif command -v zenity >/dev/null 2>&1; then zenity --error --title="Hydro Thunder" --text="$msg"
   elif command -v notify-send >/dev/null 2>&1; then notify-send "Hydro Thunder" "$msg"
   fi
+fi
+# O processo que segura esta imagem ignora o sinal de saida: termina quando ela e solta aqui.
+if [ "$held" = 2 ]; then
+  fusermount3 -uz "$APPDIR" 2>/dev/null || fusermount -uz "$APPDIR" 2>/dev/null
 fi
 exit "$rc"

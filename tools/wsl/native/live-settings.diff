@@ -1,0 +1,995 @@
+--- a/sdk/src/graphics/graphics_system.cpp
++++ b/sdk/src/graphics/graphics_system.cpp
+@@ -162,6 +162,9 @@
+         auto next_deadline = SteadyClock::now();
+         while (vsync_worker_running_) {
+           const bool vsync = REXCVAR_GET(vsync);
++          // HydroThunderPORT: the player may change the rate while the game runs.
++          kernel::xboxkrnl::VdQueryVideoMode(&video_mode);
++          refresh_rate_hz = std::max(1.0, double(float(video_mode.refresh_rate)));
+           const double hz = vsync ? refresh_rate_hz : 1000.0;
+           const auto period = std::chrono::duration_cast<SteadyClock::duration>(
+               std::chrono::duration<double>(1.0 / hz));
+--- a/src/device.cpp
++++ b/src/device.cpp
+@@ -6,6 +6,7 @@
+ #include "queries.h"
+ 
+ #include <rex/cvar.h>
++#include <rex/filesystem.h>
+ #include <rex/logging.h>
+ #include <rex/ui/window.h>
+ #ifdef __linux__
+@@ -18,6 +19,7 @@
+ #include <chrono>
+ #include <cstdio>
+ #include <cstring>
++#include <filesystem>
+ #include <functional>
+ #include <iterator>
+ #include <mutex>
+@@ -61,6 +63,9 @@
+ REXCVAR_DEFINE_BOOL(native_x_renderer_validation, false, "NativeXRenderer",
+                     "UFC3MONS diagnostic: DiligentCore and Vulkan validation (needs the Vulkan SDK's validation layer); "
+                     "messages go to the log");
++REXCVAR_DECLARE(int32_t, native_x_renderer_picture_turn);
++REXCVAR_DEFINE_INT32(native_x_renderer_display_hz, 0, "NativeXRenderer",
++                     "HydroThunderPORT: the Hz of the window's screen, told by the program: only its main thread may ask");
+ REXCVAR_DEFINE_STRING(native_x_renderer_present_mode, "", "NativeXRenderer",
+                       "How frames reach the screen (D106, D107): empty = MAILBOX (no tearing, no wait for the "
+                       "display), else IMMEDIATE (tearing); \"vsync\" = FIFO, each frame shown once, never torn; "
+@@ -245,6 +250,16 @@
+   });
+ }
+ 
++// Whether an upscaler's library is beside the program.
++bool HasLibrary(const char* name) {
++#ifdef _WIN32
++  std::error_code error;
++  return std::filesystem::is_regular_file(rex::filesystem::GetExecutableFolder() / name, error);
++#else
++  return false;
++#endif
++}
++
+ // What DLSS and XeSS need from the device beyond what DiligentCore enables; one chain each.
+ struct UpscalerFeatures {
+   // DLSS (DiligentCore enables its extensions but this one).
+@@ -313,10 +328,8 @@
+   create_info.Features.AsyncShaderCompilation = DEVICE_FEATURE_STATE_OPTIONAL;
+   // The temporal upscaler's needs, only with its mode: FSR 3.1 picks 16-bit shaders where the GPU has them (D116).
+   const std::string& antialiasing = REXCVAR_GET(native_x_renderer_antialiasing);
+-  const bool fsr_selected = antialiasing.rfind("fsr", 0) == 0 ||
+-                            (REXCVAR_GET(native_x_renderer_frame_generation) != "off" &&
+-                             REXCVAR_GET(native_x_renderer_frame_generation_by) == "fsr");
+-  if (fsr_selected) {
++  // They are asked for whatever the choice is now: it can change while the game runs.
++  {
+     create_info.Features.ShaderFloat16 = DEVICE_FEATURE_STATE_OPTIONAL;
+     // This Diligent build enables shaderInt16 with its 16-bit buffer feature.
+     // Check every adapter because Diligent chooses the device later.
+@@ -325,7 +338,7 @@
+       create_info.Features.ResourceBuffer16BitAccess = DEVICE_FEATURE_STATE_OPTIONAL;
+     }
+   }
+-  if (antialiasing.rfind("xess", 0) == 0) create_info.Features.ShaderInt8 = DEVICE_FEATURE_STATE_OPTIONAL;
++  if (antialiasing.rfind("xess", 0) == 0 || HasLibrary("libxess.dll")) create_info.Features.ShaderInt8 = DEVICE_FEATURE_STATE_OPTIONAL;
+   ThreadPoolCreateInfo pool_info;
+   pool_info.NumThreads = compile_threads ? compile_threads : 4;
+   pool_info.OnThreadStarted = [](Uint32) { SetThreadRole(true); };
+@@ -356,13 +369,22 @@
+     create_info.pDeviceExtensionFeatures = &library_features;
+   }
+   UpscalerFeatures upscaler_features;
+-  const bool dlss_generation = REXCVAR_GET(native_x_renderer_frame_generation) != "off" &&
+-                               REXCVAR_GET(native_x_renderer_frame_generation_by) == "dlss";
++  const bool dlss_generation = (REXCVAR_GET(native_x_renderer_frame_generation) != "off" &&
++                                REXCVAR_GET(native_x_renderer_frame_generation_by) == "dlss") ||
++                               HasLibrary("nvngx_dlss.dll");
+   const char* upscaler_extension = nullptr;
+   std::string upscaler_reason;
+-  if (void* chain = upscaler_features.Prepare(antialiasing, dlss_generation, upscaler_extension, upscaler_reason)) {
++  // XeSS's and DLSS's together where the GPU has both; else those of the choice of now.
++  bool with_xess = antialiasing.rfind("xess", 0) == 0;
++  void* chain = nullptr;
++  if (!with_xess && HasLibrary("libxess.dll")) {
++    chain = upscaler_features.Prepare("xess", dlss_generation, upscaler_extension, upscaler_reason);
++    with_xess = chain != nullptr;
++  }
++  if (!chain) chain = upscaler_features.Prepare(antialiasing, dlss_generation, upscaler_extension, upscaler_reason);
++  if (chain) {
+     extensions.push_back(upscaler_extension);
+-    if (dlss_generation && antialiasing.rfind("xess", 0) == 0) {
++    if (dlss_generation && with_xess) {
+       extensions.push_back(VK_KHR_BUFFER_DEVICE_ADDRESS_EXTENSION_NAME);
+     }
+     if (library) {
+@@ -519,7 +541,8 @@
+ #elif defined(__linux__)
+   // Use the SDL window backing this swap chain, including secondary monitors.
+   // An unknown refresh must leave synchronized generation off.
+-  if (!surface_ || !SDL_IsMainThread()) return 0;
++  if (!surface_) return 0;
++  if (!SDL_IsMainThread()) return uint32_t(std::max(REXCVAR_GET(native_x_renderer_display_hz), 0));  // after a change
+   int count = 0;
+   SDL_Window** windows = SDL_GetWindows(&count);
+   if (!windows) return 0;
+@@ -577,6 +600,10 @@
+ }
+ 
+ void Device::ApplyPresentMode() {
++  // Read when the program says so: it may be writing it on another thread.
++  const int32_t turn = REXCVAR_GET(native_x_renderer_picture_turn);
++  if (present_mode_applied_ && (turn == present_turn_ || turn == -1)) return;
++  if (turn != -1) present_turn_ = turn;
+   const std::string& mode = force_vsync_ ? std::string("vsync") : REXCVAR_GET(native_x_renderer_present_mode);
+   if (present_mode_applied_ && mode == present_mode_) return;
+   present_mode_applied_ = true;
+--- a/src/device.h
++++ b/src/device.h
+@@ -118,6 +118,7 @@
+   // native_x_renderer_present_mode as the swap chain was last given it.
+   void ApplyPresentMode();
+   std::string present_mode_;
++  int32_t present_turn_ = 0;  // native_x_renderer_picture_turn when the mode was read
+   bool present_mode_applied_ = false;
+   bool force_vsync_ = false;
+ };
+--- a/src/guest_textures.cpp
++++ b/src/guest_textures.cpp
+@@ -269,6 +269,8 @@
+     }
+     SetHostMemoryUsage(size);
+     ++cache.stats_.textures;
++    index_ = cache.all_.size();
++    cache.all_.push_back(this);
+     cache.stats_.host_bytes += size;
+   }
+   ~HostTexture() override {
+@@ -279,6 +281,9 @@
+     cache.hd_bytes_ -= hd_size_;
+     std::erase(cache.hd_pending_, this);
+     std::erase(cache.small_pictures_, this);
++    cache.all_[index_] = cache.all_.back();
++    cache.all_[index_]->index_ = index_;
++    cache.all_.pop_back();
+   }
+   ITexture* texture() const { return texture_; }
+   ITextureView* view() const { return hd_texture_ ? hd_view_ : view_; }
+@@ -313,6 +318,7 @@
+   RefCntAutoPtr<ITextureView> signed_view_;
+   RefCntAutoPtr<ITexture> hd_texture_;
+   ITextureView* hd_view_ = nullptr;
++  size_t index_ = 0;  // in all_
+   uint64_t hd_size_ = 0;
+ };
+ 
+@@ -478,7 +484,8 @@
+   BeginSubmission(frame);
+   TextureCache::BeginFrame();
+   ++generation_;  // the textures are marked used again in the new submission (D83)
+-  if (ButtonIconsChanged()) ReloadButtonIcons();
++  if (HdPackChanged()) Reload(all_);
++  if (ButtonIconsChanged()) Reload(small_pictures_);
+   if (!hd_pending_.empty()) ApplyHdTextures();
+ }
+ 
+@@ -781,8 +788,8 @@
+ }
+ 
+ // The same file name may hold another drawing now, so every small picture asks again.
+-void GuestTextures::ReloadButtonIcons() {
+-  for (HostTexture* texture : small_pictures_) {
++void GuestTextures::Reload(const std::vector<HostTexture*>& textures) {
++  for (HostTexture* texture : textures) {
+     std::erase(hd_pending_, texture);
+     texture->hd_name.clear();
+     if (texture->has_hd_texture()) texture->SetHdTexture({}, 0);
+--- a/src/guest_textures.h
++++ b/src/guest_textures.h
+@@ -109,7 +109,7 @@
+   void GenerateMips(HostTexture& texture);
+   void RequestHdTexture(HostTexture& texture);
+   void ApplyHdTextures();
+-  void ReloadButtonIcons();
++  void Reload(const std::vector<HostTexture*>& textures);
+ 
+   struct LoadPipeline {
+     Diligent::RefCntAutoPtr<Diligent::IPipelineState> pso;
+@@ -140,6 +140,7 @@
+   uint64_t hd_bytes_ = 0;
+   // The small pictures of the interface, the button icons among them: their replacements can change while the game runs.
+   std::vector<HostTexture*> small_pictures_;
++  std::vector<HostTexture*> all_;  // every host texture
+   // The replacements since none was pending, for the log.
+   struct HdBurst {
+     std::chrono::steady_clock::time_point start;
+--- a/src/hd_textures.cpp
++++ b/src/hd_textures.cpp
+@@ -20,6 +20,7 @@
+                       "UFC3MONS: folder of replacement button icons, read before the HD texture pack (empty: the game's own)");
+ REXCVAR_DEFINE_INT32(native_x_renderer_button_icons_turn, 0, "NativeXRenderer",
+                      "HydroThunderPORT: raised by the program after it changed the button icons: they are read again");
++REXCVAR_DECLARE(int32_t, native_x_renderer_picture_turn);
+ REXCVAR_DEFINE_STRING(native_x_renderer_dump_textures, "", "NativeXRenderer",
+                       "UFC3MONS: folder that receives the game's textures as DDS files (empty: none)");
+ 
+@@ -50,12 +51,13 @@
+ }
+ 
+ // The pack's files by texture name, listed once.
+-const Files& Pack() {
+-  static const Files pack = [] {
+-    Files files = List(REXCVAR_GET(native_x_renderer_hd_textures));
+-    REXLOG_INFO("[nxr-hd] {} textures in the pack", files.size());
+-    return files;
+-  }();
++struct PackFiles {
++  std::string folder = REXCVAR_GET(native_x_renderer_hd_textures);
++  Files files = List(folder);
++  PackFiles() { REXLOG_INFO("[nxr-hd] {} textures in the pack", files.size()); }
++};
++PackFiles& Pack() {
++  static PackFiles pack;
+   return pack;
+ }
+ 
+@@ -67,7 +69,7 @@
+ 
+ const std::filesystem::path* Find(const std::string& name) {
+   if (const auto it = Icons().find(name); it != Icons().end()) return &it->second;
+-  if (const auto it = Pack().find(name); it != Pack().end()) return &it->second;
++  if (const auto it = Pack().files.find(name); it != Pack().files.end()) return &it->second;
+   return nullptr;
+ }
+ 
+@@ -161,9 +163,18 @@
+ }  // namespace
+ 
+ bool HdTexturesOn() {
+-  static const bool on =
+-      !REXCVAR_GET(native_x_renderer_hd_textures).empty() || !REXCVAR_GET(native_x_renderer_dump_textures).empty();
+-  return on || !Icons().empty();
++  static const bool dump = !REXCVAR_GET(native_x_renderer_dump_textures).empty();
++  return dump || !Pack().folder.empty() || !Icons().empty();
++}
++
++bool HdPackChanged() {
++  static int32_t seen = REXCVAR_GET(native_x_renderer_picture_turn);
++  const int32_t now = REXCVAR_GET(native_x_renderer_picture_turn);
++  if (now == seen || now == -1) return false;
++  seen = now;
++  if (Pack().folder == REXCVAR_GET(native_x_renderer_hd_textures)) return false;
++  Pack() = PackFiles();
++  return true;
+ }
+ 
+ bool ButtonIconsChanged() {
+--- a/src/hd_textures.h
++++ b/src/hd_textures.h
+@@ -22,6 +22,9 @@
+ // Whether the program changed the button icons since the last call. Once per frame, from the render thread.
+ bool ButtonIconsChanged();
+ 
++// Whether the program chose another pack, or none, since the last call. Once per frame, from the render thread.
++bool HdPackChanged();
++
+ // Writes the texture to the extraction folder, and returns its name if the pack replaces it, or an empty string. `data` is
+ // its base level, linear; `kind` is "bc1", "bc3", "dxn" (the normal maps) or "argb" (8_8_8_8: bytes B, G, R, A) or
+ // "cube" (BC1, the six faces one after another).
+--- a/src/renderer.cpp
++++ b/src/renderer.cpp
+@@ -146,6 +146,11 @@
+ REXCVAR_DEFINE_STRING(native_x_renderer_scaling, "bilinear", "NativeXRenderer",
+                       "How the image is scaled into the window when the internal resolution is lower (read at "
+                       "startup, D115): bilinear; fsr, AMD FidelityFX Super Resolution 1; nis, NVIDIA Image Scaling");
++REXCVAR_DEFINE_INT32(native_x_renderer_picture_turn, 0, "NativeXRenderer",
++                     "HydroThunderPORT: raised by the program after it changed the settings of the picture: they are read "
++                     "again; -1 while it writes them");
++REXCVAR_DEFINE_INT32(native_x_renderer_picture_done, 0, "NativeXRenderer",
++                     "HydroThunderPORT: the last native_x_renderer_picture_turn the renderer is done with");
+ REXCVAR_DEFINE_DOUBLE(native_x_renderer_sharpness, -1.0, "NativeXRenderer",
+                       "Sharpening when presenting, 0 to 1 (read at startup, D115): with bilinear AMD CAS, with fsr "
+                       "FSR 1's RCAS, with nis NIS's own; 0 none; negative, the filter's default (bilinear none, fsr "
+@@ -627,8 +632,25 @@
+ // fight. A feedback surface's new scale-1 target starts as a copy of its target at the render scale, where the game
+ // drew and cleared it until then; any other new color target starts at zero, as the drivers that zero new memory left
+ // it. Depth targets are left alone: the game clears them before it tests against them.
++// Frames for which the targets of before a change of the settings are kept (ChangePicture).
++uint32_t g_targets_kept = 0;
++
+ void InitializeFresh(const GuestSurface& surface, HostTarget* target) {
+   target->fresh = false;
++  // Made again after a change of the settings: it starts as it was, as the EDRAM would. The menus clear their depth once.
++  if (g_targets_kept && target->samples == 1 && !target->own_srv) {
++    using Kind = RenderTargets::Kind;
++    HostTarget* old = g_targets.FindAside(surface, target->reduced ? Kind::kReduced : target->native ? Kind::kNative : target->shadow ? Kind::kShadow : Kind::kRender);
++    if (!old && !target->reduced) old = g_targets.FindAside(surface, Kind::kRender);  // of another kind at the scale of before
++    if (!old) old = g_targets.FindAside(surface, Kind::kNative);
++    if (old && old->srv && old->samples == 1 && !old->fresh) {
++      Blitter::Rect from{0, 0, old->width, old->height}, to{0, 0, target->width, target->height};
++      g_blit.Copy(g_device->context(), old->srv, target->depth ? Blitter::Source::kDepthToDepth : Blitter::Source::kColorScaled, from, target->view, to);
++      target->written = target->changed = ++g_target_writes;
++      if (g_draw) g_draw->TargetsChanged();
++      return;
++    }
++  }
+   if (target->depth) return;
+   IDeviceContext* context = g_device->context();
+   HostTarget* scaled = target->native ? g_targets.Find(surface, RenderTargets::Kind::kRender) : nullptr;
+@@ -2772,9 +2794,339 @@
+ 
+ #include "photo.h"
+ 
++// Everything of the picture that the player's settings decide: the scales, the antialiasing, the frame generation. At the
++// start, and again between two frames when they change (ChangePicture).
++void SetUpPicture(Device* device, const Profile& profile) {
++  // The render scale (D37): the largest at which the game's image fits the output, which is the swap chain
++  // (the monitor in fullscreen, the window's client area otherwise), at least 1, at most what the largest
++  // texture allows; or the native_x_renderer_resolution_scale override.
++  // Filling the output (D43): when the game widens its cameras, the scale is per axis, so that the image
++  // has the output's aspect ratio; the vertical scale is the one computed or forced, and the horizontal one
++  // follows from the output's aspect ratio. native_x_renderer_aspect (D104) asks for another ratio than the
++  // output's: the image has that one, as large as fits the output, and the presentation centers it with bars.
++  {
++    const auto& output = device->swap_chain()->GetDesc();
++    uint32_t guest_width = std::max(profile.output_width, 1u), guest_height = std::max(profile.output_height, 1u);
++    double guest_aspect = double(guest_width) / guest_height;
++    double output_aspect = output.Height ? double(output.Width) / output.Height : guest_aspect;
++    double asked_aspect = REXCVAR_GET(native_x_renderer_aspect);
++    double image_aspect = asked_aspect > 0.0 ? asked_aspect : output_aspect;
++    bool fill = profile.widens_cameras && REXCVAR_GET(native_x_renderer_fill_screen) &&
++                std::abs(image_aspect / guest_aspect - 1.0) > 0.01;
++    double fit = fill ? std::min(double(output.Height) / guest_height,
++                                 double(output.Width) / (guest_width * image_aspect / guest_aspect))
++                      : std::min(double(output.Width) / guest_width, double(output.Height) / guest_height);
++    double forced = REXCVAR_GET(native_x_renderer_resolution_scale);
++    uint32_t max_dimension = device->device()->GetAdapterInfo().Texture.MaxTexture2DDimension;
++    double factor = fill ? image_aspect / guest_aspect : 1.0;
++    double max_scale =
++        max_dimension ? double(max_dimension) / std::max(guest_width * std::max(factor, 1.0), double(guest_height))
++                      : 1.0;
++    double highest = std::max(max_scale, 1.0);
++    // D175: a forced scale may go below 1 (the whole image below the game's resolution), down to kLowestScale; the one
++    // from the output stays at least 1. UFC3MONS: 0.75 is the 540p internal resolution of the game's 720 lines.
++    double lowest = forced > 0.0 ? std::min(kLowestScale / std::min(factor, 1.0), highest)
++                                 : std::min(1.0 / std::min(factor, 1.0), highest);
++    double scale = std::clamp(forced > 0.0 ? forced : fit, lowest, highest);
++    // A taller output keeps the horizontal scale at least 1 (the vertical one grows instead).
++    g_scale.y = float(scale);
++    g_scale.x = float(scale * factor);
++    g_aspect_factor = double(g_scale.x) / double(g_scale.y);
++    REXLOG_INFO("[native_x_renderer] render scale {:.4f} x {:.4f} ({}{}): the game's {}x{} rendered at {}x{}, for a {}x{} "
++                "output",
++                g_scale.x, g_scale.y, forced > 0.0 ? "native_x_renderer_resolution_scale" : "from the output",
++                fill ? fmt::format(", filling it: the game's cameras widened by {:.4f}", g_aspect_factor) : "",
++                guest_width, guest_height, g_scale.HostWidth(guest_width), g_scale.HostHeight(guest_height),
++                output.Width, output.Height);
++  }
++  g_below_guest = g_scale.x < 1.0f || g_scale.y < 1.0f;
++  if (g_below_guest) {
++    REXLOG_INFO("[native_x_renderer] the render scale is below 1 (D175): the targets of the game's {}x{} output at "
++                "{}x{}, every smaller one at least at its own size (scale 1), the shadow maps at least at scale 1",
++                profile.output_width, profile.output_height, g_scale.HostWidth(profile.output_width),
++                g_scale.HostHeight(profile.output_height));
++  }
++  g_targets.Initialize(device->device(), g_scale);
++  g_resolved.Initialize(device->device(), g_scale);
++  g_scene_scale = g_scale;
++  if (REXCVAR_GET(native_x_renderer_scene_at_output) && profile.scene_width && profile.scene_height &&
++      (profile.scene_width != profile.output_width || profile.scene_height != profile.output_height)) {
++    g_scene_scale.x = float(double(g_scale.x) * profile.output_width / profile.scene_width);
++    g_scene_scale.y = float(double(g_scale.y) * profile.output_height / profile.scene_height);
++    const SceneScale scene{profile.output_width, profile.output_height, g_scene_scale};
++    g_targets.SetSceneScale(scene);
++    g_resolved.SetSceneScale(scene);
++    REXLOG_INFO("[native_x_renderer] the 3D scene at the output's pixels: the game's {}x{} rendered at {}x{}",
++                profile.scene_width, profile.scene_height, g_scene_scale.HostWidth(profile.scene_width),
++                g_scene_scale.HostHeight(profile.scene_height));
++  }
++  // The shadow maps' scale (D92): at least native_x_renderer_shadow_scale on both axes, when that is above the render
++  // scale; at most what the largest texture allows for a 2048x2048 map.
++  {
++    double asked = REXCVAR_GET(native_x_renderer_shadow_scale);
++    if (g_below_guest) asked = std::max(asked, 1.0);  // D175
++    uint32_t max_dimension = device->device()->GetAdapterInfo().Texture.MaxTexture2DDimension;
++    double highest = max_dimension ? double(max_dimension) / 2048.0 : 1.0;
++    double shadow = std::min(asked, highest);
++    g_shadow_scaled = shadow > 0.0 && std::abs(shadow - double(std::max(g_scale.x, g_scale.y))) > 1e-4;
++    if (g_shadow_scaled) {
++      g_shadow_scale.x = g_shadow_scale.y = float(shadow);
++      g_targets.SetShadowScale(g_shadow_scale);
++      g_resolved.SetShadowScale(g_shadow_scale);
++      REXLOG_INFO("[native_x_renderer] shadow maps at scale {:.4f} (native_x_renderer_shadow_scale; the render scale is "
++                  "{:.4f} x {:.4f}): a 1024x1024 map is {}x{} on the host",
++                  shadow, g_scale.x, g_scale.y, g_shadow_scale.HostWidth(1024), g_shadow_scale.HostHeight(1024));
++    }
++  }
++  // The alpha of 2_10_10_10_FLOAT resolves at the host's precision (D137), when the profile asks for it.
++  g_float_7e3_full_alpha = profile.float_7e3_full_alpha && REXCVAR_GET(native_x_renderer_float_7e3_full_alpha);
++  if (g_float_7e3_full_alpha) {
++    REXLOG_INFO("[native_x_renderer] resolves of 2_10_10_10_FLOAT targets keep their alpha at the host's precision "
++                "(D137)");
++  }
++  // The reduced copies of the screen at scale 1 (D127), when the profile asks for it and the render scale is above 1.
++  g_unscaled_fractions = profile.unscaled_screen_fractions &&
++                         REXCVAR_GET(native_x_renderer_unscaled_screen_fractions) && g_scale.scaled();
++  if (g_unscaled_fractions) {
++    REXLOG_INFO("[native_x_renderer] reduced copies of the screen at the game's resolution (D127): the surfaces of the "
++                "{}x{} output divided by a whole number ({}x{}, {}x{}...) and the textures resolved through them at "
++                "scale 1",
++                profile.output_width, profile.output_height, profile.output_width / 2, profile.output_height / 2,
++                profile.output_width / 4, profile.output_height / 4);
++  }
++  // Samples are counted at the render scale and reported at the game's (D32, D37).
++  g_queries.SetSampleScale(double(g_scene_scale.x) * double(g_scene_scale.y));
++  // The filter that scales the image into the window, and sharpens it (D115).
++  g_scaling.Initialize(device->device(), Scaling::ParseFilter(REXCVAR_GET(native_x_renderer_scaling)),
++                       float(REXCVAR_GET(native_x_renderer_sharpness)));
++  // Antialiasing (D41), where the profile names the finished scene's resolve.
++  {
++    const std::string generation = REXCVAR_GET(native_x_renderer_frame_generation);
++    bool nvidia_generation = false;
++    if (generation == "double" || generation == "half") {
++      g_half_rate = generation == "half";
++      const uint32_t refresh = device->RefreshRate();
++      const long limit = std::strtol(rex::cvar::GetFlagByName("fps_limit").c_str(), nullptr, 10);
++      // Match the output cadence. Integer display queries can truncate 59.94 and 119.88 Hz.
++      const auto compatible = [](long fps, uint32_t hz) {
++        if (fps <= 0 || fps > 240 || !hz) return false;
++        const uint32_t period = uint32_t(fps) * 2;
++        const uint32_t remainder = hz % period;
++        return remainder == 0 || remainder == period - 1;
++      };
++      if (!g_half_rate && !compatible(limit, refresh) && !REXCVAR_GET(native_x_renderer_frame_generation_unsynced)) {
++        REXLOG_WARN("[native_x_renderer] frame generation: off, \"double\" needs a fixed FPS limit and a display "
++                    "at a multiple of twice that limit (limit: {}, display: {} Hz)", limit, refresh);
++      } else {
++        nvidia_generation = REXCVAR_GET(native_x_renderer_frame_generation_by) == "dlss" &&
++                            g_framegen.Load(device->device(), true);
++        g_frame_generation = nvidia_generation || g_framegen.Load(device->device());
++      }
++    }
++    std::string name = REXCVAR_GET(native_x_renderer_antialiasing);
++    const bool antialiasing_chosen = !name.empty() && name != "off";
++    // UFC3MONS: host MSAA. Frame generation reads the screen's depth, which then has one sample.
++    if (name == "msaa2" || name == "msaa4") {
++      const uint32_t wanted = name == "msaa2" ? 2 : 4;
++      const auto supported = [&](TEXTURE_FORMAT format) {
++        return (device->device()->GetTextureFormatInfoExt(format).SampleCounts & SAMPLE_COUNT(wanted)) != 0;
++      };
++      const bool separate_scene = profile.scene_width && profile.scene_height &&
++                                  (profile.scene_width != profile.output_width ||
++                                   profile.scene_height != profile.output_height);
++      const bool scene_formats_supported = !separate_scene ||
++                                           (supported(TEX_FORMAT_R32_FLOAT) &&
++                                            (!DepthUnorm24Supported(device->device()) ||
++                                             supported(TEX_FORMAT_D24_UNORM_S8_UINT)));
++      const bool on = !g_frame_generation && supported(TEX_FORMAT_RGBA8_UNORM) &&
++                      supported(TEX_FORMAT_D32_FLOAT_S8X24_UINT) && scene_formats_supported;
++      name = on ? "off" : "smaa";
++      if (on) {
++        g_targets.SetSamples(wanted, separate_scene ? profile.scene_width : profile.output_width,
++                             separate_scene ? profile.scene_height : profile.output_height,
++                             profile.title_id == 0x5841096A ? profile.scene_height / 2 : 0);
++      }
++      REXLOG_INFO("[native_x_renderer] antialiasing: {}",
++                  on ? fmt::format("MSAA, {} samples per pixel of the {}", wanted, separate_scene ? "3D scene" : "screen")
++                     : fmt::format("MSAA {}x not possible here ({}): SMAA", wanted,
++                                   g_frame_generation ? "frame generation is on" : "the GPU lacks it"));
++    }
++    // DLSS or FSR 3.1 on the main 3D view, before the game's post-processing, in place of the antialiasing of the
++    // finished scene: DLAA or FSR's native AA at the render resolution (D47, D116), or an upscaling mode from a lower
++    // one (D49). SMAA where the provider is not available.
++    using Provider = Upscaler::Provider;
++    static constexpr struct {
++      const char* name;
++      Upscaler::Mode mode;
++      Provider provider;
++    } kTemporalModes[] = {{"dlaa", Upscaler::Mode::kDlaa, Provider::kDlss},
++                          {"dlss_quality", Upscaler::Mode::kQuality, Provider::kDlss},
++                          {"dlss_balanced", Upscaler::Mode::kBalanced, Provider::kDlss},
++                          {"dlss_performance", Upscaler::Mode::kPerformance, Provider::kDlss},
++                          {"dlss_ultra_performance", Upscaler::Mode::kUltraPerformance, Provider::kDlss},
++                          {"fsr_native", Upscaler::Mode::kDlaa, Provider::kFsr},
++                          {"fsr_quality", Upscaler::Mode::kQuality, Provider::kFsr},
++                          {"fsr_balanced", Upscaler::Mode::kBalanced, Provider::kFsr},
++                          {"fsr_performance", Upscaler::Mode::kPerformance, Provider::kFsr},
++                          {"fsr_ultra_performance", Upscaler::Mode::kUltraPerformance, Provider::kFsr},
++                          {"xess_native", Upscaler::Mode::kDlaa, Provider::kXess},
++                          {"xess_quality", Upscaler::Mode::kQuality, Provider::kXess},
++                          {"xess_balanced", Upscaler::Mode::kBalanced, Provider::kXess},
++                          {"xess_performance", Upscaler::Mode::kPerformance, Provider::kXess},
++                          {"xess_ultra_performance", Upscaler::Mode::kUltraPerformance, Provider::kXess}};
++    for (const auto& entry : kTemporalModes) {
++      if (name != entry.name) continue;
++      uint32_t guest_width = std::max(profile.scene_width ? profile.scene_width : profile.output_width, 1u);
++      uint32_t guest_height = std::max(profile.scene_height ? profile.scene_height : profile.output_height, 1u);
++      uint32_t width = g_scene_scale.HostWidth(guest_width), height = g_scene_scale.HostHeight(guest_height);
++      g_upscaler.SetFrameGenerationInputs(g_frame_generation);
++      g_temporal = g_upscaler.Initialize(device->device(), width, height, entry.mode, entry.provider);
++      g_split_native = g_temporal && profile.title_id == 0x5841096A && entry.provider == Provider::kFsr &&
++                       entry.mode == Upscaler::Mode::kDlaa;
++      const char* provider = Upscaler::ProviderName(entry.provider);
++      name = g_temporal ? "off" : "smaa";
++      g_object_motion = g_temporal && REXCVAR_GET(native_x_renderer_object_motion);
++      g_camera_vote = g_temporal && REXCVAR_GET(native_x_renderer_camera_vote);
++      // D119: the main 3D view from the game's hooks, or found from the draws up to the profile's upscale point (with
++      // the camera vote; an upscaling mode's reduced targets from the frame's start, D121). Neither: SMAA, as DLSS
++      // would never run.
++      std::string views = REXCVAR_GET(native_x_renderer_views);
++      bool hooks = views == "hooks" || (views != "auto" && profile.view_hooks);
++      g_auto_views = g_temporal && !hooks && profile.upscale_resolve_caller;
++      if (g_auto_views) {
++        g_camera_vote = true;
++      } else if (g_temporal && !hooks) {
++        REXLOG_WARN("[native_x_renderer] {}: the game marks no views and its profile names no upscale point (D119): "
++                    "SMAA instead", g_upscaler.Name());
++        g_temporal = false;
++      }
++      g_object_motion = g_object_motion && g_temporal;
++      g_camera_vote = g_camera_vote && g_temporal;
++      name = g_temporal ? "off" : "smaa";
++      if (g_temporal && g_upscaler.upscales()) {
++        g_reduced = true;
++        g_reduced_scale.x = float(g_upscaler.input_width()) / float(guest_width);
++        g_reduced_scale.y = float(g_upscaler.input_height()) / float(guest_height);
++        g_targets.SetReducedScale(g_reduced_scale);
++      }
++      std::string what = !g_temporal ? fmt::format("{} not available, SMAA instead", provider)
++                         : g_reduced ? fmt::format("{} (experimental, D53): the 3D view drawn at {}x{} (scale "
++                                                   "{:.3f}x{:.3f}), upscaled to {}x{} by {}",
++                                                   g_upscaler.Name(), g_upscaler.input_width(),
++                                                   g_upscaler.input_height(), g_reduced_scale.x, g_reduced_scale.y,
++                                                   width, height, provider)
++                                     : fmt::format("{} (at the render resolution)", g_upscaler.Name());
++      REXLOG_INFO("[native_x_renderer] antialiasing: {}{}{}", what,
++                  g_temporal ? (g_object_motion ? ", with the motion of objects that move on their own"
++                                            : ", with the camera's motion only")
++                         : "",
++                  g_auto_views    ? "; the main 3D view and the camera's motion found from the draws (D118, D119)"
++                  : g_camera_vote ? "; the camera's motion from a vote of the main view's draws (D118)"
++                                  : "");
++    }
++    // Frame generation without a temporal upscaler: its motion vectors and depth only.
++    if (g_frame_generation && !g_temporal) {
++      g_temporal = profile.upscale_resolve_caller &&
++                   g_upscaler.Initialize(device->device(),
++                                         g_scene_scale.HostWidth(std::max(profile.scene_width ? profile.scene_width : profile.output_width, 1u)),
++                                         g_scene_scale.HostHeight(std::max(profile.scene_height ? profile.scene_height : profile.output_height, 1u)),
++                                         Upscaler::Mode::kDlaa,
++                                         Upscaler::Provider::kNone);
++      g_auto_views = g_camera_vote = g_frame_generation = g_temporal;
++      g_object_motion = g_temporal && REXCVAR_GET(native_x_renderer_object_motion);
++    }
++    if (g_frame_generation) {
++      if (!g_half_rate && !REXCVAR_GET(native_x_renderer_frame_generation_unsynced)) device->ForceVsync(true);
++      REXLOG_INFO("[native_x_renderer] frame generation: {}, {} (D123)", nvidia_generation ? "NVIDIA DLSS" : "AMD FSR 3.1",
++                  g_half_rate ? "in place of every other frame of the game's" : "a frame between each two of the game's");
++    }
++    Antialiasing::Mode mode = Antialiasing::ParseMode(name);
++    if (mode != Antialiasing::Mode::kOff && !profile.scene_resolve_caller) {
++      REXLOG_INFO("[native_x_renderer] antialiasing: off, the game's profile names no scene resolve");
++      mode = Antialiasing::Mode::kOff;
++    }
++    g_aa.Initialize(device->device(), mode);
++    if (profile.hudless_composite_shader && profile.scene_width && profile.scene_height) {
++      const bool temporal_fallback = mode == Antialiasing::Mode::kOff && antialiasing_chosen &&
++                                     g_temporal && g_targets.samples() == 1;
++      const auto split_mode = temporal_fallback
++                                  ? Antialiasing::Mode::kSmaa : mode;
++      g_split_aa.Initialize(device->device(), split_mode, "split-screen antialiasing before HUD");
++    }
++    // D141: SMAA with edges in the alpha too, for any choice of antialiasing (FXAA keeps the alpha as it is).
++    g_menu_aa.Initialize(device->device(),
++                         antialiasing_chosen && profile.scene_resolve_caller ? Antialiasing::Mode::kSmaa
++                                                                             : Antialiasing::Mode::kOff,
++                         "antialiasing of pictures in frames without the 3D scene's copy (D141)", true);
++  }
++  g_resolved.KeepShadowScale();
++}
++
++// The settings changed while the game runs (native_x_renderer_picture_turn): the picture is set up again with them. Between
++// two frames only. The images the game drew stay, at their old size, until it draws them again.
++void ChangePicture() {
++  static int32_t seen = REXCVAR_GET(native_x_renderer_picture_turn);
++  const int32_t now = REXCVAR_GET(native_x_renderer_picture_turn);
++  if (now == seen || g_photo.on || g_photo_scaled) return;
++  if (now == -1) return;  // the program is writing them
++  seen = now;
++  const auto start = std::chrono::steady_clock::now();
++  auto* device = g_device->device();
++  SettleAll();
++  g_device->context()->SetRenderTargets(0, nullptr, nullptr, RESOURCE_STATE_TRANSITION_MODE_NONE);
++  g_device->context()->Flush();
++  device->IdleGPU();
++  const auto again = [](auto& object) { std::destroy_at(&object); std::construct_at(&object); };
++  g_scene_color = g_scene_depth = g_photo_depth = nullptr;
++  g_reduced_used.clear();
++  g_split_current = nullptr;
++  g_split_slot = g_split_composed = g_split_count = g_split_generated = 0;
++  g_split_invalid = false;
++  g_split_filtered.fill(0);
++  g_split_aa_resolves.fill(0);
++  g_split_result = {};
++  g_frame_inputs = {};
++  g_frame_inputs_valid = g_view_ended = g_hudless_this_frame = g_hudless_open = false;
++  g_generated_in_a_row = 0;
++  g_skip_frame = g_half_rate = g_frame_generation = false;
++  g_temporal = g_object_motion = g_camera_vote = g_auto_views = g_auto_view_done = g_auto_upscaled_last_frame = false;
++  g_reduced = g_auto_reduced = g_split_native = g_scene_view = g_shadow_scaled = false;
++  g_reduced_scale = {};
++  g_shadow_scale = {};
++  g_hudless_copy.Release();
++  for (auto& view : g_split_views) again(view);
++  again(g_upscaler);
++  again(g_framegen);
++  again(g_aa);
++  again(g_split_aa);
++  again(g_menu_aa);
++  again(g_scaling);
++  g_device->ForceVsync(false);
++  g_targets.Aside();
++  g_targets_kept = 120;
++  g_targets.SetSamples(1, 0, 0);
++  g_targets.SetSceneScale({});
++  g_resolved.SetSceneScale({});
++  SetUpPicture(g_device.get(), *g_profile);
++  if (g_draw) {
++    g_draw->SetScale(g_scale);
++    g_draw->SetSceneScaled(g_scene_scale.x != g_scale.x || g_scene_scale.y != g_scale.y);
++    g_draw->DrawObjectMotion(nullptr, nullptr);
++    g_draw->TargetsChanged();
++  }
++  device->ReleaseStaleResources();
++  REXCVAR_SET(native_x_renderer_picture_done, now);
++  REXLOG_INFO("[nxr-live] the picture is set up again in {:.0f} ms", std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count());
++}
++
+ void ExecutePresent(const Command& c) {
+   HoldForPipelines();
+   PhotoFrame(c);
++  if (g_targets_kept && !--g_targets_kept && !g_photo_scaled) {
++    SettleAll();
++    g_targets.Forget();
++  }
++  ChangePicture();
+   if (g_split_native) {
+     g_split_count = !g_split_invalid && g_split_composed == g_split_slot && g_hudless_this_frame
+                         ? g_split_slot : 0;
+@@ -3127,103 +3479,6 @@
+   if (rex::cvar::Query<bool>("store_shaders") && rex::cvar::SetFlagByName("store_shaders", "false")) {
+     REXLOG_INFO("[native_x_renderer] store_shaders set to false: the SDK's shader storage is for the Xenos path");
+   }
+-  // The render scale (D37): the largest at which the game's image fits the output, which is the swap chain
+-  // (the monitor in fullscreen, the window's client area otherwise), at least 1, at most what the largest
+-  // texture allows; or the native_x_renderer_resolution_scale override.
+-  // Filling the output (D43): when the game widens its cameras, the scale is per axis, so that the image
+-  // has the output's aspect ratio; the vertical scale is the one computed or forced, and the horizontal one
+-  // follows from the output's aspect ratio. native_x_renderer_aspect (D104) asks for another ratio than the
+-  // output's: the image has that one, as large as fits the output, and the presentation centers it with bars.
+-  {
+-    const auto& output = device->swap_chain()->GetDesc();
+-    uint32_t guest_width = std::max(profile.output_width, 1u), guest_height = std::max(profile.output_height, 1u);
+-    double guest_aspect = double(guest_width) / guest_height;
+-    double output_aspect = output.Height ? double(output.Width) / output.Height : guest_aspect;
+-    double asked_aspect = REXCVAR_GET(native_x_renderer_aspect);
+-    double image_aspect = asked_aspect > 0.0 ? asked_aspect : output_aspect;
+-    bool fill = profile.widens_cameras && REXCVAR_GET(native_x_renderer_fill_screen) &&
+-                std::abs(image_aspect / guest_aspect - 1.0) > 0.01;
+-    double fit = fill ? std::min(double(output.Height) / guest_height,
+-                                 double(output.Width) / (guest_width * image_aspect / guest_aspect))
+-                      : std::min(double(output.Width) / guest_width, double(output.Height) / guest_height);
+-    double forced = REXCVAR_GET(native_x_renderer_resolution_scale);
+-    uint32_t max_dimension = device->device()->GetAdapterInfo().Texture.MaxTexture2DDimension;
+-    double factor = fill ? image_aspect / guest_aspect : 1.0;
+-    double max_scale =
+-        max_dimension ? double(max_dimension) / std::max(guest_width * std::max(factor, 1.0), double(guest_height))
+-                      : 1.0;
+-    double highest = std::max(max_scale, 1.0);
+-    // D175: a forced scale may go below 1 (the whole image below the game's resolution), down to kLowestScale; the one
+-    // from the output stays at least 1. UFC3MONS: 0.75 is the 540p internal resolution of the game's 720 lines.
+-    double lowest = forced > 0.0 ? std::min(kLowestScale / std::min(factor, 1.0), highest)
+-                                 : std::min(1.0 / std::min(factor, 1.0), highest);
+-    double scale = std::clamp(forced > 0.0 ? forced : fit, lowest, highest);
+-    // A taller output keeps the horizontal scale at least 1 (the vertical one grows instead).
+-    g_scale.y = float(scale);
+-    g_scale.x = float(scale * factor);
+-    g_aspect_factor = double(g_scale.x) / double(g_scale.y);
+-    REXLOG_INFO("[native_x_renderer] render scale {:.4f} x {:.4f} ({}{}): the game's {}x{} rendered at {}x{}, for a {}x{} "
+-                "output",
+-                g_scale.x, g_scale.y, forced > 0.0 ? "native_x_renderer_resolution_scale" : "from the output",
+-                fill ? fmt::format(", filling it: the game's cameras widened by {:.4f}", g_aspect_factor) : "",
+-                guest_width, guest_height, g_scale.HostWidth(guest_width), g_scale.HostHeight(guest_height),
+-                output.Width, output.Height);
+-  }
+-  g_below_guest = g_scale.x < 1.0f || g_scale.y < 1.0f;
+-  if (g_below_guest) {
+-    REXLOG_INFO("[native_x_renderer] the render scale is below 1 (D175): the targets of the game's {}x{} output at "
+-                "{}x{}, every smaller one at least at its own size (scale 1), the shadow maps at least at scale 1",
+-                profile.output_width, profile.output_height, g_scale.HostWidth(profile.output_width),
+-                g_scale.HostHeight(profile.output_height));
+-  }
+-  g_targets.Initialize(device->device(), g_scale);
+-  g_resolved.Initialize(device->device(), g_scale);
+-  g_scene_scale = g_scale;
+-  if (REXCVAR_GET(native_x_renderer_scene_at_output) && profile.scene_width && profile.scene_height &&
+-      (profile.scene_width != profile.output_width || profile.scene_height != profile.output_height)) {
+-    g_scene_scale.x = float(double(g_scale.x) * profile.output_width / profile.scene_width);
+-    g_scene_scale.y = float(double(g_scale.y) * profile.output_height / profile.scene_height);
+-    const SceneScale scene{profile.output_width, profile.output_height, g_scene_scale};
+-    g_targets.SetSceneScale(scene);
+-    g_resolved.SetSceneScale(scene);
+-    REXLOG_INFO("[native_x_renderer] the 3D scene at the output's pixels: the game's {}x{} rendered at {}x{}",
+-                profile.scene_width, profile.scene_height, g_scene_scale.HostWidth(profile.scene_width),
+-                g_scene_scale.HostHeight(profile.scene_height));
+-  }
+-  // The shadow maps' scale (D92): at least native_x_renderer_shadow_scale on both axes, when that is above the render
+-  // scale; at most what the largest texture allows for a 2048x2048 map.
+-  {
+-    double asked = REXCVAR_GET(native_x_renderer_shadow_scale);
+-    if (g_below_guest) asked = std::max(asked, 1.0);  // D175
+-    uint32_t max_dimension = device->device()->GetAdapterInfo().Texture.MaxTexture2DDimension;
+-    double highest = max_dimension ? double(max_dimension) / 2048.0 : 1.0;
+-    double shadow = std::min(asked, highest);
+-    g_shadow_scaled = shadow > 0.0 && std::abs(shadow - double(std::max(g_scale.x, g_scale.y))) > 1e-4;
+-    if (g_shadow_scaled) {
+-      g_shadow_scale.x = g_shadow_scale.y = float(shadow);
+-      g_targets.SetShadowScale(g_shadow_scale);
+-      g_resolved.SetShadowScale(g_shadow_scale);
+-      REXLOG_INFO("[native_x_renderer] shadow maps at scale {:.4f} (native_x_renderer_shadow_scale; the render scale is "
+-                  "{:.4f} x {:.4f}): a 1024x1024 map is {}x{} on the host",
+-                  shadow, g_scale.x, g_scale.y, g_shadow_scale.HostWidth(1024), g_shadow_scale.HostHeight(1024));
+-    }
+-  }
+-  // The alpha of 2_10_10_10_FLOAT resolves at the host's precision (D137), when the profile asks for it.
+-  g_float_7e3_full_alpha = profile.float_7e3_full_alpha && REXCVAR_GET(native_x_renderer_float_7e3_full_alpha);
+-  if (g_float_7e3_full_alpha) {
+-    REXLOG_INFO("[native_x_renderer] resolves of 2_10_10_10_FLOAT targets keep their alpha at the host's precision "
+-                "(D137)");
+-  }
+-  // The reduced copies of the screen at scale 1 (D127), when the profile asks for it and the render scale is above 1.
+-  g_unscaled_fractions = profile.unscaled_screen_fractions &&
+-                         REXCVAR_GET(native_x_renderer_unscaled_screen_fractions) && g_scale.scaled();
+-  if (g_unscaled_fractions) {
+-    REXLOG_INFO("[native_x_renderer] reduced copies of the screen at the game's resolution (D127): the surfaces of the "
+-                "{}x{} output divided by a whole number ({}x{}, {}x{}...) and the textures resolved through them at "
+-                "scale 1",
+-                profile.output_width, profile.output_height, profile.output_width / 2, profile.output_height / 2,
+-                profile.output_width / 4, profile.output_height / 4);
+-  }
+   // Occlusion queries measured here and answered to the command processor (D32); without them it
+   // reports its fake sample count. The SDK's occlusion_query_enable (on by default) decides, as on the Xenos
+   // path: a game that turns it off keeps the fake count (D67). Unregistered (no GPU plugin): on.
+@@ -3231,8 +3486,6 @@
+                          rex::cvar::Query<bool>("occlusion_query_enable");
+   g_queries_on = measure_queries && g_queries.Initialize(device->device()) &&
+                  graphics->SetOcclusionQueryResolver(&OcclusionQueries::Resolve, &g_queries);
+-  // Samples are counted at the render scale and reported at the game's (D32, D37).
+-  g_queries.SetSampleScale(double(g_scene_scale.x) * double(g_scene_scale.y));
+   if (!measure_queries) {
+     REXLOG_INFO("[native_x_renderer] occlusion queries not measured (occlusion_query_enable = false): the command "
+                 "processor's fake sample count, as on the Xenos path");
+@@ -3241,174 +3494,12 @@
+   }
+   // The guest's display gamma ramp (D36); without it the front buffer is presented as it is.
+   g_gamma.Initialize(device->device(), graphics);
+-  // The filter that scales the image into the window, and sharpens it (D115).
+-  g_scaling.Initialize(device->device(), Scaling::ParseFilter(REXCVAR_GET(native_x_renderer_scaling)),
+-                       float(REXCVAR_GET(native_x_renderer_sharpness)));
+   // The SDK's dialogs (D75): without them a game that asks for text (GRAW's new game) waits on a black screen.
+   g_window = window;
+   if (!g_overlay.Initialize(device->device(), device->swap_chain()->GetDesc().ColorBufferFormat)) {
+     REXLOG_WARN("[native_x_renderer] the SDK's dialogs cannot be drawn (no overlay pipeline)");
+   }
+-  // Antialiasing (D41), where the profile names the finished scene's resolve.
+-  {
+-    const std::string generation = REXCVAR_GET(native_x_renderer_frame_generation);
+-    bool nvidia_generation = false;
+-    if (generation == "double" || generation == "half") {
+-      g_half_rate = generation == "half";
+-      const uint32_t refresh = device->RefreshRate();
+-      const long limit = std::strtol(rex::cvar::GetFlagByName("fps_limit").c_str(), nullptr, 10);
+-      // Match the output cadence. Integer display queries can truncate 59.94 and 119.88 Hz.
+-      const auto compatible = [](long fps, uint32_t hz) {
+-        if (fps <= 0 || fps > 240 || !hz) return false;
+-        const uint32_t period = uint32_t(fps) * 2;
+-        const uint32_t remainder = hz % period;
+-        return remainder == 0 || remainder == period - 1;
+-      };
+-      if (!g_half_rate && !compatible(limit, refresh) && !REXCVAR_GET(native_x_renderer_frame_generation_unsynced)) {
+-        REXLOG_WARN("[native_x_renderer] frame generation: off, \"double\" needs a fixed FPS limit and a display "
+-                    "at a multiple of twice that limit (limit: {}, display: {} Hz)", limit, refresh);
+-      } else {
+-        nvidia_generation = REXCVAR_GET(native_x_renderer_frame_generation_by) == "dlss" &&
+-                            g_framegen.Load(device->device(), true);
+-        g_frame_generation = nvidia_generation || g_framegen.Load(device->device());
+-      }
+-    }
+-    std::string name = REXCVAR_GET(native_x_renderer_antialiasing);
+-    const bool antialiasing_chosen = !name.empty() && name != "off";
+-    // UFC3MONS: host MSAA. Frame generation reads the screen's depth, which then has one sample.
+-    if (name == "msaa2" || name == "msaa4") {
+-      const uint32_t wanted = name == "msaa2" ? 2 : 4;
+-      const auto supported = [&](TEXTURE_FORMAT format) {
+-        return (device->device()->GetTextureFormatInfoExt(format).SampleCounts & SAMPLE_COUNT(wanted)) != 0;
+-      };
+-      const bool separate_scene = profile.scene_width && profile.scene_height &&
+-                                  (profile.scene_width != profile.output_width ||
+-                                   profile.scene_height != profile.output_height);
+-      const bool scene_formats_supported = !separate_scene ||
+-                                           (supported(TEX_FORMAT_R32_FLOAT) &&
+-                                            (!DepthUnorm24Supported(device->device()) ||
+-                                             supported(TEX_FORMAT_D24_UNORM_S8_UINT)));
+-      const bool on = !g_frame_generation && supported(TEX_FORMAT_RGBA8_UNORM) &&
+-                      supported(TEX_FORMAT_D32_FLOAT_S8X24_UINT) && scene_formats_supported;
+-      name = on ? "off" : "smaa";
+-      if (on) {
+-        g_targets.SetSamples(wanted, separate_scene ? profile.scene_width : profile.output_width,
+-                             separate_scene ? profile.scene_height : profile.output_height,
+-                             profile.title_id == 0x5841096A ? profile.scene_height / 2 : 0);
+-      }
+-      REXLOG_INFO("[native_x_renderer] antialiasing: {}",
+-                  on ? fmt::format("MSAA, {} samples per pixel of the {}", wanted, separate_scene ? "3D scene" : "screen")
+-                     : fmt::format("MSAA {}x not possible here ({}): SMAA", wanted,
+-                                   g_frame_generation ? "frame generation is on" : "the GPU lacks it"));
+-    }
+-    // DLSS or FSR 3.1 on the main 3D view, before the game's post-processing, in place of the antialiasing of the
+-    // finished scene: DLAA or FSR's native AA at the render resolution (D47, D116), or an upscaling mode from a lower
+-    // one (D49). SMAA where the provider is not available.
+-    using Provider = Upscaler::Provider;
+-    static constexpr struct {
+-      const char* name;
+-      Upscaler::Mode mode;
+-      Provider provider;
+-    } kTemporalModes[] = {{"dlaa", Upscaler::Mode::kDlaa, Provider::kDlss},
+-                          {"dlss_quality", Upscaler::Mode::kQuality, Provider::kDlss},
+-                          {"dlss_balanced", Upscaler::Mode::kBalanced, Provider::kDlss},
+-                          {"dlss_performance", Upscaler::Mode::kPerformance, Provider::kDlss},
+-                          {"dlss_ultra_performance", Upscaler::Mode::kUltraPerformance, Provider::kDlss},
+-                          {"fsr_native", Upscaler::Mode::kDlaa, Provider::kFsr},
+-                          {"fsr_quality", Upscaler::Mode::kQuality, Provider::kFsr},
+-                          {"fsr_balanced", Upscaler::Mode::kBalanced, Provider::kFsr},
+-                          {"fsr_performance", Upscaler::Mode::kPerformance, Provider::kFsr},
+-                          {"fsr_ultra_performance", Upscaler::Mode::kUltraPerformance, Provider::kFsr},
+-                          {"xess_native", Upscaler::Mode::kDlaa, Provider::kXess},
+-                          {"xess_quality", Upscaler::Mode::kQuality, Provider::kXess},
+-                          {"xess_balanced", Upscaler::Mode::kBalanced, Provider::kXess},
+-                          {"xess_performance", Upscaler::Mode::kPerformance, Provider::kXess},
+-                          {"xess_ultra_performance", Upscaler::Mode::kUltraPerformance, Provider::kXess}};
+-    for (const auto& entry : kTemporalModes) {
+-      if (name != entry.name) continue;
+-      uint32_t guest_width = std::max(profile.scene_width ? profile.scene_width : profile.output_width, 1u);
+-      uint32_t guest_height = std::max(profile.scene_height ? profile.scene_height : profile.output_height, 1u);
+-      uint32_t width = g_scene_scale.HostWidth(guest_width), height = g_scene_scale.HostHeight(guest_height);
+-      g_upscaler.SetFrameGenerationInputs(g_frame_generation);
+-      g_temporal = g_upscaler.Initialize(device->device(), width, height, entry.mode, entry.provider);
+-      g_split_native = g_temporal && profile.title_id == 0x5841096A && entry.provider == Provider::kFsr &&
+-                       entry.mode == Upscaler::Mode::kDlaa;
+-      const char* provider = Upscaler::ProviderName(entry.provider);
+-      name = g_temporal ? "off" : "smaa";
+-      g_object_motion = g_temporal && REXCVAR_GET(native_x_renderer_object_motion);
+-      g_camera_vote = g_temporal && REXCVAR_GET(native_x_renderer_camera_vote);
+-      // D119: the main 3D view from the game's hooks, or found from the draws up to the profile's upscale point (with
+-      // the camera vote; an upscaling mode's reduced targets from the frame's start, D121). Neither: SMAA, as DLSS
+-      // would never run.
+-      std::string views = REXCVAR_GET(native_x_renderer_views);
+-      bool hooks = views == "hooks" || (views != "auto" && profile.view_hooks);
+-      g_auto_views = g_temporal && !hooks && profile.upscale_resolve_caller;
+-      if (g_auto_views) {
+-        g_camera_vote = true;
+-      } else if (g_temporal && !hooks) {
+-        REXLOG_WARN("[native_x_renderer] {}: the game marks no views and its profile names no upscale point (D119): "
+-                    "SMAA instead", g_upscaler.Name());
+-        g_temporal = false;
+-      }
+-      g_object_motion = g_object_motion && g_temporal;
+-      g_camera_vote = g_camera_vote && g_temporal;
+-      name = g_temporal ? "off" : "smaa";
+-      if (g_temporal && g_upscaler.upscales()) {
+-        g_reduced = true;
+-        g_reduced_scale.x = float(g_upscaler.input_width()) / float(guest_width);
+-        g_reduced_scale.y = float(g_upscaler.input_height()) / float(guest_height);
+-        g_targets.SetReducedScale(g_reduced_scale);
+-      }
+-      std::string what = !g_temporal ? fmt::format("{} not available, SMAA instead", provider)
+-                         : g_reduced ? fmt::format("{} (experimental, D53): the 3D view drawn at {}x{} (scale "
+-                                                   "{:.3f}x{:.3f}), upscaled to {}x{} by {}",
+-                                                   g_upscaler.Name(), g_upscaler.input_width(),
+-                                                   g_upscaler.input_height(), g_reduced_scale.x, g_reduced_scale.y,
+-                                                   width, height, provider)
+-                                     : fmt::format("{} (at the render resolution)", g_upscaler.Name());
+-      REXLOG_INFO("[native_x_renderer] antialiasing: {}{}{}", what,
+-                  g_temporal ? (g_object_motion ? ", with the motion of objects that move on their own"
+-                                            : ", with the camera's motion only")
+-                         : "",
+-                  g_auto_views    ? "; the main 3D view and the camera's motion found from the draws (D118, D119)"
+-                  : g_camera_vote ? "; the camera's motion from a vote of the main view's draws (D118)"
+-                                  : "");
+-    }
+-    // Frame generation without a temporal upscaler: its motion vectors and depth only.
+-    if (g_frame_generation && !g_temporal) {
+-      g_temporal = profile.upscale_resolve_caller &&
+-                   g_upscaler.Initialize(device->device(),
+-                                         g_scene_scale.HostWidth(std::max(profile.scene_width ? profile.scene_width : profile.output_width, 1u)),
+-                                         g_scene_scale.HostHeight(std::max(profile.scene_height ? profile.scene_height : profile.output_height, 1u)),
+-                                         Upscaler::Mode::kDlaa,
+-                                         Upscaler::Provider::kNone);
+-      g_auto_views = g_camera_vote = g_frame_generation = g_temporal;
+-      g_object_motion = g_temporal && REXCVAR_GET(native_x_renderer_object_motion);
+-    }
+-    if (g_frame_generation) {
+-      if (!g_half_rate && !REXCVAR_GET(native_x_renderer_frame_generation_unsynced)) device->ForceVsync(true);
+-      REXLOG_INFO("[native_x_renderer] frame generation: {}, {} (D123)", nvidia_generation ? "NVIDIA DLSS" : "AMD FSR 3.1",
+-                  g_half_rate ? "in place of every other frame of the game's" : "a frame between each two of the game's");
+-    }
+-    Antialiasing::Mode mode = Antialiasing::ParseMode(name);
+-    if (mode != Antialiasing::Mode::kOff && !profile.scene_resolve_caller) {
+-      REXLOG_INFO("[native_x_renderer] antialiasing: off, the game's profile names no scene resolve");
+-      mode = Antialiasing::Mode::kOff;
+-    }
+-    g_aa.Initialize(device->device(), mode);
+-    if (profile.hudless_composite_shader && profile.scene_width && profile.scene_height) {
+-      const bool temporal_fallback = mode == Antialiasing::Mode::kOff && antialiasing_chosen &&
+-                                     g_temporal && g_targets.samples() == 1;
+-      const auto split_mode = temporal_fallback
+-                                  ? Antialiasing::Mode::kSmaa : mode;
+-      g_split_aa.Initialize(device->device(), split_mode, "split-screen antialiasing before HUD");
+-    }
+-    // D141: SMAA with edges in the alpha too, for any choice of antialiasing (FXAA keeps the alpha as it is).
+-    g_menu_aa.Initialize(device->device(),
+-                         antialiasing_chosen && profile.scene_resolve_caller ? Antialiasing::Mode::kSmaa
+-                                                                             : Antialiasing::Mode::kOff,
+-                         "antialiasing of pictures in frames without the 3D scene's copy (D141)", true);
+-  }
++  SetUpPicture(device.get(), profile);
+   g_timer.Initialize(device->device());
+   g_timer.Begin(device->context());
+   g_device = std::move(device);
+--- a/src/targets.cpp
++++ b/src/targets.cpp
+@@ -533,7 +533,9 @@
+   RefCntAutoPtr<ITexture> previous;
+   if (it != textures_.end()) {
+     // Made at another scale than now (a picture of the photo mode): again.
+-    const bool same = shadow || native || !it->second.texture || it->second.scale.y == (scene_.Covers(width, height) ? scene_.scale : scale_).y;
++    const bool same = native || !it->second.texture ||
++                      (shadow && (it->second.scale.y == kept_shadow_ || shadow_scale_.y != kept_shadow_)) ||
++                      it->second.scale.y == (scene_.Covers(width, height) ? scene_.scale : scale_).y;
+     if (same && (!it->second.texture || it->second.mips >= mips)) return it->second.texture ? &it->second : nullptr;
+     if (!same) previous = it->second.texture;
+     if (same) REXLOG_INFO("[native_x_renderer] resolve target {:#x} {}x{} made again with {} mip levels", address, width, height,
+--- a/src/targets.h
++++ b/src/targets.h
+@@ -193,6 +193,14 @@
+   // Between two frames, for a picture of the photo mode at another scale: the targets are put aside, the next are made
+   // at the scale set then; and back. Pointers to them become invalid.
+   void Aside() { aside_ = std::move(targets_); targets_.clear(); recent_ = {}; }
++  // The target the surface had before Aside().
++  HostTarget* FindAside(const GuestSurface& surface, Kind kind) {
++    std::swap(targets_, aside_);
++    HostTarget* old = Find(surface, kind);
++    std::swap(targets_, aside_);
++    return old;
++  }
++  void Forget() { aside_.clear(); }
+   void Back() { targets_ = std::move(aside_); aside_.clear(); recent_ = {}; }
+   bool failed = false;  // one could not be made
+   bool FreesNext() const { return (frame_ + 1) % 600 == 0; }
+@@ -298,6 +306,8 @@
+     shadow_scale_ = scale;
+   }
+   void SetSceneScale(const SceneScale& scene) { scene_ = scene; }
++  // The shadow maps' scale is the player's from now on: textures of another are made again. The photo mode's passes.
++  void KeepShadowScale() { kept_shadow_ = shadow_scale_.y; }
+   // The scale of the textures resolved from shadow maps (D92).
+   void SetShadowScale(const RenderScale& scale) { shadow_scale_ = scale; }
+   // Watches the guest memory the resolved textures cover, through the invalidation callbacks of the memory
+@@ -397,6 +407,7 @@
+   RenderScale scale_, shadow_scale_;
+   SceneScale scene_;
+   std::map<Key, ResolvedTexture> textures_, aside_;
++  float kept_shadow_ = 0.0f;
+   std::set<std::pair<Key, std::array<int32_t, 5>>> notes_;
+   std::unordered_map<uint32_t, std::pair<Key, uint32_t>> levels_;  // UFC3MONS: level address -> texture, level
+   uint64_t counter_ = 0;

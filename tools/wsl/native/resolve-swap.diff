@@ -1,0 +1,440 @@
+diff -ruN a/src/photo.h b/src/photo.h
+--- a/src/photo.h	2026-12-25 05:12:00.618229308 -0300
++++ b/src/photo.h	2026-12-25 05:12:00.715723299 -0300
+@@ -172,9 +172,11 @@
+   g_below_guest = g_scale.x < 1.0f || g_scale.y < 1.0f;
+   const auto shadow = g_shadow_scaled ? g_shadow_scale : g_scale;
+   if (back) {
++    SettleAll();
+     g_targets.Back();
+     g_resolved.Back([](ResolvedTexture& from, ResolvedTexture& to, uint32_t slice, const std::array<int32_t, 4>& rect) { CopyScaled(from.texture, to, slice, rect); });
+   } else {
++    SettleAll();
+     g_targets.Aside();
+     g_resolved.Aside();
+   }
+diff -ruN a/src/renderer.cpp b/src/renderer.cpp
+--- a/src/renderer.cpp	2026-12-25 05:12:00.613885119 -0300
++++ b/src/renderer.cpp	2026-12-25 05:12:00.715296652 -0300
+@@ -107,6 +107,11 @@
+                       "(AMD's where it cannot start)");
+ REXCVAR_DEFINE_BOOL(native_x_renderer_frame_generation_unsynced, false, "NativeXRenderer",
+                     "Tests: \"double\" on any display, without V-Sync (the pictures tear, but are all made and shown)");
++REXCVAR_DEFINE_BOOL(native_x_renderer_resolve_swap, true, "NativeXRenderer",
++                    "Resolves of whole surfaces trade textures with their destination, and repeated ones are skipped");
++REXCVAR_DEFINE_INT32(native_x_renderer_resolve_check, 0, "NativeXRenderer",
++                     "Test: every n-th resolve saved is made with the copy too, and compared (2^30: with one wrong on purpose)");
++
+ REXCVAR_DEFINE_STRING(native_x_renderer_dump_generated, "", "NativeXRenderer",
+                       "Tests: a folder for generated, drawn and HUD-less images (also renders offscreen when minimized), four in a row every 300");
+ REXCVAR_DEFINE_STRING(native_x_renderer_frame_rates, "", "NativeXRenderer",
+@@ -630,7 +635,7 @@
+   if (scaled && scaled != target && scaled->samples == 1 && !scaled->fresh) {
+     Blitter::Rect from{0, 0, scaled->width, scaled->height}, to{0, 0, target->width, target->height};
+     g_blit.Copy(context, scaled->srv, Blitter::Source::kColorScaled, from, target->view, to);
+-    target->written = ++g_target_writes;
++    target->written = target->changed = ++g_target_writes;
+     if (g_draw) g_draw->TargetsChanged();
+     REXLOG_INFO("[native_x_renderer] new scale-1 target of the {}x{} feedback surface at EDRAM base {}: started as a "
+                 "copy of its target at the render scale",
+@@ -653,7 +658,7 @@
+   Blitter::Rect from{0, 0, full->width, full->height}, to{0, 0, reduced->width, reduced->height};
+   g_blit.Copy(g_device->context(), full->srv,
+               reduced->depth ? Blitter::Source::kDepthToDepth : Blitter::Source::kColorScaled, from, reduced->view, to);
+-  reduced->written = ++g_target_writes;
++  reduced->written = reduced->changed = ++g_target_writes;
+   if (g_draw) g_draw->TargetsChanged();
+ }
+ 
+@@ -704,7 +709,7 @@
+     Blitter::Rect from{0, 0, reduced->width, reduced->height}, to{0, 0, full->width, full->height};
+     g_blit.Copy(context, reduced->srv, reduced->depth ? Blitter::Source::kDepthToDepth : Blitter::Source::kColorScaled,
+                 from, full->view, to);
+-    full->written = ++g_target_writes;
++    full->written = full->changed = ++g_target_writes;
+   }
+   g_reduced_used.clear();
+   if (g_draw) g_draw->TargetsChanged();
+@@ -778,7 +783,7 @@
+     g_blit.Copy(g_device->context(), color->srv, Blitter::Source::kPackedToDepth, HostRect(color->scale, r),
+                 depth->view, HostRect(depth->scale, r), options);
+   }
+-  depth->written = ++g_target_writes;
++  depth->written = depth->changed = ++g_target_writes;
+   if (g_draw) g_draw->TargetsChanged();
+   static bool logged[2] = {};
+   if (!logged[resolved]) {
+@@ -1001,6 +1006,8 @@
+   }
+ }
+ 
++#include "resolve_swap.h"
++
+ void ExecuteDraw(const Command& c) {
+   RendererTime time;
+   if (SkipCommand(c)) return;
+@@ -1046,6 +1053,9 @@
+   if (targets[4]) CarryColorIntoDepth(Tiled(c.surfaces[4]), targets[4]);
+   for (uint32_t i = 0; i < 5; ++i) {
+     if (targets[i]) targets[i]->written = ++g_target_writes;
++    // Neither depth writes nor a stencil test: the depth stays as it is.
++    if (targets[i] && (i < 4 || (g_registers->values[rex::graphics::XE_GPU_REG_RB_DEPTHCONTROL] & 0x5))) targets[i]->changed = g_target_writes;
++    if (i < 4) Settle(targets[i]);
+     if (targets[i] && !first_target) first_target = targets[i];
+   }
+   // D101: a draw into a target of another size than the game's output (the first color target, else depth) waits for
+@@ -1275,14 +1285,17 @@
+ // filled by the blitter (D80).
+ void ClearColorRect(HostTarget* target, Blitter::Rect r, const float color[4]) {
+   auto* context = g_device->context();
+-  if (ClipToTarget(*target, r)) {
++  const bool whole = ClipToTarget(*target, r);
++  if (whole) DropLent(target);
++  else Settle(target);
++  if (whole) {
+     context->SetRenderTargets(1, &target->view, nullptr, RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
+     gpu_passes::Pass(context, "clear", target->view);
+     context->ClearRenderTarget(target->view, color, RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
+   } else if (r.width && r.height) {
+     g_blit.FillColor(context, target->view, HostRect(target->scale, r), color);
+   }
+-  target->written = target->cleared = ++g_target_writes;
++  target->written = target->cleared = target->changed = ++g_target_writes;
+   if (g_draw) g_draw->TargetsChanged();
+ }
+ 
+@@ -1299,7 +1312,7 @@
+   } else if (r.width && r.height) {
+     g_blit.FillDepthStencil(context, target->view, HostRect(target->scale, r), depth, z, stencil, s);
+   }
+-  target->written = target->cleared = ++g_target_writes;
++  target->written = target->cleared = target->changed = ++g_target_writes;
+   if (g_draw) g_draw->TargetsChanged();
+ }
+ 
+@@ -1715,10 +1728,12 @@
+   uint32_t width = (fetch2 & 0x1FFF) + 1, height = ((fetch2 >> 13) & 0x1FFF) + 1, slices = (fetch2 >> 26) + 1;
+   // From a shadow map, into a texture at its scale (D92); through a native reduced copy of the screen, into one at
+   // scale 1 (D127), whatever target the copy then reads (a larger one, through an aliased MSAA surface: D95).
++  SettleAddress(address);
+   ResolvedTexture* target =
+       g_resolved.GetOrCreate(address, format, width, height, slices, cube, source->shadow, source->native,
+                              std::max(level, (c.fetch[4] >> 6) & 0xF) + 1);
+   if (target && target->previous) {  // made again at another scale: it starts as it was
++    target->copied_from = 0;
+     if (!cube) for (uint32_t i = 0; i < slices; ++i) CopyScaled(target->previous, *target, i, {0, 0, int32_t(width), int32_t(height)});
+     target->previous.Release();
+   }
+@@ -1857,8 +1872,30 @@
+   Blitter::Source kind = source->depth ? (source->samples > 1 ? Blitter::Source::kDepthMsaa : Blitter::Source::kDepth)
+                                        : (source->samples > 1 ? Blitter::Source::kColorMsaa : Blitter::Source::kColor);
+   if (scaled) kind = source->depth ? Blitter::Source::kDepthScaled : Blitter::Source::kColorBox;
+-  g_blit.Copy(g_device->context(), source->srv, kind, from, target_view, to, options);
+-  FillHalfPixelOffsetGap(source, kind, from, target_view, to, options, scaled);
++  const std::array<int32_t, 12> how{from.x, from.y, int32_t(from.width), int32_t(from.height), to.x, to.y, int32_t(level), int32_t(slice),
++                                    int32_t(dest_info), int32_t(flags & 0xFF), int32_t(kind),
++                                    int32_t(g_registers->values[rex::graphics::XE_GPU_REG_PA_SU_VTX_CNTL] & 1)};
++  const bool repeated = source->depth && source->changed && target->copied_from == source->changed && target->copied_how == how &&
++                        !(target->read_packed && !target->packed_written) && !g_photo_scaled &&
++                        REXCVAR_GET(native_x_renderer_resolve_swap);
++  target->copied_from = source->depth ? source->changed : 0;  // the depth ones only: nothing else writes into those
++  target->copied_how = how;
++  if (repeated) {
++    Check(CheckedCopy(source, kind, from, *target, to, options, scaled), *target, "repeated");
++    ++g_swap_stats.repeated;
++    g_resolved.Touch(target, ResolveGuestBytes(c.fetch[0], c.fetch[5], format, width, height, slices, cube));
++    ++g_stats.resolves;
++    return;
++  }
++  if (kind == Blitter::Source::kColor && !level && !exp_bias && !options.swap_red_blue && !options.float_7e3 && !c.scene_caller &&
++      c.caller != g_profile->scene_resolve_caller && !REXCVAR_GET(native_x_renderer_resolve_readback) &&
++      CanSwap(*source, *target, from, to)) {
++    Swap(source, *target, from);
++  } else {
++    Settle(source);
++    g_blit.Copy(g_device->context(), source->srv, kind, from, target_view, to, options);
++    FillHalfPixelOffsetGap(source, kind, from, target_view, to, options, scaled);
++  }
+   if (g_photo_scaled && !level && !cube) g_resolved.Note(*target, slice, guest_to.x, guest_to.y, guest_to.width, guest_to.height);
+   if (g_frame_log && !REXCVAR_GET(native_x_renderer_dump_resolves).empty()) {
+     static uint32_t dump_index = 0;
+@@ -3607,6 +3644,7 @@
+       unused_frames = std::max<uint64_t>(unused_frames, uint64_t(60000.0 * g_pacing.frames / g_pacing.interval_ms));
+     }
+     uint64_t keep_bytes = uint64_t(std::max(0, REXCVAR_GET(native_x_renderer_resolved_memory_mb))) << 20;
++    if (g_targets.FreesNext() || g_resolved.FreesNext()) SettleAll();
+     Freed targets = g_targets.EndFrame(unused_frames), resolved = g_resolved.EndFrame(unused_frames, keep_bytes);
+     if (targets.count || resolved.count) {
+       if (g_draw) g_draw->TargetsChanged();
+@@ -3644,6 +3682,8 @@
+   g_motion.camera += draws.motion_camera;
+   g_motion.max_drawn = std::max<uint64_t>(g_motion.max_drawn, draws.motion_drawn);
+   if (g_frames_presented == 1 || g_frames_presented % 600 == 0) {
++    REXLOG_INFO("[native_x_renderer] renderer: frame {}: resolves without a copy: {} traded, {} repeated, {} brought back; {} checked, {} wrong",
++                frame, g_swap_stats.swapped, g_swap_stats.repeated, g_swap_stats.restored, g_swap_stats.checked, g_swap_stats.wrong);
+     REXLOG_INFO("[native_x_renderer] renderer: frame {}: {} clears, {} resolves ({} skipped); {} render targets, {} "
+                 "resolve targets ({} invalidated by guest memory changes, {} kept with their memory unchanged, {} written while being kept; {} fetches in "
+                 "600 frames read guest memory a resolve had written)",
+diff -ruN a/src/resolve_swap.h b/src/resolve_swap.h
+--- a/src/resolve_swap.h	1969-12-31 21:00:00.000000000 -0300
++++ b/src/resolve_swap.h	2026-12-25 05:12:00.715760430 -0300
+@@ -0,0 +1,155 @@
++// Hydro Thunder: resolves without a copy.
++// A resolve of a surface nothing was written to since the same resolve before it copies the same pixels again: skipped
++// (the game resolves the scene's depth four times in a frame, with nothing drawn into it in between).
++// A resolve of a whole surface into a texture of its size and format trades the two textures instead: the texture gets
++// the surface's picture, and the surface the texture's old one, which the clear after it covers (the shadow maps). A
++// surface used again without such a clear gets its picture back with the copy the trade saved.
++// Included by renderer.cpp, in its namespace.
++#pragma once
++
++struct Lent {
++  HostTarget* host;
++  ResolvedTexture* resolved;
++};
++std::vector<Lent> g_lent;  // surfaces whose picture is only in the texture they were resolved to
++struct SwapStats {
++  uint64_t swapped = 0, repeated = 0, restored = 0, checked = 0, wrong = 0;
++} g_swap_stats;
++
++void DropLent(HostTarget* host) {
++  std::erase_if(g_lent, [&](const Lent& l) { return l.host == host; });
++}
++
++// The surface gets its picture back, if it lent it.
++void Settle(HostTarget* host, bool used = true) {  // used: by the game, not by this renderer's own housekeeping
++  if (g_lent.empty() || !host) return;
++  const auto it = std::find_if(g_lent.begin(), g_lent.end(), [&](const Lent& l) { return l.host == host; });
++  if (it == g_lent.end()) return;
++  const Blitter::Rect all{0, 0, host->width, host->height};
++  g_blit.Copy(g_device->context(), it->resolved->srv, Blitter::Source::kColor, all, host->view, all);
++  g_lent.erase(it);
++  if (used) ++host->restored;
++  ++g_swap_stats.restored;
++  if (g_draw) g_draw->TargetsChanged();
++}
++
++void SettleAll() {
++  while (!g_lent.empty()) Settle(g_lent.back().host, false);
++}
++
++// Before the textures at a guest address are written or made again.
++void SettleAddress(uint32_t address) {
++  for (size_t i = g_lent.size(); i-- > 0;) {
++    if (i < g_lent.size() && g_lent[i].resolved->address == address) Settle(g_lent[i].host);
++  }
++}
++
++bool CanSwap(const HostTarget& host, const ResolvedTexture& texture, const Blitter::Rect& from, const Blitter::Rect& to) {
++  if (!REXCVAR_GET(native_x_renderer_resolve_swap) || !host.own_view || host.depth || host.samples != 1 || host.restored > 2 ||
++      texture.slices != 1 || texture.mips != 1 || texture.cube || host.format != texture.format ||
++      host.width != texture.width || host.height != texture.height || g_photo_scaled) {
++    return false;
++  }
++  // A small one costs less copied than the passes that fill its half pixel gap after a trade.
++  if (uint64_t(host.width) * host.height < 800 * 800 && host.scale.x > 1.0f) return false;
++  const auto whole = [&](const Blitter::Rect& r) { return !r.x && !r.y && r.width == host.width && r.height == host.height; };
++  return whole(from) && whole(to);
++}
++
++std::vector<uint8_t> ReadTexels(ITexture* texture) {
++  auto* context = g_device->context();
++  TextureDesc desc = texture->GetDesc();
++  desc.Name = "NativeXRenderer resolve check";
++  desc.Type = RESOURCE_DIM_TEX_2D;
++  desc.ArraySize = 1;
++  desc.MipLevels = 1;
++  desc.Usage = USAGE_STAGING;
++  desc.BindFlags = BIND_NONE;
++  desc.CPUAccessFlags = CPU_ACCESS_READ;
++  RefCntAutoPtr<ITexture> staging;
++  g_device->device()->CreateTexture(desc, nullptr, &staging);
++  if (!staging) return {};
++  CopyTextureAttribs copy;
++  copy.pSrcTexture = texture;
++  copy.SrcTextureTransitionMode = RESOURCE_STATE_TRANSITION_MODE_TRANSITION;
++  copy.pDstTexture = staging;
++  copy.DstTextureTransitionMode = RESOURCE_STATE_TRANSITION_MODE_TRANSITION;
++  context->SetRenderTargets(0, nullptr, nullptr, RESOURCE_STATE_TRANSITION_MODE_NONE);
++  context->CopyTexture(copy);
++  context->WaitForIdle();
++  MappedTextureSubresource mapped;
++  context->MapTextureSubresource(staging, 0, 0, MAP_READ, MAP_FLAG_DO_NOT_WAIT, nullptr, mapped);
++  std::vector<uint8_t> out;
++  if (!mapped.pData) return out;
++  const size_t row = size_t(desc.Width) * 4;  // every format traded or repeated has 32 bits
++  for (uint32_t y = 0; y < desc.Height; ++y) {
++    const auto* line = static_cast<const uint8_t*>(mapped.pData) + y * mapped.Stride;
++    out.insert(out.end(), line, line + row);
++  }
++  context->UnmapTextureSubresource(staging, 0, 0);
++  return out;
++}
++
++// The copy a resolve would have made, into a texture of its own, for the check. Empty when it is not this one's turn.
++std::vector<uint8_t> CheckedCopy(HostTarget* source, Blitter::Source kind, const Blitter::Rect& from, const ResolvedTexture& texture,
++                                 const Blitter::Rect& to, const Blitter::Options& options, bool scaled) {
++  const int32_t every = REXCVAR_GET(native_x_renderer_resolve_check);
++  static uint64_t turn = 0;
++  if (every <= 0 || (every < (1 << 30) && ++turn % uint64_t(every))) return {};
++  TextureDesc desc = texture.texture->GetDesc();
++  desc.Name = "NativeXRenderer resolve check";
++  desc.Type = RESOURCE_DIM_TEX_2D;
++  desc.ArraySize = 1;
++  RefCntAutoPtr<ITexture> copy;
++  g_device->device()->CreateTexture(desc, nullptr, &copy);
++  if (!copy) return {};
++  auto* view = copy->GetDefaultView(TEXTURE_VIEW_RENDER_TARGET);
++  g_blit.Copy(g_device->context(), source->srv, kind, from, view, to, options);
++  FillHalfPixelOffsetGap(source, kind, from, view, to, options, scaled);
++  return ReadTexels(copy);
++}
++
++void Check(const std::vector<uint8_t>& expected, const ResolvedTexture& texture, const char* what) {
++  if (expected.empty()) return;
++  auto found = ReadTexels(texture.texture);
++  if (REXCVAR_GET(native_x_renderer_resolve_check) >= (1 << 30) && !found.empty()) found[found.size() / 2] ^= 1;
++  ++g_swap_stats.checked;
++  if (found != expected) {
++    size_t different = 0;
++    for (size_t i = 0; i < std::min(found.size(), expected.size()); ++i) different += found[i] != expected[i];
++    if (g_swap_stats.wrong++ < 20) REXLOG_WARN("[nxr-swap] {} {:#x} {}x{}: {} bytes differ", what, texture.address, texture.width, texture.height, different);
++  }
++}
++
++// The same pixels as FillHalfPixelOffsetGap, once the surface's picture is in `texture`: a texture cannot be read into
++// itself, so the first covered row and column go through the surface's, which holds nothing now.
++void FillGapInPlace(HostTarget* scratch, ResolvedTexture& texture) {
++  if (!REXCVAR_GET(half_pixel_offset) || !REXCVAR_GET(resolve_resolution_scale_fill_half_pixel_offset)) return;
++  if (g_registers->values[rex::graphics::XE_GPU_REG_PA_SU_VTX_CNTL] & 1) return;
++  auto gap = [](float scale) { return scale > 1.0f ? uint32_t(std::ceil((double(scale) - 1.0) * 0.5)) : 0u; };
++  const uint32_t w = texture.width, h = texture.height;
++  const uint32_t gx = std::min(gap(scratch->scale.x), w > 1 ? w - 1 : 0u), gy = std::min(gap(scratch->scale.y), h > 1 ? h - 1 : 0u);
++  if (!gx && !gy) return;
++  ITextureView* target = texture.SliceView(0, 0);
++  auto copy = [&](ITextureView* from, ITextureView* to, uint32_t sx, uint32_t sy, uint32_t cw, uint32_t ch, uint32_t dx, uint32_t dy) {
++    if (cw && ch) g_blit.Copy(g_device->context(), from, Blitter::Source::kColor, {int32_t(sx), int32_t(sy), cw, ch}, to, {int32_t(dx), int32_t(dy), cw, ch});
++  };
++  copy(texture.srv, scratch->view, gx, gy, 1, h - gy, gx, gy);
++  copy(texture.srv, scratch->view, gx, gy, w - gx, 1, gx, gy);
++  for (uint32_t i = 0; i < gx; ++i) copy(scratch->srv, target, gx, gy, 1, h - gy, i, gy);
++  for (uint32_t j = 0; j < gy; ++j) copy(scratch->srv, target, gx, gy, w - gx, 1, gx, j);
++  for (uint32_t j = 0; j < gy; ++j) {
++    for (uint32_t i = 0; i < gx; ++i) copy(scratch->srv, target, gx, gy, 1, 1, i, j);
++  }
++}
++
++void Swap(HostTarget* host, ResolvedTexture& texture, const Blitter::Rect& all) {
++  auto expected = CheckedCopy(host, Blitter::Source::kColor, all, texture, all, {}, false);
++  g_device->context()->SetRenderTargets(0, nullptr, nullptr, RESOURCE_STATE_TRANSITION_MODE_NONE);
++  texture.Trade(*host);
++  g_resolved.TexturesChanged();
++  g_lent.push_back({host, &texture});
++  FillGapInPlace(host, texture);
++  ++g_swap_stats.swapped;
++  Check(expected, texture, "traded");
++}
+diff -ruN a/src/targets.cpp b/src/targets.cpp
+--- a/src/targets.cpp	2026-12-25 05:12:00.609217715 -0300
++++ b/src/targets.cpp	2026-12-25 05:12:00.714808041 -0300
+@@ -227,6 +227,9 @@
+   const bool sampled = sampled_full || sampled_split;
+   desc.SampleCount = kind == Kind::kRender && sampled ? samples_ : 1;
+   desc.BindFlags = BIND_SHADER_RESOURCE | (s.depth ? BIND_DEPTH_STENCIL : BIND_RENDER_TARGET);
++  // A k_32_FLOAT color surface (the shadow maps): as the textures it is resolved to, to trade with them.
++  const bool trades = !s.depth && s.format() == 14 && desc.SampleCount == 1;
++  if (trades) desc.Type = RESOURCE_DIM_TEX_2D_ARRAY;
+   device_->CreateTexture(desc, nullptr, &target.texture);
+   if (!target.texture) {
+     REXLOG_ERROR("[native_x_renderer] could not create the render target {}", name);
+@@ -235,6 +238,20 @@
+   }
+   target.view = target.texture->GetDefaultView(s.depth ? TEXTURE_VIEW_DEPTH_STENCIL : TEXTURE_VIEW_RENDER_TARGET);
+   target.srv = target.texture->GetDefaultView(TEXTURE_VIEW_SHADER_RESOURCE);
++  if (trades) {
++    TextureViewDesc view;
++    view.ViewType = TEXTURE_VIEW_RENDER_TARGET;
++    view.TextureDim = RESOURCE_DIM_TEX_2D_ARRAY;
++    view.NumArraySlices = 1;
++    target.texture->CreateView(view, &target.own_view);
++    view = {};
++    view.ViewType = TEXTURE_VIEW_SHADER_RESOURCE;
++    view.TextureDim = RESOURCE_DIM_TEX_2D;
++    view.NumArraySlices = 1;
++    target.texture->CreateView(view, &target.own_srv);
++    target.view = target.own_view;
++    target.srv = target.own_srv;
++  }
+   if (s.depth) {
+     TextureViewDesc stencil;
+     stencil.ViewType = TEXTURE_VIEW_SHADER_RESOURCE;
+@@ -262,6 +279,18 @@
+   return &target;
+ }
+ 
++void ResolvedTexture::Trade(HostTarget& host) {
++  SliceView(0, 0);
++  std::swap(texture, host.texture);
++  std::swap(slice_views_[0], host.own_view);
++  std::swap(slice_0_, host.own_srv);
++  level_views_.clear();
++  srv = slice_0_;
++  array_view_ = texture->GetDefaultView(TEXTURE_VIEW_SHADER_RESOURCE);
++  host.view = host.own_view;
++  host.srv = host.own_srv;
++}
++
+ ITextureView* ResolvedTexture::LevelArrayView(uint32_t level) {
+   if (!texture || cube || level >= mips) return nullptr;
+   if (level_views_.size() != mips) level_views_.assign(mips, {});
+@@ -586,6 +615,7 @@
+     if (it == textures_.end() || it->second.texture == old.texture) continue;  // freed meanwhile, or never replaced
+     ResolvedTexture now = it->second;  // its history, with the textures put aside
+     now.texture = old.texture; now.srv = old.srv; now.width = old.width; now.height = old.height; now.mips = old.mips;
++    now.copied_from = 0;
+     now.scale = old.scale; now.previous.Release(); now.array_view_ = old.array_view_; now.slice_0_ = old.slice_0_;
+     now.slice_views_ = old.slice_views_; now.level_views_ = old.level_views_; now.packed_ = old.packed_;
+     now.packed_array_view_ = old.packed_array_view_; now.packed_slice_views_ = old.packed_slice_views_;
+diff -ruN a/src/targets.h b/src/targets.h
+--- a/src/targets.h	2026-12-25 05:12:00.611292818 -0300
++++ b/src/targets.h	2026-12-25 05:12:00.715257714 -0300
+@@ -97,6 +97,10 @@
+   uint64_t last_used = 0;  // the frame it was last drawn to, cleared or resolved from (D52)
+   uint64_t written = 0;    // when it was last drawn to or cleared, in the renderer's order of writes (D95)
+   uint64_t cleared = 0;    // `written` of its last clear (D143)
++  uint64_t changed = 0;    // `written` without the draws that only tested the depth
++  // Textures that a resolve can trade with its destination (resolve_swap.h): the views, of the kind that one has.
++  Diligent::RefCntAutoPtr<Diligent::ITextureView> own_view, own_srv;
++  uint32_t restored = 0;   // times it was used again without a clear after such a trade
+   // The last frame the game drew into it, and how many frames it has done so with few frames between them (D126).
+   uint32_t drawn_frame = 0;
+   uint32_t drawn_frames = 0;
+@@ -191,6 +195,7 @@
+   void Aside() { aside_ = std::move(targets_); targets_.clear(); recent_ = {}; }
+   void Back() { targets_ = std::move(aside_); aside_.clear(); recent_ = {}; }
+   bool failed = false;  // one could not be made
++  bool FreesNext() const { return (frame_ + 1) % 600 == 0; }
+ 
+  private:
+   // A surface as targets are keyed: depth, EDRAM base, pitch, MSAA, storage format, size.
+@@ -250,6 +255,11 @@
+   // The guest's data in the memory it covers, as of the resolve that started watching it (D74).
+   uint64_t guest_hash = 0;
+ 
++  // Its newest resolve, when it is all it holds: the surface's `changed` then, and what was copied how.
++  uint64_t copied_from = 0;
++  std::array<int32_t, 12> copied_how{};
++  void Trade(HostTarget& host);  // its texture for the surface's, of the same size and format
++
+   // Every slice as a 2D array, as the translated shaders sample 2D and stacked textures (not a cube).
+   Diligent::ITextureView* ArrayView() const { return cube ? nullptr : array_view_; }
+   // The six faces as a cube, for a cube texture.
+@@ -328,6 +338,8 @@
+   // Changes whenever what FindNewest returns may have changed (D83): a texture created, resolved to, invalidated or
+   // freed.
+   uint64_t generation() const { return generation_; }
++  void TexturesChanged() { ++generation_; }
++  bool FreesNext() const { return (frame_ + 1) % 600 == 0; }
+   // A fetch found no valid resolved texture at `address`: if a resolve wrote there and its texture was invalidated
+   // (D70) or freed (D52) since, the draw reads the guest's memory, which no resolve wrote. Counted, and the first
+   // such addresses logged: the diagnosis of a texture the game resolved once and still samples.

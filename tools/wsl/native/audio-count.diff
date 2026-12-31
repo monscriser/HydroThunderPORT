@@ -1,0 +1,50 @@
+--- a/src/audio/sdl/sdl_audio_driver.cpp	2026-12-30 20:26:55.283461514 -0300
++++ b/src/audio/sdl/sdl_audio_driver.cpp	2026-12-30 20:26:55.284974187 -0300
+@@ -11,6 +11,7 @@
+ 
+ #include <algorithm>
+ #include <array>
++#include <chrono>
+ #include <cstring>
+ 
+ #include <rex/assert.h>
+@@ -174,6 +175,17 @@
+     REXAPU_ERROR("SDLAudioDriver::SDLCallback failed to allocate {} samples", sample_count);
+     return;
+   }
++  // Hydro Thunder: what the game did not have ready when the sound card asked for it is heard as a cut. Written every ten seconds.
++  static uint32_t given = 0, missing = 0, gaps = 0, same = 0, silent = 0;
++  static std::array<float, frame_samples_> last{};
++  static bool dry = false;
++  static auto since = std::chrono::steady_clock::now();
++  if (const auto now = std::chrono::steady_clock::now(); now - since >= std::chrono::seconds(10)) {
++    REXAPU_WARN("[ht-audio] {} blocks played, {} missing in {} cuts, {} the same as the one before, {} silent, in {} ms", given, missing, gaps, same, silent,
++                std::chrono::duration_cast<std::chrono::milliseconds>(now - since).count());
++    given = missing = gaps = same = silent = 0;
++    since = now;
++  }
+   // Snapshot once. A change mid-callback would split the frame across two mixes.
+   const StereoFold fold = GetStereoFold();
+   const SurroundMix mix = GetSurroundMix();
+@@ -182,6 +194,9 @@
+     static uint32_t sdl_callback_count = 0;
+     std::unique_lock<std::mutex> guard(driver->frames_mutex_);
+     if (driver->frames_queued_.empty()) {
++      ++missing;
++      if (!dry) ++gaps;
++      dry = true;
+       if (sdl_callback_count < 10) {
+         REXAPU_DEBUG("SDLCallback: no frames queued (silence)");
+         sdl_callback_count++;
+@@ -195,6 +210,11 @@
+     } else {
+       auto buffer = driver->frames_queued_.front();
+       driver->frames_queued_.pop();
++      ++given;
++      dry = false;
++      if (std::all_of(buffer, buffer + frame_samples_, [](float v) { return v == 0.0f; })) ++silent;
++      else if (!std::memcmp(last.data(), buffer, sizeof last)) ++same;
++      std::memcpy(last.data(), buffer, sizeof last);
+       if (REXCVAR_GET(audio_mute)) {
+         std::memset(data, 0, len);
+       } else {

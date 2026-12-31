@@ -1,0 +1,776 @@
+diff -u -r -N a/src/draw.h b/src/draw.h
+--- a/src/draw.h	2026-12-25 03:57:24.784434382 -0300
++++ b/src/draw.h	2026-12-25 03:57:24.858074299 -0300
+@@ -122,6 +122,9 @@
+   float jittered_z_min() const { return jittered_z_[0]; }
+   float jittered_z_max() const { return jittered_z_[1]; }
+   void SetSceneScaled(bool on) { scene_scaled_ = on; }
++  void SetScale(const RenderScale& scale) { scale_ = scale; }
++  // Draws left out for want of a shader or pipeline since the log's last look.
++  uint32_t skipped_now() const { return stats_.translating + stats_.compiling + stats_.steady_skipped; }
+   void SetJitter(bool on, float x, float y, uint32_t guest_width, uint32_t guest_height) {
+     jitter_on_ = on;
+     jitter_[0] = x;
+diff -u -r -N a/src/native_x_renderer.cpp b/src/native_x_renderer.cpp
+--- a/src/native_x_renderer.cpp	2026-12-25 03:57:24.761442432 -0300
++++ b/src/native_x_renderer.cpp	2026-12-25 03:57:24.860097891 -0300
+@@ -103,6 +103,14 @@
+ 
+ double AspectFactor() { return g_renderer ? renderer::AspectFactor() : 1.0; }
+ 
++void SetPhoto(const PhotoView& view) {
++  if (g_renderer) renderer::SetPhoto(view);
++}
++bool AskPhoto(uint32_t lines) { return g_renderer && renderer::AskPhoto(lines); }
++PhotoState PhotoProgress() { return renderer::PhotoProgress(); }
++bool TakePhoto(void (*give)(void*, const uint8_t*, uint32_t, uint32_t), void* user) { return renderer::TakePhoto(give, user); }
++uint32_t PhotoMostLines() { return renderer::PhotoMostLines(); }
++
+ bool RequestCapture(const std::string& path, uint32_t count) {
+   return g_renderer && renderer::RequestCapture(path, count);
+ }
+diff -u -r -N a/src/photo.h b/src/photo.h
+--- a/src/photo.h	1969-12-31 21:00:00.000000000 -0300
++++ b/src/photo.h	2026-12-25 04:15:47.454770338 -0300
+@@ -0,0 +1,392 @@
++// Photo mode: the picture before the HUD, its exposure and depth of field, and a picture drawn at another resolution.
++// Part of renderer.cpp's unnamed namespace, on the renderer's thread but for the few functions that say otherwise.
++#pragma once
++
++struct PhotoEffect {
++  static constexpr const char* kVertex = R"(#version 450
++void main() { vec2 p = vec2((gl_VertexIndex << 1) & 2, gl_VertexIndex & 2); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }
++)";
++  static constexpr const char* kConstants = R"(
++layout(std140, binding = 0) uniform Photo { vec4 size; vec4 camera; vec4 look; };  // size: w h 1/w 1/h; camera: near far; look: gain focus aperture shoulder
++)";
++  // The depth as metres in front of the camera; one sample of a multisampled one.
++  static std::string Distance(bool samples) {
++    return std::string("#version 450\n") + kConstants + "layout(binding = 1) uniform sampler2D" + (samples ? "MS" : "") +
++           " depthTex;\nlayout(location = 0) out vec4 outColor;\nvoid main() {\n"
++           "  float d = texelFetch(depthTex, ivec2(gl_FragCoord.xy), 0).r;\n"
++           "  outColor = vec4(camera.x * camera.y / max(camera.y - d * (camera.y - camera.x), 1e-4), 0, 0, 1);\n}\n";
++  }
++  // The blur gathers over a spiral what each neighbour would spread over this pixel; what is sharp does not bleed.
++  static constexpr const char* kLook = R"(
++layout(binding = 1) uniform sampler2D colorTex;
++layout(binding = 2) uniform sampler2D distanceTex;
++layout(location = 0) out vec4 outColor;
++float Spread(float d) { return clamp(abs(1.0 / look.y - 1.0 / max(d, 0.1)) * look.z * 9.0, 0.0, 1.0) * size.y * 0.016; }
++vec3 Light(vec2 uv) { return pow(textureLod(colorTex, uv, 0.0).rgb, vec3(2.2)); }
++void main() {
++  vec2 uv = gl_FragCoord.xy * size.zw;
++  vec3 color = Light(uv);
++  if (look.z > 0.0) {
++    float most = size.y * 0.016, here = textureLod(distanceTex, uv, 0.0).r, own = Spread(here), total = 1.0;
++    const float kStep = 2.39996323;
++    vec3 sum = color;
++    for (int i = 1; i < 96; ++i) {
++      float r = most * sqrt(float(i) / 96.0), a = float(i) * kStep;
++      vec2 at = uv + vec2(cos(a), sin(a)) * r * size.zw;
++      float there = textureLod(distanceTex, at, 0.0).r, s = Spread(there);
++      if (there > here) s = min(s, own * 2.0);
++      float m = smoothstep(r - most * 0.08, r + most * 0.08, s);
++      sum += mix(sum / total, Light(at), m);
++      total += 1.0;
++    }
++    color = sum / total;
++  }
++  color *= look.x;
++  if (look.w < 1.0) {  // brighter: the lights bend instead of being cut
++    vec3 over = max(color - look.w, 0.0);
++    color = min(color, look.w) + (1.0 - look.w) * (1.0 - exp(-over / (1.0 - look.w)));
++  }
++  outColor = vec4(pow(clamp(color, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
++}
++)";
++  struct Pass { RefCntAutoPtr<IPipelineState> pso; RefCntAutoPtr<IShaderResourceBinding> srb; };
++  std::map<std::pair<int, TEXTURE_FORMAT>, Pass> passes;
++  RefCntAutoPtr<IBuffer> constants;
++  RefCntAutoPtr<ITexture> color, distance;
++  bool have_distance = false;
++
++  static RefCntAutoPtr<IShader> Shader(SHADER_TYPE type, const std::string& source, const char* name) {
++    RefCntAutoPtr<IShader> shader;
++    const auto code = CompileGlsl(type == SHADER_TYPE_VERTEX ? GlslStage::kVertex : GlslStage::kPixel, source, name);
++    if (code.empty()) return shader;
++    ShaderCreateInfo info;
++    info.Desc.Name = name;
++    info.Desc.ShaderType = type;
++    info.SourceLanguage = SHADER_SOURCE_LANGUAGE_DEFAULT;
++    info.ByteCode = code.data();
++    info.ByteCodeSize = code.size() * 4;
++    g_device->device()->CreateShader(info, &shader);
++    return shader;
++  }
++  Pass* Get(int kind, TEXTURE_FORMAT format) {  // 0 the look, 1 distance, 2 distance of a multisampled depth
++    Pass& pass = passes[{kind, format}];
++    if (pass.srb) return &pass;
++    if (!constants) {
++      BufferDesc desc;
++      desc.Name = "photo constants"; desc.Size = 48; desc.Usage = USAGE_DYNAMIC; desc.BindFlags = BIND_UNIFORM_BUFFER; desc.CPUAccessFlags = CPU_ACCESS_WRITE;
++      g_device->device()->CreateBuffer(desc, nullptr, &constants);
++    }
++    std::string source = kind ? Distance(kind == 2) : std::string("#version 450\n") + kConstants + kLook;
++    auto vs = Shader(SHADER_TYPE_VERTEX, kVertex, "photo vertex"), ps = Shader(SHADER_TYPE_PIXEL, source, "photo pixel");
++    if (!vs || !ps || !constants) return nullptr;
++    GraphicsPipelineStateCreateInfo info;
++    info.PSODesc.Name = "photo";
++    info.PSODesc.PipelineType = PIPELINE_TYPE_GRAPHICS;
++    info.pVS = vs; info.pPS = ps;
++    auto& g = info.GraphicsPipeline;
++    g.NumRenderTargets = 1; g.RTVFormats[0] = format; g.PrimitiveTopology = PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
++    g.RasterizerDesc.CullMode = CULL_MODE_NONE; g.RasterizerDesc.ScissorEnable = true; g.DepthStencilDesc.DepthEnable = false;
++    auto& layout = info.PSODesc.ResourceLayout;
++    layout.DefaultVariableType = SHADER_RESOURCE_VARIABLE_TYPE_DYNAMIC;
++    SamplerDesc linear;
++    linear.AddressU = linear.AddressV = linear.AddressW = TEXTURE_ADDRESS_CLAMP;
++    SamplerDesc nearest = linear;
++    nearest.MinFilter = nearest.MagFilter = nearest.MipFilter = FILTER_TYPE_POINT;
++    const ImmutableSamplerDesc samplers[] = {{SHADER_TYPE_PIXEL, "colorTex", linear}, {SHADER_TYPE_PIXEL, "distanceTex", nearest}}, fetched[] = {{SHADER_TYPE_PIXEL, "depthTex", nearest}};
++    layout.ImmutableSamplers = kind ? fetched : samplers;
++    layout.NumImmutableSamplers = kind ? 1 : 2;
++    g_device->device()->CreateGraphicsPipelineState(info, &pass.pso);
++    if (!pass.pso) return nullptr;
++    pass.pso->CreateShaderResourceBinding(&pass.srb, true);
++    return pass.srb ? &pass : nullptr;
++  }
++  bool Fit(RefCntAutoPtr<ITexture>& t, uint32_t w, uint32_t h, TEXTURE_FORMAT format, const char* name) {
++    if (t && t->GetDesc().Width == w && t->GetDesc().Height == h && t->GetDesc().Format == format) return true;
++    t.Release();
++    TextureDesc desc;
++    desc.Name = name; desc.Type = RESOURCE_DIM_TEX_2D; desc.Width = w; desc.Height = h; desc.Format = format;
++    desc.BindFlags = BIND_SHADER_RESOURCE | BIND_RENDER_TARGET;
++    g_device->device()->CreateTexture(desc, nullptr, &t);
++    return t != nullptr;
++  }
++  void Run(Pass& pass, ITextureView* target, ITextureView* first, const char* name, ITextureView* second, const float (&values)[12], bool heavy) {
++    auto* context = g_device->context();
++    {
++      void* data = nullptr;
++      context->MapBuffer(constants, MAP_WRITE, MAP_FLAG_DISCARD, data);
++      std::memcpy(data, values, sizeof(values));
++      context->UnmapBuffer(constants, MAP_WRITE);
++    }
++    const auto set = [&](SHADER_TYPE stage, const char* variable, IDeviceObject* object) { if (auto* v = pass.srb->GetVariableByName(stage, variable)) v->Set(object); };
++    set(SHADER_TYPE_PIXEL, "Photo", constants);
++    set(SHADER_TYPE_PIXEL, name, first);
++    set(SHADER_TYPE_PIXEL, "distanceTex", second);
++    const auto& desc = target->GetTexture()->GetDesc();
++    // In bands when the picture is large, so that no single piece of work holds a small GPU for long.
++    const uint32_t bands = heavy ? std::max(1u, uint32_t(uint64_t(desc.Width) * desc.Height / 2'500'000)) : 1;
++    for (uint32_t b = 0; b < bands; ++b) {
++      if (b) {
++        context->Flush();
++        void* data = nullptr;  // a dynamic buffer lives until the flush
++        context->MapBuffer(constants, MAP_WRITE, MAP_FLAG_DISCARD, data);
++        std::memcpy(data, values, sizeof(values));
++        context->UnmapBuffer(constants, MAP_WRITE);
++      }
++      context->SetRenderTargets(1, &target, nullptr, RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
++      const Rect band{0, int32_t(desc.Height * b / bands), int32_t(desc.Width), int32_t(desc.Height * (b + 1) / bands)};
++      context->SetScissorRects(1, &band, 0, 0);
++      context->SetPipelineState(pass.pso);
++      context->CommitShaderResources(pass.srb, RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
++      DrawAttribs draw;
++      draw.NumVertices = 3;
++      context->Draw(draw);
++    }
++    context->SetRenderTargets(0, nullptr, nullptr, RESOURCE_STATE_TRANSITION_MODE_NONE);
++  }
++};
++PhotoEffect g_photo_effect;
++
++std::mutex g_photo_mutex;  // the four below, from the game's thread
++PhotoView g_photo_asked;
++uint32_t g_photo_wanted = 0;  // lines of the picture asked for
++PhotoState g_photo_state = PhotoState::kIdle;
++std::vector<uint8_t> g_photo_pixels;
++uint32_t g_photo_size[2] = {};
++std::atomic<uint32_t> g_photo_most{0};
++
++PhotoView g_photo;           // this frame's
++uint32_t g_photo_lines = 0;  // the picture being drawn, 0 none
++uint32_t g_photo_frames = 0, g_photo_steady = 0;
++uint64_t g_photo_skips = 0;
++struct PhotoKept {
++  RenderScale scale;
++  bool generation, temporal, motion, vote, views, reduced, split;
++  uint32_t samples;
++} g_photo_kept;
++FrameImage g_photo_image;
++
++// Everything drawn at another scale from now on. Between two frames only.
++void ChangeScale(const RenderScale& scale, bool back) {
++  auto* context = g_device->context();
++  g_scale = scale;
++  g_below_guest = g_scale.x < 1.0f || g_scale.y < 1.0f;
++  const auto shadow = g_shadow_scaled ? g_shadow_scale : g_scale;
++  if (back) {
++    g_targets.Back();
++    g_resolved.Back([](ResolvedTexture& from, ResolvedTexture& to, uint32_t slice, const std::array<int32_t, 4>& rect) { CopyScaled(from.texture, to, slice, rect); });
++  } else {
++    g_targets.Aside();
++    g_resolved.Aside();
++  }
++  g_targets.Initialize(g_device->device(), g_scale);
++  g_resolved.Initialize(g_device->device(), g_scale);
++  g_scene_scale = g_scale;
++  if (REXCVAR_GET(native_x_renderer_scene_at_output) && g_profile->scene_width && g_profile->scene_height &&
++      (g_profile->scene_width != g_profile->output_width || g_profile->scene_height != g_profile->output_height)) {
++    g_scene_scale.x = float(double(g_scale.x) * g_profile->output_width / g_profile->scene_width);
++    g_scene_scale.y = float(double(g_scale.y) * g_profile->output_height / g_profile->scene_height);
++    const SceneScale scene{g_profile->output_width, g_profile->output_height, g_scene_scale};
++    g_targets.SetSceneScale(scene);
++    g_resolved.SetSceneScale(scene);
++  }
++  if (g_shadow_scaled) { g_targets.SetShadowScale(shadow); g_resolved.SetShadowScale(shadow); }
++  g_queries.SetSampleScale(double(g_scene_scale.x) * double(g_scene_scale.y));
++  g_scene_color = g_scene_depth = nullptr;
++  g_reduced_used.clear();
++  g_hudless_copy.Release();
++  g_photo_image = {};
++  g_photo_effect.color.Release();
++  g_photo_effect.distance.Release();
++  if (g_draw) {
++    g_draw->SetScale(g_scale);
++    g_draw->SetSceneScaled(g_scene_scale.x != g_scale.x || g_scene_scale.y != g_scale.y);
++    g_draw->TargetsChanged();
++  }
++  context->Flush();
++  g_device->device()->IdleGPU();
++  g_device->device()->ReleaseStaleResources();
++}
++
++// What the driver says this program may still take on the GPU, in bytes; 0 when it does not say.
++uint64_t FreeVideoMemory() {
++  if (const char* test = std::getenv("HT_TEST_PHOTO_MB")) return std::strtoull(test, nullptr, 10) << 20;
++  RefCntAutoPtr<IRenderDeviceVk> vk{g_device->device(), IID_RenderDeviceVk};
++  static const auto query = reinterpret_cast<PFN_vkGetPhysicalDeviceMemoryProperties2>(VulkanFunction("vkGetPhysicalDeviceMemoryProperties2"));
++  if (!vk || !query) return 0;
++  VkPhysicalDeviceMemoryBudgetPropertiesEXT budget{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT};
++  VkPhysicalDeviceMemoryProperties2 all{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_PROPERTIES_2, &budget};
++  query(vk->GetVkPhysicalDevice(), &all);
++  uint64_t most = 0;
++  for (uint32_t i = 0; i < all.memoryProperties.memoryHeapCount; ++i) {
++    if (!(all.memoryProperties.memoryHeaps[i].flags & VK_MEMORY_HEAP_DEVICE_LOCAL_BIT)) continue;
++    const uint64_t left = budget.heapBudget[i] > budget.heapUsage[i] ? budget.heapBudget[i] - budget.heapUsage[i] : 0;
++    most = std::max(most, budget.heapBudget[i] ? left : all.memoryProperties.memoryHeaps[i].size / 2);
++  }
++  return most;
++}
++// The bytes a picture of `lines` lines takes on the GPU beyond what the game draws with now.
++uint64_t PhotoBytes(uint32_t lines) {
++  const double bigger = double(lines) / g_profile->output_height / g_scale.y;
++  const uint64_t now = g_targets.bytes() + g_resolved.bytes();
++  const uint64_t pixels = uint64_t(lines) * lines * g_profile->output_width / g_profile->output_height;
++  return uint64_t(double(now) * bigger * bigger) + pixels * 28;  // the effects, the ramp's copy, the read-back
++}
++bool PhotoFits(uint32_t lines) {
++  const uint32_t width = lines * g_profile->output_width / g_profile->output_height;
++  if (width > g_device->device()->GetAdapterInfo().Texture.MaxTexture2DDimension || width > g_device->max_viewport_width()) return false;
++  if (std::abs(double(lines) / g_profile->output_height - g_scale.y) < 1e-3) return true;
++  const uint64_t left = FreeVideoMemory();
++  return !left || PhotoBytes(lines) + (192ull << 20) < left;
++}
++
++void PhotoSay(PhotoState state) {
++  std::lock_guard lock(g_photo_mutex);
++  g_photo_state = state;
++}
++
++// The frame generator and the upscalers follow a moving game at one size: they rest while a picture is posed.
++void PhotoRest(bool rest) {
++  if (rest) {
++    g_photo_kept = {g_scale, g_frame_generation, g_temporal, g_object_motion, g_camera_vote, g_auto_views, g_reduced, g_split_native, g_targets.samples()};
++    g_frame_generation = false;
++  } else {
++    g_frame_generation = g_photo_kept.generation;
++    g_frame_inputs_valid = false;
++  }
++}
++void PhotoScale(const RenderScale& scale) {
++  const bool back = scale.y == g_photo_kept.scale.y;
++  g_photo_scaled = !back;
++  g_temporal = back && g_photo_kept.temporal;
++  g_object_motion = back && g_photo_kept.motion;
++  g_camera_vote = back && g_photo_kept.vote;
++  g_auto_views = back && g_photo_kept.views;
++  g_reduced = back && g_photo_kept.reduced;
++  g_split_native = back && g_photo_kept.split;
++  g_scene_view = false;
++  g_auto_reduced = g_auto_view_done = false;
++  ChangeScale(scale, back);
++}
++
++// The depth of the finished scene, before the game's resolve clears it.
++void PhotoDistance() {
++  if (!g_photo.on || g_photo.aperture <= 0 || !g_photo_depth || !g_photo_depth->srv) return;
++  auto* pass = g_photo_effect.Get(g_photo_depth->samples > 1 ? 2 : 1, TEX_FORMAT_R32_FLOAT);
++  if (!pass || !g_photo_effect.Fit(g_photo_effect.distance, g_photo_depth->width, g_photo_depth->height, TEX_FORMAT_R32_FLOAT, "photo distance")) return;
++  const float values[12] = {float(g_photo_depth->width), float(g_photo_depth->height), 0, 0, g_photo.camera_near, g_photo.camera_far, 0, 0, 0, 0, 0, 0};
++  g_photo_effect.Run(*pass, g_photo_effect.distance->GetDefaultView(TEXTURE_VIEW_RENDER_TARGET), g_photo_depth->srv, "depthTex", nullptr, values, false);
++  g_photo_effect.have_distance = true;
++  g_draw->TargetsChanged();
++}
++
++// After the game put its finished scene on the screen's surface, before anything is written over it.
++void PhotoScene(const Command& c, HostTarget* target) {
++  if (!target || !target->srv || target->samples > 1) return;
++  const bool blur = g_photo.aperture > 0 && g_photo_effect.have_distance;
++  if (g_photo.exposure != 0 || blur) {
++    const auto& desc = target->texture->GetDesc();
++    auto* pass = g_photo_effect.Get(0, desc.Format);
++    if (pass && g_photo_effect.Fit(g_photo_effect.color, desc.Width, desc.Height, desc.Format, "photo color")) {
++      auto* context = g_device->context();
++      context->SetRenderTargets(0, nullptr, nullptr, RESOURCE_STATE_TRANSITION_MODE_NONE);
++      CopyTextureAttribs copy{target->texture, RESOURCE_STATE_TRANSITION_MODE_TRANSITION, g_photo_effect.color, RESOURCE_STATE_TRANSITION_MODE_TRANSITION};
++      context->CopyTexture(copy);
++      const float gain = std::exp2(g_photo.exposure);
++      const float values[12] = {float(desc.Width), float(desc.Height), 1.0f / desc.Width, 1.0f / desc.Height, g_photo.camera_near, g_photo.camera_far, 0, 0,
++                                gain, std::max(g_photo.focus, 0.2f), blur ? g_photo.aperture : 0.0f, g_photo.exposure > 0 ? 1.0f - 0.4f * std::min(1.0f, g_photo.exposure) : 1.0f};
++      g_photo_effect.Run(*pass, target->view, g_photo_effect.color->GetDefaultView(TEXTURE_VIEW_SHADER_RESOURCE), "colorTex",
++                         blur ? g_photo_effect.distance->GetDefaultView(TEXTURE_VIEW_SHADER_RESOURCE) : g_photo_effect.color->GetDefaultView(TEXTURE_VIEW_SHADER_RESOURCE), values, blur);
++      target->written = ++g_target_writes;
++      g_draw->TargetsChanged();
++    }
++  }
++  g_hudless_open = true;  // the last view of a split screen is the whole picture's
++  KeepHudless(c, target, true);
++  g_photo_veil = true;
++}
++
++// The picture as the screen would show it at its own size, into g_photo_pixels.
++bool ReadPhoto(const Command& c) {
++  if (!g_hudless_copy || !g_hudless_this_frame || !c.has_texture) return false;
++  const auto& desc = g_hudless_copy->GetDesc();
++  if (!EnsureFrameImage(g_photo_image, desc.Width, desc.Height, TEX_FORMAT_RGBA8_UNORM)) return false;
++  ComposePicture(g_hudless_copy->GetDefaultView(TEXTURE_VIEW_SHADER_RESOURCE), desc.Width, desc.Height, c.fetch[1] & 0x3F, (c.fetch[3] >> 1) & 0xFFF, g_photo_image.rtv);
++  if (g_draw) g_draw->TargetsChanged();
++  TextureDesc d;
++  d.Name = "photo read-back"; d.Type = RESOURCE_DIM_TEX_2D; d.Width = desc.Width; d.Height = desc.Height; d.Format = TEX_FORMAT_RGBA8_UNORM;
++  d.Usage = USAGE_STAGING; d.BindFlags = BIND_NONE; d.CPUAccessFlags = CPU_ACCESS_READ;
++  RefCntAutoPtr<ITexture> staging;
++  g_device->device()->CreateTexture(d, nullptr, &staging);
++  if (!staging) return false;
++  auto* context = g_device->context();
++  context->SetRenderTargets(0, nullptr, nullptr, RESOURCE_STATE_TRANSITION_MODE_NONE);
++  CopyTextureAttribs copy{g_photo_image.texture, RESOURCE_STATE_TRANSITION_MODE_TRANSITION, staging, RESOURCE_STATE_TRANSITION_MODE_TRANSITION};
++  context->CopyTexture(copy);
++  context->WaitForIdle();
++  MappedTextureSubresource mapped;
++  context->MapTextureSubresource(staging, 0, 0, MAP_READ, MAP_FLAG_DO_NOT_WAIT, nullptr, mapped);
++  if (!mapped.pData) return false;
++  std::vector<uint8_t> pixels;
++  try { pixels.resize(size_t(desc.Width) * desc.Height * 4); } catch (const std::bad_alloc&) {}
++  for (uint32_t y = 0; y < desc.Height && !pixels.empty(); ++y)
++    std::memcpy(pixels.data() + size_t(y) * desc.Width * 4, static_cast<const uint8_t*>(mapped.pData) + y * mapped.Stride, size_t(desc.Width) * 4);
++  context->UnmapTextureSubresource(staging, 0, 0);
++  if (pixels.empty()) return false;
++  std::lock_guard lock(g_photo_mutex);
++  g_photo_pixels = std::move(pixels);
++  g_photo_size[0] = desc.Width; g_photo_size[1] = desc.Height;
++  g_photo_state = PhotoState::kReady;
++  return true;
++}
++
++// Between two frames: `c` is the frame that was just drawn.
++void PhotoFrame(const Command& c) {
++  PhotoView asked;
++  uint32_t wanted;
++  {
++    std::lock_guard lock(g_photo_mutex);
++    asked = g_photo_asked;
++    wanted = std::exchange(g_photo_wanted, 0);
++  }
++  if (g_photo.on && g_photo_lines) {
++    ++g_photo_frames;
++    const uint64_t skips = g_draw ? g_draw->skipped_now() : 0;
++    g_photo_steady = skips == g_photo_skips && g_hudless_this_frame ? g_photo_steady + 1 : 0;
++    g_photo_skips = skips;
++    const bool failed = g_targets.failed || g_resolved.failed;
++    if (failed || !asked.on || (g_photo_steady >= 6 || g_photo_frames > 600)) {
++      const bool read = !failed && asked.on && ReadPhoto(c);
++      if (!read) PhotoSay(failed ? PhotoState::kNoMemory : PhotoState::kFailed);
++      REXLOG_INFO("[ht-photo] {} lines: {} after {} frames", g_photo_lines, read ? "read" : failed ? "no memory" : "failed", g_photo_frames);
++      g_photo_lines = 0;
++      if (g_photo_scaled) { PhotoScale(g_photo_kept.scale); g_hudless_this_frame = false; }
++      g_targets.failed = g_resolved.failed = false;
++    }
++  }
++  if (asked.on != g_photo.on) {
++    PhotoRest(asked.on);
++    if (!asked.on) { g_photo_effect = {}; g_photo_image = {}; if (!g_frame_generation) g_hudless_copy.Release(); g_hudless_this_frame = false; }
++    REXLOG_INFO("[ht-photo] {}", asked.on ? "on" : "off");
++  }
++  g_photo = asked;
++  g_photo_depth = nullptr;
++  g_photo_effect.have_distance = false;
++  if (!g_photo.on) return;
++  static uint32_t turn = 0;
++  if (!g_photo_lines && turn++ % 60 == 0) {
++    uint32_t most = 0;
++    for (const uint32_t lines : {720u, 1080u, 1440u, 2160u, 2880u, 4320u}) if (PhotoFits(lines)) most = lines;
++    g_photo_most = most;
++  }
++  if (!wanted || g_photo_lines) return;
++  if (wanted == 1) wanted = uint32_t(std::lround(g_scale.y * float(g_profile->output_height)));  // as the screen has
++  if (!PhotoFits(wanted)) {
++    REXLOG_WARN("[ht-photo] {} lines do not fit: {} MB more wanted, {} MB free", wanted, PhotoBytes(wanted) >> 20, FreeVideoMemory() >> 20);
++    return PhotoSay(PhotoState::kNoMemory);
++  }
++  g_photo_lines = wanted;
++  g_photo_frames = g_photo_steady = 0;
++  g_targets.failed = g_resolved.failed = false;
++  const float scale = float(wanted) / float(g_profile->output_height);
++  if (std::abs(scale - g_scale.y) > 1e-3f) { PhotoScale({scale, scale}); g_hudless_this_frame = false; }
++}
+diff -u -r -N a/src/renderer.cpp b/src/renderer.cpp
+--- a/src/renderer.cpp	2026-12-25 03:57:24.784043515 -0300
++++ b/src/renderer.cpp	2026-12-25 04:15:47.349253200 -0300
+@@ -26,6 +26,7 @@
+ #include "device.h"
+ #include "draw.h"
+ #include "gamma.h"
++#include "glsl.h"
+ #include "overlay.h"
+ #include "queries.h"
+ #include "scaling.h"
+@@ -802,6 +803,12 @@
+ }
+ 
+ bool DumpTexture(ITexture* texture, uint32_t slice, uint32_t level, const std::string& path, bool swap_red_blue);
++extern PhotoView g_photo;  // photo.h
++HostTarget* g_photo_depth = nullptr;  // the scene's, this frame
++bool g_photo_scaled = false;  // drawing a picture at another scale
++bool g_photo_veil = false;  // the next draw may be the pause menu's veil
++void PhotoDistance();
++void PhotoScene(const Command& c, HostTarget* target);
+ uint32_t g_dump_step = 1;  // UFC3MONS: DumpTexture keeps every g_dump_step-th pixel
+ uint32_t g_dump_crop[4] = {};  // UFC3MONS: x, y, w, h (host pixels); w = 0: the whole level
+ 
+@@ -1118,6 +1125,17 @@
+       }
+     }
+   }
++  // The pause menu darkens the scene with the first draw over it, a square of the whole screen: not over a photo.
++  if (g_photo.on && g_photo_veil && c.copy_count == 1 && c.copies[0].size == 48) {
++    static constexpr float kWhole[12] = {0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0};
++    bool whole = true;
++    for (uint32_t i = 0; i < 12; ++i) {
++      uint32_t word;
++      std::memcpy(&word, c.copies[0].data + i * 4, 4);
++      whole = whole && std::bit_cast<float>(rex::byte_swap(word)) == kWhole[i];
++    }
++    if (whole) { g_photo_veil = false; return; }
++  }
+   if (c.programs[1] && !REXCVAR_GET(native_x_renderer_skip_ps).empty() &&
+       REXCVAR_GET(native_x_renderer_skip_ps).find(fmt::format("{:016x}", c.programs[1]->hash)) != std::string::npos) {
+     return;
+@@ -1127,6 +1145,10 @@
+                                   c.programs[1] ? *c.programs[1] : StateTracker::kNoProgram,
+                                   std::span(copies.data(), c.copy_count), targets, g_tiling,
+                                   g_queries_on && g_queries.open());
++  if (g_photo.on && drawn) {
++    if (targets[4] && targets[0] && IsSceneSize(Tiled(c.surfaces[4])) && IsSceneSize(Tiled(c.surfaces[0]))) g_photo_depth = targets[4];
++    if (c.programs[1] && c.programs[1]->hash == g_profile->hudless_composite_shader) PhotoScene(c, targets[0]);
++  }
+   if (hudless_shader && drawn && c.programs[1] && c.programs[1]->hash == hudless_shader) {
+     KeepHudless(c, targets[0], true);
+   }
+@@ -1594,6 +1616,24 @@
+   g_split_view_width = g_split_view_height = 0;
+ }
+ 
++// A rectangle (guest pixels) of a resolved texture into the same of one at another scale.
++void CopyScaled(ITexture* from, ResolvedTexture& to, uint32_t slice, const std::array<int32_t, 4>& rect) {
++  TextureViewDesc desc;
++  desc.ViewType = TEXTURE_VIEW_SHADER_RESOURCE;
++  desc.TextureDim = RESOURCE_DIM_TEX_2D;
++  desc.FirstArraySlice = slice;
++  desc.NumArraySlices = 1;
++  desc.NumMipLevels = 1;
++  RefCntAutoPtr<ITextureView> view;
++  from->CreateView(desc, &view);
++  ITextureView* target = to.SliceView(slice, 0);
++  if (!view || !target) return;
++  const auto& size = from->GetDesc();
++  const RenderScale scale{float(size.Width) / float(to.guest_width), float(size.Height) / float(to.guest_height)};
++  const Blitter::Rect guest{rect[0], rect[1], uint32_t(rect[2]), uint32_t(rect[3])};
++  g_blit.Copy(g_device->context(), view, Blitter::Source::kColorBox, HostRect(scale, guest), target, HostRect(to.scale, guest));
++}
++
+ void ExecuteResolve(const Command& c) {
+   RendererTime time;
+   if (SkipCommand(c)) return;
+@@ -1618,6 +1658,7 @@
+     g_split_view_height = surface.height;
+   }
+   HostTarget* source = TargetFor(surface);
++  if (g_photo.on && c.caller == g_profile->scene_resolve_caller) PhotoDistance();
+   FinishSplitView(c, surface, source);
+   if (g_frame_log) {
+     REXLOG_INFO("[nxr-frame] resolve flags {:#x} caller {:#x} from {} rect {} -> fetch {:08x} {:08x} {:08x} {:08x} "
+@@ -1677,6 +1718,10 @@
+   ResolvedTexture* target =
+       g_resolved.GetOrCreate(address, format, width, height, slices, cube, source->shadow, source->native,
+                              std::max(level, (c.fetch[4] >> 6) & 0xF) + 1);
++  if (target && target->previous) {  // made again at another scale: it starts as it was
++    if (!cube) for (uint32_t i = 0; i < slices; ++i) CopyScaled(target->previous, *target, i, {0, 0, int32_t(width), int32_t(height)});
++    target->previous.Release();
++  }
+   ITextureView* target_view = target ? target->SliceView(slice, level) : nullptr;
+   if (target && !surface.depth) {  // UFC3MONS: the feedback rule's record of the resolve's source surface
+     target->source_edram = surface.edram_base();
+@@ -1814,6 +1859,7 @@
+   if (scaled) kind = source->depth ? Blitter::Source::kDepthScaled : Blitter::Source::kColorBox;
+   g_blit.Copy(g_device->context(), source->srv, kind, from, target_view, to, options);
+   FillHalfPixelOffsetGap(source, kind, from, target_view, to, options, scaled);
++  if (g_photo_scaled && !level && !cube) g_resolved.Note(*target, slice, guest_to.x, guest_to.y, guest_to.width, guest_to.height);
+   if (g_frame_log && !REXCVAR_GET(native_x_renderer_dump_resolves).empty()) {
+     static uint32_t dump_index = 0;
+     std::string path = fmt::format("{}/resolve-{:04d}-{:08x}-{}x{}-f{}-l{}-s{}.ppm",
+@@ -2312,6 +2358,11 @@
+     const TextureDesc& hudless = g_hudless_copy->GetDesc();
+     ComposePicture(g_hudless_copy->GetDefaultView(TEXTURE_VIEW_SHADER_RESOURCE), hudless.Width, hudless.Height,
+                    fetch1 & 0x3F, (c.fetch[3] >> 1) & 0xFFF, g_hudless_image.rtv);
++  } else if (g_photo.on && g_photo.clean && g_hudless_this_frame && g_hudless_copy) {
++    const TextureDesc& photo = g_hudless_copy->GetDesc();
++    ComposePicture(g_hudless_copy->GetDefaultView(TEXTURE_VIEW_SHADER_RESOURCE), photo.Width, photo.Height, fetch1 & 0x3F,
++                   (c.fetch[3] >> 1) & 0xFFF, back_buffer);
++    g_hudless_this_frame = false;
+   } else {
+     g_hudless_this_frame = false;
+   }
+@@ -2682,8 +2733,11 @@
+               std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - start).count());
+ }
+ 
++#include "photo.h"
++
+ void ExecutePresent(const Command& c) {
+   HoldForPipelines();
++  PhotoFrame(c);
+   if (g_split_native) {
+     g_split_count = !g_split_invalid && g_split_composed == g_split_slot && g_hudless_this_frame
+                         ? g_split_slot : 0;
+@@ -3462,6 +3516,36 @@
+ 
+ double AspectFactor() { return g_aspect_factor; }
+ 
++void SetPhoto(const PhotoView& view) {
++  std::lock_guard lock(g_photo_mutex);
++  g_photo_asked = view;
++}
++bool AskPhoto(uint32_t lines) {
++  std::lock_guard lock(g_photo_mutex);
++  if (!g_device || g_photo_state == PhotoState::kWorking) return false;
++  g_photo_wanted = lines;
++  g_photo_state = PhotoState::kWorking;
++  return true;
++}
++PhotoState PhotoProgress() {
++  std::lock_guard lock(g_photo_mutex);
++  return g_photo_state;
++}
++bool TakePhoto(void (*give)(void*, const uint8_t*, uint32_t, uint32_t), void* user) {
++  std::vector<uint8_t> pixels;
++  uint32_t size[2];
++  {
++    std::lock_guard lock(g_photo_mutex);
++    if (g_photo_state != PhotoState::kReady) return false;
++    pixels.swap(g_photo_pixels);
++    std::copy(std::begin(g_photo_size), std::end(g_photo_size), size);
++    g_photo_state = PhotoState::kIdle;
++  }
++  give(user, pixels.data(), size[0], size[1]);
++  return true;
++}
++uint32_t PhotoMostLines() { return g_photo_most; }
++
+ bool RequestCapture(const std::string& path, uint32_t count) {
+   if (!g_device || !count) return false;
+   std::lock_guard lock(g_capture_mutex);
+diff -u -r -N a/src/renderer.h b/src/renderer.h
+--- a/src/renderer.h	2026-12-25 03:57:24.767516973 -0300
++++ b/src/renderer.h	2026-12-25 03:57:24.860007300 -0300
+@@ -32,6 +32,12 @@
+ void SetGameAspectBox(bool on);
+ // See native_x_renderer::RequestCapture (UFC3MONS).
+ bool RequestCapture(const std::string& path, uint32_t count);
++// See native_x_renderer::PhotoView.
++void SetPhoto(const PhotoView& view);
++bool AskPhoto(uint32_t lines);
++PhotoState PhotoProgress();
++bool TakePhoto(void (*give)(void* user, const uint8_t* rgba, uint32_t width, uint32_t height), void* user);
++uint32_t PhotoMostLines();
+ // See native_x_renderer::BeginView and native_x_renderer::EndViewGeometry.
+ void BeginView(const float* scene_view_projection);
+ void EndViewGeometry();
+diff -u -r -N a/src/targets.cpp b/src/targets.cpp
+--- a/src/targets.cpp	2026-12-25 03:57:24.774141628 -0300
++++ b/src/targets.cpp	2026-12-25 04:15:47.418091449 -0300
+@@ -230,6 +230,7 @@
+   device_->CreateTexture(desc, nullptr, &target.texture);
+   if (!target.texture) {
+     REXLOG_ERROR("[native_x_renderer] could not create the render target {}", name);
++    failed = true;
+     return nullptr;
+   }
+   target.view = target.texture->GetDefaultView(s.depth ? TEXTURE_VIEW_DEPTH_STENCIL : TEXTURE_VIEW_RENDER_TARGET);
+@@ -500,13 +501,18 @@
+   // declares, down to 1x1; a texture made with fewer is made again (its levels written so far are lost once).
+   mips = std::clamp<uint32_t>(mips, 1, 1 + uint32_t(std::bit_width(std::max(width, height))) - 1);
+   auto it = textures_.find(key);
++  RefCntAutoPtr<ITexture> previous;
+   if (it != textures_.end()) {
+-    if (!it->second.texture || it->second.mips >= mips) return it->second.texture ? &it->second : nullptr;
+-    REXLOG_INFO("[native_x_renderer] resolve target {:#x} {}x{} made again with {} mip levels", address, width, height,
++    // Made at another scale than now (a picture of the photo mode): again.
++    const bool same = shadow || native || !it->second.texture || it->second.scale.y == (scene_.Covers(width, height) ? scene_.scale : scale_).y;
++    if (same && (!it->second.texture || it->second.mips >= mips)) return it->second.texture ? &it->second : nullptr;
++    if (!same) previous = it->second.texture;
++    if (same) REXLOG_INFO("[native_x_renderer] resolve target {:#x} {}x{} made again with {} mip levels", address, width, height,
+                 mips);
+     textures_.erase(it);
+   }
+   ResolvedTexture& texture = textures_[key];
++  texture.previous = previous;
+   ++generation_;
+   texture.last_used = frame_;
+   TEXTURE_FORMAT format = HostTextureFormat(guest_format);
+@@ -532,7 +538,7 @@
+   desc.BindFlags = BIND_SHADER_RESOURCE | BIND_RENDER_TARGET;
+   device_->CreateTexture(desc, nullptr, &texture.texture);
+   texture.mips = desc.MipLevels;
+-  if (!texture.texture) return nullptr;
++  if (!texture.texture) { failed = true; return nullptr; }
+   texture.array_view_ = texture.texture->GetDefaultView(TEXTURE_VIEW_SHADER_RESOURCE);
+   if (!cube) {
+     TextureViewDesc slice_0;
+@@ -562,6 +568,33 @@
+   return &texture;
+ }
+ 
++void ResolvedTextures::Note(const ResolvedTexture& t, uint32_t slice, int32_t x, int32_t y, uint32_t width, uint32_t height) {
++  notes_.insert({Key{t.address, t.guest_format, t.guest_width, t.guest_height, t.slices, t.cube, t.shadow, t.native},
++                 {int32_t(slice), x, y, int32_t(width), int32_t(height)}});
++}
++
++void ResolvedTextures::Back(const std::function<void(ResolvedTexture&, ResolvedTexture&, uint32_t, const std::array<int32_t, 4>&)>& copy) {
++  for (const auto& [key, r] : notes_) {
++    const auto from = textures_.find(key), to = aside_.find(key);
++    if (from == textures_.end() || to == aside_.end() || !from->second.texture || !to->second.texture ||
++        from->second.texture == to->second.texture) continue;
++    copy(from->second, to->second, uint32_t(r[0]), {r[1], r[2], r[3], r[4]});
++  }
++  notes_.clear();
++  for (auto& [key, old] : aside_) {
++    const auto it = textures_.find(key);
++    if (it == textures_.end() || it->second.texture == old.texture) continue;  // freed meanwhile, or never replaced
++    ResolvedTexture now = it->second;  // its history, with the textures put aside
++    now.texture = old.texture; now.srv = old.srv; now.width = old.width; now.height = old.height; now.mips = old.mips;
++    now.scale = old.scale; now.previous.Release(); now.array_view_ = old.array_view_; now.slice_0_ = old.slice_0_;
++    now.slice_views_ = old.slice_views_; now.level_views_ = old.level_views_; now.packed_ = old.packed_;
++    now.packed_array_view_ = old.packed_array_view_; now.packed_slice_views_ = old.packed_slice_views_;
++    it->second = std::move(now);
++  }
++  aside_.clear();
++  ++generation_;
++}
++
+ ResolvedTexture* ResolvedTextures::Find(uint32_t address, uint32_t guest_format, uint32_t width, uint32_t height,
+                                         uint32_t slices, bool cube, bool shadow, bool native) {
+   ApplyInvalidations();
+diff -u -r -N a/src/targets.h b/src/targets.h
+--- a/src/targets.h	2026-12-25 03:57:24.783066741 -0300
++++ b/src/targets.h	2026-12-25 04:16:07.173036857 -0300
+@@ -32,6 +32,9 @@
+ // was at the resolve.
+ 
+ #pragma once
++#include <array>
++#include <functional>
++#include <set>
+ 
+ #include <native_x_renderer/native_x_renderer.h>
+ 
+@@ -183,6 +186,11 @@
+   // After a frame: every 600 frames, the targets not used for `unused_frames` are freed. Pointers to them
+   // become invalid.
+   Freed EndFrame(uint64_t unused_frames);
++  // Between two frames, for a picture of the photo mode at another scale: the targets are put aside, the next are made
++  // at the scale set then; and back. Pointers to them become invalid.
++  void Aside() { aside_ = std::move(targets_); targets_.clear(); recent_ = {}; }
++  void Back() { targets_ = std::move(aside_); aside_.clear(); recent_ = {}; }
++  bool failed = false;  // one could not be made
+ 
+  private:
+   // A surface as targets are keyed: depth, EDRAM base, pitch, MSAA, storage format, size.
+@@ -194,7 +202,7 @@
+   RenderScale scale_, reduced_scale_, shadow_scale_;
+   SceneScale scene_;
+   uint32_t samples_ = 1, sampled_width_ = 0, sampled_height_ = 0, sampled_alternate_height_ = 0;
+-  std::map<Key, HostTarget> targets_;
++  std::map<Key, HostTarget> targets_, aside_;
+   // The targets found last (D139): a draw's surfaces are mostly those of the draws before it, and the map's look-up,
+   // seven numbers and a kind compared at every step, was 2.5 % of the renderer thread. Forgotten when targets are
+   // freed.
+@@ -228,6 +236,7 @@
+   bool native = false;  // resolved through a reduced copy of the screen, at scale 1 (D127)
+   Diligent::TEXTURE_FORMAT format = Diligent::TEX_FORMAT_UNKNOWN;
+   bool cube = false;
++  Diligent::RefCntAutoPtr<Diligent::ITexture> previous;  // of another scale: what it starts as (the photo mode)
+   uint32_t address = 0;       // the guest texture's GPU address
+   uint32_t guest_bytes = 0;   // what it covers in guest memory from there, as of its last resolve
+   // The guest memory it covers was allocated again or written by the CPU since its last resolve (D70).
+@@ -353,6 +362,13 @@
+   // all the resolved textures take more than `keep_bytes`, the least recently used first (D96). Pointers to them
+   // become invalid.
+   Freed EndFrame(uint64_t unused_frames, uint64_t keep_bytes);
++  bool failed = false;  // one could not be made
++  // For a picture of the photo mode at another scale: the textures are put aside, and the resolves then go into larger
++  // ones that start as copies of them. Back takes what was resolved meanwhile (Note) into the ones put aside with `copy`:
++  // a game keeps textures it only adds to, such as its letters.
++  void Aside() { aside_ = textures_; notes_.clear(); }
++  void Note(const ResolvedTexture& texture, uint32_t slice, int32_t x, int32_t y, uint32_t width, uint32_t height);
++  void Back(const std::function<void(ResolvedTexture& from, ResolvedTexture& to, uint32_t slice, const std::array<int32_t, 4>& rect)>& copy);
+ 
+   // UFC3MONS: the guest's memory at a physical address, for the frame log.
+   const uint8_t* GuestData(uint32_t address) const;
+@@ -368,7 +384,8 @@
+   Diligent::IRenderDevice* device_ = nullptr;
+   RenderScale scale_, shadow_scale_;
+   SceneScale scene_;
+-  std::map<Key, ResolvedTexture> textures_;
++  std::map<Key, ResolvedTexture> textures_, aside_;
++  std::set<std::pair<Key, std::array<int32_t, 5>>> notes_;
+   std::unordered_map<uint32_t, std::pair<Key, uint32_t>> levels_;  // UFC3MONS: level address -> texture, level
+   uint64_t counter_ = 0;
+   uint64_t generation_ = 1;
+diff -u -r -N a/include/native_x_renderer/native_x_renderer.h b/include/native_x_renderer/native_x_renderer.h
+--- a/include/native_x_renderer/native_x_renderer.h	2026-12-25 03:57:24.790737885 -0300
++++ b/include/native_x_renderer/native_x_renderer.h	2026-12-25 03:57:24.857200291 -0300
+@@ -275,6 +275,22 @@
+ // `path`; more: <path without .ppm>-000.ppm, -001...), whatever covers the window. False when the renderer is off.
+ bool RequestCapture(const std::string& path, uint32_t count);
+ 
++// The photo mode of a game that stands still. `clean`: the window shows the picture alone, without what the game draws
++// over its scene. `exposure` in stops; `aperture` 0 (all sharp) to 1, sharp at `focus` metres from the camera.
++struct PhotoView {
++  bool on = false, clean = false;
++  float exposure = 0, aperture = 0, focus = 10, camera_near = 1, camera_far = 600;
++};
++enum class PhotoState : uint32_t { kIdle, kWorking, kReady, kNoMemory, kFailed };
++void SetPhoto(const PhotoView& view);
++// Asks for a picture `lines` lines tall, drawn at that resolution. False when one is being made.
++bool AskPhoto(uint32_t lines);
++PhotoState PhotoProgress();
++// Hands the ready picture over, 8-bit RGBA rows, and forgets it.
++bool TakePhoto(void (*give)(void* user, const uint8_t* rgba, uint32_t width, uint32_t height), void* user);
++// The most lines that fit this GPU and its free memory now; 0 before the first frame of the photo mode.
++uint32_t PhotoMostLines();
++
+ // The game starts drawing a view: a camera's image (its 3D scene, a reflection, a shadow map, a 2D layer).
+ // `scene_view_projection`: for a view of the 3D world, its view-projection matrix (16 floats, rows, as the
+ // game gives them to its shaders, for a row vector); null for any other view. With DLAA
