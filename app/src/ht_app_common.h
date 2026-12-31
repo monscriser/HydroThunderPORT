@@ -114,6 +114,7 @@ class HtBaseApp : public rex::ReXApp {
       if(!ht::ReadyForLaunch(library_root_) && library_root_==executable)
         library_root_=settings/"library";
     }
+    ht::SettledLibrary()=library_root_;
     // The mode comes before the profile and any data of the game. The settings are loaded after this call, so the
     // choice is read from the file itself; the command line wins. No choice yet (the first run after 2.0): Original.
     auto game_mode=rex::cvar::GetFlagByName("ht_game_mode");

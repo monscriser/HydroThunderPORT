@@ -50,6 +50,13 @@ inline std::filesystem::path LibraryRoot(const std::filesystem::path& fallback){
   if(!std::filesystem::is_directory(root,ec) && std::filesystem::is_regular_file(GameDirectory(fallback)/"Base.apf",ec))return fallback;
   return root;
 }
+// The library the game settled on (HtBaseApp::OnConfigurePaths).
+inline std::filesystem::path& SettledLibrary(){static std::filesystem::path root;return root;}
+// The library for what is read later: mods and HD textures. Under RecompLauncher nothing records it, so LibraryRoot
+// alone answers the folder of the program, which an update replaces. Without the launcher it is LibraryRoot.
+inline std::filesystem::path ContentLibrary(const std::filesystem::path& executable){
+  return RecompLauncherData().empty() || SettledLibrary().empty() ? LibraryRoot(executable) : SettledLibrary();
+}
 inline std::filesystem::path ShaderCacheDirectory(const std::filesystem::path& root){
   // RecompLauncher leaves {data}/cache out of its copies of the saves.
   if(const auto given=RecompLauncherData();!given.empty())return given/"cache"/"shaders";

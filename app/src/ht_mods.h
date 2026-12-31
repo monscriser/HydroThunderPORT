@@ -191,7 +191,7 @@ inline void Start(const fs::path& executable, const fs::path& data) {
   const auto start = std::chrono::steady_clock::now();
   try {
     auto& store = Mine();
-    store.Open(FolderOf(LibraryRoot(executable), executable), data, &pack::Files(), Decoded);
+    store.Open(FolderOf(ContentLibrary(executable), executable), data, &pack::Files(), Decoded);
     LastSeen() = Seen();
     store.Scan();
     Loaded() = Lineup(store.Items());
@@ -200,7 +200,7 @@ inline void Start(const fs::path& executable, const fs::path& data) {
       else REXLOG_INFO("[ht-mods] {}: {} {} as {} ({}){}", i.file, i.about.name, i.about.version, i.boat, i.shape, i.state == State::kOff ? " off" : i.state == State::kOther ? " another version" : i.state == State::kReview ? " jets to review" : "");
     Boats() = store.Boats();
   } catch (const std::exception& e) { REXLOG_ERROR("[ht-mods] {}", e.what()); Boats().clear(); }
-  try { SeekAbsent(LibraryRoot(executable)); } catch (const std::exception& e) { REXLOG_ERROR("[ht-mods] {}", e.what()); }
+  try { SeekAbsent(ContentLibrary(executable)); } catch (const std::exception& e) { REXLOG_ERROR("[ht-mods] {}", e.what()); }
   reworked::ModData = Data;
   reworked::ModChange = Change;
   if (Boats().empty()) return;
