@@ -169,6 +169,11 @@
       {
         "path": "{data}/library/ANALISES"
       }
+    ],
+    "backups_reworked": [
+      {
+        "path": "{data}/library/game_data/save_backups_reworked"
+      }
     ]
   },
   "actions": [
@@ -202,6 +207,11 @@
       "label": "Shader cache",
       "help": "Shaders built for your graphics card. Clear it only if the picture looks wrong after a driver update: they are built again on the next start.",
       "clear": "cache"
+    },
+    {
+      "id": "backups_reworked",
+      "label": "Open Reworked Save Copies",
+      "open": "backups_reworked"
     }
   ],
   "groups": [
@@ -1018,7 +1028,7 @@
     {
       "id": "mode",
       "label": "Version",
-      "help": "Reworked adds the garage, upgrades, mods, a new difficulty and graphics effects. Each version has its own saves.",
+      "help": "Reworked adds credits, a garage with upgrades, a new difficulty and photo mode. Each version has its own saves.",
       "group": "Game",
       "choices": [
         {
@@ -1278,7 +1288,7 @@
     "minimum": {
       "cpu": "64-bit x86 processor with SSSE3 and SSE4.1",
       "gpu": "Graphics card with Vulkan 1.3",
-      "storage": "2 GB (plus ~4 GB for optional HD textures)"
+      "storage": "2 GB (plus ~4.5 GB for optional HD textures)"
     },
     "recommended": {
       "gpu": "ROG Ally (Ryzen Z1 Extreme) or NVIDIA GeForce RTX 5060 Ti"
