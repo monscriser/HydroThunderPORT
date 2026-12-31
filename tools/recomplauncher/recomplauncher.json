@@ -1096,6 +1096,30 @@
           "set": {
             "user_language": "9"
           }
+        },
+        {
+          "label": "Polish",
+          "set": {
+            "user_language": "11"
+          }
+        },
+        {
+          "label": "Russian",
+          "set": {
+            "user_language": "12"
+          }
+        },
+        {
+          "label": "Turkish",
+          "set": {
+            "user_language": "14"
+          }
+        },
+        {
+          "label": "Chinese (Simplified)",
+          "set": {
+            "user_language": "17"
+          }
         }
       ],
       "defaults": {
