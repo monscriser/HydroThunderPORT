@@ -622,3 +622,36 @@ Name of player	Oyuncu adı
 Up to 15 letters. Empty goes back to the factory name.	En çok 15 harf. Boş bırakılırsa ilk ada döner.
 Your name	Adın
 Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.	1. oyuncunun adını şimdi seçmek ister misin? Sonra Reworked, Oyun ve hileler bölümünden değiştirebilirsin.
+LAN play	Yerel ağ
+This is not an IPv4 address, like 192.168.1.20.	Bu, 192.168.1.20 gibi bir IPv4 adresi değil.
+See the open matches on the local network.	Yerel ağdaki açık maçları gör.
+Create a match for the players on the local network.	Yerel ağdaki oyuncular için bir maç oluştur.
+Player name	Oyuncu adı
+The name the others see:	Diğerlerinin gördüğü ad:
+Different version	Farklı sürüm
+plays version	şu sürümde oynuyor:
+. To race together, everyone needs the same version.	. Birlikte yarışmak için herkesin sürümü aynı olmalı.
+Multiplayer also opens the matches of the local network or a VPN. Off, it goes straight to split screen.	Çok oyunculu, yerel ağdaki veya VPN'deki maçları da açar. Kapalıyken doğrudan bölünmüş ekrana gider.
+Race over the local network or a VPN, or in split screen on this device.	Yerel ağda, VPN üzerinden ya da bu cihazda bölünmüş ekranda yarışın.
+Join a match without a code on the local network. If there is none, one is created.	Yerel ağda kodsuz bir maça katıl. Yoksa bir tane oluşturulur.
+Create a match. To join, players need the code	Bir maç oluştur. Katılmak için gereken kod:
+Join by address	Adresle katıl
+Type the address of the match's host. For a VPN such as Radmin, or if the search does not find it.	Maçı kuranın adresini yaz. Radmin gibi bir VPN için ya da arama bulamazsa.
+The address of the match's host, like 192.168.1.20. On a VPN, the one it shows.	Maçı kuranın adresi, örneğin 192.168.1.20. VPN'de, onun gösterdiği adres.
+Lobby code:	Lobi kodu:
+Lobby code	Lobi kodu
+(code)	(kod)
+Local network	Yerel ağ
+For the matches you create: keeps out players who were not invited. It is no strong password, as nothing is encrypted.	Kurduğun maçlar için: davet edilmeyenleri dışarıda tutar. Güçlü bir parola değildir, çünkü hiçbir şey şifrelenmez.
+This lobby asks for a code of 6 letters and numbers. Its host knows it.	Bu lobi 6 harf ve rakamdan oluşan bir kod istiyor. Kuran kişi bilir.
+A code has 6 letters and numbers, without 0, 1, I, L and O.	Kod 6 harf ve rakamdan oluşur; 0, 1, I, L ve O yoktur.
+Asking...	Soruluyor...
+That is not the code of this lobby. Try again.	Bu lobinin kodu bu değil. Yeniden dene.
+Too many wrong codes. Wait a little and try again.	Çok fazla yanlış kod. Biraz bekleyip yeniden dene.
+The match is full.	Maç dolu.
+The match does not answer. It may be over.	Maç yanıt vermiyor. Bitmiş olabilir.
+The match there is of another version of the game.	Oradaki maç oyunun başka bir sürümünde.
+No match answers there. Is it open? Does the firewall there let the game through?	Orada yanıt veren maç yok. Açık mı? Oradaki güvenlik duvarı oyuna izin veriyor mu?
+You are the host now. The code stays the same.	Artık maçı sen yönetiyorsun. Kod aynı kalır.
+Give it to the players you want in the match.	Maçta istediğin oyunculara ver.
+Could not join	Katılınamadı

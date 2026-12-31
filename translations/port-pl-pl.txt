@@ -622,3 +622,36 @@ Name of player	Imię gracza
 Up to 15 letters. Empty goes back to the factory name.	Do 15 liter. Puste przywraca domyślne imię.
 Your name	Twoje imię
 Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.	Wybrać teraz imię gracza 1? Możesz je zmienić później w Reworked, Gra i kody.
+LAN play	Sieć lokalna
+This is not an IPv4 address, like 192.168.1.20.	To nie jest adres IPv4, na przykład 192.168.1.20.
+See the open matches on the local network.	Zobacz otwarte mecze w sieci lokalnej.
+Create a match for the players on the local network.	Utwórz mecz dla graczy w sieci lokalnej.
+Player name	Imię gracza
+The name the others see:	Imię, które widzą inni:
+Different version	Inna wersja
+plays version	gra w wersji
+. To race together, everyone needs the same version.	. Do wspólnego wyścigu wszyscy potrzebują tej samej wersji.
+Multiplayer also opens the matches of the local network or a VPN. Off, it goes straight to split screen.	Tryb wieloosobowy otwiera też mecze w sieci lokalnej lub VPN. Po wyłączeniu od razu włącza się podzielony ekran.
+Race over the local network or a VPN, or in split screen on this device.	Wyścigi w sieci lokalnej, przez VPN lub na podzielonym ekranie.
+Join a match without a code on the local network. If there is none, one is created.	Dołącz do meczu bez kodu w sieci lokalnej. Jeśli go nie ma, zostanie utworzony.
+Create a match. To join, players need the code	Utwórz mecz. Aby dołączyć, trzeba podać kod
+Join by address	Dołącz przez adres
+Type the address of the match's host. For a VPN such as Radmin, or if the search does not find it.	Wpisz adres twórcy meczu. Dla VPN, na przykład Radmin, lub gdy wyszukiwanie go nie znajduje.
+The address of the match's host, like 192.168.1.20. On a VPN, the one it shows.	Adres twórcy meczu, na przykład 192.168.1.20. W VPN ten, który on pokazuje.
+Lobby code:	Kod poczekalni:
+Lobby code	Kod poczekalni
+(code)	(kod)
+Local network	Sieć lokalna
+For the matches you create: keeps out players who were not invited. It is no strong password, as nothing is encrypted.	Dla meczów, które tworzysz: nie wpuszcza nieproszonych graczy. To nie jest silne hasło, bo nic nie jest szyfrowane.
+This lobby asks for a code of 6 letters and numbers. Its host knows it.	Ta poczekalnia wymaga kodu z 6 liter i cyfr. Zna go jej twórca.
+A code has 6 letters and numbers, without 0, 1, I, L and O.	Kod ma 6 liter i cyfr, bez 0, 1, I, L i O.
+Asking...	Pytam...
+That is not the code of this lobby. Try again.	To nie jest kod tej poczekalni. Spróbuj ponownie.
+Too many wrong codes. Wait a little and try again.	Za dużo błędnych kodów. Poczekaj chwilę i spróbuj ponownie.
+The match is full.	Mecz jest pełny.
+The match does not answer. It may be over.	Mecz nie odpowiada. Mógł się już skończyć.
+The match there is of another version of the game.	Tamten mecz jest z innej wersji gry.
+No match answers there. Is it open? Does the firewall there let the game through?	Pod tym adresem nikt nie odpowiada. Czy mecz jest otwarty? Czy zapora przepuszcza tam grę?
+You are the host now. The code stays the same.	Teraz ty prowadzisz mecz. Kod pozostaje ten sam.
+Give it to the players you want in the match.	Podaj go graczom, których chcesz w meczu.
+Could not join	Nie udało się dołączyć

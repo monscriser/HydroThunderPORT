@@ -622,3 +622,36 @@ Name of player	Имя игрока
 Up to 15 letters. Empty goes back to the factory name.	До 15 букв. Пусто: исходное имя.
 Your name	Ваше имя
 Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.	Выбрать имя игрока 1 сейчас? Его можно изменить позже: Reworked, «Игра и читы».
+LAN play	Локальная сеть
+This is not an IPv4 address, like 192.168.1.20.	Это не адрес IPv4, например 192.168.1.20.
+See the open matches on the local network.	Открытые гонки в локальной сети.
+Create a match for the players on the local network.	Создать гонку для игроков локальной сети.
+Player name	Имя игрока
+The name the others see:	Имя, которое видят другие:
+Different version	Другая версия
+plays version	играет в версии
+. To race together, everyone needs the same version.	. Для общей гонки всем нужна одна версия.
+Multiplayer also opens the matches of the local network or a VPN. Off, it goes straight to split screen.	В мультиплеере доступны и гонки по локальной сети или VPN. Если выключено, сразу открывается разделённый экран.
+Race over the local network or a VPN, or in split screen on this device.	Гонки по локальной сети, через VPN или на разделённом экране.
+Join a match without a code on the local network. If there is none, one is created.	Войти в гонку без кода в локальной сети. Если её нет, она будет создана.
+Create a match. To join, players need the code	Создать гонку. Чтобы войти, нужен код
+Join by address	Войти по адресу
+Type the address of the match's host. For a VPN such as Radmin, or if the search does not find it.	Введите адрес создателя гонки. Для VPN, например Radmin, или если поиск её не находит.
+The address of the match's host, like 192.168.1.20. On a VPN, the one it shows.	Адрес создателя гонки, например 192.168.1.20. В VPN: тот, что она показывает.
+Lobby code:	Код лобби:
+Lobby code	Код лобби
+(code)	(код)
+Local network	Локальная сеть
+For the matches you create: keeps out players who were not invited. It is no strong password, as nothing is encrypted.	Для ваших гонок: не пускает незваных игроков. Это не надёжный пароль, ведь ничего не шифруется.
+This lobby asks for a code of 6 letters and numbers. Its host knows it.	Для этого лобби нужен код из 6 букв и цифр. Его знает создатель.
+A code has 6 letters and numbers, without 0, 1, I, L and O.	В коде 6 букв и цифр, без 0, 1, I, L и O.
+Asking...	Запрос...
+That is not the code of this lobby. Try again.	Это не код этого лобби. Попробуйте ещё раз.
+Too many wrong codes. Wait a little and try again.	Слишком много неверных кодов. Подождите немного и попробуйте снова.
+The match is full.	Гонка заполнена.
+The match does not answer. It may be over.	Гонка не отвечает. Возможно, она уже закончилась.
+The match there is of another version of the game.	Там гонка другой версии игры.
+No match answers there. Is it open? Does the firewall there let the game through?	По этому адресу никто не отвечает. Гонка открыта? Брандмауэр там пропускает игру?
+You are the host now. The code stays the same.	Теперь гонку ведёте вы. Код остаётся прежним.
+Give it to the players you want in the match.	Сообщите его тем, кого хотите видеть в гонке.
+Could not join	Не удалось войти

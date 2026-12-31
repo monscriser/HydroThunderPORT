@@ -622,3 +622,36 @@ Name of player	玩家名称
 Up to 15 letters. Empty goes back to the factory name.	最多 15 个字母。留空则恢复默认名称。
 Your name	名称
 Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.	现在输入玩家 1 的名称？以后可在 Reworked 的游戏与作弊中更改。
+LAN play	局域网
+This is not an IPv4 address, like 192.168.1.20.	这不是 IPv4，例如 192.168.1.20。
+See the open matches on the local network.	查看局域网中的比赛。
+Create a match for the players on the local network.	为局域网玩家创建比赛。
+Player name	玩家名称
+The name the others see:	其他玩家看到的名称：
+Different version	版本不同
+plays version	的版本是
+. To race together, everyone needs the same version.	。一起比赛需要相同的版本。
+Multiplayer also opens the matches of the local network or a VPN. Off, it goes straight to split screen.	多人游戏也会打开局域网或 VPN 的比赛。关闭后直接进入分屏。
+Race over the local network or a VPN, or in split screen on this device.	在局域网或 VPN 比赛，或在本机分屏。
+Join a match without a code on the local network. If there is none, one is created.	加入局域网中没有口令的比赛。如果没有，则创建一个。
+Create a match. To join, players need the code	创建比赛。加入需要口令
+Join by address	用 IP 加入
+Type the address of the match's host. For a VPN such as Radmin, or if the search does not find it.	输入创建者的 IP。用于 Radmin 等 VPN，或找不到比赛时。
+The address of the match's host, like 192.168.1.20. On a VPN, the one it shows.	创建者的 IP，例如 192.168.1.20。使用 VPN 时，用它显示的 IP。
+Lobby code:	比赛口令：
+Lobby code	比赛口令
+(code)	（口令）
+Local network	局域网
+For the matches you create: keeps out players who were not invited. It is no strong password, as nothing is encrypted.	用于你创建的比赛：防止没有受到邀请的玩家加入。它不是很强的保护，由于没有加密。
+This lobby asks for a code of 6 letters and numbers. Its host knows it.	此比赛需要 6 位字母和数字的口令。创建者知道它。
+A code has 6 letters and numbers, without 0, 1, I, L and O.	口令有 6 位字母和数字，不含 0、1、I、L、O。
+Asking...	正在连接...
+That is not the code of this lobby. Try again.	这不是此比赛的口令。请重试。
+Too many wrong codes. Wait a little and try again.	错误的口令太多。请稍等后重试。
+The match is full.	比赛已满。
+The match does not answer. It may be over.	比赛没有回应，可能已经结束。
+The match there is of another version of the game.	那里的比赛是游戏的其他版本。
+No match answers there. Is it open? Does the firewall there let the game through?	那里没有比赛回应。比赛打开了吗？那里的防火墙让游戏通过吗？
+You are the host now. The code stays the same.	现在由你主持。口令不变。
+Give it to the players you want in the match.	把它告诉你想邀请的玩家。
+Could not join	加入不成功

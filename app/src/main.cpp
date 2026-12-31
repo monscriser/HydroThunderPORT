@@ -665,6 +665,10 @@ class HtPureApp : public HtBaseApp {
 #ifdef _WIN32
       if (GetKeyState(VK_CAPITAL) & 1) capital = !capital;
 #endif
+      if (const int lan = ht::menu_screens::LanTyping()) {  // the number pad for an address or a code, the dot for an address
+        if (lan == ht::menu_screens::kTypeAddress && ((key == 0xBE && !e.is_shift_pressed()) || key == 0x6E)) { ht::garage::Type('.'); e.set_handled(true); return; }
+        if (key >= 0x60 && key <= 0x69) { ht::garage::Type('0' + key - 0x60); e.set_handled(true); return; }
+      }
       if ((key >= 'A' && key <= 'Z') || (key >= '0' && key <= '9') || key == 0x20 || key == 0x08 || key == 0x0D) { ht::garage::Type(key >= 'A' && key <= 'Z' && !capital ? key + 0x20 : key); e.set_handled(true); return; }
     }
     // The native menu waits for the new key of an action.
