@@ -143,6 +143,8 @@ Los dos paquetes son PGO: el código del juego se compila con un perfil grabado 
 
 ¿Vienes de una versión anterior? Extrae la nueva en otra carpeta. El launcher recuerda dónde están el juego y las partidas.
 
+De 1.3.0 a RecompLauncher: las partidas no se mueven solas. 1.3.0 las guardaba en una carpeta `user_data` junto a tu juego (dentro de la carpeta que elegiste como juego, o al lado de la ISO o del paquete que elegiste), salvo que eligieras otro sitio. La copia del launcher lee `recompdata\library\user_data` (Linux: `recompdata/library/user_data`), dentro de la carpeta donde está instalado el juego: copia ahí lo que haya en la antigua, con el juego cerrado.
+
 ## RecompLauncher
 
 El paquete trae el archivo de integración de RecompLauncher: instalación guiada, directo al juego, ajustes, partidas en la nube, comprobación de tu copia y la carpeta de mods.

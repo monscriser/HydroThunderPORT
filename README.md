@@ -143,6 +143,8 @@ Both packages are PGO builds: the game code is compiled with a profile recorded 
 
 Coming from an older version? Extract the new one to another folder. The launcher remembers where the game and the saves are.
 
+From 1.3.0 to RecompLauncher: your saves are not moved by themselves. 1.3.0 kept them in a `user_data` folder next to your game (inside the folder you chose as the game, or beside the ISO or package you chose), unless you picked another place. The launcher's copy reads `recompdata\library\user_data` (Linux: `recompdata/library/user_data`) inside the folder the game is installed in: copy what is in the old folder there, with the game closed.
+
 ## RecompLauncher
 
 The package carries the integration file of RecompLauncher: guided setup, straight to the game, settings, saves in the cloud, check of your copy and the mods folder.

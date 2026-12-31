@@ -143,6 +143,8 @@ Os dois pacotes são PGO: o código do jogo é compilado com um perfil gravado e
 
 Vindo de uma versão antiga? Extraia a nova em outra pasta. O launcher lembra onde estão o jogo e os saves.
 
+Da 1.3.0 para o RecompLauncher: os saves não são movidos sozinhos. A 1.3.0 os guardava numa pasta `user_data` junto do seu jogo (dentro da pasta que você escolheu como jogo, ou ao lado da ISO ou do pacote que você escolheu), a não ser que você tenha escolhido outro lugar. A cópia do launcher lê `recompdata\library\user_data` (Linux: `recompdata/library/user_data`), dentro da pasta onde o jogo está instalado: copie para lá o que houver na antiga, com o jogo fechado.
+
 ## RecompLauncher
 
 O pacote traz o arquivo de integração do RecompLauncher: instalação guiada, direto para o jogo, configurações, saves na nuvem, conferência da sua cópia e a pasta de mods.
