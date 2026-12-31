@@ -10,6 +10,8 @@
 #include <set>
 #include <string>
 
+#include "ht_lan.h"
+
 REXCVAR_DEFINE_BOOL(ht_cheat_boost, false, "Hydro Thunder", "The boost never runs out");
 REXCVAR_DEFINE_BOOL(ht_cheat_skins, false, "Hydro Thunder", "Every boat skin can be picked");
 REXCVAR_DEFINE_BOOL(ht_cheat_specials, false, "Hydro Thunder", "Reworked: what needs a special feat can also be bought with credits (ht_economy.h)");
@@ -28,7 +30,7 @@ REX_HOOK_RAW(sub_82249E00) {
   ++ht::distance::g_frame;
   ht::TestBoatAt(ctx, base, ctx.r3.u32, REX_LOAD_U32(ctx.r3.u32 + 32));
   ht::TestPilot(ctx, base, ctx.r3.u32, REX_LOAD_U32(ctx.r3.u32 + 32));
-  if (REXCVAR_GET(ht_cheat_boost)) {
+  if (REXCVAR_GET(ht_cheat_boost) && !ht::lan::Active()) {
     const uint32_t boat = REX_LOAD_U32(ctx.r3.u32 + 32);
     if (boat) REX_STORE_U32(boat + 624, 0x41800000);  // 16.0f
   }
