@@ -1044,6 +1044,12 @@
       "group": "Game",
       "choices": [
         {
+          "label": "Same as your computer",
+          "set": {
+            "user_language": "0"
+          }
+        },
+        {
           "label": "English",
           "set": {
             "user_language": "1"
@@ -1123,7 +1129,7 @@
         }
       ],
       "defaults": {
-        "user_language": "9"
+        "user_language": "0"
       }
     },
     {
