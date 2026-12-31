@@ -53,7 +53,8 @@ rc=$?
 # O sinal interrompe o wait: espera o jogo terminar de fechar antes de soltar a imagem.
 while kill -0 "$child" 2>/dev/null; do wait "$child"; rc=$?; done
 trap - TERM INT HUP
-if [ "$rc" -ne 0 ] && [ $(( $(date +%s) - start )) -lt 15 ]; then
+# Sob o RecompLauncher quem avisa e ele, pelo codigo de saida: uma caixa so.
+if [ "$rc" -ne 0 ] && [ "${RECOMPLAUNCHER:-}" != 1 ] && [ $(( $(date +%s) - start )) -lt 15 ]; then
   msg="Hydro Thunder fechou ao iniciar (codigo $rc).
 Detalhes em: $LOG"
   if command -v kdialog >/dev/null 2>&1; then kdialog --title "Hydro Thunder" --error "$msg"
