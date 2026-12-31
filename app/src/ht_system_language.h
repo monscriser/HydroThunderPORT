@@ -39,14 +39,15 @@ inline std::string SystemLanguage() {
 }
 // Once, after the settings exist. `fresh`: nobody has chosen anything in them. Those of a version before this one keep what was
 // chosen, but a Portuguese the player never asked for (the default they came with) gives way to the language of the system.
-inline void FollowSystemLanguage(const std::filesystem::path& settings, bool fresh) {
+// `picked`: RecompLauncher already wrote the language the player named there. It stays.
+inline void FollowSystemLanguage(const std::filesystem::path& settings, bool fresh, bool picked = false) {
   const auto done = settings.parent_path() / "language-chosen.txt";
   std::error_code none;
   if (std::filesystem::exists(done, none) || !std::filesystem::exists(settings, none)) return;
   const std::string system = SystemLanguage();
   const auto saved = config::Read(settings);
   const auto value = [&](const char* key) { const auto it = saved.find(key); return it == saved.end() ? std::string() : config::Unquoted(it->second); };
-  if (!system.empty() && (fresh || (value("user_language") == "9" && value("ht_ui_language") != "pt"))) {
+  if (!picked && !system.empty() && (fresh || (value("user_language") == "9" && value("ht_ui_language") != "pt"))) {
     ConfigEdit edit(settings);
     edit.Set("user_language", std::to_string(LanguageNumber(system)));
     edit.Commit();

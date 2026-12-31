@@ -108,7 +108,9 @@ class HtBaseApp : public rex::ReXApp {
       rl_has_fullscreen_choice_ = existing_cfg.find("ht_game_fullscreen") != existing_cfg.end();
       const bool fresh=!std::filesystem::exists(paths.config_path);
       ht::SeedSettings(paths.config_path,executable/"hydrothunder.toml");
-      try{ht::FollowSystemLanguage(paths.config_path,fresh);}catch(const std::exception& error){spdlog::warn("[ht-language] {}",error.what());}
+      // RecompLauncher writes a language only once the player picks one, which can be before the first start.
+      const bool picked=!ht::RecompLauncherData().empty() && existing_cfg.find("user_language")!=existing_cfg.end();
+      try{ht::FollowSystemLanguage(paths.config_path,fresh,picked);}catch(const std::exception& error){spdlog::warn("[ht-language] {}",error.what());}
       paths.cache_root=ht::ShaderCacheDirectory(library_root_);
       paths.metadata_root=settings;
       if(!ht::ReadyForLaunch(library_root_) && library_root_==executable)
