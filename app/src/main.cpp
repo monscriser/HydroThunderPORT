@@ -4,6 +4,7 @@
 
 #include "hydrothunder_init.h"
 #include "ht_app_common.h"
+#include "ht_cpu.h"
 #include "ht_update_fetch.h"
 #if HT_D3D_OBSERVER_PROBE
 #include "ht_d3d_probe.h"
@@ -339,6 +340,9 @@ class HtPureApp : public HtBaseApp {
 
   static std::unique_ptr<rex::ui::WindowedApp> Create(
       rex::ui::WindowedAppContext& ctx) {
+    // RecompLauncher starts this program itself, not HydroThunder.exe: ask for the processor here too, and close with
+    // the code its file explains.
+    if (!ht::RecompLauncherData().empty() && !ht::cpu::Supported()) std::_Exit(22);
     return std::unique_ptr<HtPureApp>(
         new HtPureApp(ctx, "hydrothunder", PPCImageConfig));
   }

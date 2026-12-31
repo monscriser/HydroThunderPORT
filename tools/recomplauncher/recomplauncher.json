@@ -53,7 +53,7 @@
   ],
   "start": {
     "program": [
-      "HydroThunder.exe",
+      "data/hydrothunder.exe",
       "HydroThunderPORT-linux-x64.AppImage"
     ],
     "args": [
