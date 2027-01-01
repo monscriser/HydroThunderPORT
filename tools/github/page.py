@@ -347,21 +347,8 @@ HIGH = [
 def release():
     sums = '\n'.join(f'{p["sha256"]}  {n}' for n, p in pkg['packages'].items())
     raw = 'https://raw.githubusercontent.com/monscriser/HydroThunderPORT/main/' + IMG
-    tail = lambda l: ['', '.pt-BR', '.es'][l]
-    duo = lambda l, *names: '<p align="center">\n' + '\n'.join(f'  <img src="{raw}{n}.jpg" width="49%" alt="{dict(SHOTS)[n][l]}">' for n in names) + f'\n</p>\n<p align="center"><sub>{" · ".join(dict(SHOTS)[n][l] for n in names)}</sub></p>'
-    fold = lambda title, body: f'<details>\n<summary><b>{title}</b></summary>\n\n{body}\n\n</details>'
-    boats = lambda names, w: '<p align="center">\n' + '\n'.join(f'  <a href="{MODS}"><img src="{raw}boats/{f}.jpg" width="{w}%" alt="{n}"></a>' for f, n in FLEET if f in names) + '\n</p>'
-    part = lambda l: f'''{LEDE[l]}
-
-{OWN[l]}
-
-<p align="center">
-  <img src="{raw}race-off.jpg" width="49%" alt="{OFFON[0][l]}">
-  <img src="{raw}race-on.jpg" width="49%" alt="{OFFON[1][l]}">
-</p>
-<p align="center"><sub>{OFFON[0][l]} · {OFFON[1][l]}</sub></p>
-
-### {NOW[0][l]}
+    # Only what this version brings; the rest is in the notes of 2.0.0 and in the README
+    part = lambda l: f'''### {NOW[0][l]}
 
 {chr(10).join("- " + x[l] for x in NOW[1])}
 
@@ -369,69 +356,15 @@ def release():
 
 {ONLINE[1][l]}
 
-### {("Highlights", "Destaques", "Lo más destacado")[l]}
-
-{chr(10).join("- " + x[l] for x in HIGH)}
-
-{duo(l, "garage", "upgrades")}
-
-### {("Boats and mods", "Barcos e mods", "Lanchas y mods")[l]}
-
-{BOATS[l]}
-
-**{("Mods site", "Site de mods", "Sitio de mods")[l]}: [{MODS.split("//")[1].rstrip("/")}]({MODS})**
-
-{duo(l, "launcher-home", "launcher-mods")}
-
-### {("Languages", "Idiomas", "Idiomas")[l]}
-
-{next(x[l] for _, items in NEW for x in items if x[0].startswith("13 languages"))}
-
-### {T["start"][l]}
+### {("Install", "Instalar", "Instalar")[l]}
 
 {steps(l)}
 
 {UPG[l]}
 
-### {T["req"][l]}
+{OWN[l]}
 
-{table(REQ, l)}
-
-### {("Measured results", "Resultados medidos", "Resultados medidos")[l]}
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="{raw}ally{tail(l)}.svg">
-  <img src="{raw}ally{tail(l)}.light.svg" alt="{AREA[l]}">
-</picture>
-
-{PERF[l]}
-
-{PGO[l]}
-
-{duo(l, "area51", "paris")}
-
-### {T["new"][l]}
-
-{(chr(10) * 2).join(fold(t[l], chr(10).join("- " + x[l] for x in items)) for t, items in NEW)}
-
-<p align="center"><img src="{raw}superwide.jpg" width="99%" alt="{dict(SHOTS)["superwide"][l]}"></p>
-<p align="center"><sub>{dict(SHOTS)["superwide"][l]}</sub></p>
-
-### {T["limits"][l]}
-
-{chr(10).join("- " + x[l] for x in LIMITS)}
-
-### {T["build"][l]}
-
-{re.sub(r"\]\((?!http)", f"]({REPO}/blob/main/", BUILD[l])}
-
-### {T["credits"][l]}
-
-{CRED[l].replace("(LIC)", f"({REPO}/tree/main/licenses)")}
-
-{fold(("See all credits", "Ver todos os créditos", "Ver todos los créditos")[l], credits(l))}
-
-{LEGAL[l]}'''
+{(f"Everything else (renderer, effects, Reworked mode, requirements and measurements) is in the [notes of 2.0.0]({REPO}/releases/tag/v2.0.0). Limits and credits are in the [README]({REPO}#readme).", f"Todo o resto (renderizador, efeitos, modo Reworked, requisitos e medições) está nas [notas da 2.0.0]({REPO}/releases/tag/v2.0.0). Limites e créditos estão no [README]({REPO}/blob/main/README.pt-BR.md).", f"Todo lo demás (renderizador, efectos, modo Reworked, requisitos y mediciones) está en las [notas de la 2.0.0]({REPO}/releases/tag/v2.0.0). Límites y créditos están en el [README]({REPO}/blob/main/README.es.md).")[l]}'''
     return f'''# HydroThunderPORT {V} REWORKED
 
 ![HydroThunderPORT {V}]({raw}lake-powell.jpg)
@@ -452,27 +385,7 @@ Click your language to open · Clique no idioma para abrir · Haz clic en tu idi
 
 ''' + '\n\n'.join(f'<details>\n<summary><h3>{NAME[l]}</h3></summary>\n\n{part(l)}\n\n</details>' for l in range(3)) + f'''
 
-## Boats and mods · Barcos e mods · Lanchas y mods
-
-### [{MODS.split("//")[1].rstrip("/")}]({MODS})
-
-{boats(("corsario-13", "kitsune-99", "kyuubi-09"), 32)}
-
-- **English:** get boats made by players, or publish yours. They install from inside the game or in the launcher.
-- **Português:** baixe barcos feitos por jogadores ou publique o seu. Eles são instalados dentro do jogo ou pelo launcher.
-- **Español:** descarga lanchas hechas por jugadores o publica la tuya. Se instalan dentro del juego o en el launcher.
-
-## 13 languages · 13 idiomas
-
-| English | Português (Brasil) | Español | Français |
-| --- | --- | --- | --- |
-| Italiano | Deutsch | 日本語 | 한국어 |
-| 繁體中文 | 简体中文 **(new)** | Русский **(new)** | Polski **(new)** |
-| Türkçe **(new)** | | | |
-
-- **English:** text of the whole game. The launcher is in English, Portuguese and Spanish.
-- **Português:** texto do jogo inteiro. O launcher está em português, inglês e espanhol.
-- **Español:** texto de todo el juego. El launcher está en español, inglés y portugués.
+Boats and mods · Barcos e mods · Lanchas y mods: [{MODS.split("//")[1].rstrip("/")}]({MODS})
 
 ## SHA-256
 
