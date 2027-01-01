@@ -376,7 +376,7 @@ def release():
 | [`{WIN}`]({REPO}/releases/download/v{V}/{WIN}) | [`{LIN}`]({REPO}/releases/download/v{V}/{LIN}) |
 | [VirusTotal]({VT}{pkg["packages"][WIN]["sha256"]}) | [VirusTotal]({VT}{pkg["packages"][LIN]["sha256"]}) |
 
-VirusTotal, January 1, 2027: Windows 0 of 68, Linux 1 of 65. The one alert on Linux is from Microsoft (`Wacatac`, a name ending in "ml", an automatic guess). We believe it is a false alarm: Microsoft Defender, updated the same day, finds nothing in the package or in the files inside it. The source code is in this repository.
+VirusTotal, January 1, 2027: Windows 0 of 68, Linux 0 of 65.
 
 
 ## Release notes · Notas da versão · Notas de la versión

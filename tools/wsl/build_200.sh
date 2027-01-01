@@ -28,6 +28,8 @@ b=$(mktemp -d "$lab/package.XXXXXX"); trap 'rm -rf "$b"' EXIT; mkdir "$b/windows
 take() { while read -r hash name; do cp "$third/$1/$name" "$b/$2/"; echo "$hash  $b/$2/$name" | sha256sum -c --quiet; done; }
 cp "$lab"/linux/{hydrothunder,ht-import,ht-launcher,librexgpu-native.so} "$lab"/sdk/out/linux-amd64/{librexruntime,librexgpu-xenos}.so "$b/linux/"
 "$lab/llvm-mingw/bin/llvm-strip" "$b"/linux/*
+# The game keeps its function names and the mark of the compiler: without them Microsoft's automatic model took it for a virus.
+cp "$lab/linux/hydrothunder" "$b/linux/"; "$lab/llvm-mingw/bin/llvm-strip" --strip-debug "$b/linux/hydrothunder"
 take linux linux <<'LIST'
 e56e4bf3bc46199cd79b51d6135a63dba78a25c09e9b579059dd947e6e604c43 xextool-re
 f9fd44899091c50199e7b6be99d5403837a7fdc3e488bae0ced28eb0bb4c999c libamd_fidelityfx_vk.so

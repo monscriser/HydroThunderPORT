@@ -7,9 +7,9 @@
 | Windows | Linux |
 | --- | --- |
 | [`HydroThunderPORT-2.1.0-windows-x64.zip`](https://github.com/monscriser/HydroThunderPORT/releases/download/v2.1.0/HydroThunderPORT-2.1.0-windows-x64.zip) | [`HydroThunderPORT-2.1.0-linux-x64.AppImage`](https://github.com/monscriser/HydroThunderPORT/releases/download/v2.1.0/HydroThunderPORT-2.1.0-linux-x64.AppImage) |
-| [VirusTotal](https://www.virustotal.com/gui/file/f33377064d3db098a621be543c421a8980dc142d328c536ab7a5e134a215895c) | [VirusTotal](https://www.virustotal.com/gui/file/fa140a0117734e4967fa2a2325e09db99400257858489caf990ac5132e3c82b5) |
+| [VirusTotal](https://www.virustotal.com/gui/file/f33377064d3db098a621be543c421a8980dc142d328c536ab7a5e134a215895c) | [VirusTotal](https://www.virustotal.com/gui/file/0e728094b984ab9f739011f30f02ba4852ba934dd7a84aa8e6e2213ed430ab56) |
 
-VirusTotal, January 1, 2027: Windows 0 of 68, Linux 1 of 65. The one alert on Linux is from Microsoft (`Wacatac`, a name ending in "ml", an automatic guess). We believe it is a false alarm: Microsoft Defender, updated the same day, finds nothing in the package or in the files inside it. The source code is in this repository.
+VirusTotal, January 1, 2027: Windows 0 of 68, Linux 0 of 65.
 
 
 ## Release notes · Notas da versão · Notas de la versión
@@ -106,5 +106,5 @@ Boats and mods · Barcos e mods · Lanchas y mods: [hydrothunderport.pages.dev](
 
 ```text
 f33377064d3db098a621be543c421a8980dc142d328c536ab7a5e134a215895c  HydroThunderPORT-2.1.0-windows-x64.zip
-fa140a0117734e4967fa2a2325e09db99400257858489caf990ac5132e3c82b5  HydroThunderPORT-2.1.0-linux-x64.AppImage
+0e728094b984ab9f739011f30f02ba4852ba934dd7a84aa8e6e2213ed430ab56  HydroThunderPORT-2.1.0-linux-x64.AppImage
 ```

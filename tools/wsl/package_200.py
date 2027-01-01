@@ -234,7 +234,8 @@ def linux(source, out, version, stamp, runtime):
     loader = runtime.read_bytes()
     at, size, count = struct.unpack_from("<Q", loader, 0x28)[0], *struct.unpack_from("<HH", loader, 0x3A)
     image = out / "image.squashfs"
-    run("mksquashfs", root, image, "-quiet", "-no-progress", "-all-root", "-comp", "zstd", "-Xcompression-level", "19")
+    run("mksquashfs", root, image, "-quiet", "-no-progress", "-all-root", "-comp", "zstd", "-Xcompression-level", "19",
+        "-mkfs-time", "0", "-all-time", "0")  # the same content always gives the same file
     target.write_bytes(loader[:at + size * count] + image.read_bytes())
     target.chmod(0o755)
     image.unlink()
