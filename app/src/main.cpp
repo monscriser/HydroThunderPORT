@@ -4,6 +4,7 @@
 
 #include "hydrothunder_init.h"
 #include "ht_app_common.h"
+#include "ht_cpu.h"
 #include "ht_update_fetch.h"
 #if HT_D3D_OBSERVER_PROBE
 #include "ht_d3d_probe.h"
@@ -276,6 +277,7 @@ LONG CALLBACK HtVectoredHandler(EXCEPTION_POINTERS* info) {
 #include "ht_upgrades_hooks.h"
 #include "ht_spin.h"
 #include "ht_native_menu.h"
+#include "ht_offline_feats.h"
 
 REXCVAR_DEFINE_BOOL(ht_auto_hide_cursor, true, "Game",
                     "Hide the idle mouse pointer during gameplay");
@@ -339,6 +341,9 @@ class HtPureApp : public HtBaseApp {
 
   static std::unique_ptr<rex::ui::WindowedApp> Create(
       rex::ui::WindowedAppContext& ctx) {
+    // RecompLauncher starts this program itself, not HydroThunder.exe: ask for the processor here too, and close with
+    // the code its file explains.
+    if (!ht::RecompLauncherData().empty() && !ht::cpu::Supported()) std::_Exit(22);
     return std::unique_ptr<HtPureApp>(
         new HtPureApp(ctx, "hydrothunder", PPCImageConfig));
   }
@@ -665,6 +670,10 @@ class HtPureApp : public HtBaseApp {
 #ifdef _WIN32
       if (GetKeyState(VK_CAPITAL) & 1) capital = !capital;
 #endif
+      if (const int lan = ht::menu_screens::LanTyping()) {  // the number pad for an address or a code, the dot for an address
+        if (lan == ht::menu_screens::kTypeAddress && ((key == 0xBE && !e.is_shift_pressed()) || key == 0x6E)) { ht::garage::Type('.'); e.set_handled(true); return; }
+        if (key >= 0x60 && key <= 0x69) { ht::garage::Type('0' + key - 0x60); e.set_handled(true); return; }
+      }
       if ((key >= 'A' && key <= 'Z') || (key >= '0' && key <= '9') || key == 0x20 || key == 0x08 || key == 0x0D) { ht::garage::Type(key >= 'A' && key <= 'Z' && !capital ? key + 0x20 : key); e.set_handled(true); return; }
     }
     // The native menu waits for the new key of an action.

@@ -1,0 +1,107 @@
+--- a/Graphics/GraphicsEngineVulkan/src/SwapChainVkImpl.cpp	2027-01-01 00:00:52.480695850 -0300
++++ b/Graphics/GraphicsEngineVulkan/src/SwapChainVkImpl.cpp	2027-01-01 00:00:52.483631077 -0300
+@@ -691,8 +691,16 @@
+     // every frame in a borderless full-screen window at 3440x1440 and 160 Hz. The image is asked for without
+     // waiting, and waited for in short sleeps.
+     VkResult res = vkAcquireNextImageKHR(LogicalDevice.GetVkDevice(), m_VkSwapChain, 0, ImageAcquiredSemaphore->Get(), VK_NULL_HANDLE, &m_BackBufferIndex);
++    // An image that never comes is given up after a while: a compositor may keep every image of a swap chain it no
++    // longer shows, and the caller makes a new one.
++    const auto GiveUp = std::chrono::steady_clock::now() + std::chrono::seconds{2};
+     while (res == VK_NOT_READY || res == VK_TIMEOUT)
+     {
++        if (std::chrono::steady_clock::now() > GiveUp)
++        {
++            LOG_WARNING_MESSAGE("No swap chain image was free for two seconds");
++            break;
++        }
+         SleepWhileNoImageIsFree();
+         res = vkAcquireNextImageKHR(LogicalDevice.GetVkDevice(), m_VkSwapChain, 0, ImageAcquiredSemaphore->Get(), VK_NULL_HANDLE, &m_BackBufferIndex);
+     }
+@@ -727,6 +735,29 @@
+     return res;
+ }
+ 
++// VK_SUBOPTIMAL_KHR still shows the images. On Wayland NVIDIA's driver answers it when the compositor starts to show a
++// full-screen window directly, with nothing wrong in the swap chain: there it is kept while it has the surface's size.
++bool SwapChainVkImpl::NeedsNewSwapChain(VkResult Result)
++{
++    if (Result != VK_SUBOPTIMAL_KHR)
++        return Result == VK_ERROR_OUT_OF_DATE_KHR;
++#if PLATFORM_LINUX
++    const VulkanUtilities::PhysicalDevice& PhysicalDevice = m_pRenderDevice.RawPtr<RenderDeviceVkImpl>()->GetPhysicalDevice();
++    if (m_Window.pWaylandSurface != nullptr && PhysicalDevice.GetProperties().vendorID == 0x10DE)
++    {
++        VkSurfaceCapabilitiesKHR Caps{};
++        if (vkGetPhysicalDeviceSurfaceCapabilitiesKHR(PhysicalDevice.GetVkDeviceHandle(), m_VkSurface, &Caps) == VK_SUCCESS &&
++            (Caps.currentExtent.width == 0xFFFFFFFF ||
++             (Caps.currentExtent.width == m_SwapChainDesc.Width && Caps.currentExtent.height == m_SwapChainDesc.Height)))
++        {
++            LOG_INFO_MESSAGE_ONCE("The swap chain is suboptimal at the surface's own size, and is kept");
++            return false;
++        }
++    }
++#endif
++    return true;
++}
++
+ void SwapChainVkImpl::AcquireDeferredImage()
+ {
+     m_AcquireDeferred = false;
+@@ -736,8 +767,9 @@
+     DeviceContextVkImpl* pImmediateCtxVk = pDeviceContext.RawPtr<DeviceContextVkImpl>();
+ 
+     VkResult res = AcquireNextImage(pImmediateCtxVk);
+-    if (res == VK_SUBOPTIMAL_KHR || res == VK_ERROR_OUT_OF_DATE_KHR)
++    if (res == VK_NOT_READY || res == VK_TIMEOUT || NeedsNewSwapChain(res))
+     {
++        LOG_INFO_MESSAGE("New swap chain: the next image answered ", VulkanUtilities::VkResultToString(res));
+         RecreateVulkanSwapchain(pImmediateCtxVk);
+         m_SemaphoreIndex = m_SwapChainDesc.BufferCount - 1; // To start with 0 index when acquire next image
+         AcquireNextImage(pImmediateCtxVk);
+@@ -820,14 +852,15 @@
+             );
+         }
+ 
+-        if (Result == VK_SUBOPTIMAL_KHR || Result == VK_ERROR_OUT_OF_DATE_KHR)
++        if (NeedsNewSwapChain(Result))
+         {
++            LOG_INFO_MESSAGE("New swap chain: Present answered ", VulkanUtilities::VkResultToString(Result));
+             RecreateVulkanSwapchain(pImmediateCtxVk);
+             m_SemaphoreIndex = m_SwapChainDesc.BufferCount - 1; // To start with 0 index when acquire next image
+         }
+         else
+         {
+-            DEV_CHECK_ERR(Result == VK_SUCCESS, "Present failed");
++            DEV_CHECK_ERR(Result == VK_SUCCESS || Result == VK_SUBOPTIMAL_KHR, "Present failed");
+         }
+     }
+ 
+@@ -968,6 +1001,7 @@
+ 
+     CreateVulkanSwapChain();
+     InitBuffersAndViews();
++    LOG_INFO_MESSAGE("Swap chain ready: ", m_SwapChainDesc.Width, "x", m_SwapChainDesc.Height, ", ", m_SwapChainDesc.BufferCount, " images");
+ }
+ 
+ void SwapChainVkImpl::Resize(Uint32 NewWidth, Uint32 NewHeight, SURFACE_TRANSFORM NewPreTransform)
+@@ -1040,7 +1074,10 @@
+ #endif
+ 
+     if (TSwapChainBase::Resize(NewWidth, NewHeight, NewPreTransform))
++    {
++        LOG_INFO_MESSAGE("New swap chain: the window is ", NewWidth, "x", NewHeight);
+         RecreateSwapChain = true;
++    }
+ 
+     if (RecreateSwapChain)
+     {
+--- a/Graphics/GraphicsEngineVulkan/include/SwapChainVkImpl.hpp	2027-01-01 00:00:52.481894367 -0300
++++ b/Graphics/GraphicsEngineVulkan/include/SwapChainVkImpl.hpp	2027-01-01 00:00:52.484210778 -0300
+@@ -95,6 +95,7 @@
+     void     InitBuffersAndViews();
+     VkResult AcquireNextImage(DeviceContextVkImpl* pDeviceCtxVk);
+     void     AcquireDeferredImage();
++    bool     NeedsNewSwapChain(VkResult Result);
+     void     RecreateVulkanSwapchain(DeviceContextVkImpl* pImmediateCtxVk);
+     void     ReleaseSwapChainResources(DeviceContextVkImpl* pImmediateCtxVk, bool DestroyVkSwapChain);
+     void     ThrottleFrameSubmission();

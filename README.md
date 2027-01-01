@@ -14,6 +14,13 @@ Hydro Thunder Hurricane running as native code on Windows and Linux, with a Vulk
 
 > The game is not included. You need your own copy, its update 0.0.2.1 and, if you have it, the DLC.
 
+## New in 2.1.0
+
+- **Races over the local network** in Original: in Multiplayer, search for a match, create one or join by address, also over a VPN, with a lobby code if you want. Tested with two games, Windows with Windows and Windows with Linux, on one computer; a VPN, more than two players and two separate devices are not tested yet. Work by Xarishark.
+- **The five Xbox LIVE skins open offline**: Cutthroat, Razorback, Rad Hazard, Whiplash and Psyclone ask for Gold alone or in split screen, on the same track and with the same boat. If you already had that Gold, win the race once more. Cutthroat and Razorback were tested in the game; the other three use the same path.
+- **Linux with Wayland**: a guard against the picture that froze in full screen. It was tested in a simulation; we still need to hear from players who had the problem.
+- **RecompLauncher**: HD textures can be downloaded during setup, and mods, textures and save copies stay in the library it uses. If you put mods in `data\MODS` or beside your ISO, move them by hand to `recompdata\library\MODS`. Work by Xarishark.
+
 ## What changed since the FINAL BUILD
 
 ### Renderer
@@ -143,6 +150,8 @@ Both packages are PGO builds: the game code is compiled with a profile recorded 
 
 Coming from an older version? Extract the new one to another folder. The launcher remembers where the game and the saves are.
 
+From 1.3.0 to RecompLauncher: your saves are not moved by themselves. 1.3.0 kept them in a `user_data` folder next to your game (inside the folder you chose as the game, or beside the ISO or package you chose), unless you picked another place. The launcher's copy reads `recompdata\library\user_data` (Linux: `recompdata/library/user_data`) inside the folder the game is installed in: copy what is in the old folder there, with the game closed. In the same way, mods you put in `data\MODS` or beside your ISO go to `recompdata\library\MODS`.
+
 ## RecompLauncher
 
 The package carries the integration file of RecompLauncher: guided setup, straight to the game, settings, saves in the cloud, check of your copy and the mods folder.
@@ -153,12 +162,17 @@ The package carries the integration file of RecompLauncher: guided setup, straig
 - FSR 3.1 and XeSS can leave trails in the foam. NVIDIA DLSS needs Windows and an RTX card (RTX 40 or newer for frame generation).
 - 21:9 and 32:9 were tested in windows of that shape, not yet on a real ultrawide screen.
 - With effects on, the first opening of each track takes a few seconds more.
-- There is no Xbox LIVE: races are on one computer.
+- There is no Xbox LIVE. In Original, Multiplayer also races over the local network, or over a VPN such as Radmin VPN, where a match can also be joined by its host's address. A lobby can have a code: it keeps out players who were not invited, but it is no strong password, as nothing is encrypted. Everyone needs the same version and, if the host has the DLC, the DLC too, and the firewall of each computer has to let UDP ports 36000 to 36016 through (Windows asks at the first match). We do not recommend opening ports on the router. Reworked has split screen only.
+
+## Online play
+
+This version has no online matches over the internet, only the local network and VPN. We looked into it seriously and it can be done, but it needs a server running all the time, which brings monthly costs that grow with the number of players. I cannot take on that cost now, so online is on hold, with no date promised.
 
 ## Versions
 
 | | |
 | --- | --- |
+| **2.1.0 REWORKED** | LAN races in Original, the Xbox LIVE skins open offline, a guard against the full-screen freeze on Wayland, HD textures in RecompLauncher |
 | **2.0.0 REWORKED** | Native Vulkan renderer, Reworked mode, graphics effects, boats made by players, new launcher |
 | **1.3.0 FINAL BUILD** | Shaders of every track prepared before the menu |
 | **1.2.0 BETA** | Less driver work per draw; the audio thread stopped spinning on Linux |
@@ -234,7 +248,7 @@ Thank you to every person and project below. The licenses are in [`licenses/`](l
 
 **Community**
 
-- [Xarishark](https://github.com/Xarishark): the start of the RecompLauncher support, and a LAN race proposal
+- [Xarishark](https://github.com/Xarishark): the RecompLauncher support and the LAN races
 - [undecuple](https://github.com/undecuple): the frame rate limit that was not saved
 - [Reports](https://github.com/monscriser/HydroThunderPORT/issues?q=is%3Aissue): I-IALIL, CasePB85, suxel33, FaboDiaz, LanderExtremo, ncflagg, socraiorio-max, avidichard, KChito-HDMI and game713
 - [Boats](https://hydrothunderport.pages.dev/): everyone who makes, rates and races them

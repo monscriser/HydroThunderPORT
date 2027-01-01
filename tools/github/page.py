@@ -79,6 +79,9 @@ START = {'win': [
 UPG = ('Coming from an older version? Extract the new one to another folder. The launcher remembers where the game and the saves are.',
        'Vindo de uma versão antiga? Extraia a nova em outra pasta. O launcher lembra onde estão o jogo e os saves.',
        '¿Vienes de una versión anterior? Extrae la nueva en otra carpeta. El launcher recuerda dónde están el juego y las partidas.')
+UPG13 = ('From 1.3.0 to RecompLauncher: your saves are not moved by themselves. 1.3.0 kept them in a `user_data` folder next to your game (inside the folder you chose as the game, or beside the ISO or package you chose), unless you picked another place. The launcher\'s copy reads `recompdata\\library\\user_data` (Linux: `recompdata/library/user_data`) inside the folder the game is installed in: copy what is in the old folder there, with the game closed. In the same way, mods you put in `data\\MODS` or beside your ISO go to `recompdata\\library\\MODS`.',
+         'Da 1.3.0 para o RecompLauncher: os saves não são movidos sozinhos. A 1.3.0 os guardava numa pasta `user_data` junto do seu jogo (dentro da pasta que você escolheu como jogo, ou ao lado da ISO ou do pacote que você escolheu), a não ser que você tenha escolhido outro lugar. A cópia do launcher lê `recompdata\\library\\user_data` (Linux: `recompdata/library/user_data`), dentro da pasta onde o jogo está instalado: copie para lá o que houver na antiga, com o jogo fechado. Do mesmo jeito, os mods que você pôs em `data\\MODS` ou ao lado da sua ISO vão para `recompdata\\library\\MODS`.',
+         'De 1.3.0 a RecompLauncher: las partidas no se mueven solas. 1.3.0 las guardaba en una carpeta `user_data` junto a tu juego (dentro de la carpeta que elegiste como juego, o al lado de la ISO o del paquete que elegiste), salvo que eligieras otro sitio. La copia del launcher lee `recompdata\\library\\user_data` (Linux: `recompdata/library/user_data`), dentro de la carpeta donde está instalado el juego: copia ahí lo que haya en la antigua, con el juego cerrado. Del mismo modo, los mods que pusiste en `data\\MODS` o junto a tu ISO van a `recompdata\\library\\MODS`.')
 REQ = [(('System', 'Sistema', 'Sistema'), ('Windows 10/11 64-bit, or Linux with glibc 2.38 or newer', 'Windows 10/11 de 64 bits, ou Linux com glibc 2.38 ou mais nova', 'Windows 10/11 de 64 bits, o Linux con glibc 2.38 o posterior')),
        (('Minimum: 720p, 60 FPS, effects off (estimate)', 'Mínimo: 720p, 60 FPS, efeitos desligados (estimativa)', 'Mínimo: 720p, 60 FPS, efectos apagados (estimación)'),
         ('Processor with 4 cores and 8 threads (Ryzen 3 3100, Core i3-10100). 8 GB of RAM. Vulkan 1.3 graphics card with 2 GB (GeForce GTX 1050, Radeon RX 560) or an integrated Radeon 660M.', 'Processador de 4 núcleos e 8 threads (Ryzen 3 3100, Core i3-10100). 8 GB de RAM. Placa de vídeo com Vulkan 1.3 e 2 GB (GeForce GTX 1050, Radeon RX 560) ou Radeon 660M integrada.', 'Procesador de 4 núcleos y 8 hilos (Ryzen 3 3100, Core i3-10100). 8 GB de RAM. Tarjeta gráfica con Vulkan 1.3 y 2 GB (GeForce GTX 1050, Radeon RX 560) o Radeon 660M integrada.')),
@@ -99,7 +102,26 @@ LIMITS = [
   ('FSR 3.1 and XeSS can leave trails in the foam. NVIDIA DLSS needs Windows and an RTX card (RTX 40 or newer for frame generation).', 'O FSR 3.1 e o XeSS podem deixar rastros na espuma. O NVIDIA DLSS precisa de Windows e placa RTX (RTX 40 ou mais nova para geração de quadros).', 'FSR 3.1 y XeSS pueden dejar rastros en la espuma. NVIDIA DLSS necesita Windows y una tarjeta RTX (RTX 40 o posterior para generación de fotogramas).'),
   ('21:9 and 32:9 were tested in windows of that shape, not yet on a real ultrawide screen.', '21:9 e 32:9 foram testados em janelas desse formato, ainda não numa tela ultrawide de verdade.', '21:9 y 32:9 se probaron en ventanas de esa forma, todavía no en una pantalla ultrawide real.'),
   ('With effects on, the first opening of each track takes a few seconds more.', 'Com os efeitos ligados, a primeira abertura de cada pista demora alguns segundos a mais.', 'Con los efectos activados, la primera apertura de cada pista tarda unos segundos más.'),
-  ('There is no Xbox LIVE: races are on one computer.', 'Não há Xbox LIVE: as corridas são num computador só.', 'No hay Xbox LIVE: las carreras son en un solo ordenador.')]
+  ('There is no Xbox LIVE. In Original, Multiplayer also races over the local network, or over a VPN such as Radmin VPN, where a match can also be joined by its host\'s address. A lobby can have a code: it keeps out players who were not invited, but it is no strong password, as nothing is encrypted. Everyone needs the same version and, if the host has the DLC, the DLC too, and the firewall of each computer has to let UDP ports 36000 to 36016 through (Windows asks at the first match). We do not recommend opening ports on the router. Reworked has split screen only.',
+   'Não há Xbox LIVE. No Original, o Multijogador também corre pela rede local, ou por uma VPN como a Radmin VPN, onde também dá para entrar pelo endereço de quem criou a partida. Uma sala pode ter um código: ele deixa de fora quem não foi convidado, mas não é uma senha forte, pois nada é criptografado. Todos precisam da mesma versão e, se quem criou a partida tem a DLC, da DLC também, e o firewall de cada computador tem de liberar as portas UDP 36000 a 36016 (o Windows pergunta na primeira partida). Não recomendamos abrir portas no roteador. O Reworked tem só a tela dividida.',
+   'No hay Xbox LIVE. En Original, Multijugador también corre por la red local, o por una VPN como Radmin VPN, donde también se puede entrar por la dirección de quien creó la partida. Una sala puede tener un código: deja fuera a quien no fue invitado, pero no es una contraseña fuerte, pues nada va cifrado. Todos necesitan la misma versión y, si quien creó la partida tiene el DLC, también el DLC, y el cortafuegos de cada ordenador tiene que dejar pasar los puertos UDP 36000 a 36016 (Windows pregunta en la primera partida). No recomendamos abrir puertos en el router. Reworked solo tiene pantalla dividida.')]
+NOW = (('New in 2.1.0', 'Novo na 2.1.0', 'Nuevo en la 2.1.0'), [
+  ('**Races over the local network** in Original: in Multiplayer, search for a match, create one or join by address, also over a VPN, with a lobby code if you want. Tested with two games, Windows with Windows and Windows with Linux, on one computer; a VPN, more than two players and two separate devices are not tested yet. Work by Xarishark.',
+   '**Corrida em rede local** no Original: em Multijogador, procure, crie ou entre numa partida pelo endereço, também por VPN, com código de sala se quiser. Testada com dois jogos, Windows com Windows e Windows com Linux, num computador só; VPN, mais de dois jogadores e dois aparelhos separados ainda não foram testados. Trabalho de Xarishark.',
+   '**Carreras en red local** en el Original: en Multijugador, busca una partida, créala o entra por dirección, también por VPN, con código de sala si quieres. Probadas con dos juegos, Windows con Windows y Windows con Linux, en un solo ordenador; una VPN, más de dos jugadores y dos equipos separados aún no se han probado. Trabajo de Xarishark.'),
+  ('**The five Xbox LIVE skins open offline**: Cutthroat, Razorback, Rad Hazard, Whiplash and Psyclone ask for Gold alone or in split screen, on the same track and with the same boat. If you already had that Gold, win the race once more. Cutthroat and Razorback were tested in the game; the other three use the same path.',
+   '**As cinco skins da Xbox LIVE abrem offline**: Cutthroat, Razorback, Rad Hazard, Whiplash e Psyclone pedem Ouro sozinho ou em tela dividida, na mesma pista e com o mesmo barco. Se você já tinha esse Ouro, vença a corrida mais uma vez. Cutthroat e Razorback foram testadas no jogo; as outras três usam o mesmo caminho.',
+   '**Las cinco skins de Xbox LIVE se abren sin conexión**: Cutthroat, Razorback, Rad Hazard, Whiplash y Psyclone piden Oro en solitario o en pantalla dividida, en la misma pista y con la misma lancha. Si ya tenías ese Oro, gana la carrera una vez más. Cutthroat y Razorback se probaron en el juego; las otras tres usan el mismo camino.'),
+  ('**Linux with Wayland**: a guard against the picture that froze in full screen. It was tested in a simulation; we still need to hear from players who had the problem.',
+   '**Linux com Wayland**: proteção contra a imagem que congelava em tela cheia. Foi testada numa simulação; ainda falta a confirmação de quem tinha o problema.',
+   '**Linux con Wayland**: protección contra la imagen que se congelaba en pantalla completa. Se probó en una simulación; aún falta la confirmación de quienes tenían el problema.'),
+  ('**RecompLauncher**: HD textures can be downloaded during setup, and mods, textures and save copies stay in the library it uses. If you put mods in `data\\MODS` or beside your ISO, move them by hand to `recompdata\\library\\MODS`. Work by Xarishark.',
+   '**RecompLauncher**: as texturas HD podem ser baixadas na instalação, e mods, texturas e cópias dos saves ficam na pasta que ele usa. Se você pôs mods em `data\\MODS` ou ao lado da ISO, mova os arquivos à mão para `recompdata\\library\\MODS`. Trabalho de Xarishark.',
+   '**RecompLauncher**: las texturas HD se pueden descargar en la instalación, y los mods, texturas y copias de las partidas quedan en la carpeta que usa. Si pusiste mods en `data\\MODS` o junto a tu ISO, mueve los archivos a mano a `recompdata\\library\\MODS`. Trabajo de Xarishark.')])
+ONLINE = (('Online play', 'Jogo online', 'Juego en línea'),
+  ('This version has no online matches over the internet, only the local network and VPN. We looked into it seriously and it can be done, but it needs a server running all the time, which brings monthly costs that grow with the number of players. I cannot take on that cost now, so online is on hold, with no date promised.',
+   'Esta versão não tem partidas online pela internet, só rede local e VPN. O online foi estudado a sério e dá para fazer, mas precisa de um servidor sempre ligado, o que traz custos mensais que crescem com o número de jogadores. Não posso assumir esse custo agora, então o online fica para depois, sem data prometida.',
+   'Esta versión no tiene partidas en línea por internet, solo red local y VPN. El juego en línea se estudió en serio y se puede hacer, pero necesita un servidor siempre encendido, lo que trae costes mensuales que crecen con el número de jugadores. No puedo asumir ese coste ahora, así que queda para más adelante, sin fecha prometida.'))
 BOATS = ('Players model boats in Blender and publish them on the mods site, with up to 8 skins each. They show up in the game and in the launcher right away, for you to download, race and give 1 to 5 stars. The site has a guide and a kit to make a boat with the help of an AI.', 'Jogadores modelam barcos no Blender e publicam no site de mods, com até 8 skins cada. Eles aparecem na hora no jogo e no launcher, para você baixar, correr e dar de 1 a 5 estrelas. O site tem um guia e um kit para criar um barco com a ajuda de uma IA.', 'Los jugadores modelan lanchas en Blender y las publican en el sitio de mods, con hasta 8 skins cada una. Aparecen al momento en el juego y en el launcher, para descargarlas, correr y dar de 1 a 5 estrellas. El sitio tiene una guía y un kit para crear una lancha con la ayuda de una IA.')
 RL = ('The package carries the integration file of RecompLauncher: guided setup, straight to the game, settings, saves in the cloud, check of your copy and the mods folder.',
       'O pacote traz o arquivo de integração do RecompLauncher: instalação guiada, direto para o jogo, configurações, saves na nuvem, conferência da sua cópia e a pasta de mods.',
@@ -155,7 +177,7 @@ CREDITS = [
   ('SteamGridDB', 'https://www.steamgriddb.com/game/34946', ('art for Steam by CriticalComposer, JayTYo, mickeya42 and Monscriser', 'artes para a Steam de CriticalComposer, JayTYo, mickeya42 e Monscriser', 'arte para Steam de CriticalComposer, JayTYo, mickeya42 y Monscriser')),
   ('Barlow', gh('jpt/barlow'), (', Anybody, Roboto, Karla and Noto Sans SC: the fonts', ', Anybody, Roboto, Karla e Noto Sans SC: as fontes', ', Anybody, Roboto, Karla y Noto Sans SC: las fuentes'))]),
  (('Community', 'Comunidade', 'Comunidad'), [
-  ('Xarishark', gh('Xarishark'), ('the start of the RecompLauncher support, and a LAN race proposal', 'o começo do suporte ao RecompLauncher e uma proposta de corrida em rede local', 'el comienzo del soporte de RecompLauncher y una propuesta de carreras en red local')),
+  ('Xarishark', gh('Xarishark'), ('the RecompLauncher support and the LAN races', 'o suporte ao RecompLauncher e a corrida em rede local', 'el soporte de RecompLauncher y las carreras en red local')),
   ('undecuple', gh('undecuple'), ('the frame rate limit that was not saved', 'o limite de FPS que não ficava salvo', 'el límite de FPS que no se guardaba')),
   (('Reports', 'Relatos', 'Informes'), gh('monscriser/HydroThunderPORT/issues?q=is%3Aissue'), ('I-IALIL, CasePB85, suxel33, FaboDiaz, LanderExtremo, ncflagg, socraiorio-max, avidichard, KChito-HDMI and game713', 'I-IALIL, CasePB85, suxel33, FaboDiaz, LanderExtremo, ncflagg, socraiorio-max, avidichard, KChito-HDMI e game713', 'I-IALIL, CasePB85, suxel33, FaboDiaz, LanderExtremo, ncflagg, socraiorio-max, avidichard, KChito-HDMI y game713')),
   (('Boats', 'Barcos', 'Lanchas'), MODS, ('everyone who makes, rates and races them', 'todos que criam, dão nota e correm com eles', 'todos los que las crean, puntúan y corren con ellas'))])]
@@ -175,7 +197,8 @@ REPORT = ('Open an [issue](%s/issues) with the version, system, graphics card an
 BUILD = ('Everything written for this project builds from the repository, without any file of the game: launcher, importer, renderer and runtime, for Windows and Linux. [GitHub Actions](.github/workflows/build.yml) does it on every change. The recompiled code of the game is not here: you make it from your own copy. Follow [docs/BUILDING.md](docs/BUILDING.md).',
          'Tudo o que foi escrito para este projeto compila a partir do repositório, sem nenhum arquivo do jogo: launcher, importador, renderizador e runtime, para Windows e Linux. O [GitHub Actions](.github/workflows/build.yml) faz isso a cada mudança. O código recompilado do jogo não está aqui: você o gera da sua própria cópia. Siga o [docs/BUILDING.md](docs/BUILDING.md) (em inglês).',
          'Todo lo que se escribió para este proyecto se compila desde el repositorio, sin ningún archivo del juego: launcher, importador, renderizador y runtime, para Windows y Linux. [GitHub Actions](.github/workflows/build.yml) lo hace con cada cambio. El código recompilado del juego no está aquí: lo generas de tu propia copia. Sigue [docs/BUILDING.md](docs/BUILDING.md) (en inglés).')
-HISTORY = [('2.0.0 REWORKED', ('Native Vulkan renderer, Reworked mode, graphics effects, boats made by players, new launcher', 'Renderizador Vulkan nativo, modo Reworked, efeitos gráficos, barcos feitos por jogadores, launcher novo', 'Renderizador Vulkan nativo, modo Reworked, efectos gráficos, lanchas hechas por jugadores, launcher nuevo')),
+HISTORY = [('2.1.0 REWORKED', ('LAN races in Original, the Xbox LIVE skins open offline, a guard against the full-screen freeze on Wayland, HD textures in RecompLauncher', 'Corrida em rede local no Original, as skins da Xbox LIVE abrem offline, proteção contra o travamento em tela cheia no Wayland, texturas HD no RecompLauncher', 'Carreras en red local en el Original, las skins de Xbox LIVE se abren sin conexión, protección contra el bloqueo en pantalla completa en Wayland, texturas HD en RecompLauncher')),
+           ('2.0.0 REWORKED', ('Native Vulkan renderer, Reworked mode, graphics effects, boats made by players, new launcher', 'Renderizador Vulkan nativo, modo Reworked, efeitos gráficos, barcos feitos por jogadores, launcher novo', 'Renderizador Vulkan nativo, modo Reworked, efectos gráficos, lanchas hechas por jugadores, launcher nuevo')),
            ('1.3.0 FINAL BUILD', ('Shaders of every track prepared before the menu', 'Shaders de todas as pistas preparados antes do menu', 'Shaders de todas las pistas preparados antes del menú')),
            ('1.2.0 BETA', ('Less driver work per draw; the audio thread stopped spinning on Linux', 'Menos trabalho do driver por desenho; a thread de áudio parou de girar à toa no Linux', 'Menos trabajo del controlador por dibujo; el hilo de audio dejó de girar en vacío en Linux')),
            ('1.1.0 BETA', ('Save editor, players 3 and 4, anisotropic filtering', 'Editor de save, jogadores 3 e 4, filtro anisotrópico', 'Editor de partida, jugadores 3 y 4, filtro anisotrópico')),
@@ -227,6 +250,10 @@ def readme(l):
 
 > {OWN[l]}
 
+## {NOW[0][l]}
+
+{chr(10).join("- " + x[l] for x in NOW[1])}
+
 ## {T["new"][l]}
 
 {news(l)}
@@ -270,6 +297,8 @@ def readme(l):
 
 {UPG[l]}
 
+{UPG13[l]}
+
 ## {T["recomp"][l]}
 
 {RL[l]}
@@ -277,6 +306,10 @@ def readme(l):
 ## {T["limits"][l]}
 
 {chr(10).join("- " + x[l] for x in LIMITS)}
+
+## {ONLINE[0][l]}
+
+{ONLINE[1][l]}
 
 ## {T["history"][l]}
 
@@ -316,6 +349,8 @@ def release():
     raw = 'https://raw.githubusercontent.com/monscriser/HydroThunderPORT/main/' + IMG
     tail = lambda l: ['', '.pt-BR', '.es'][l]
     duo = lambda l, *names: '<p align="center">\n' + '\n'.join(f'  <img src="{raw}{n}.jpg" width="49%" alt="{dict(SHOTS)[n][l]}">' for n in names) + f'\n</p>\n<p align="center"><sub>{" · ".join(dict(SHOTS)[n][l] for n in names)}</sub></p>'
+    fold = lambda title, body: f'<details>\n<summary><b>{title}</b></summary>\n\n{body}\n\n</details>'
+    boats = lambda names, w: '<p align="center">\n' + '\n'.join(f'  <a href="{MODS}"><img src="{raw}boats/{f}.jpg" width="{w}%" alt="{n}"></a>' for f, n in FLEET if f in names) + '\n</p>'
     part = lambda l: f'''{LEDE[l]}
 
 {OWN[l]}
@@ -326,11 +361,41 @@ def release():
 </p>
 <p align="center"><sub>{OFFON[0][l]} · {OFFON[1][l]}</sub></p>
 
+### {NOW[0][l]}
+
+{chr(10).join("- " + x[l] for x in NOW[1])}
+
+### {ONLINE[0][l]}
+
+{ONLINE[1][l]}
+
 ### {("Highlights", "Destaques", "Lo más destacado")[l]}
 
 {chr(10).join("- " + x[l] for x in HIGH)}
 
 {duo(l, "garage", "upgrades")}
+
+### {("Boats and mods", "Barcos e mods", "Lanchas y mods")[l]}
+
+{BOATS[l]}
+
+**{("Mods site", "Site de mods", "Sitio de mods")[l]}: [{MODS.split("//")[1].rstrip("/")}]({MODS})**
+
+{duo(l, "launcher-home", "launcher-mods")}
+
+### {("Languages", "Idiomas", "Idiomas")[l]}
+
+{next(x[l] for _, items in NEW for x in items if x[0].startswith("13 languages"))}
+
+### {T["start"][l]}
+
+{steps(l)}
+
+{UPG[l]}
+
+### {T["req"][l]}
+
+{table(REQ, l)}
 
 ### {("Measured results", "Resultados medidos", "Resultados medidos")[l]}
 
@@ -345,22 +410,12 @@ def release():
 
 {duo(l, "area51", "paris")}
 
-{news(l, '####').replace('#### ', '### ' + T["new"][l] + chr(10) * 2 + '#### ', 1)}
+### {T["new"][l]}
 
-{duo(l, "launcher-home", "launcher-mods")}
+{(chr(10) * 2).join(fold(t[l], chr(10).join("- " + x[l] for x in items)) for t, items in NEW)}
 
 <p align="center"><img src="{raw}superwide.jpg" width="99%" alt="{dict(SHOTS)["superwide"][l]}"></p>
 <p align="center"><sub>{dict(SHOTS)["superwide"][l]}</sub></p>
-
-### {T["req"][l]}
-
-{table(REQ, l)}
-
-### {T["start"][l]}
-
-{steps(l)}
-
-{UPG[l]}
 
 ### {T["limits"][l]}
 
@@ -374,25 +429,62 @@ def release():
 
 {CRED[l].replace("(LIC)", f"({REPO}/tree/main/licenses)")}
 
-{credits(l)}
+{fold(("See all credits", "Ver todos os créditos", "Ver todos los créditos")[l], credits(l))}
 
 {LEGAL[l]}'''
     return f'''# HydroThunderPORT {V} REWORKED
 
 ![HydroThunderPORT {V}]({raw}lake-powell.jpg)
 
-Click your language to open · Clique no idioma para abrir · Haz clic en tu idioma para abrir
+## Download
 
 | Windows | Linux |
 | --- | --- |
-| `{WIN}` | `{LIN}` |
+| [`{WIN}`]({REPO}/releases/download/v{V}/{WIN}) | [`{LIN}`]({REPO}/releases/download/v{V}/{LIN}) |
 | [VirusTotal]({VT}{pkg["packages"][WIN]["sha256"]}) | [VirusTotal]({VT}{pkg["packages"][LIN]["sha256"]}) |
 
-''' + '\n\n'.join(f'<details{" open" if l == 0 else ""}>\n<summary><b>{NAME[l]}</b></summary>\n\n{part(l)}\n\n</details>' for l in range(3)) + f'\n\n```text\nSHA-256\n{sums}\n```\n'
+VirusTotal, January 1, 2027: Windows 0 of 68, Linux 1 of 65. The one alert on Linux is from Microsoft (`Wacatac`, a name ending in "ml", an automatic guess). We believe it is a false alarm: Microsoft Defender, updated the same day, finds nothing in the package or in the files inside it. The source code is in this repository.
+
+
+## Release notes · Notas da versão · Notas de la versión
+
+Click your language to open · Clique no idioma para abrir · Haz clic en tu idioma para abrir
+
+''' + '\n\n'.join(f'<details>\n<summary><h3>{NAME[l]}</h3></summary>\n\n{part(l)}\n\n</details>' for l in range(3)) + f'''
+
+## Boats and mods · Barcos e mods · Lanchas y mods
+
+### [{MODS.split("//")[1].rstrip("/")}]({MODS})
+
+{boats(("corsario-13", "kitsune-99", "kyuubi-09"), 32)}
+
+- **English:** get boats made by players, or publish yours. They install from inside the game or in the launcher.
+- **Português:** baixe barcos feitos por jogadores ou publique o seu. Eles são instalados dentro do jogo ou pelo launcher.
+- **Español:** descarga lanchas hechas por jugadores o publica la tuya. Se instalan dentro del juego o en el launcher.
+
+## 13 languages · 13 idiomas
+
+| English | Português (Brasil) | Español | Français |
+| --- | --- | --- | --- |
+| Italiano | Deutsch | 日本語 | 한국어 |
+| 繁體中文 | 简体中文 **(new)** | Русский **(new)** | Polski **(new)** |
+| Türkçe **(new)** | | | |
+
+- **English:** text of the whole game. The launcher is in English, Portuguese and Spanish.
+- **Português:** texto do jogo inteiro. O launcher está em português, inglês e espanhol.
+- **Español:** texto de todo el juego. El launcher está en español, inglés y portugués.
+
+## SHA-256
+
+```text
+{sums}
+```
+'''
 
 # A changed file has another address: a browser never shows the page with the style it had kept.
 SEEN = {f: hashlib.sha256((out / 'assets' / f).read_bytes().replace(b'\r\n', b'\n')).hexdigest()[:8] for f in ('site.css', 'site.js')}
 md = lambda s: re.sub(r'\[([^]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', re.sub(r'`([^`]+)`', r'<code>\1</code>', s))
+def rich(t): return re.sub(r'`(.+?)`', r'<code>\1</code>', re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t))
 def site(l):
     up = '' if l == 0 else '../'; A = up + 'assets/'; I = up + IMG; e = html.escape
     nav = ''.join(f'<a href="#{k}">{("What’s new", "Novidades", "Novedades")[l] if k == "new" else T[k][l]}</a>' for k in ('look', 'boats', 'new', 'perf', 'start', 'credits'))
@@ -427,6 +519,7 @@ def site(l):
 <section id="boats" class="light"><div class="in"><h2>{T["boats"][l]}</h2><p class="sub">{BOATS[l]}</p>
 <ul class="fleet">{"".join(f'<li><a href="{MODS}#comunidade"><img src="{I}boats/{f}.jpg" width="640" height="360" loading="lazy" alt=""><b translate="no">{n}</b></a></li>' for f, n in FLEET)}</ul>
 <a class="cta" href="{MODS}">{("Open the mods site", "Abrir o site de mods", "Abrir el sitio de mods")[l]}</a></div></section>
+<section id="now"><div class="in"><h2>{NOW[0][l]}</h2><div class="two"><ul>{"".join(f"<li>{rich(x[l])}</li>" for x in NOW[1])}</ul><div><h3>{ONLINE[0][l]}</h3><p>{ONLINE[1][l]}</p></div></div></div></section>
 <section id="new"><div class="in"><h2>{T["new"][l]}</h2><div class="cols">{"".join(f"<div><h3>{t[l]}</h3><ul>{''.join(f'<li>{i[l]}</li>' for i in items)}</ul></div>" for t, items in NEW[2:])}</div>
 <div class="shots three">{pic("main-menu")}{pic("garage")}{pic("upgrades")}{pic("launcher-home")}{pic("launcher-mods")}{pic("launcher-save")}{pic("effects-menu")}</div>
 <div class="wide">{pic("superwide")}{pic("ultrawide")}</div></div></section>

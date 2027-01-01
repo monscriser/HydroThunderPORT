@@ -532,7 +532,7 @@ Unlock_BansheeSkin03	Nowe malowanie dla\nBanshee!
 Unlock_BansheeSkin03_Info	Znajdź wszystkie ukryte paczki na trasie Seoul Stream.
 Unlock_BansheeSkin03_Info_Short	SPECJALNE
 Unlock_CutthroatSkin02	Nowe malowanie dla\nCutthroat!
-Unlock_CutthroatSkin02_Info	Zdobądź złoto tą łodzią w wyścigu wieloosobowym: Paris Sewers.
+Unlock_CutthroatSkin02_Info	Zdobądź złoto tą łodzią w wyścigu: Paris Sewers.
 Unlock_CutthroatSkin02_Info_Short	SPECJALNE
 Unlock_CutthroatSkin03	Nowe malowanie dla\nCutthroat!
 Unlock_CutthroatSkin03_Info	Zdobądź złoto tą łodzią: Storming Asgard, Mistrz bramek, poziom ekspert.
@@ -541,7 +541,7 @@ Unlock_CutthroatSkin04	Nowe malowanie dla\nCutthroat!
 Unlock_CutthroatSkin04_Info	Znajdź wszystkie ukryte paczki na trasie Monster Island.
 Unlock_CutthroatSkin04_Info_Short	SPECJALNE
 Unlock_RazorbackSkin02	Nowe malowanie dla\nRazorback!
-Unlock_RazorbackSkin02_Info	Zdobądź złoto tą łodzią w wyścigu wieloosobowym: Area 51.
+Unlock_RazorbackSkin02_Info	Zdobądź złoto tą łodzią w wyścigu: Area 51.
 Unlock_RazorbackSkin02_Info_Short	SPECJALNE
 Unlock_RazorbackSkin03	Nowe malowanie dla\nRazorback!
 Unlock_RazorbackSkin03_Info	Zdobądź złoto tą łodzią: Lake Powell, Mistrz bramek, poziom ekspert.
@@ -550,7 +550,7 @@ Unlock_RazorbackSkin04	Nowe malowanie dla\nRazorback!
 Unlock_RazorbackSkin04_Info	Znajdź wszystkie ukryte paczki na trasie Lost Babylon.
 Unlock_RazorbackSkin04_Info_Short	SPECJALNE
 Unlock_RadHazardSkin02	Nowe malowanie dla\nRad Hazard!
-Unlock_RadHazardSkin02_Info	Zdobądź złoto tą łodzią w wyścigu wieloosobowym: Seoul Stream.
+Unlock_RadHazardSkin02_Info	Zdobądź złoto tą łodzią w wyścigu: Seoul Stream.
 Unlock_RadHazardSkin02_Info_Short	SPECJALNE
 Unlock_RadHazardSkin03	Nowe malowanie dla\nRad Hazard!
 Unlock_RadHazardSkin03_Info	Zdobądź złoto tą łodzią: Lost Babylon, Mistrz bramek, poziom ekspert.
@@ -993,7 +993,7 @@ Unlock_Pack01Boat01Skin02	Nowe malowanie dla\nWhiplash!
 Unlock_Pack01Boat01Skin02_Info	Zdobądź złoto tą łodzią: Castle Von Boom, Tor przeszkód.
 Unlock_Pack01Boat01Skin02_Info_Short	SPECJALNE
 Unlock_Pack01Boat01Skin03	Nowe malowanie dla\nWhiplash!
-Unlock_Pack01Boat01Skin03_Info	Zdobądź złoto tą łodzią w wyścigu wieloosobowym: Atlantis.
+Unlock_Pack01Boat01Skin03_Info	Zdobądź złoto tą łodzią w wyścigu: Atlantis.
 Unlock_Pack01Boat01Skin03_Info_Short	SPECJALNE
 Unlock_Pack01Boat01Skin04	Nowe malowanie dla\nWhiplash!
 Unlock_Pack01Boat01Skin04_Info	Znajdź wszystkie ukryte paczki na trasie Bermuda Triangle.
@@ -1002,7 +1002,7 @@ Unlock_Pack01Boat02Skin02	Nowe malowanie dla\nPsyclone!
 Unlock_Pack01Boat02Skin02_Info	Zdobądź złoto tą łodzią: Bermuda Triangle, Wyścig.
 Unlock_Pack01Boat02Skin02_Info_Short	SPECJALNE
 Unlock_Pack01Boat02Skin03	Nowe malowanie dla\nPsyclone!
-Unlock_Pack01Boat02Skin03_Info	Zdobądź złoto tą łodzią w wyścigu wieloosobowym: Castle Von Boom.
+Unlock_Pack01Boat02Skin03_Info	Zdobądź złoto tą łodzią w wyścigu: Castle Von Boom.
 Unlock_Pack01Boat02Skin03_Info_Short	SPECJALNE
 Unlock_Pack01Boat02Skin04	Nowe malowanie dla\nPsyclone!
 Unlock_Pack01Boat02Skin04_Info	Znajdź wszystkie ukryte paczki na trasie Atlantis.

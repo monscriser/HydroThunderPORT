@@ -53,6 +53,8 @@ inline void RememberSource(const fs::path& root, const fs::path& source) {
 }
 
 inline fs::path GameFolder(const fs::path& root) {
+  // RecompLauncher's folders point into the library, also when the game came from an ISO.
+  if (!RecompLauncherData().empty()) return GameDirectory(root);
   const auto key = Utf8(fs::absolute(root).lexically_normal());
   std::ifstream in(Record(key), std::ios::binary);
   std::string version, stored, value;

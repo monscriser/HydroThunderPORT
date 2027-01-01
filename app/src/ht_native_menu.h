@@ -579,6 +579,47 @@ inline void LocalStart(Tree& t) {
   t.Connect("RwAll", "2", "RwLobby", "Trigger");
   t.Connect("RwAll", "3", "RwTrack", "Trigger");
 }
+// Original with LAN play: the game's list of matches is back, without the party of Xbox LIVE. A row of a match signs in before
+// the game asks whether it is; the split screen and the main menu sign out.
+inline void LanStart(Tree& t) {
+  t.Remove("Buttons/CommunitySessions");
+  t.Remove("Actions/ShowPartyUI1");
+  t.Remove("SetInfoString Party");
+  for (const auto& [button, command] : {std::pair{"QuickMatchButton", "lan_quick"}, {"CustomMatchButton", "lan_find"}, {"CreateMatchButton", "lan_host"}, {"SplitScreenButton", "lan_out"}}) {
+    const auto at = std::string("Buttons/") + button;
+    Command(t, command, command);
+    t.Connect(at, "Pressed", std::string("Actions/") + command, "Trigger");
+    if (auto* entity = t.At(at))
+      if (auto* links = entity->At({"data", "Components", "AkScriptComponent", "Plugs", "Pressed", "Connections"}); links && links->list.size() > 1)
+        std::rotate(links->list.begin(), links->list.end() - 1, links->list.end());  // ours first
+  }
+  t.Set("SetInfoString Quick", "Info String ID", T("Rwt_lan_quick"));
+  t.Set("SetInfoString Custom", "Info String ID", T("Rwt_lan_find"));
+  t.Set("SetInfoString Create", "Info String ID", T("Rwt_lan_host"));
+  t.Set("SetInfoString Loc", "Info String ID", T("Rwt_split_i"));
+  for (const auto& [id, text] : {std::pair{"RwAddress", "Rwt_lan_address"}, {"RwCode", "Rwt_lan_code"}, {"RwName", "Rwt_lan_name"}}) {
+    const std::string button = std::string("Buttons/") + id, command = std::string("lan_") + id;
+    t.Add("Buttons", id, "#UIButton", {{"String ID", T(text)}, {"X", N(756)}, {"Y", N(189)}});
+    Command(t, command + "_i", command + "_i");
+    t.Connect(button, "OnFocus", "Actions/" + command + "_i", "Trigger");
+    Command(t, command, command);
+    t.Connect(button, "Pressed", "Actions/" + command, "Trigger");
+  }
+  Goes(t, "RwPlayer");
+  Goes(t, "StagingCustomMatch");  // after an address was typed
+  Relink(t, {"QuickMatchButton", "CustomMatchButton", "RwAddress", "CreateMatchButton", "RwCode", "SplitScreenButton", "RwName"}, {189, 229, 269, 309, 349, 389, 429}, "Events/OnEvent ScreenEnter");
+}
+// The list of matches and the two lobbies: no Xbox LIVE in the small line, but the code of the lobby.
+inline void LanScreen(Tree& t) {
+  if (auto* sub = t.root.At({"data", "ChildEntities"}))
+    for (auto& child : sub->list)
+      if (auto* name = child.Find("name"); name && name->text == "ScreenHeader")
+        if (auto* line = child.At({"data", "ChildEntities", "TextSubhead", "Properties"})) line->Set("String ID", T("Rwt_lan_sub"));
+  if (t.name != "OnlineJoin") return;
+  t.Add("", "Actions", "AkSceneEntity");
+  t.Add("", "Events", "AkUIContainerEntity");
+  Goes(t, "RwPlayer");  // to type the code
+}
 inline constexpr int kWordPages = 3;
 // Asked once to each save whose player 1 still has the factory name, old or new, after the words of the first time.
 inline void AskName(Tree& t, const std::string& after) {
@@ -766,23 +807,28 @@ inline std::vector<uint8_t> Change(std::span<const uint8_t> data) {
   const bool shop = boats || (tracks && mode::Reworked());
   const bool pick = mode::Reworked() && Has(data, "BoatConfigTemplate") && Has(data, "ScreenFooter") && !Has(data, "BoatConfigMulti");
   const bool start = Has(data, "GoToStagingQuickMatch") && Has(data, "MultiPlayer/Buttons/");
-  if (!fonts && !logo && !main && !shop && !pick && !pause && !start) return {};
+  const char* match = nullptr;  // a screen of a LAN match
+  if (lan::Available())
+    for (const char* name : {"OnlineJoin", "OnlineLobbyHost", "OnlineLobbyPeer"}) if (Has(data, std::string(name) + "/")) match = name;
+  if (!fonts && !logo && !main && !shop && !pick && !pause && !start && !match) return {};
+
   akjb::Reader reader(data);
   auto tree = reader.Read();
   if (!tree) return {};
   if (fonts) Fonts(*tree);
   const bool named = logo && Logo(*tree);  // never inside a log line: those do not run at the usual log level
   if (logo) REXLOG_INFO("[ht-menu] logo {}", named);
-  if (main) Adopt(*tree, "Main", [](Tree& t) { if (mode::Reworked()) MainMenu(t); else OriginalMenu(t); LocalOnly(t); Even(t); VideoTrial(t); });
+  if (main) Adopt(*tree, "Main", [](Tree& t) { if (mode::Reworked()) MainMenu(t); else OriginalMenu(t); if (lan::Available()) t.Set("SetInfoString MP", "Info String ID", T("Rwt_lan_i")); else LocalOnly(t); Even(t); VideoTrial(t); });
   if (pause) Adopt(*tree, "PauseMenu", [](Tree& t) { if (mode::Reworked()) PauseMenu(t); else OriginalPause(t); Even(t); });
-  if (start) Adopt(*tree, "MultiPlayer", LocalStart);
+  if (start) Adopt(*tree, "MultiPlayer", lan::Available() ? LanStart : LocalStart);
+  if (match) Adopt(*tree, match, LanScreen);
   if (pick)
     for (const char* name : {"BoatConfig", "BoatConfigSlalom", "BoatConfigTimeTrial", "BoatConfigChamp"})
       if (Has(data, std::string(name) + "/")) { Adopt(*tree, name, BoatScreen); break; }
   if (shop) Adopt(*tree, tracks ? "GameConfigElements" : "BoatConfigElements", ShopList);
   auto out = akjb::Write(*tree);
   out.insert(out.end(), data.begin() + reader.used(), data.end());
-  REXLOG_INFO("[ht-menu] {} changed: {} -> {} bytes", shop ? (tracks ? "track list" : "boat list") : main ? "main menu" : pick ? "boat screen" : fonts ? "fonts" : start ? "multiplayer" : "pause", data.size(), out.size());
+  REXLOG_INFO("[ht-menu] {} changed: {} -> {} bytes", shop ? (tracks ? "track list" : "boat list") : main ? "main menu" : pick ? "boat screen" : fonts ? "fonts" : start ? "multiplayer" : match ? match : "pause", data.size(), out.size());
   return out;
 }
 
@@ -804,6 +850,8 @@ inline std::string Credits(int64_t n) {  // 12.500 in Portuguese and Spanish, 12
 }
 inline std::string GarageWords(const std::string& id);
 inline int PlayerTyping();
+inline std::string LanTypingWords(const std::string& id);  // ht_lan_menu.h
+inline std::string LanWords(const std::string& id);
 inline std::string PhotoWords(const std::string& rest);
 }  // namespace ht::menu_screens
 namespace ht::mods_tab { inline std::string Words(std::string id); }
@@ -868,6 +916,7 @@ inline std::string Words(const std::string& id) {
   }
   const bool reworked = mode::Reworked();
   if (id == "Rwt_split_i") return Tr("Corra com até 4 jogadores no mesmo aparelho, em tela dividida.", "Race with up to 4 players on this device, in split screen.", "Corre con hasta 4 jugadores en este dispositivo, a pantalla dividida.");
+  if (id.starts_with("Rwt_lan_")) return LanWords(id.substr(8));
   if (id == "Rwt_garage") return Tr("Garagem", "Garage", "Garaje");
   if (id == "Rwt_garage_x") return Tr("GARAGEM", "GARAGE", "GARAJE");
   if (id == "Rwt_garage_sub") return Tr("Escolha um barco", "Pick a boat", "Elige una lancha");
@@ -877,6 +926,7 @@ inline std::string Words(const std::string& id) {
   if (id == "Rwt_cost") return Tr("CUSTO", "COST", "COSTE");
   if (id == "Rwt_tell") return Tr("AVISO", "NOTICE", "AVISO");
   if (id == "Rwt_improve") return Tr("MELHORAR", "UPGRADE", "MEJORAR");
+  if (id.starts_with("Rwt_player") && PlayerTyping() >= players::kCount) return LanTypingWords(id);
   if (id == "Rwt_player") return Tr("Nome do jogador ", "Name of player ", "Nombre del jugador ") + std::to_string(PlayerTyping() + 1);
   if (id == "Rwt_newname") return Tr("Seu nome", "Your name", "Tu nombre");
   if (id == "Rwm_newname") return Tr("Quer escolher o nome do jogador 1 agora? Você pode mudar depois em Reworked, Jogo e trapaças.", "Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.", "¿Quieres elegir ahora el nombre del jugador 1? Puedes cambiarlo luego en Reworked, Juego y trucos.");
@@ -993,6 +1043,7 @@ inline uint32_t Object(const PPCContext& ctx, uint8_t* base, const std::string& 
 // A text of the game itself, in the language it is in.
 inline uint32_t& TextTable() { static uint32_t table = 0; return table; }
 inline std::string GameText(const PPCContext& local, uint8_t* base, const std::string& id);
+inline std::string OfflineText(std::string text);
 inline void FillShop(const PPCContext& local, uint8_t* base) {
   economy::Fill(local, base, [&](const std::string& id) { return id.starts_with("Body_Mod_") || id.starts_with("Skin_Mod_") ? mods::Words(id, "Skin " + id.substr(id.size() - 1)) : GameText(local, base, id); });
 }
@@ -1080,6 +1131,8 @@ inline void ModsRun(const PPCContext& ctx, uint8_t* base, const std::string& com
 inline void PlayerRun(const PPCContext& ctx, uint8_t* base, const std::string& command);
 inline void PlayerFrame(const PPCContext& ctx, uint8_t* base);
 inline void TypeFor(int player);
+inline void LanRun(const PPCContext& ctx, uint8_t* base, const std::string& command);
+inline void LanFrame(const PPCContext& ctx, uint8_t* base);
 inline void ModsFrame(const PPCContext& ctx, uint8_t* base);
 inline bool ModsAim();
 inline void Run(const PPCContext& ctx, uint8_t* base, const std::string& command) {
@@ -1151,7 +1204,9 @@ inline void Run(const PPCContext& ctx, uint8_t* base, const std::string& command
     if (result == wallet::Bought::kFailed) Tell(ctx, base, Words("Rwt_failed"));
   }
   else if (command == "restart") { if (menu.host.restart) menu.host.restart(); }
+  else if (command.starts_with("lan_")) LanRun(ctx, base, command.substr(4));
   else if (command == "main") {
+    lan::Leave();
     reworked::NoLevel() = false;  // out of the garage
     if (menu.OnTrial()) { menu.StartTrial(); Emit(ctx, base, "RwTrial"); }
     else if (menu.AskRestart()) Emit(ctx, base, "RwLater");
@@ -1318,6 +1373,20 @@ REX_HOOK_RAW(sub_82163118) {
 
 #include "ht_language.h"
 
+// What a skin of Xbox LIVE asks for, now that a Gold won here opens it (ht_offline_feats.h): the same words without the
+// online part. The languages the game never had say it in their own files of translations/.
+inline std::string ht::menu_screens::OfflineText(std::string text) {
+  static constexpr std::pair<std::string_view, std::string_view> kWords[] = {
+      {"an Xbox LIVE multiplayer Race", "a Race"}, {"Xbox LIVE-Multiplayer-Wettrennen", "Wettrennen"},
+      {"en una carrera multijugador Xbox LIVE en el evento", "en el evento"}, {"carrera multijugador Xbox LIVE", "carrera"},
+      {"Course multijoueur Xbox LIVE", "Course"}, {"gara multiplayer Xbox LIVE", "gara"},
+      {"Xbox LIVE マルチプレイヤー ", ""}, {"Xbox LIVE 멀티 플레이의 ", ""},
+      {"Corrida multijogador do Xbox LIVE", "Corrida"}, {"Xbox LIVE 多人遊戲競速賽", "競速賽"}};
+  for (const auto& [online, here] : kWords)
+    if (const auto at = text.find(online); at != std::string::npos) return text.replace(at, online.size(), here);
+  return text;
+}
+
 // "The text of this key": (table, key).
 REX_EXTERN(rex_original_sub_8213E328);
 inline std::string ht::menu_screens::GameText(const PPCContext& local, uint8_t* base, const std::string& id) {
@@ -1343,6 +1412,7 @@ REX_HOOK_RAW(sub_8213E328) {
     sub_8213E328(ctx, base);
     return;
   }
+  if (name == "Heading_XboxLIVE" && ht::lan::Available()) { ctx.r3.u64 = ht::menu_screens::Answer(ctx, base, "Rwt_lan_net"); return; }
   // The name the player gave, except on a rival's line in the lobby, in the results and on the board of a championship.
   const std::string body = name.starts_with("BoatBody_") ? name == "BoatBody_RubberDucky" ? "SuperDuck" : std::string(name.substr(9)) : std::string();
   bool given = !body.empty() && !name.ends_with("_Info") && ht::mode::Reworked() && !ht::paint::Mine().NameOf(body).empty();
@@ -1371,8 +1441,13 @@ REX_HOOK_RAW(sub_8213E328) {
     ctx.r3.u64 = ht::menu_screens::Answer(ctx, base, "Rwk_" + std::string(name));
     return;
   }
-  if (const uint32_t own = ht::language::Text(ctx, base, name)) { ctx.r3.u64 = own; return; }
-  rex_original_sub_8213E328(ctx, base);
+  const PPCContext local = ctx;
+  const bool skin = name.starts_with("Unlock_") && name.ends_with("_Info");
+  if (const uint32_t own = ht::language::Text(ctx, base, name)) ctx.r3.u64 = own;
+  else rex_original_sub_8213E328(ctx, base);
+  if (!skin || !ctx.r3.u32) return;
+  const auto text = ht::reworked::Read(base, ctx.r3.u32);
+  if (const auto here = ht::menu_screens::OfflineText(text); here != text) ctx.r3.u64 = ht::menu_screens::Object(local, base, here);
 }
 
 // "Put this text in the footer": (result, action). Ours are commands.
@@ -1505,6 +1580,7 @@ REX_HOOK_RAW(sub_822EA058) {
   ht::menu_screens::PhotoFrame(local, base);
   ht::menu_screens::ModsFrame(local, base);
   ht::menu_screens::PlayerFrame(local, base);
+  ht::menu_screens::LanFrame(local, base);
   if (menu.TrialExpired()) menu.Revert();
 }
 #include "ht_garage_live.h"
@@ -1513,4 +1589,5 @@ REX_HOOK_RAW(sub_822EA058) {
 #include "ht_mod_turbo.h"
 #include "ht_mods_menu.h"
 #include "ht_player_menu.h"
+#include "ht_lan_menu.h"
 namespace ht::menu_screens { inline const bool kChanges = (reworked::MenuChange = &Change, true); }

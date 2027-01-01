@@ -14,6 +14,13 @@ Hydro Thunder Hurricane como código nativo en Windows y Linux, con un renderiza
 
 > El juego no está incluido. Necesitas tu propia copia, su actualización 0.0.2.1 y, si lo tienes, el DLC.
 
+## Nuevo en la 2.1.0
+
+- **Carreras en red local** en el Original: en Multijugador, busca una partida, créala o entra por dirección, también por VPN, con código de sala si quieres. Probadas con dos juegos, Windows con Windows y Windows con Linux, en un solo ordenador; una VPN, más de dos jugadores y dos equipos separados aún no se han probado. Trabajo de Xarishark.
+- **Las cinco skins de Xbox LIVE se abren sin conexión**: Cutthroat, Razorback, Rad Hazard, Whiplash y Psyclone piden Oro en solitario o en pantalla dividida, en la misma pista y con la misma lancha. Si ya tenías ese Oro, gana la carrera una vez más. Cutthroat y Razorback se probaron en el juego; las otras tres usan el mismo camino.
+- **Linux con Wayland**: protección contra la imagen que se congelaba en pantalla completa. Se probó en una simulación; aún falta la confirmación de quienes tenían el problema.
+- **RecompLauncher**: las texturas HD se pueden descargar en la instalación, y los mods, texturas y copias de las partidas quedan en la carpeta que usa. Si pusiste mods en `data\MODS` o junto a tu ISO, mueve los archivos a mano a `recompdata\library\MODS`. Trabajo de Xarishark.
+
 ## Qué cambió desde la FINAL BUILD
 
 ### Renderizador
@@ -143,6 +150,8 @@ Los dos paquetes son PGO: el código del juego se compila con un perfil grabado 
 
 ¿Vienes de una versión anterior? Extrae la nueva en otra carpeta. El launcher recuerda dónde están el juego y las partidas.
 
+De 1.3.0 a RecompLauncher: las partidas no se mueven solas. 1.3.0 las guardaba en una carpeta `user_data` junto a tu juego (dentro de la carpeta que elegiste como juego, o al lado de la ISO o del paquete que elegiste), salvo que eligieras otro sitio. La copia del launcher lee `recompdata\library\user_data` (Linux: `recompdata/library/user_data`), dentro de la carpeta donde está instalado el juego: copia ahí lo que haya en la antigua, con el juego cerrado. Del mismo modo, los mods que pusiste en `data\MODS` o junto a tu ISO van a `recompdata\library\MODS`.
+
 ## RecompLauncher
 
 El paquete trae el archivo de integración de RecompLauncher: instalación guiada, directo al juego, ajustes, partidas en la nube, comprobación de tu copia y la carpeta de mods.
@@ -153,12 +162,17 @@ El paquete trae el archivo de integración de RecompLauncher: instalación guiad
 - FSR 3.1 y XeSS pueden dejar rastros en la espuma. NVIDIA DLSS necesita Windows y una tarjeta RTX (RTX 40 o posterior para generación de fotogramas).
 - 21:9 y 32:9 se probaron en ventanas de esa forma, todavía no en una pantalla ultrawide real.
 - Con los efectos activados, la primera apertura de cada pista tarda unos segundos más.
-- No hay Xbox LIVE: las carreras son en un solo ordenador.
+- No hay Xbox LIVE. En Original, Multijugador también corre por la red local, o por una VPN como Radmin VPN, donde también se puede entrar por la dirección de quien creó la partida. Una sala puede tener un código: deja fuera a quien no fue invitado, pero no es una contraseña fuerte, pues nada va cifrado. Todos necesitan la misma versión y, si quien creó la partida tiene el DLC, también el DLC, y el cortafuegos de cada ordenador tiene que dejar pasar los puertos UDP 36000 a 36016 (Windows pregunta en la primera partida). No recomendamos abrir puertos en el router. Reworked solo tiene pantalla dividida.
+
+## Juego en línea
+
+Esta versión no tiene partidas en línea por internet, solo red local y VPN. El juego en línea se estudió en serio y se puede hacer, pero necesita un servidor siempre encendido, lo que trae costes mensuales que crecen con el número de jugadores. No puedo asumir ese coste ahora, así que queda para más adelante, sin fecha prometida.
 
 ## Versiones
 
 | | |
 | --- | --- |
+| **2.1.0 REWORKED** | Carreras en red local en el Original, las skins de Xbox LIVE se abren sin conexión, protección contra el bloqueo en pantalla completa en Wayland, texturas HD en RecompLauncher |
 | **2.0.0 REWORKED** | Renderizador Vulkan nativo, modo Reworked, efectos gráficos, lanchas hechas por jugadores, launcher nuevo |
 | **1.3.0 FINAL BUILD** | Shaders de todas las pistas preparados antes del menú |
 | **1.2.0 BETA** | Menos trabajo del controlador por dibujo; el hilo de audio dejó de girar en vacío en Linux |
@@ -234,7 +248,7 @@ Gracias a cada persona y proyecto de abajo. Las licencias están en [`licenses/`
 
 **Comunidad**
 
-- [Xarishark](https://github.com/Xarishark): el comienzo del soporte de RecompLauncher y una propuesta de carreras en red local
+- [Xarishark](https://github.com/Xarishark): el soporte de RecompLauncher y las carreras en red local
 - [undecuple](https://github.com/undecuple): el límite de FPS que no se guardaba
 - [Informes](https://github.com/monscriser/HydroThunderPORT/issues?q=is%3Aissue): I-IALIL, CasePB85, suxel33, FaboDiaz, LanderExtremo, ncflagg, socraiorio-max, avidichard, KChito-HDMI y game713
 - [Lanchas](https://hydrothunderport.pages.dev/): todos los que las crean, puntúan y corren con ellas

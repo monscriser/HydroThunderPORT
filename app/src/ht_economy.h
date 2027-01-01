@@ -107,10 +107,11 @@ inline const Offer* Asked(std::string_view key) {
 
 inline thread_local bool g_loading = false;  // the save is being read
 inline thread_local bool g_showing = false;  // the counter on the screen asks
+inline thread_local bool g_feat_done = false;  // a feat was done: one of here counts for the online one (ht_offline_feats.h)
 struct Within {
   bool& flag;
   bool before;
-  explicit Within(bool& f) : flag(f), before(f) { flag = true; }
+  explicit Within(bool& f, bool to = true) : flag(f), before(f) { flag = to; }
   ~Within() { flag = before; }
 };
 }  // namespace ht::economy
@@ -127,6 +128,7 @@ REX_HOOK_RAW(sub_821FD7E8) {
       ctx.r5.u64 = !ht::economy::Sold(key) ? uint64_t(std::min<int64_t>(0x7FFFFFFF, ht::prizes::Scaled(local.r5.s32)))
                    : ht::economy::LevelOf(local, base, local.r4.u32) <= 0 || ht::wallet::Mine().Owns(key) ? 0x7FFFFFFF : 0;
   }
+  const ht::economy::Within asked(ht::economy::g_feat_done, false);  // what an item asks for stays as it is
   rex_original_sub_821FD7E8(ctx, base);
 }
 
@@ -272,7 +274,7 @@ REX_HOOK_RAW(sub_821FC6D0) {
 }
 
 // Bench only: HT_BOOT_TEST=1 with HT_TEST_FINISH=<place, 0 first>:<seconds> ends a race by itself, to see what it pays.
-// A third number, :1, only marks the first player as arrived and lets the game end the event: a championship needs that.
+// A third number, :1, only marks the first player as arrived (:2, the first two) and lets the game end the event: a championship and a feat need that.
 namespace ht::economy {
 struct TestFinish { int place = -1; double seconds = 0; int arrive = 0; };
 inline const TestFinish& Finish() {
@@ -299,7 +301,7 @@ inline bool TimeUp() {  // asked in every frame of an event
   REX_EXTERN(rex_original_##function);                                                                               \
   REX_HOOK_RAW(function) {                                                                                           \
     const bool up = ht::economy::TimeUp();                                                                           \
-    if (up && ht::economy::Finish().arrive) REX_STORE_U8(REX_LOAD_U32(ctx.r3.u32 + players) + 224, 1);               \
+    for (int i = 0; up && i < ht::economy::Finish().arrive; ++i) REX_STORE_U8(REX_LOAD_U32(ctx.r3.u32 + players) + 304 * i + 224, 1); \
     rex_original_##function(ctx, base);                                                                              \
     if (up && !ht::economy::Finish().arrive) ctx.r3.u64 = 1;                                                         \
     if (ctx.r3.u8) ht::diag::Telemetry::Finished(), ht::autopilot::Over();                                                                  \

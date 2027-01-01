@@ -207,7 +207,7 @@ inline bool Apply(bool running = false) {
   // the frames was the same in eight races (E03, section 16). It was made for a game with far larger uploads.
   SetFlagByName("native_x_renderer_map_guest_memory", "false");
   const auto executable = rex::filesystem::GetExecutableFolder();
-  const auto pack = extras::HdFolder(LibraryRoot(executable), executable);
+  const auto pack = extras::HdFolder(ContentLibrary(executable), executable);
   SetFlagByName("native_x_renderer_hd_textures",
                 rex::cvar::GetFlagByName("ht_hd_textures") != "false" && extras::HasFiles(pack)
                     ? rex::path_to_utf8(pack)

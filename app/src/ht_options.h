@@ -27,6 +27,7 @@
 #include "ht_fx_options.h"
 #include "ht_image_options.h"
 #include "ht_keyboard_binds.h"
+#include "ht_lan.h"
 #include "ht_notice.h"
 #include "ht_player_names.h"
 #include "ht_settings_text.h"
@@ -292,6 +293,12 @@ inline std::vector<Section> Build() {
       s.options.push_back(std::move(name));
     }
     s.Group(0, Tr("Nomes dos jogadores", "Player names", "Nombres de los jugadores"));
+    if (!mode::Reworked()) {  // what the other players' games know nothing about is in Reworked: no LAN there
+      s.options.push_back(Toggle("ht_lan_play", Tr("Jogar em rede local", "LAN play", "Juego en red local"),
+                                 Tr("Multijogador abre também as partidas da rede local ou de uma VPN. Desligado, vai direto para a tela dividida.", "Multiplayer also opens the matches of the local network or a VPN. Off, it goes straight to split screen.", "Multijugador abre también las partidas de la red local o de una VPN. Apagado, va directo a la pantalla dividida."), true));
+      s.Group(players::kCount, Tr("Rede local", "Local network", "Red local"));
+    }
+    const size_t cheats = s.options.size();
     s.options.push_back(Toggle("ht_cheat_boost", Panel("Infinite boost"), Panel("The boost tank never empties. Works at once, even during a race.")));
     s.options.push_back(Toggle("ht_cheat_skins", Panel("All boat skins"), Panel("Every skin of every boat can be picked. Turn it on before opening the boat screen.")));
     s.options.push_back(Toggle("ht_cheat_specials", Panel("Buy the special skins"), Panel("Skins that need a special feat can also be bought with credits. They cost more than the common ones.")));
@@ -300,7 +307,7 @@ inline std::vector<Section> Build() {
     const std::pair<const char*, const char*> notes[] = {{"ht_cheat_boost", "Your boost tank stays full."}, {"ht_cheat_skins", "Opens every skin of every boat."}, {"ht_cheat_specials", "Skins from feats can be bought with credits."},
                                                          {"ht_cheat_credits", "Every credit prize pays twice."}, {"ht_cheat_intro", "Opens at the title, without the logos."}};
     for (auto& o : s.options) for (const auto& [id, note] : notes) if (o.id == id) o.note = Panel(note);
-    s.Group(players::kCount, Tr("Trapaças", "Cheats", "Trucos"));
+    s.Group(cheats, Tr("Trapaças", "Cheats", "Trucos"));
     all.push_back(std::move(s));
   }
   // Of the picture, all change with the game open; what only the start reads (the language) says so.
@@ -393,6 +400,13 @@ class Model {
     pending_[cvar] = name;
     for (const auto& s : sections_) for (const auto& o : s.options) if (o.player == player) UseNow(o);
     ++generation;
+  }
+  // Something the menus remember that is in no list.
+  void Remember(const std::string& cvar, const std::string& value) {
+    if (Get(cvar) == value) return;
+    rex::cvar::SetFlagByName(cvar, value);
+    unsaved_[cvar] = Written(cvar, value);
+    SaveSoon();
   }
   std::string NameOf(int player) const { return players::Effective(player, Get(players::Cvar(player))); }
   bool Changed(const Option& option) const {

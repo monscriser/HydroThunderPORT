@@ -441,19 +441,19 @@ Unlock_BansheeSkin02_Info	Para desbloquear esta skin, ganhe Ouro com este barco 
 Unlock_BansheeSkin03	Você desbloqueou uma nova skin de barco para o\nBanshee!
 Unlock_BansheeSkin03_Info	Para desbloquear esta skin, encontre todos os pacotes escondidos no Rio de Seul.
 Unlock_CutthroatSkin02	Você desbloqueou uma nova skin de barco para o\nCutthroat!
-Unlock_CutthroatSkin02_Info	Para desbloquear esta skin, ganhe Ouro com este barco em uma Corrida multijogador do Xbox LIVE nos Esgotos de Paris.
+Unlock_CutthroatSkin02_Info	Para desbloquear esta skin, ganhe Ouro com este barco em uma Corrida nos Esgotos de Paris.
 Unlock_CutthroatSkin03	Você desbloqueou uma nova skin de barco para o\nCutthroat!
 Unlock_CutthroatSkin03_Info	Para desbloquear esta skin, ganhe Ouro com este barco no evento de Mestre dos Anéis da Invasão de Asgard.
 Unlock_CutthroatSkin04	Você desbloqueou uma nova skin de barco para o\nCutthroat!
 Unlock_CutthroatSkin04_Info	Para desbloquear esta skin, encontre todos os pacotes escondidos na Ilha dos Monstros.
 Unlock_RazorbackSkin02	Você desbloqueou uma nova skin de barco para o\nRazorback!
-Unlock_RazorbackSkin02_Info	Para desbloquear esta skin, ganhe Ouro com este barco em uma Corrida multijogador do Xbox LIVE na Área 51.
+Unlock_RazorbackSkin02_Info	Para desbloquear esta skin, ganhe Ouro com este barco em uma Corrida na Área 51.
 Unlock_RazorbackSkin03	Você desbloqueou uma nova skin de barco para o\nRazorback!
 Unlock_RazorbackSkin03_Info	Para desbloquear esta skin, ganhe Ouro no evento Mestre dos Anéis Especialista do Lago Powell.
 Unlock_RazorbackSkin04	Você desbloqueou uma nova skin de barco para o\nRazorback!
 Unlock_RazorbackSkin04_Info	Para desbloquear esta skin, encontre todos os pacotes escondidos na Babilônia Perdida.
 Unlock_RadHazardSkin02	Você desbloqueou uma nova skin de barco para o\nRad Hazard!
-Unlock_RadHazardSkin02_Info	Para desbloquear esta skin, ganhe Ouro em uma Corrida multijogador do Xbox LIVE no Rio de Seul.
+Unlock_RadHazardSkin02_Info	Para desbloquear esta skin, ganhe Ouro em uma Corrida no Rio de Seul.
 Unlock_RadHazardSkin03	Você desbloqueou uma nova skin de barco para o\nRad Hazard!
 Unlock_RadHazardSkin03_Info	Para desbloquear esta skin, ganhe Ouro com este barco no evento de Mestre dos Anéis Especialista da Babilônia Perdida.
 Unlock_RadHazardSkin04	Você desbloqueou uma nova skin de barco para o\nRad Hazard!

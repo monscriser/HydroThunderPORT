@@ -532,7 +532,7 @@ Unlock_BansheeSkin03	您解锁了新的涂装：\nBanshee！
 Unlock_BansheeSkin03_Info	找到 Seoul Stream 的所有隐藏包裹即可解锁。
 Unlock_BansheeSkin03_Info_Short	特别
 Unlock_CutthroatSkin02	您解锁了新的涂装：\nCutthroat！
-Unlock_CutthroatSkin02_Info	使用此船在 Paris Sewers 多人竞速中赢得金牌即可解锁。
+Unlock_CutthroatSkin02_Info	使用此船在 Paris Sewers 竞速中赢得金牌即可解锁。
 Unlock_CutthroatSkin02_Info_Short	特别
 Unlock_CutthroatSkin03	您解锁了新的涂装：\nCutthroat！
 Unlock_CutthroatSkin03_Info	使用此船在 Storming Asgard 过门大师（专家）中赢得金牌即可解锁。
@@ -541,7 +541,7 @@ Unlock_CutthroatSkin04	您解锁了新的涂装：\nCutthroat！
 Unlock_CutthroatSkin04_Info	找到 Monster Island 的所有隐藏包裹即可解锁。
 Unlock_CutthroatSkin04_Info_Short	特别
 Unlock_RazorbackSkin02	您解锁了新的涂装：\nRazorback！
-Unlock_RazorbackSkin02_Info	使用此船在 Area 51 多人竞速中赢得金牌即可解锁。
+Unlock_RazorbackSkin02_Info	使用此船在 Area 51 竞速中赢得金牌即可解锁。
 Unlock_RazorbackSkin02_Info_Short	特别
 Unlock_RazorbackSkin03	您解锁了新的涂装：\nRazorback！
 Unlock_RazorbackSkin03_Info	使用此船在 Lake Powell 过门大师（专家）中赢得金牌即可解锁。
@@ -550,7 +550,7 @@ Unlock_RazorbackSkin04	您解锁了新的涂装：\nRazorback！
 Unlock_RazorbackSkin04_Info	找到 Lost Babylon 的所有隐藏包裹即可解锁。
 Unlock_RazorbackSkin04_Info_Short	特别
 Unlock_RadHazardSkin02	您解锁了新的涂装：\nRad Hazard！
-Unlock_RadHazardSkin02_Info	使用此船在 Seoul Stream 多人竞速中赢得金牌即可解锁。
+Unlock_RadHazardSkin02_Info	使用此船在 Seoul Stream 竞速中赢得金牌即可解锁。
 Unlock_RadHazardSkin02_Info_Short	特别
 Unlock_RadHazardSkin03	您解锁了新的涂装：\nRad Hazard！
 Unlock_RadHazardSkin03_Info	使用此船在 Lost Babylon 过门大师（专家）中赢得金牌即可解锁。
@@ -993,7 +993,7 @@ Unlock_Pack01Boat01Skin02	您解锁了新的涂装：\nWhiplash！
 Unlock_Pack01Boat01Skin02_Info	使用此船在 Castle Von Boom 障碍挑战中赢得金牌即可解锁。
 Unlock_Pack01Boat01Skin02_Info_Short	特别
 Unlock_Pack01Boat01Skin03	您解锁了新的涂装：\nWhiplash！
-Unlock_Pack01Boat01Skin03_Info	使用此船在 Atlantis 多人竞速中赢得金牌即可解锁。
+Unlock_Pack01Boat01Skin03_Info	使用此船在 Atlantis 竞速中赢得金牌即可解锁。
 Unlock_Pack01Boat01Skin03_Info_Short	特别
 Unlock_Pack01Boat01Skin04	您解锁了新的涂装：\nWhiplash！
 Unlock_Pack01Boat01Skin04_Info	找到 Bermuda Triangle 的所有隐藏包裹即可解锁。
@@ -1002,7 +1002,7 @@ Unlock_Pack01Boat02Skin02	您解锁了新的涂装：\nPsyclone！
 Unlock_Pack01Boat02Skin02_Info	使用此船在 Bermuda Triangle 竞速中赢得金牌即可解锁。
 Unlock_Pack01Boat02Skin02_Info_Short	特别
 Unlock_Pack01Boat02Skin03	您解锁了新的涂装：\nPsyclone！
-Unlock_Pack01Boat02Skin03_Info	使用此船在 Castle Von Boom 多人竞速中赢得金牌即可解锁。
+Unlock_Pack01Boat02Skin03_Info	使用此船在 Castle Von Boom 竞速中赢得金牌即可解锁。
 Unlock_Pack01Boat02Skin03_Info_Short	特别
 Unlock_Pack01Boat02Skin04	您解锁了新的涂装：\nPsyclone！
 Unlock_Pack01Boat02Skin04_Info	找到 Atlantis 的所有隐藏包裹即可解锁。

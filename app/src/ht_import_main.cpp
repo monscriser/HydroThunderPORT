@@ -3,6 +3,7 @@
 #include "ht_content_install.h"
 #include "ht_library_paths.h"
 #include "ht_dlss_fetch.h"
+#include "ht_hd_pack.h"
 #include "ht_error_text.h"
 #include "ht_prepare_steps.h"
 #include "ht_dlc.h"
@@ -67,13 +68,36 @@ double ProgressOf(const std::string& message) {
   return 1.0;
 }
 
+// The HD texture pack, the same way the launcher brings it (ht_hd_pack.h), into hd_textures beside the game. A download cut
+// short goes on from there the next time. The game is ready before it starts, and stays ready when it fails.
+bool FetchHd(const fs::path& root) {
+  using Phase = ht::hd::Pack::Phase;
+  const auto folder = ht::extras::HdFolder(root, rex::filesystem::GetExecutableFolder());
+  ht::hd::Pack pack;
+  pack.Open(folder, folder);
+  if (pack.Now().installed && !pack.Now().partial) return true;
+  pack.Download();
+  for (std::string last;;) {
+    const bool busy = pack.Busy();
+    const auto view = pack.Now();
+    if (view.phase == Phase::kError) { std::printf("%s\n", view.error.c_str()); return false; }
+    if (!busy) return view.phase == Phase::kDone;
+    char line[160];
+    std::snprintf(line, sizeof line, view.phase == Phase::kInstalling || !view.parts ? "progress %.2f HD textures" : "progress %.2f HD textures, part %zu of %zu",
+                  0.02 + 0.97 * view.progress, view.part + 1, view.parts);
+    if (last != line) { std::printf("%s\n", line); std::fflush(stdout); last = line; }
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+  }
+}
+
 int RunNamed(const std::vector<std::string>& args) {
   std::string library, game, update, dlc;
-  bool fetch_dlss = false, accept_nvidia = false;
+  bool fetch_dlss = false, accept_nvidia = false, fetch_hd = false;
   for (size_t i = 1; i < args.size(); ++i) {
     if (args[i] == "--prepare") continue;
     if (args[i] == "--fetch-ngx-sdk") { fetch_dlss = true; continue; }
     if (args[i] == "--accept-nvidia-license") { accept_nvidia = true; continue; }
+    if (args[i] == "--fetch-hd-textures") { fetch_hd = true; continue; }
     const auto at = args[i].find('=');
     const auto name = args[i].substr(0, at);
     const auto value = at == std::string::npos ? std::string{} : args[i].substr(at + 1);
@@ -108,6 +132,7 @@ int RunNamed(const std::vector<std::string>& args) {
   const bool need_dlss = fetch_dlss && !ht::dlss::Installed(rex::filesystem::GetExecutableFolder());
   if (ready && !new_game && !new_update && !new_dlc && !need_dlss) {
     if (!fs::exists(list)) ht::prepare::WriteList(list, used);
+    if (fetch_hd && !FetchHd(root)) return 1;
     std::printf("progress 1 Already built\n");
     return 0;
   }
@@ -127,6 +152,7 @@ int RunNamed(const std::vector<std::string>& args) {
   if (ready && !new_game && !new_update && !new_dlc && need_dlss) {
     if (!run_dlss()) return 1;
     if (!fs::exists(list)) ht::prepare::WriteList(list, used);
+    if (fetch_hd && !FetchHd(root)) return 1;
     std::printf("progress 1 Ready to play\n");
     return 0;
   }
@@ -176,6 +202,7 @@ int RunNamed(const std::vector<std::string>& args) {
     }
     if (fetch_dlss && !run_dlss()) return 1;
     ht::prepare::WriteList(list, used);
+    if (fetch_hd && !FetchHd(root)) return 1;
     std::printf("progress 1 Ready to play\n");
     return 0;
   } catch (const std::exception& error) {

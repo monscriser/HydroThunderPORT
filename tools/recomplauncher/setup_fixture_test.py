@@ -14,6 +14,10 @@ Safety:
 usage: python setup_fixture_test.py --tool-dir <folder with ht-import[.exe], xextool-re and DLLs> [--work-dir DIR] [--keep]
 """
 import argparse
+import hashlib
+import http.server
+import threading
+import zipfile
 import os
 import shutil
 import subprocess
@@ -82,6 +86,51 @@ def fake_ready_xex(path):
     """XEX2 header with the entry point this build expects (0x823EF338): lets ReadyForLaunch pass, nothing more."""
     be = lambda v: v.to_bytes(4, "big")
     path.write_bytes(b"XEX2" + bytes(16) + be(1) + be(0x00010100) + be(0x823EF338) + bytes(64))
+
+
+class HdServer:
+    """A made-up release of the HD pack: two small parts and their SHA256.txt."""
+
+    def __init__(self, work):
+        self.broken, self.parts, self.files, self.release = False, 0, {}, {}
+        lines = ""
+        for p in (1, 2):
+            path = work / f"hd{p}.zip"
+            with zipfile.ZipFile(path, "w") as z:
+                for i in range(4):
+                    name, data = f"{p:08x}{i:08x}_64x64_bc1.dds", os.urandom(50000)
+                    self.files[name] = data
+                    z.writestr("hd_textures/" + name, data)
+            self.release[f"pack-{p}.zip"] = path.read_bytes()
+            lines += f"{hashlib.sha256(path.read_bytes()).hexdigest()}  pack-{p}.zip\n"
+        self.release["SHA256.txt"] = lines.encode()
+
+    def __enter__(self):
+        outer = self
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *_): pass
+
+            def do_GET(self):
+                name = self.path.strip("/")
+                outer.parts += name.endswith(".zip")
+                data = outer.release.get(name)
+                if data is None or outer.broken and name.endswith(".zip"):
+                    return self.send_error(404)
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+        self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.url = f"http://127.0.0.1:{self.server.server_port}/"
+        return self
+
+    def __exit__(self, *_): self.server.shutdown()
+
+    def same(self, folder):
+        return all((folder / n).is_file() and (folder / n).read_bytes() == d for n, d in self.files.items())
 
 
 def main():
@@ -262,6 +311,25 @@ def main():
                 fcntl.flock(held, fcntl.LOCK_EX)
             code, out = e.run("--prepare", f"--library={ready}")
         record("named: a second run at the same time is refused", code == 1 and "Another setup" in out, f"exit={code} {out!r}")
+
+        # ---- --fetch-hd-textures, against a server of this computer ----
+        with HdServer(e.work) as hd:
+            pack = ready / "hd_textures"
+            env = {"HT_TEST_HD": hd.url}
+            hd.broken = True
+            code, out = e.run("--prepare", f"--library={ready}", "--fetch-hd-textures", env=env)
+            record("hd: a server that fails gives an error and leaves the game ready",
+                   code == 1 and not pack.exists() and (ready / "game_data/Base.apf").is_file(), f"exit={code} {out!r}")
+            hd.broken = False
+            code, out = e.run("--prepare", f"--library={ready}", "--fetch-hd-textures", env=env)
+            record("hd: the next run brings it, with progress, into the library",
+                   code == 0 and "HD textures" in out and "progress 1" in out and hd.same(pack), f"exit={code} {out!r}")
+            asked = hd.parts
+            code, out = e.run("--prepare", f"--library={ready}", "--fetch-hd-textures", env=env)
+            record("hd: a pack already there is not downloaded again", code == 0 and hd.parts == asked and hd.same(pack), f"exit={code} {out!r}")
+            asked = hd.parts
+            code, out = e.run("--prepare", f"--library={ready}", env=env)
+            record("hd: nothing is downloaded when the option is off", code == 0 and hd.parts == asked, f"exit={code} {out!r}")
 
         leaked = [p for p in (e.work / "appdata").rglob("*")] if (e.work / "appdata").exists() else []
         record("nothing written to the fake APPDATA", not leaked, f"{len(leaked)} entries")

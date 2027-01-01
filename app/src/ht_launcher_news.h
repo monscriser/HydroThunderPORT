@@ -19,6 +19,25 @@ struct Entry {
   std::size_t count;
 };
 
+// ---- 2.1.0 REWORKED ----
+inline constexpr Text k210Items[] = {
+  {"Corrida em rede local no modo Original: em Multijogador, procure, crie ou entre numa partida pelo endereço, com código de sala se quiser. Trabalho de Xarishark.",
+   "Races over the local network in Original: in Multiplayer, search for a match, create one or join by address, with a lobby code if you want. Work by Xarishark.",
+   "Carreras en red local en el modo Original: en Multijugador, busca una partida, créala o entra por dirección, con código de sala si quieres. Trabajo de Xarishark."},
+  {"As cinco skins que pediam Ouro numa corrida da Xbox LIVE agora abrem com Ouro sozinho ou em tela dividida, na mesma pista e com o mesmo barco: Cutthroat, Razorback, Rad Hazard, Whiplash e Psyclone.",
+   "The five skins that asked for Gold in an Xbox LIVE race now open with Gold alone or in split screen, on the same track and with the same boat: Cutthroat, Razorback, Rad Hazard, Whiplash and Psyclone.",
+   "Las cinco skins que pedían Oro en una carrera de Xbox LIVE ahora se abren con Oro en solitario o en pantalla dividida, en la misma pista y con la misma lancha: Cutthroat, Razorback, Rad Hazard, Whiplash y Psyclone."},
+  {"Linux com Wayland: proteção contra a imagem parada em tela cheia. O jogo refaz a saída de vídeo em vez de esperar para sempre.",
+   "Linux with Wayland: protection against a frozen picture in full screen. The game makes its video output again instead of waiting forever.",
+   "Linux con Wayland: protección contra la imagen detenida en pantalla completa. El juego rehace la salida de vídeo en vez de esperar para siempre."},
+  {"RecompLauncher: as texturas HD podem ser baixadas na instalação, e mods, texturas e cópias dos saves ficam na pasta do jogo que ele usa. Trabalho de Xarishark.",
+   "RecompLauncher: the HD textures can be downloaded during setup, and mods, textures and save copies stay in the library it uses. Work by Xarishark.",
+   "RecompLauncher: las texturas HD se pueden descargar en la instalación, y mods, texturas y copias de las partidas quedan en la carpeta del juego que usa. Trabajo de Xarishark."},
+  {"RecompLauncher: os idiomas russo, polonês, turco e chinês simplificado aparecem na lista, e o idioma escolhido antes da primeira abertura é mantido.",
+   "RecompLauncher: Russian, Polish, Turkish and simplified Chinese are in the list, and a language picked before the first start is kept.",
+   "RecompLauncher: ruso, polaco, turco y chino simplificado aparecen en la lista, y se mantiene el idioma elegido antes del primer inicio."},
+};
+
 // ---- 2.0.0 REWORKED ----
 inline constexpr Text k200Items[] = {
   {"Modo Reworked, com save separado. O Original continua igual, com o save de sempre.",
@@ -187,6 +206,7 @@ inline constexpr Text k100Items[] = {
 };
 
 inline constexpr Entry kNews[] = {
+  {{"2.1.0 REWORKED", "2.1.0 REWORKED", "2.1.0 REWORKED"}, {"", "", ""}, k210Items, std::size(k210Items)},
   {{"2.0.0 REWORKED", "2.0.0 REWORKED", "2.0.0 REWORKED"}, {"", "", ""}, k200Items, std::size(k200Items)},
   {{"FINAL BUILD", "FINAL BUILD", "FINAL BUILD"}, {"12/11/2026", "2026-11-12", "12/11/2026"},
    kFinalItems, std::size(kFinalItems)},

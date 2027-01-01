@@ -88,6 +88,8 @@ set(HT_SOURCES
     src/ht_setup_wizard.cpp
     src/ht_launcher_view.cpp
     src/ht_content_install.cpp
+    src/ht_lan_transport.cpp
+    src/ht_lan_xam.cpp
 )
 if(HT_D3D_PROBE)
     if(NOT EXISTS "${HT_GENERATED_DIR}/sources.cmake")
@@ -172,6 +174,9 @@ else()
 endif()
 
 target_link_libraries(hydrothunder PRIVATE rex::runtime)
+if(WIN32)
+    target_link_libraries(hydrothunder PRIVATE ws2_32 iphlpapi)  # LAN play
+endif()
 if(HT_NXR_TRACE_DIR)
     if(HT_D3D_PROBE)
         message(FATAL_ERROR "The NativeXRenderer plugin replaces HT_D3D_PROBE")

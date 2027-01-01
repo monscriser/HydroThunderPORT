@@ -532,7 +532,7 @@ Unlock_BansheeSkin03	Banshee için\nyeni bir boya açtınız!
 Unlock_BansheeSkin03_Info	Seoul Stream parkurundaki tüm gizli paketleri bulun.
 Unlock_BansheeSkin03_Info_Short	ÖZEL
 Unlock_CutthroatSkin02	Cutthroat için\nyeni bir boya açtınız!
-Unlock_CutthroatSkin02_Info	Bu tekneyle çok oyunculu yarışta altın kazanın: Paris Sewers.
+Unlock_CutthroatSkin02_Info	Bu tekneyle yarışta altın kazanın: Paris Sewers.
 Unlock_CutthroatSkin02_Info_Short	ÖZEL
 Unlock_CutthroatSkin03	Cutthroat için\nyeni bir boya açtınız!
 Unlock_CutthroatSkin03_Info	Bu tekneyle altın kazanın: Storming Asgard, Kapı Ustası, Uzman.
@@ -541,7 +541,7 @@ Unlock_CutthroatSkin04	Cutthroat için\nyeni bir boya açtınız!
 Unlock_CutthroatSkin04_Info	Monster Island parkurundaki tüm gizli paketleri bulun.
 Unlock_CutthroatSkin04_Info_Short	ÖZEL
 Unlock_RazorbackSkin02	Razorback için\nyeni bir boya açtınız!
-Unlock_RazorbackSkin02_Info	Bu tekneyle çok oyunculu yarışta altın kazanın: Area 51.
+Unlock_RazorbackSkin02_Info	Bu tekneyle yarışta altın kazanın: Area 51.
 Unlock_RazorbackSkin02_Info_Short	ÖZEL
 Unlock_RazorbackSkin03	Razorback için\nyeni bir boya açtınız!
 Unlock_RazorbackSkin03_Info	Bu tekneyle altın kazanın: Lake Powell, Kapı Ustası, Uzman.
@@ -550,7 +550,7 @@ Unlock_RazorbackSkin04	Razorback için\nyeni bir boya açtınız!
 Unlock_RazorbackSkin04_Info	Lost Babylon parkurundaki tüm gizli paketleri bulun.
 Unlock_RazorbackSkin04_Info_Short	ÖZEL
 Unlock_RadHazardSkin02	Rad Hazard için\nyeni bir boya açtınız!
-Unlock_RadHazardSkin02_Info	Bu tekneyle çok oyunculu yarışta altın kazanın: Seoul Stream.
+Unlock_RadHazardSkin02_Info	Bu tekneyle yarışta altın kazanın: Seoul Stream.
 Unlock_RadHazardSkin02_Info_Short	ÖZEL
 Unlock_RadHazardSkin03	Rad Hazard için\nyeni bir boya açtınız!
 Unlock_RadHazardSkin03_Info	Bu tekneyle altın kazanın: Lost Babylon, Kapı Ustası, Uzman.
@@ -993,7 +993,7 @@ Unlock_Pack01Boat01Skin02	Whiplash için\nyeni bir boya açtınız!
 Unlock_Pack01Boat01Skin02_Info	Bu tekneyle altın kazanın: Castle Von Boom, Engel Parkuru.
 Unlock_Pack01Boat01Skin02_Info_Short	ÖZEL
 Unlock_Pack01Boat01Skin03	Whiplash için\nyeni bir boya açtınız!
-Unlock_Pack01Boat01Skin03_Info	Bu tekneyle çok oyunculu yarışta altın kazanın: Atlantis.
+Unlock_Pack01Boat01Skin03_Info	Bu tekneyle yarışta altın kazanın: Atlantis.
 Unlock_Pack01Boat01Skin03_Info_Short	ÖZEL
 Unlock_Pack01Boat01Skin04	Whiplash için\nyeni bir boya açtınız!
 Unlock_Pack01Boat01Skin04_Info	Bermuda Triangle parkurundaki tüm gizli paketleri bulun.
@@ -1002,7 +1002,7 @@ Unlock_Pack01Boat02Skin02	Psyclone için\nyeni bir boya açtınız!
 Unlock_Pack01Boat02Skin02_Info	Bu tekneyle altın kazanın: Bermuda Triangle, Yarış.
 Unlock_Pack01Boat02Skin02_Info_Short	ÖZEL
 Unlock_Pack01Boat02Skin03	Psyclone için\nyeni bir boya açtınız!
-Unlock_Pack01Boat02Skin03_Info	Bu tekneyle çok oyunculu yarışta altın kazanın: Castle Von Boom.
+Unlock_Pack01Boat02Skin03_Info	Bu tekneyle yarışta altın kazanın: Castle Von Boom.
 Unlock_Pack01Boat02Skin03_Info_Short	ÖZEL
 Unlock_Pack01Boat02Skin04	Psyclone için\nyeni bir boya açtınız!
 Unlock_Pack01Boat02Skin04_Info	Atlantis parkurundaki tüm gizli paketleri bulun.

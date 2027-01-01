@@ -13,6 +13,7 @@
 #include "ht_upgrades.h"
 #include "ht_akjb.h"
 #include "ht_last_choice.h"
+#include "ht_lan.h"
 #include "ht_mode.h"
 #include "ht_nxr_trace.h"
 #include <array>
@@ -237,6 +238,7 @@ inline int Fixed(const PPCContext& ctx, uint8_t* base) {
 }
 // The level of the race: the one of the event, or the row the player set, which the game keeps in GameConfig.
 inline int Chosen(const PPCContext& ctx, uint8_t* base) {
+  if (lan::Active()) return -1;  // each player would have a level of their own: the game's own rule, the same for all
   const int fixed = Fixed(ctx, base);
   if (fixed >= 0) return fixed;
   const int row = Rank(Text(ctx, base, name::kRoot, {name::kGameConfig, Guest(ctx, base).difficulty}));
@@ -373,6 +375,13 @@ REX_HOOK_RAW(sub_82228550) {
   rex_original_sub_82228550(ctx, base);
   ht::reworked::g_duck = false;
 }
+// "May this boat race in this mode?": (boats, boat, mode). Asked for every choice, and when a match opens, where the game
+// puts its first boat in place of one that may not. A LAN match has none a player made: the others may not have it.
+REX_EXTERN(rex_original_sub_821F0B08);
+REX_HOOK_RAW(sub_821F0B08) {
+  if (ht::lan::Active() && ht::reworked::Read(base, ctx.r4.u32).starts_with("Mod_")) { ctx.r3.u64 = 0; return; }
+  rex_original_sub_821F0B08(ctx, base);
+}
 
 // Lists the rows of the screen: (screen, options), again for the options of each choice, so the paint of the boat comes
 // right after the boat. Here the level goes between the two. The rows are pointers, from +648 to +652.
@@ -465,7 +474,7 @@ REX_HOOK_RAW(sub_822750D0) {
   if (REX_LOAD_U32(screen + 652) - rows != 12) return;
   const uint32_t second = REX_LOAD_U32(rows + 4), third = REX_LOAD_U32(rows + 8);
   if (Text(local, base, third, {name::kName}) != "Difficulty") return;
-  if (NoLevel()) {  // the level is the last row: out
+  if (NoLevel() || ht::lan::Active()) {  // the level is the last row: out
     REX_STORE_U32(screen + 652, rows + 8);
     return;
   }

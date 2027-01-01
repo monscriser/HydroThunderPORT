@@ -532,7 +532,7 @@ Unlock_BansheeSkin03	Открыта новая раскраска для\nBanshe
 Unlock_BansheeSkin03_Info	Найдите все тайники на трассе Seoul Stream.
 Unlock_BansheeSkin03_Info_Short	ОСОБАЯ
 Unlock_CutthroatSkin02	Открыта новая раскраска для\nCutthroat!
-Unlock_CutthroatSkin02_Info	Возьмите золото на этой лодке в мультиплеерной гонке: Paris Sewers.
+Unlock_CutthroatSkin02_Info	Возьмите золото на этой лодке в гонке: Paris Sewers.
 Unlock_CutthroatSkin02_Info_Short	ОСОБАЯ
 Unlock_CutthroatSkin03	Открыта новая раскраска для\nCutthroat!
 Unlock_CutthroatSkin03_Info	Возьмите золото на этой лодке: Storming Asgard, «Мастер ворот», уровень эксперт.
@@ -541,7 +541,7 @@ Unlock_CutthroatSkin04	Открыта новая раскраска для\nCutt
 Unlock_CutthroatSkin04_Info	Найдите все тайники на трассе Monster Island.
 Unlock_CutthroatSkin04_Info_Short	ОСОБАЯ
 Unlock_RazorbackSkin02	Открыта новая раскраска для\nRazorback!
-Unlock_RazorbackSkin02_Info	Возьмите золото на этой лодке в мультиплеерной гонке: Area 51.
+Unlock_RazorbackSkin02_Info	Возьмите золото на этой лодке в гонке: Area 51.
 Unlock_RazorbackSkin02_Info_Short	ОСОБАЯ
 Unlock_RazorbackSkin03	Открыта новая раскраска для\nRazorback!
 Unlock_RazorbackSkin03_Info	Возьмите золото на этой лодке: Lake Powell, «Мастер ворот», уровень эксперт.
@@ -550,7 +550,7 @@ Unlock_RazorbackSkin04	Открыта новая раскраска для\nRazo
 Unlock_RazorbackSkin04_Info	Найдите все тайники на трассе Lost Babylon.
 Unlock_RazorbackSkin04_Info_Short	ОСОБАЯ
 Unlock_RadHazardSkin02	Открыта новая раскраска для\nRad Hazard!
-Unlock_RadHazardSkin02_Info	Возьмите золото на этой лодке в мультиплеерной гонке: Seoul Stream.
+Unlock_RadHazardSkin02_Info	Возьмите золото на этой лодке в гонке: Seoul Stream.
 Unlock_RadHazardSkin02_Info_Short	ОСОБАЯ
 Unlock_RadHazardSkin03	Открыта новая раскраска для\nRad Hazard!
 Unlock_RadHazardSkin03_Info	Возьмите золото на этой лодке: Lost Babylon, «Мастер ворот», уровень эксперт.
@@ -993,7 +993,7 @@ Unlock_Pack01Boat01Skin02	Открыта новая раскраска для\nW
 Unlock_Pack01Boat01Skin02_Info	Возьмите золото на этой лодке: Castle Von Boom, «Полоса препятствий».
 Unlock_Pack01Boat01Skin02_Info_Short	ОСОБАЯ
 Unlock_Pack01Boat01Skin03	Открыта новая раскраска для\nWhiplash!
-Unlock_Pack01Boat01Skin03_Info	Возьмите золото на этой лодке в мультиплеерной гонке: Atlantis.
+Unlock_Pack01Boat01Skin03_Info	Возьмите золото на этой лодке в гонке: Atlantis.
 Unlock_Pack01Boat01Skin03_Info_Short	ОСОБАЯ
 Unlock_Pack01Boat01Skin04	Открыта новая раскраска для\nWhiplash!
 Unlock_Pack01Boat01Skin04_Info	Найдите все тайники на трассе Bermuda Triangle.
@@ -1002,7 +1002,7 @@ Unlock_Pack01Boat02Skin02	Открыта новая раскраска для\nP
 Unlock_Pack01Boat02Skin02_Info	Возьмите золото на этой лодке: Bermuda Triangle, «Гонка».
 Unlock_Pack01Boat02Skin02_Info_Short	ОСОБАЯ
 Unlock_Pack01Boat02Skin03	Открыта новая раскраска для\nPsyclone!
-Unlock_Pack01Boat02Skin03_Info	Возьмите золото на этой лодке в мультиплеерной гонке: Castle Von Boom.
+Unlock_Pack01Boat02Skin03_Info	Возьмите золото на этой лодке в гонке: Castle Von Boom.
 Unlock_Pack01Boat02Skin03_Info_Short	ОСОБАЯ
 Unlock_Pack01Boat02Skin04	Открыта новая раскраска для\nPsyclone!
 Unlock_Pack01Boat02Skin04_Info	Найдите все тайники на трассе Atlantis.

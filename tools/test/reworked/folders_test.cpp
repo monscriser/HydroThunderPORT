@@ -50,6 +50,17 @@ int main(int, char** argv) {
     CHECK(mods::FolderOf(root, far) == far / "MODS" && Read(far / "MODS" / "one.zip") == "5" && !extras::HasFiles(root / "MODS"));
     fs::remove_all(far);
   }
+  {  // RecompLauncher: the library the game plays from, not the folder of the program
+    const auto root = dir / "f" / "data" / "library", program = dir / "f" / "game" / "usr" / "bin";
+    Put(root / "game_data" / "Base.apf"); fs::create_directories(program);
+    SettledLibrary() = root;
+    CHECK(ContentLibrary(program) == LibraryRoot(program));  // without the launcher nothing changes
+    setenv("RECOMPLAUNCHER", "1", 1); setenv("RECOMPLAUNCHER_DATA", (dir / "f" / "data").c_str(), 1);
+    CHECK(ContentLibrary(program) == root && mods::FolderOf(ContentLibrary(program), program) == root / "MODS");
+    Put(dir / "f" / "isos" / "Hydro.ISO"); extras::RememberSource(root, dir / "f" / "isos" / "Hydro.ISO");
+    CHECK(extras::BesideGame(root) == root && extras::BackupFolder(root).parent_path() == root / "game_data");
+    unsetenv("RECOMPLAUNCHER"); unsetenv("RECOMPLAUNCHER_DATA"); SettledLibrary().clear();
+  }
   std::cout << (wrong ? "BAD\n" : "all right\n");
   return wrong != 0;
 }

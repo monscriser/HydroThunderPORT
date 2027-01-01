@@ -244,7 +244,9 @@ def cross_check(manifest, sources, report):
                     report.note(f"{section}: --{flag} is a cvar defined in app/src ({ctype})")
             else:
                 report.error(f"sources: {section}.args '{arg}': no REXCVAR_DEFINE for '{flag}' in app/src")
-        if section == "start" and args and any(k == "exe" for k, _ in flags_seen):
+        # HydroThunder.exe is the small program beside data; data/hydrothunder.exe is the game and reads its arguments.
+        if section == "start" and args and any(
+                program_kind(e)[0] == "exe" and not e.startswith("data/") for e in block.get("program", [])):
             if re.search(r"wWinMain\(HINSTANCE,HINSTANCE,LPWSTR,int\)", sources.launcher_main):
                 report.warn("start.args are ignored by HydroThunder.exe (wWinMain does not read its command line; it "
                             "always passes --ht_direct_launch=true itself). They only reach the AppImage on Linux.")

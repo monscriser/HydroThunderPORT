@@ -56,7 +56,7 @@ LICENSE_ONLY = {"Karla-OFL.txt", "NVIDIA-DLSS-LICENSE.txt"}  # in the repository
 
 # Windows' own libraries. Microsoft's C++ runtime is not one: only the optional scalers may ask for it.
 SYSTEM_DLL = re.compile(r"^(api-ms-win-.*|kernel32|user32|gdi32|advapi32|shell32|shlwapi|ole32|oleaut32|comdlg32|winhttp|"
-                        r"winmm|bcrypt|ws2_32|dxgi|setupapi|imm32|version|hid|vulkan-1|ntdll|crypt32|wintrust)\.dll$", re.I)
+                        r"winmm|bcrypt|ws2_32|iphlpapi|dxgi|setupapi|imm32|version|hid|vulkan-1|ntdll|crypt32|wintrust)\.dll$", re.I)
 MSVC = re.compile(r"^(msvcp140|vcruntime140|vcruntime140_1)\.dll$", re.I)
 SCALERS = {"amd_fidelityfx_vk.dll", "libxess.dll"}
 SYSTEM_SO = {"libm.so.6", "libc.so.6", "ld-linux-x86-64.so.2", "libstdc++.so.6", "libgcc_s.so.1", "libX11.so.6",

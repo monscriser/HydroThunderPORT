@@ -73,6 +73,7 @@ sys.stdout.write(''.join(p.replace('/diligent-core/', '/') for p in part if p.st
 P
 patch -s -p1 -d diligent < lean-diligent.diff
 patch -s -p1 -d diligent < "$native/memory-diligent.diff"   # large resources in pages of their own
+patch -s -p1 -d diligent < "$native/wayland-fullscreen-diligent.diff"   # a swap chain that never frees an image (issue 18)
 
 echo "== compiler"
 [ -x llvm-mingw/bin/clang ] || if [ -n "${HTH_LLVM_MINGW:-}" ]; then cp -a "$HTH_LLVM_MINGW" llvm-mingw; else

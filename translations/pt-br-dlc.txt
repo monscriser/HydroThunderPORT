@@ -35,14 +35,14 @@ Unlock_TimeTrial_Pack01Track03_Info	Ganhe 39.000 créditos para desbloquear este
 Unlock_Pack01Boat01Skin02	Você desbloqueou uma nova skin de barco para o\nWhiplash!
 Unlock_Pack01Boat01Skin02_Info	Para desbloquear esta skin, ganhe o Ouro no evento de Desafio Castelo Von Boom.
 Unlock_Pack01Boat01Skin03	Você desbloqueou uma nova skin de barco para o\nWhiplash!
-Unlock_Pack01Boat01Skin03_Info	Para desbloquear esta skin, ganhe Ouro em uma Corrida multijogador do Xbox LIVE na Atlântida.
+Unlock_Pack01Boat01Skin03_Info	Para desbloquear esta skin, ganhe Ouro em uma Corrida na Atlântida.
 BoatSkin_Pack01Boat01Skin04	FUMAÇA
 Unlock_Pack01Boat01Skin04	Você desbloqueou uma nova skin de barco para o\nWhiplash!
 Unlock_Pack01Boat01Skin04_Info	Para desbloquear esta skin, encontre todos os pacotes escondidos no Triângulo das Bermudas.
 Unlock_Pack01Boat02Skin02	Você desbloqueou uma nova skin de barco para o\nPsyclone!
 Unlock_Pack01Boat02Skin02_Info	Para desbloquear esta skin, ganhe o Ouro com este barco no Evento de Corrida Triângulo das Bermudas.
 Unlock_Pack01Boat02Skin03	Você desbloqueou uma nova skin de barco para o\nPsyclone!
-Unlock_Pack01Boat02Skin03_Info	Para desbloquear esta skin, ganhe Ouro em uma Corrida multijogador do Xbox LIVE no Castelo Von Boom.
+Unlock_Pack01Boat02Skin03_Info	Para desbloquear esta skin, ganhe Ouro em uma Corrida no Castelo Von Boom.
 Unlock_Pack01Boat02Skin04	Você desbloqueou uma nova skin de barco para o\nPsyclone!
 Unlock_Pack01Boat02Skin04_Info	Para desbloquear esta skin, encontre todos os pacotes escondidos na Atlântida.
 Unlock_VectorSkin04	Você desbloqueou uma nova skin de barco para o\nVector!

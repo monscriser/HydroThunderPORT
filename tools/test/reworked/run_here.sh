@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # run_here.sh: run_all.sh with the places of this PC (the lab of tools/wsl/setup_lab.sh). As root in the project's WSL.
-M=/mnt/c/Users/Monscriser; O="/mnt/e/PROJETOS ANTIGOS/HydroThunder-oficina"; L=${HTH_LAB:-/root/hth-lab}; W=$L/tests.$$
+M=/mnt/c/Users/Monscriser; O="/mnt/e/PROJETOS ANTIGOS/HYDROTHUNDER NATIVO/HydroThunder-oficina"; L=${HTH_LAB:-/root/hth-lab}; W=$L/tests.$$
 python3 -c "
 from PIL import Image,ImageDraw
 i=Image.new('RGBA',(400,300),(0,0,0,0));ImageDraw.Draw(i).ellipse((40,40,360,260),fill=(255,60,0,255));i.save('$W.png')"

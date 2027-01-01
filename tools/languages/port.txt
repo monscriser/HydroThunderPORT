@@ -622,3 +622,36 @@ Name of player|Имя игрока|Imię gracza|Oyuncu adı|玩家名称
 Up to 15 letters. Empty goes back to the factory name.|До 15 букв. Пусто: исходное имя.|Do 15 liter. Puste przywraca domyślne imię.|En çok 15 harf. Boş bırakılırsa ilk ada döner.|最多 15 个字母。留空则恢复默认名称。
 Your name|Ваше имя|Twoje imię|Adın|名称
 Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.|Выбрать имя игрока 1 сейчас? Его можно изменить позже: Reworked, «Игра и читы».|Wybrać teraz imię gracza 1? Możesz je zmienić później w Reworked, Gra i kody.|1. oyuncunun adını şimdi seçmek ister misin? Sonra Reworked, Oyun ve hileler bölümünden değiştirebilirsin.|现在输入玩家 1 的名称？以后可在 Reworked 的游戏与作弊中更改。
+LAN play|Локальная сеть|Sieć lokalna|Yerel ağ|局域网
+This is not an IPv4 address, like 192.168.1.20.|Это не адрес IPv4, например 192.168.1.20.|To nie jest adres IPv4, na przykład 192.168.1.20.|Bu, 192.168.1.20 gibi bir IPv4 adresi değil.|这不是 IPv4，例如 192.168.1.20。
+See the open matches on the local network.|Открытые гонки в локальной сети.|Zobacz otwarte mecze w sieci lokalnej.|Yerel ağdaki açık maçları gör.|查看局域网中的比赛。
+Create a match for the players on the local network.|Создать гонку для игроков локальной сети.|Utwórz mecz dla graczy w sieci lokalnej.|Yerel ağdaki oyuncular için bir maç oluştur.|为局域网玩家创建比赛。
+Player name|Имя игрока|Imię gracza|Oyuncu adı|玩家名称
+The name the others see:|Имя, которое видят другие:|Imię, które widzą inni:|Diğerlerinin gördüğü ad:|其他玩家看到的名称：
+Different version|Другая версия|Inna wersja|Farklı sürüm|版本不同
+plays version|играет в версии|gra w wersji|şu sürümde oynuyor:|的版本是
+. To race together, everyone needs the same version.|. Для общей гонки всем нужна одна версия.|. Do wspólnego wyścigu wszyscy potrzebują tej samej wersji.|. Birlikte yarışmak için herkesin sürümü aynı olmalı.|。一起比赛需要相同的版本。
+Multiplayer also opens the matches of the local network or a VPN. Off, it goes straight to split screen.|В мультиплеере доступны и гонки по локальной сети или VPN. Если выключено, сразу открывается разделённый экран.|Tryb wieloosobowy otwiera też mecze w sieci lokalnej lub VPN. Po wyłączeniu od razu włącza się podzielony ekran.|Çok oyunculu, yerel ağdaki veya VPN'deki maçları da açar. Kapalıyken doğrudan bölünmüş ekrana gider.|多人游戏也会打开局域网或 VPN 的比赛。关闭后直接进入分屏。
+Race over the local network or a VPN, or in split screen on this device.|Гонки по локальной сети, через VPN или на разделённом экране.|Wyścigi w sieci lokalnej, przez VPN lub na podzielonym ekranie.|Yerel ağda, VPN üzerinden ya da bu cihazda bölünmüş ekranda yarışın.|在局域网或 VPN 比赛，或在本机分屏。
+Join a match without a code on the local network. If there is none, one is created.|Войти в гонку без кода в локальной сети. Если её нет, она будет создана.|Dołącz do meczu bez kodu w sieci lokalnej. Jeśli go nie ma, zostanie utworzony.|Yerel ağda kodsuz bir maça katıl. Yoksa bir tane oluşturulur.|加入局域网中没有口令的比赛。如果没有，则创建一个。
+Create a match. To join, players need the code|Создать гонку. Чтобы войти, нужен код|Utwórz mecz. Aby dołączyć, trzeba podać kod|Bir maç oluştur. Katılmak için gereken kod:|创建比赛。加入需要口令
+Join by address|Войти по адресу|Dołącz przez adres|Adresle katıl|用 IP 加入
+Type the address of the match's host. For a VPN such as Radmin, or if the search does not find it.|Введите адрес создателя гонки. Для VPN, например Radmin, или если поиск её не находит.|Wpisz adres twórcy meczu. Dla VPN, na przykład Radmin, lub gdy wyszukiwanie go nie znajduje.|Maçı kuranın adresini yaz. Radmin gibi bir VPN için ya da arama bulamazsa.|输入创建者的 IP。用于 Radmin 等 VPN，或找不到比赛时。
+The address of the match's host, like 192.168.1.20. On a VPN, the one it shows.|Адрес создателя гонки, например 192.168.1.20. В VPN: тот, что она показывает.|Adres twórcy meczu, na przykład 192.168.1.20. W VPN ten, który on pokazuje.|Maçı kuranın adresi, örneğin 192.168.1.20. VPN'de, onun gösterdiği adres.|创建者的 IP，例如 192.168.1.20。使用 VPN 时，用它显示的 IP。
+Lobby code:|Код лобби:|Kod poczekalni:|Lobi kodu:|比赛口令：
+Lobby code|Код лобби|Kod poczekalni|Lobi kodu|比赛口令
+(code)|(код)|(kod)|(kod)|（口令）
+Local network|Локальная сеть|Sieć lokalna|Yerel ağ|局域网
+For the matches you create: keeps out players who were not invited. It is no strong password, as nothing is encrypted.|Для ваших гонок: не пускает незваных игроков. Это не надёжный пароль, ведь ничего не шифруется.|Dla meczów, które tworzysz: nie wpuszcza nieproszonych graczy. To nie jest silne hasło, bo nic nie jest szyfrowane.|Kurduğun maçlar için: davet edilmeyenleri dışarıda tutar. Güçlü bir parola değildir, çünkü hiçbir şey şifrelenmez.|用于你创建的比赛：防止没有受到邀请的玩家加入。它不是很强的保护，由于没有加密。
+This lobby asks for a code of 6 letters and numbers. Its host knows it.|Для этого лобби нужен код из 6 букв и цифр. Его знает создатель.|Ta poczekalnia wymaga kodu z 6 liter i cyfr. Zna go jej twórca.|Bu lobi 6 harf ve rakamdan oluşan bir kod istiyor. Kuran kişi bilir.|此比赛需要 6 位字母和数字的口令。创建者知道它。
+A code has 6 letters and numbers, without 0, 1, I, L and O.|В коде 6 букв и цифр, без 0, 1, I, L и O.|Kod ma 6 liter i cyfr, bez 0, 1, I, L i O.|Kod 6 harf ve rakamdan oluşur; 0, 1, I, L ve O yoktur.|口令有 6 位字母和数字，不含 0、1、I、L、O。
+Asking...|Запрос...|Pytam...|Soruluyor...|正在连接...
+That is not the code of this lobby. Try again.|Это не код этого лобби. Попробуйте ещё раз.|To nie jest kod tej poczekalni. Spróbuj ponownie.|Bu lobinin kodu bu değil. Yeniden dene.|这不是此比赛的口令。请重试。
+Too many wrong codes. Wait a little and try again.|Слишком много неверных кодов. Подождите немного и попробуйте снова.|Za dużo błędnych kodów. Poczekaj chwilę i spróbuj ponownie.|Çok fazla yanlış kod. Biraz bekleyip yeniden dene.|错误的口令太多。请稍等后重试。
+The match is full.|Гонка заполнена.|Mecz jest pełny.|Maç dolu.|比赛已满。
+The match does not answer. It may be over.|Гонка не отвечает. Возможно, она уже закончилась.|Mecz nie odpowiada. Mógł się już skończyć.|Maç yanıt vermiyor. Bitmiş olabilir.|比赛没有回应，可能已经结束。
+The match there is of another version of the game.|Там гонка другой версии игры.|Tamten mecz jest z innej wersji gry.|Oradaki maç oyunun başka bir sürümünde.|那里的比赛是游戏的其他版本。
+No match answers there. Is it open? Does the firewall there let the game through?|По этому адресу никто не отвечает. Гонка открыта? Брандмауэр там пропускает игру?|Pod tym adresem nikt nie odpowiada. Czy mecz jest otwarty? Czy zapora przepuszcza tam grę?|Orada yanıt veren maç yok. Açık mı? Oradaki güvenlik duvarı oyuna izin veriyor mu?|那里没有比赛回应。比赛打开了吗？那里的防火墙让游戏通过吗？
+You are the host now. The code stays the same.|Теперь гонку ведёте вы. Код остаётся прежним.|Teraz ty prowadzisz mecz. Kod pozostaje ten sam.|Artık maçı sen yönetiyorsun. Kod aynı kalır.|现在由你主持。口令不变。
+Give it to the players you want in the match.|Сообщите его тем, кого хотите видеть в гонке.|Podaj go graczom, których chcesz w meczu.|Maçta istediğin oyunculara ver.|把它告诉你想邀请的玩家。
+Could not join|Не удалось войти|Nie udało się dołączyć|Katılınamadı|加入不成功
