@@ -28,7 +28,7 @@ Click your language to open · Clique no idioma para abrir · Haz clic en tu idi
 ### New in 2.2.0
 
 - **Boat balance**: on Pro, Expert and Insane the weaker boats, original and mods, get speed and acceleration to compete. Novice does not change. In Original and in Reworked. Thank you to [avidichard](https://github.com/avidichard) for the idea.
-- **Challenge of the day** in Reworked: 365 of them, paid in credits or upgrade points.
+- **Daily challenge** in Reworked: 365 of them, paid in credits or upgrade points. To turn it off: Reworked > Game and cheats > Notices > Daily challenge. The golden sign of new boats turns off there too, in New boat notice.
 - **Mods**: a list that goes down, the most downloaded first, with the bars of each boat. Rate without an account, in the launcher and in the game. Up to 100 boats installed, with much less memory, and a golden sign when there is a new one.
 - **13 languages** in the launcher and on the mods site, picked from your system.
 
@@ -56,7 +56,7 @@ Everything else (renderer, effects, Reworked mode, requirements and measurements
 ### Novo na 2.2.0
 
 - **Equilíbrio dos barcos**: no Profissional, no Especialista e na Insana, os barcos mais fracos, originais e de mod, recebem velocidade e aceleração para disputar. O Novato não muda. Vale no Original e no Reworked. Obrigado a [avidichard](https://github.com/avidichard) pela ideia.
-- **Desafio do dia** no Reworked: são 365, pagos em créditos ou pontos de melhoria.
+- **Desafio do dia** no Reworked: são 365, pagos em créditos ou pontos de melhoria. Para desligar: Reworked > Jogo e trapaças > Avisos > Desafio do dia. O sinal dourado de barco novo também desliga ali, em Aviso de barco novo.
 - **Mods**: lista que rola para baixo, mais baixados primeiro, com as barras de cada barco. Dê nota sem conta, no launcher e no jogo. Até 100 barcos instalados, com bem menos memória, e um sinal dourado quando há um novo.
 - **13 idiomas** no launcher e no site de mods, escolhidos pelo seu sistema.
 
@@ -84,7 +84,7 @@ Todo o resto (renderizador, efeitos, modo Reworked, requisitos e medições) est
 ### Nuevo en la 2.2.0
 
 - **Equilibrio de las lanchas**: en Profesional, Experto y Demencial, las lanchas más débiles, originales y de mod, reciben velocidad y aceleración para competir. Novato no cambia. En Original y en Reworked. Gracias a [avidichard](https://github.com/avidichard) por la idea.
-- **Desafío del día** en Reworked: son 365, pagados en créditos o puntos de mejora.
+- **Reto del día** en Reworked: son 365, pagados en créditos o puntos de mejora. Para desactivarlo: Reworked > Juego y trucos > Avisos > Reto del día. La señal dorada de lancha nueva también se desactiva ahí, en Aviso de lancha nueva.
 - **Mods**: lista que baja, las más descargadas primero, con las barras de cada lancha. Puntúa sin cuenta, en el launcher y en el juego. Hasta 100 lanchas instaladas, con mucha menos memoria, y una señal dorada cuando hay una nueva.
 - **13 idiomas** en el launcher y en el sitio de mods, según tu sistema.
 

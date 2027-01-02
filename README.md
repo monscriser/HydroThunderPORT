@@ -17,7 +17,7 @@ Hydro Thunder Hurricane running as native code on Windows and Linux, with a Vulk
 ## New in 2.2.0
 
 - **Boat balance**: on Pro, Expert and Insane the weaker boats, original and mods, get speed and acceleration to compete. Novice does not change. In Original and in Reworked. Thank you to [avidichard](https://github.com/avidichard) for the idea.
-- **Challenge of the day** in Reworked: 365 of them, paid in credits or upgrade points.
+- **Daily challenge** in Reworked: 365 of them, paid in credits or upgrade points. To turn it off: Reworked > Game and cheats > Notices > Daily challenge. The golden sign of new boats turns off there too, in New boat notice.
 - **Mods**: a list that goes down, the most downloaded first, with the bars of each boat. Rate without an account, in the launcher and in the game. Up to 100 boats installed, with much less memory, and a golden sign when there is a new one.
 - **13 languages** in the launcher and on the mods site, picked from your system.
 

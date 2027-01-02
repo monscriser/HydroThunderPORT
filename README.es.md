@@ -17,7 +17,7 @@ Hydro Thunder Hurricane como código nativo en Windows y Linux, con un renderiza
 ## Nuevo en la 2.2.0
 
 - **Equilibrio de las lanchas**: en Profesional, Experto y Demencial, las lanchas más débiles, originales y de mod, reciben velocidad y aceleración para competir. Novato no cambia. En Original y en Reworked. Gracias a [avidichard](https://github.com/avidichard) por la idea.
-- **Desafío del día** en Reworked: son 365, pagados en créditos o puntos de mejora.
+- **Reto del día** en Reworked: son 365, pagados en créditos o puntos de mejora. Para desactivarlo: Reworked > Juego y trucos > Avisos > Reto del día. La señal dorada de lancha nueva también se desactiva ahí, en Aviso de lancha nueva.
 - **Mods**: lista que baja, las más descargadas primero, con las barras de cada lancha. Puntúa sin cuenta, en el launcher y en el juego. Hasta 100 lanchas instaladas, con mucha menos memoria, y una señal dorada cuando hay una nueva.
 - **13 idiomas** en el launcher y en el sitio de mods, según tu sistema.
 

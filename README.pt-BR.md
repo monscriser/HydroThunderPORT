@@ -17,7 +17,7 @@ Hydro Thunder Hurricane rodando como código nativo no Windows e no Linux, com u
 ## Novo na 2.2.0
 
 - **Equilíbrio dos barcos**: no Profissional, no Especialista e na Insana, os barcos mais fracos, originais e de mod, recebem velocidade e aceleração para disputar. O Novato não muda. Vale no Original e no Reworked. Obrigado a [avidichard](https://github.com/avidichard) pela ideia.
-- **Desafio do dia** no Reworked: são 365, pagos em créditos ou pontos de melhoria.
+- **Desafio do dia** no Reworked: são 365, pagos em créditos ou pontos de melhoria. Para desligar: Reworked > Jogo e trapaças > Avisos > Desafio do dia. O sinal dourado de barco novo também desliga ali, em Aviso de barco novo.
 - **Mods**: lista que rola para baixo, mais baixados primeiro, com as barras de cada barco. Dê nota sem conta, no launcher e no jogo. Até 100 barcos instalados, com bem menos memória, e um sinal dourado quando há um novo.
 - **13 idiomas** no launcher e no site de mods, escolhidos pelo seu sistema.
 
