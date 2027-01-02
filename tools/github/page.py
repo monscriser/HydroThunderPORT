@@ -369,7 +369,7 @@ def release():
 {(f"Everything else (renderer, effects, Reworked mode, requirements and measurements) is in the [notes of 2.0.0]({REPO}/releases/tag/v2.0.0). Limits and credits are in the [README]({REPO}#readme).", f"Todo o resto (renderizador, efeitos, modo Reworked, requisitos e medições) está nas [notas da 2.0.0]({REPO}/releases/tag/v2.0.0). Limites e créditos estão no [README]({REPO}/blob/main/README.pt-BR.md).", f"Todo lo demás (renderizador, efectos, modo Reworked, requisitos y mediciones) está en las [notas de la 2.0.0]({REPO}/releases/tag/v2.0.0). Límites y créditos están en el [README]({REPO}/blob/main/README.es.md).")[l]}'''
     return f'''# HydroThunderPORT {V} REWORKED
 
-![HydroThunderPORT {V}]({raw}lake-powell.jpg)
+![HydroThunderPORT {V}]({raw}main-menu.jpg)
 
 ## Download
 

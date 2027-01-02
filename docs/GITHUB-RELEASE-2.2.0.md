@@ -1,6 +1,6 @@
 # HydroThunderPORT 2.2.0 REWORKED
 
-![HydroThunderPORT 2.2.0](https://raw.githubusercontent.com/monscriser/HydroThunderPORT/main/docs/img/2.0/lake-powell.jpg)
+![HydroThunderPORT 2.2.0](https://raw.githubusercontent.com/monscriser/HydroThunderPORT/main/docs/img/2.0/main-menu.jpg)
 
 ## Download
 
