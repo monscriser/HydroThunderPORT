@@ -4,6 +4,7 @@ import hashlib, html, json, re, sys
 from pathlib import Path
 
 out, pkg = Path(sys.argv[1]), json.loads((Path(sys.argv[2]) / 'package.json').read_text())
+pkg_dir = Path(sys.argv[2]); DATE = 'January 2, 2027'
 V = pkg['version']; WIN = f'HydroThunderPORT-{V}-windows-x64.zip'; LIN = f'HydroThunderPORT-{V}-linux-x64.AppImage'
 REPO = 'https://github.com/monscriser/HydroThunderPORT'; SITE = 'https://monscriser.github.io/HydroThunderPORT/'
 MODS = 'https://hydrothunderport.pages.dev/'; RECOMP = 'https://recomplauncher.com/game/hydrothunderport'
@@ -105,6 +106,19 @@ LIMITS = [
   ('There is no Xbox LIVE. In Original, Multiplayer also races over the local network, or over a VPN such as Radmin VPN, where a match can also be joined by its host\'s address. A lobby can have a code: it keeps out players who were not invited, but it is no strong password, as nothing is encrypted. Everyone needs the same version and, if the host has the DLC, the DLC too, and the firewall of each computer has to let UDP ports 36000 to 36016 through (Windows asks at the first match). We do not recommend opening ports on the router. Reworked has split screen only.',
    'Não há Xbox LIVE. No Original, o Multijogador também corre pela rede local, ou por uma VPN como a Radmin VPN, onde também dá para entrar pelo endereço de quem criou a partida. Uma sala pode ter um código: ele deixa de fora quem não foi convidado, mas não é uma senha forte, pois nada é criptografado. Todos precisam da mesma versão e, se quem criou a partida tem a DLC, da DLC também, e o firewall de cada computador tem de liberar as portas UDP 36000 a 36016 (o Windows pergunta na primeira partida). Não recomendamos abrir portas no roteador. O Reworked tem só a tela dividida.',
    'No hay Xbox LIVE. En Original, Multijugador también corre por la red local, o por una VPN como Radmin VPN, donde también se puede entrar por la dirección de quien creó la partida. Una sala puede tener un código: deja fuera a quien no fue invitado, pero no es una contraseña fuerte, pues nada va cifrado. Todos necesitan la misma versión y, si quien creó la partida tiene el DLC, también el DLC, y el cortafuegos de cada ordenador tiene que dejar pasar los puertos UDP 36000 a 36016 (Windows pregunta en la primera partida). No recomendamos abrir puertos en el router. Reworked solo tiene pantalla dividida.')]
+FIX = (('Fixed in 2.2.1', 'Corrigido na 2.2.1', 'Corregido en la 2.2.1'), [
+  ('**DLC tracks**: the sounds of the scenery are back for those who imported the DLC from a package. No need to import it again. Thank you to [Koufu765](https://github.com/Koufu765) for the report and the log.',
+   '**Pistas da DLC**: os sons do cenário voltam para quem importou a DLC por pacote. Não precisa importar de novo. Obrigado a [Koufu765](https://github.com/Koufu765) pelo relato e pelo registro.',
+   '**Pistas del DLC**: vuelven los sonidos del escenario para quien importó el DLC desde un paquete. No hace falta importarlo de nuevo. Gracias a [Koufu765](https://github.com/Koufu765) por el reporte y el registro.'),
+  ('**Ultrawide monitors**: exclusive full screen no longer opens in 16:9 with black bars, and the tutorial fills the whole screen. Thank you to [ahmetmete2434-rgb](https://github.com/ahmetmete2434-rgb) for the report.',
+   '**Monitores ultrawide**: a tela cheia exclusiva não abre mais em 16:9 com faixas pretas, e o tutorial ocupa a tela inteira. Obrigado a [ahmetmete2434-rgb](https://github.com/ahmetmete2434-rgb) pelo relato.',
+   '**Monitores ultrawide**: la pantalla completa exclusiva ya no se abre en 16:9 con franjas negras, y el tutorial ocupa toda la pantalla. Gracias a [ahmetmete2434-rgb](https://github.com/ahmetmete2434-rgb) por el reporte.'),
+  ('**RecompLauncher**: the choice between Reworked and Original is at the top of the options.',
+   '**RecompLauncher**: a escolha entre Reworked e Original fica no topo das opções.',
+   '**RecompLauncher**: la elección entre Reworked y Original está arriba de las opciones.')])
+SMALL = ('A small update with fixes only. Thank you to everyone who plays, tests and reports.',
+         'Uma atualização pequena, só com correções. Obrigado a todo mundo que joga, testa e relata.',
+         'Una actualización pequeña, solo con correcciones. Gracias a todos los que juegan, prueban y reportan.')
 NOW = (('New in 2.2.0', 'Novo na 2.2.0', 'Nuevo en la 2.2.0'), [
   ('**Boat balance**: on Pro, Expert and Insane the weaker boats, original and mods, get speed and acceleration to compete. Novice does not change. In Original and in Reworked. Thank you to [avidichard](https://github.com/avidichard) for the idea.',
    '**Equilíbrio dos barcos**: no Profissional, no Especialista e na Insana, os barcos mais fracos, originais e de mod, recebem velocidade e aceleração para disputar. O Novato não muda. Vale no Original e no Reworked. Obrigado a [avidichard](https://github.com/avidichard) pela ideia.',
@@ -198,7 +212,8 @@ REPORT = ('Open an [issue](%s/issues) with the version, system, graphics card an
 BUILD = ('Everything written for this project builds from the repository, without any file of the game: launcher, importer, renderer and runtime, for Windows and Linux. [GitHub Actions](.github/workflows/build.yml) does it on every change. The recompiled code of the game is not here: you make it from your own copy. Follow [docs/BUILDING.md](docs/BUILDING.md).',
          'Tudo o que foi escrito para este projeto compila a partir do repositório, sem nenhum arquivo do jogo: launcher, importador, renderizador e runtime, para Windows e Linux. O [GitHub Actions](.github/workflows/build.yml) faz isso a cada mudança. O código recompilado do jogo não está aqui: você o gera da sua própria cópia. Siga o [docs/BUILDING.md](docs/BUILDING.md) (em inglês).',
          'Todo lo que se escribió para este proyecto se compila desde el repositorio, sin ningún archivo del juego: launcher, importador, renderizador y runtime, para Windows y Linux. [GitHub Actions](.github/workflows/build.yml) lo hace con cada cambio. El código recompilado del juego no está aquí: lo generas de tu propia copia. Sigue [docs/BUILDING.md](docs/BUILDING.md) (en inglés).')
-HISTORY = [('2.2.0 REWORKED', ('Boat balance by difficulty, challenge of the day, a better mods list, ratings without an account, 13 languages', 'Equilíbrio dos barcos por dificuldade, desafio do dia, lista de mods melhor, notas sem conta, 13 idiomas', 'Equilibrio de las lanchas por dificultad, desafío del día, mejor lista de mods, puntuación sin cuenta, 13 idiomas')),
+HISTORY = [('2.2.1 REWORKED', ('Fixes: sounds of the DLC tracks, ultrawide monitors, RecompLauncher options', 'Correções: sons das pistas da DLC, monitores ultrawide, opções do RecompLauncher', 'Correcciones: sonidos de las pistas del DLC, monitores ultrawide, opciones de RecompLauncher')),
+           ('2.2.0 REWORKED', ('Boat balance by difficulty, challenge of the day, a better mods list, ratings without an account, 13 languages', 'Equilíbrio dos barcos por dificuldade, desafio do dia, lista de mods melhor, notas sem conta, 13 idiomas', 'Equilibrio de las lanchas por dificultad, desafío del día, mejor lista de mods, puntuación sin cuenta, 13 idiomas')),
            ('2.1.0 REWORKED', ('LAN races in Original, the Xbox LIVE skins open offline, a guard against the full-screen freeze on Wayland, HD textures in RecompLauncher', 'Corrida em rede local no Original, as skins da Xbox LIVE abrem offline, proteção contra o travamento em tela cheia no Wayland, texturas HD no RecompLauncher', 'Carreras en red local en el Original, las skins de Xbox LIVE se abren sin conexión, protección contra el bloqueo en pantalla completa en Wayland, texturas HD en RecompLauncher')),
            ('2.0.0 REWORKED', ('Native Vulkan renderer, Reworked mode, graphics effects, boats made by players, new launcher', 'Renderizador Vulkan nativo, modo Reworked, efeitos gráficos, barcos feitos por jogadores, launcher novo', 'Renderizador Vulkan nativo, modo Reworked, efectos gráficos, lanchas hechas por jugadores, launcher nuevo')),
            ('1.3.0 FINAL BUILD', ('Shaders of every track prepared before the menu', 'Shaders de todas as pistas preparados antes do menu', 'Shaders de todas las pistas preparados antes del menú')),
@@ -251,6 +266,10 @@ def readme(l):
 </p>
 
 > {OWN[l]}
+
+## {FIX[0][l]}
+
+{chr(10).join("- " + x[l] for x in FIX[1])}
 
 ## {NOW[0][l]}
 
@@ -346,17 +365,25 @@ HIGH = [
  ('**Optional HD textures**, installed by the launcher.', '**Texturas HD opcionais**, instaladas pelo launcher.', '**Texturas HD opcionales**, instaladas por el launcher.'),
  ('**ROG Ally at 1080p and 20 W: 113.6 FPS on average** over the 11 tracks with effects off, with a limit of 120.', '**ROG Ally em 1080p e 20 W: 113,6 FPS de média** nas 11 pistas, com os efeitos desligados e limite de 120.', '**ROG Ally a 1080p y 20 W: 113,6 FPS de media** en las 11 pistas, con los efectos apagados y límite de 120.'),
  ('**13 languages** in the text of the game, chosen by your system, and a new launcher that works with just the controller.', '**13 idiomas** no texto do jogo, escolhidos pelo seu sistema, e um launcher novo que funciona só com o controle.', '**13 idiomas** en el texto del juego, elegidos por tu sistema, y un launcher nuevo que funciona solo con el mando.')]
+ALERT = '''> **EN:** the one alert on the AppImage is from Microsoft only. We believe it is a false positive, possibly from a recent change in its detection. We are studying the cause and will fix it in the next builds, or replace the file of this same version.
+>
+> **PT:** o único alerta no AppImage é só da Microsoft. Acreditamos ser um falso positivo, talvez por uma mudança recente na detecção dela. Estamos estudando a causa e vamos corrigir nas próximas builds, ou trocar o arquivo desta mesma versão.
+>
+> **ES:** la única alerta en el AppImage es solo de Microsoft. Creemos que es un falso positivo, quizá por un cambio reciente en su detección. Estamos estudiando la causa y lo corregiremos en las próximas builds, o cambiaremos el archivo de esta misma versión.'''
+def virustotal():  # from the VIRUSTOTAL.txt that VIRUSTOTAL.ps1 leaves beside the packages
+    t = (pkg_dir / 'VIRUSTOTAL.txt').read_text(encoding='utf-8-sig')
+    n = {x: re.search(re.escape(x) + r'\s+(\d+) de (\d+)', t).groups() for x in (WIN, LIN)}
+    alone = n[WIN][0] == '0' and n[LIN][0] == '1' and re.search(r'Microsoft: ', t)
+    return f'VirusTotal, {DATE}: Windows {n[WIN][0]} of {n[WIN][1]}, Linux {n[LIN][0]} of {n[LIN][1]}.' + ('\n\n' + ALERT if alone else '')
 def release():
     sums = '\n'.join(f'{p["sha256"]}  {n}' for n, p in pkg['packages'].items())
     raw = 'https://raw.githubusercontent.com/monscriser/HydroThunderPORT/main/' + IMG
     # Only what this version brings; the rest is in the notes of 2.0.0 and in the README
-    part = lambda l: f'''### {NOW[0][l]}
+    part = lambda l: f'''### {FIX[0][l]}
 
-{chr(10).join("- " + x[l] for x in NOW[1])}
+{SMALL[l]}
 
-### {ONLINE[0][l]}
-
-{ONLINE[1][l]}
+{chr(10).join("- " + x[l] for x in FIX[1])}
 
 ### {("Install", "Instalar", "Instalar")[l]}
 
@@ -378,14 +405,7 @@ def release():
 | [`{WIN}`]({REPO}/releases/download/v{V}/{WIN}) | [`{LIN}`]({REPO}/releases/download/v{V}/{LIN}) |
 | [VirusTotal]({VT}{pkg["packages"][WIN]["sha256"]}) | [VirusTotal]({VT}{pkg["packages"][LIN]["sha256"]}) |
 
-VirusTotal, January 2, 2027: Windows 0 of 64, Linux 1 of 64.
-
-> **EN:** the one alert on the AppImage is from Microsoft only. We believe it is a false positive, possibly from a recent change in its detection. We are studying the cause and will fix it in the next builds, or replace the file of this same version.
->
-> **PT:** o único alerta no AppImage é só da Microsoft. Acreditamos ser um falso positivo, talvez por uma mudança recente na detecção dela. Estamos estudando a causa e vamos corrigir nas próximas builds, ou trocar o arquivo desta mesma versão.
->
-> **ES:** la única alerta en el AppImage es solo de Microsoft. Creemos que es un falso positivo, quizá por un cambio reciente en su detección. Estamos estudiando la causa y lo corregiremos en las próximas builds, o cambiaremos el archivo de esta misma versión.
-
+{virustotal()}
 
 ## Release notes · Notas da versão · Notas de la versión
 
@@ -440,7 +460,7 @@ def site(l):
 <section id="boats" class="light"><div class="in"><h2>{T["boats"][l]}</h2><p class="sub">{BOATS[l]}</p>
 <ul class="fleet">{"".join(f'<li><a href="{MODS}#comunidade"><img src="{I}boats/{f}.jpg" width="640" height="360" loading="lazy" alt=""><b translate="no">{n}</b></a></li>' for f, n in FLEET)}</ul>
 <a class="cta" href="{MODS}">{("Open the mods site", "Abrir o site de mods", "Abrir el sitio de mods")[l]}</a></div></section>
-<section id="now"><div class="in"><h2>{NOW[0][l]}</h2><div class="two"><ul>{"".join(f"<li>{rich(x[l])}</li>" for x in NOW[1])}</ul><div><h3>{ONLINE[0][l]}</h3><p>{ONLINE[1][l]}</p></div></div></div></section>
+<section id="now"><div class="in"><h2>{FIX[0][l]}</h2><ul>{"".join(f"<li>{rich(x[l])}</li>" for x in FIX[1])}</ul><h2>{NOW[0][l]}</h2><div class="two"><ul>{"".join(f"<li>{rich(x[l])}</li>" for x in NOW[1])}</ul><div><h3>{ONLINE[0][l]}</h3><p>{ONLINE[1][l]}</p></div></div></div></section>
 <section id="new"><div class="in"><h2>{T["new"][l]}</h2><div class="cols">{"".join(f"<div><h3>{t[l]}</h3><ul>{''.join(f'<li>{i[l]}</li>' for i in items)}</ul></div>" for t, items in NEW[2:])}</div>
 <div class="shots three">{pic("main-menu")}{pic("garage")}{pic("upgrades")}{pic("launcher-home")}{pic("launcher-mods")}{pic("launcher-save")}{pic("effects-menu")}</div>
 <div class="wide">{pic("superwide")}{pic("ultrawide")}</div></div></section>

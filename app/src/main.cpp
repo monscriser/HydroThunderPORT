@@ -460,6 +460,8 @@ class HtPureApp : public HtBaseApp {
     // window width should not steer the boat.
     // Persist installed DLC metadata and its full configured entitlement before
     // the guest starts, so re-opening the app doesn't require marketplace UI.
+    if (const int restored = ht::dlc::RestoreSounds(user_data_root_))
+      REXLOG_WARN("[ht-content] sounds of {} DLC tracks put back where the game reads them", restored);
     auto* content = runtime()->kernel_state()->content_manager();
     const auto packages = content->ListContent(
         1, 0, rex::system::XContentType::kMarketplaceContent, 0x5841096A);

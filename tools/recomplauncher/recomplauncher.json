@@ -224,6 +224,9 @@
   ],
   "groups": [
     {
+      "id": "Version"
+    },
+    {
       "id": "Video"
     },
     {
@@ -241,6 +244,29 @@
     }
   ],
   "settings": [
+    {
+      "id": "mode",
+      "label": "Reworked or Original",
+      "help": "Reworked adds credits, a garage with upgrades, a new difficulty and photo mode. Each version has its own saves.",
+      "group": "Version",
+      "choices": [
+        {
+          "label": "Original",
+          "set": {
+            "ht_game_mode": "\"original\""
+          }
+        },
+        {
+          "label": "Reworked",
+          "set": {
+            "ht_game_mode": "\"reworked\""
+          }
+        }
+      ],
+      "defaults": {
+        "ht_game_mode": "\"original\""
+      }
+    },
     {
       "id": "display_mode",
       "label": "Display mode",
@@ -1031,29 +1057,6 @@
         "keybind_back": "\"Tab\"",
         "keybind_left_shoulder": "\"F\"",
         "keybind_right_shoulder": "\"R\""
-      }
-    },
-    {
-      "id": "mode",
-      "label": "Version",
-      "help": "Reworked adds credits, a garage with upgrades, a new difficulty and photo mode. Each version has its own saves.",
-      "group": "Game",
-      "choices": [
-        {
-          "label": "Original",
-          "set": {
-            "ht_game_mode": "\"original\""
-          }
-        },
-        {
-          "label": "Reworked",
-          "set": {
-            "ht_game_mode": "\"reworked\""
-          }
-        }
-      ],
-      "defaults": {
-        "ht_game_mode": "\"original\""
       }
     },
     {

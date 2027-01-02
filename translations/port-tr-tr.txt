@@ -1583,6 +1583,9 @@ This installation uses links and cannot update itself.	Bu kurulum bağlantı kul
 Another update is under way.	Başka bir güncelleme sürüyor.
 The update could not be started.	Güncelleme başlatılamadı.
 Something went wrong. Detail:	Bir şeyler ters gitti. Ayrıntı:
+DLC tracks: the sounds of the scenery are back for those who imported the DLC from a package. No need to import it again.	DLC pistleri: DLC'yi paketten içe aktaranlarda çevre sesleri geri geldi. Yeniden içe aktarmak gerekmez.
+Ultrawide monitors: exclusive full screen no longer opens in 16:9 with black bars.	Ultra geniş monitörler: tam ekran artık 16:9 olarak siyah çubuklarla açılmıyor.
+RecompLauncher: the choice between Reworked and Original is at the top of the options.	RecompLauncher: Reworked ve Original seçimi artık seçeneklerin en üstünde.
 Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.	Tekne dengesi: Profesyonel, Uzman ve Çılgın'da zayıf tekneler, özgün ve mod, gerçekten yarışabilmek için hız ve ivme alır. Acemi'de hiçbir şey değişmez. Original ve Reworked'da.
 When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.	Tekne seçerken çubuklarda turuncu, zorluğun eklediğini gösterir. Garajda aldıkların yeşil kalır ve üstüne eklenir.
 Mods in the game: the list now goes down, ten boats at a time, with the bars of each one.	Oyundaki modlar: liste artık aşağı iniyor, onar tekne, her birinin çubuklarıyla.

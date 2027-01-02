@@ -1583,6 +1583,9 @@ This installation uses links and cannot update itself.	Cette installation utilis
 Another update is under way.	Une autre mise à jour est en cours.
 The update could not be started.	La mise à jour n'a pas pu démarrer.
 Something went wrong. Detail:	Un problème est survenu. Détail :
+DLC tracks: the sounds of the scenery are back for those who imported the DLC from a package. No need to import it again.	Circuits du DLC : les sons du décor reviennent si le DLC a été importé depuis un paquet. Inutile de l'importer à nouveau.
+Ultrawide monitors: exclusive full screen no longer opens in 16:9 with black bars.	Écrans ultra-larges : le plein écran exclusif ne s'ouvre plus en 16:9 avec des bandes noires.
+RecompLauncher: the choice between Reworked and Original is at the top of the options.	RecompLauncher : le choix entre Reworked et Original est en haut des options.
 Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.	Équilibre des bateaux : en Pro, Expert et Dément, les bateaux plus faibles, d'origine et mods, gagnent vitesse et accélération pour vraiment rivaliser. Rien ne change en Novice. Dans Original et Reworked.
 When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.	Au choix du bateau, l'orange des barres montre ce que la difficulté a ajouté. Vos achats du garage restent verts et s'ajoutent.
 Mods in the game: the list now goes down, ten boats at a time, with the bars of each one.	Mods dans le jeu : la liste descend maintenant, dix bateaux à la fois, avec les barres de chacun.

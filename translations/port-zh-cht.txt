@@ -1584,6 +1584,9 @@ This installation uses links and cannot update itself.	此安裝使用連結，�
 Another update is under way.	另一項更新正在進行。
 The update could not be started.	無法開始更新。
 Something went wrong. Detail:	出現問題。詳情：
+DLC tracks: the sounds of the scenery are back for those who imported the DLC from a package. No need to import it again.	DLC賽道：從安裝包匯入DLC的玩家，場景聲音已恢復，無需重新匯入。
+Ultrawide monitors: exclusive full screen no longer opens in 16:9 with black bars.	超寬顯示器：獨佔全螢幕不再以16:9開啟並出現黑邊。
+RecompLauncher: the choice between Reworked and Original is at the top of the options.	RecompLauncher：Reworked與Original的選擇位於選項頂端。
 Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.	船隻平衡：在職業、專家和瘋狂難度下，較弱的船隻（原版和模組）會獲得速度和加速，真正具備競爭力。新手難度不變。Original和Reworked均適用。
 When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.	選船時，橙色條表示難度增加的部分。車庫中購買的仍為綠色，並在其上疊加。
 Mods in the game: the list now goes down, ten boats at a time, with the bars of each one.	遊戲內模組：清單改為向下滾動，每屏十艘船，並顯示各船的屬性條。

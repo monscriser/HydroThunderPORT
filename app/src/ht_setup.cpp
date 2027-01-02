@@ -161,64 +161,6 @@ bool ExtractTree(rex::filesystem::Entry* entry, const std::filesystem::path& des
   return true;
 }
 
-// Repairs entries whose names arrive with the parent directory glued on.
-//
-// The DLC package's directory table contains BOTH of these, as six separate
-// entries (confirmed by logging the SDK's own parse of the table):
-//
-//     Audio/Xbox360/Pack01Track01.fsb            16 bytes
-//     Audio/Xbox360Pack01Track01.fsb     11,267,136 bytes
-//
-// The flattened name is exactly the directory name concatenated with the file
-// name, and the real audio only exists under that flattened entry while a
-// 16-byte stub sits at the proper path. Extracted as-is, the game reads the
-// stub and dies the moment you press Start; moving the large file onto the
-// stub makes it work. Both directions were verified on the real DLC.
-//
-// Whether the console resolves those stubs some other way, or the packer wrote
-// the table oddly, is not established - but the repair is narrow (it only
-// fires when a real file's name is precisely <dir><file> beside that dir, and
-// only when it is bigger than what it replaces) and the result is verified to
-// run.
-int RepairFlattenedNames(const std::filesystem::path& root) {
-  std::error_code ec;
-  int repaired = 0;
-  for (auto it = std::filesystem::recursive_directory_iterator(root, ec);
-       it != std::filesystem::recursive_directory_iterator(); it.increment(ec)) {
-    if (ec || !it->is_directory(ec)) {
-      continue;
-    }
-    const auto dir = it->path();
-    const auto parent = dir.parent_path();
-    const auto dir_name = dir.filename().string();
-
-    for (auto f = std::filesystem::directory_iterator(dir, ec);
-         f != std::filesystem::directory_iterator(); f.increment(ec)) {
-      if (ec || !f->is_regular_file(ec)) {
-        continue;
-      }
-      const auto nested = f->path();
-      const auto flattened = parent / (dir_name + nested.filename().string());
-      if (!std::filesystem::exists(flattened, ec)) {
-        continue;
-      }
-      const auto flat_size = std::filesystem::file_size(flattened, ec);
-      const auto nested_size = std::filesystem::file_size(nested, ec);
-      if (ec || flat_size <= nested_size) {
-        continue;
-      }
-      std::filesystem::remove(nested, ec);
-      std::filesystem::rename(flattened, nested, ec);
-      if (!ec) {
-        REXLOG_INFO("[ht-setup]   repaired {} ({} bytes, was {})",
-                    nested.filename().string(), flat_size, nested_size);
-        ++repaired;
-      }
-    }
-  }
-  return repaired;
-}
-
 // Reads a XEX's encryption and compression flags.
 //
 // This matters more than it looks. A package straight off the marketplace
@@ -466,10 +408,7 @@ bool ExtractPackage(const std::filesystem::path& package, const std::filesystem:
   }
   REXLOG_INFO("[ht-setup] extracted {} file(s) from '{}' to '{}'", files, rex::path_to_utf8(package),
               rex::path_to_utf8(dest));
-  const int repaired = RepairFlattenedNames(dest);
-  if (repaired) {
-    REXLOG_INFO("[ht-setup] repaired {} file(s) with flattened names", repaired);
-  }
+  // The files stay under the names the package gives them, also the odd ones of the DLC: see dlc::RestoreSounds.
   return true;
 }
 
@@ -591,12 +530,6 @@ bool EnsureGameData(const std::filesystem::path& exe_dir) {
   // therefore worthless here: three separate conclusions were drawn from one
   // lucky launch each before this was noticed. Anything claimed about this
   // crash needs a repeated trial, not one observation.
-  //
-  // RepairFlattenedNames (above) fixes a genuine defect in what we write - the
-  // package yields 16-byte stubs at Audio/Xbox360/*.fsb alongside the real
-  // audio under flattened names, confirmed by logging the SDK's own parse of
-  // the directory table - but repairing it did NOT stop the crash. So the
-  // layout is not the cause, and the real cause is still unknown.
   //
   // Shipping a one-click button that bricks the game is far worse than not
   // shipping it, so the prompt stays off until that is understood. The code

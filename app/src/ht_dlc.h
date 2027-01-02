@@ -2,6 +2,7 @@
 // Taking the DLC out and putting it back. Nothing is deleted: the folder moves, in one step and on the same disk, to
 // user_data/dlc_removida, where the game does not look.
 #include "ht_library_paths.h"
+#include <string_view>
 
 namespace ht::dlc {
 namespace fs = std::filesystem;
@@ -39,5 +40,27 @@ inline void Remove(const fs::path& user_data) {
 inline void Restore(const fs::path& user_data) {
   if (!CanRestore(user_data)) throw std::runtime_error("Nenhuma DLC removida para restaurar.");
   Move(Removed(user_data) / "Pack01", Folder(user_data));
+}
+// The sounds of a DLC track are in Audio/Xbox360Pack01Track01.fsb, without a bar: that is the name in the package and
+// the one the game opens. Audio/Xbox360/Pack01Track01.fsb only holds the line "Pack01Track01 ". Up to 2.2.0 the import
+// of a package moved the sounds over that line, and the tracks were left without the sounds of the scenery (issue 22).
+// Puts them back; returns how many. A folder that is already right is not touched.
+inline int RestoreSounds(const fs::path& user_data) {
+  int restored = 0;
+  const auto audio = Folder(user_data) / "Audio";
+  for (const char* track : {"Pack01Track01", "Pack01Track02", "Pack01Track03"}) {
+    std::error_code ec;
+    const std::string name = std::string(track) + ".fsb";
+    const auto moved = audio / "Xbox360" / name, right = audio / ("Xbox360" + name);
+    if (fs::exists(right, ec) || ec) continue;
+    char magic[4] = {};
+    if (!std::ifstream(moved, std::ios::binary).read(magic, 4) || std::string_view(magic, 4) != "FSB4") continue;
+    // Renamed, never written over: the two profiles may share this file by hard link.
+    fs::rename(moved, right, ec);
+    if (ec) continue;
+    std::ofstream(moved, std::ios::binary) << track << " \r\n";
+    ++restored;
+  }
+  return restored;
 }
 }  // namespace ht::dlc

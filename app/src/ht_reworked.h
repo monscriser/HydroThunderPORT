@@ -484,6 +484,7 @@ REX_HOOK_RAW(sub_822278A0) {
 }
 REX_EXTERN(rex_original_sub_821368E0);
 REX_HOOK_RAW(sub_821368E0) {
+  if (ht::aspect::Below(ctx, base, ctx.r7.u32)) return;
   using namespace ht::reworked;
   if (g_tick >= 0) {
     const int i = g_tick++;

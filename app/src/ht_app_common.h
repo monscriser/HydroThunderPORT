@@ -287,6 +287,7 @@ class HtBaseApp : public rex::ReXApp {
     } else {
       NoticeScreen();
       if (rex::cvar::GetFlagByName("fullscreen") != "true") FitGameWindow();
+      else if (rex::cvar::GetFlagByName("fullscreen_mode") == "exclusive") FitExclusiveScreen();
     }
 
     if (!res) {
@@ -366,6 +367,32 @@ class HtBaseApp : public rex::ReXApp {
       ht::image::g_screen_aspect = double(bounds.w) / bounds.h;
   }
 
+  // Exclusive full screen: the smallest mode of the monitor that holds the picture and has the monitor's own shape. The
+  // output sizes are 16:9, and an ultrawide monitor shows such a mode with black bars on the sides (issue 21).
+  static bool ExclusiveMode(SDL_DisplayID display, int w, int h, SDL_DisplayMode* out) {
+    const SDL_DisplayMode* desktop = SDL_GetDesktopDisplayMode(display);
+    if (!desktop || desktop->w <= 0 || desktop->h <= 0) return false;
+    const double shape = double(desktop->w) / desktop->h;
+    *out = *desktop;
+    int count = 0;
+    SDL_DisplayMode** modes = SDL_GetFullscreenDisplayModes(display, &count);
+    for (int i = 0; modes && i < count; ++i) {  // the largest first, and of one size the fastest first
+      const SDL_DisplayMode& m = *modes[i];
+      if (m.h > 0 && m.w >= w && m.h >= h && m.w < out->w && std::abs(double(m.w) / m.h / shape - 1.0) < 0.015) *out = m;
+    }
+    SDL_free(modes);
+    return true;
+  }
+  // At the start the window asks for the mode by window_width and window_height.
+  void FitExclusiveScreen() {
+    SDL_DisplayMode mode{};
+    const auto [w, h] = ht::image::OutputSize(std::max(ht::image::Number("ht_output_width"), 640), ht::image::Aspect(ht::image::Number("ht_aspect")));
+    if (!SDL_WasInit(SDL_INIT_VIDEO) || !ExclusiveMode(ChosenDisplay(SDL_GetPrimaryDisplay()), w, h, &mode)) return;
+    rex::cvar::SetFlagByName("window_width", std::to_string(mode.w));
+    rex::cvar::SetFlagByName("window_height", std::to_string(mode.h));
+    spdlog::warn("[ht-window] exclusive: picture {}x{}, monitor at {}x{}", w, h, mode.w, mode.h);
+  }
+
   // The launcher opens at 1280x720 (the shape of its picture), or smaller when the screen is.
   void FitLauncherWindow() {
     int w = 1280, h = 720;
@@ -443,7 +470,7 @@ class HtBaseApp : public rex::ReXApp {
     rex::cvar::SetFlagByName("fullscreen", full ? "true" : "false");
     if (full) {
       SDL_DisplayMode mode{};
-      const bool own = rex::cvar::GetFlagByName("fullscreen_mode") == "exclusive" && SDL_GetClosestFullscreenDisplayMode(display, w, h, 0.0f, false, &mode);
+      const bool own = rex::cvar::GetFlagByName("fullscreen_mode") == "exclusive" && ExclusiveMode(display, w, h, &mode);
       SDL_SetWindowFullscreenMode(game, own ? &mode : nullptr);
       SDL_SetWindowFullscreen(game, true);
       SDL_SyncWindow(game);

@@ -1583,6 +1583,9 @@ This installation uses links and cannot update itself.	Эта установка
 Another update is under way.	Уже идёт другое обновление.
 The update could not be started.	Не удалось начать обновление.
 Something went wrong. Detail:	Что-то пошло не так. Подробности:
+DLC tracks: the sounds of the scenery are back for those who imported the DLC from a package. No need to import it again.	Трассы DLC: звуки окружения вернулись у тех, кто импортировал DLC из пакета. Импортировать заново не нужно.
+Ultrawide monitors: exclusive full screen no longer opens in 16:9 with black bars.	Сверхширокие мониторы: полный экран больше не открывается в 16:9 с чёрными полосами.
+RecompLauncher: the choice between Reworked and Original is at the top of the options.	RecompLauncher: выбор между Reworked и Original теперь вверху настроек.
 Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.	Баланс катеров: на «Профи», «Эксперт» и «Безумие» слабые катера, оригинальные и из модов, получают скорость и ускорение, чтобы бороться на равных. На «Новичок» ничего не меняется. В Original и в Reworked.
 When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.	При выборе катера оранжевым показано, что добавила сложность. Купленное в гараже остаётся зелёным и прибавляется сверху.
 Mods in the game: the list now goes down, ten boats at a time, with the bars of each one.	Моды в игре: список идёт вниз, по десять катеров, с полосками каждого.

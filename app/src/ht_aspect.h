@@ -82,12 +82,21 @@ REX_HOOK_RAW(sub_8213A028) {
 // logo go to the left edge, as tall as the screen.
 REX_EXTERN(sub_82136770);  // "the matrix in use"
 REX_EXTERN(rex_original_sub_822EB6E0);
+REX_EXTERN(sub_822EB6E0);
 REX_HOOK_RAW(sub_822EB6E0) {
   using namespace ht::aspect;
   const uint32_t picture = ctx.r3.u32;
   auto is = [&](float left, float top, float width, float height) {
     return Read(base, picture + 140) == left && Read(base, picture + 144) == top && Read(base, picture + 148) == width && Read(base, picture + 152) == height;
   };
+  // The background of the tutorial is the 1280 x 720 corner of a 2048 x 1024 picture: what is beyond, black, was off a 16:9 screen.
+  if (g_page && is(0, 0, 2048, 1024)) {
+    const float across = Read(base, picture + 164), down = Read(base, picture + 168);  // how much of the picture (from 0 to 1)
+    Write(base, picture + 148, 1280), Write(base, picture + 152, 720), Write(base, picture + 164, across * 0.625), Write(base, picture + 168, down * 0.703125);
+    sub_822EB6E0(ctx, base);
+    Write(base, picture + 148, 2048), Write(base, picture + 152, 1024), Write(base, picture + 164, across), Write(base, picture + 168, down);
+    return;
+  }
   const bool all = g_page && is(0, 0, 1280, 720), ribbon = g_page && (is(0, 0, 0, 0) || is(266, 163, 150, 27));
   if (!all && !ribbon) return rex_original_sub_822EB6E0(ctx, base);
   const auto r4 = ctx.r4;
@@ -107,10 +116,10 @@ REX_HOOK_RAW(sub_8213A100) {
   rex_original_sub_8213A100(ctx, base);
 }
 // "A text for this frame": (font, color, words, size, box as left, top, width, height from 0 to 1, how, shadow). A page
-// keeps some beyond its right edge, where a 16:9 screen ends.
+// keeps some beyond its right and bottom edges, where a 16:9 screen ends.
 REX_EXTERN(rex_original_sub_821746C0);
 REX_HOOK_RAW(sub_821746C0) {
-  if (ht::aspect::g_page && ht::aspect::Read(base, ctx.r8.u32) >= 1.0f) return;
+  if (ht::aspect::g_page && (ht::aspect::Read(base, ctx.r8.u32) >= 1.0f || ht::aspect::Read(base, ctx.r8.u32 + 4) >= 1.0f)) return;
   rex_original_sub_821746C0(ctx, base);
 }
 // "Write this text": (font, what and how, the letters). How wide a letter is supposes a 16:9 screen.
@@ -121,3 +130,17 @@ REX_HOOK_RAW(sub_82174CF8) {
   rex_original_sub_82174CF8(ctx, base);
   REX_STORE_U32(width, kept);
 }
+// "A color" here and "a picture" in ht_reworked.h: (graphics, ..., box as left, top, width, height). The bar of the menus
+// waits right below a 16:9 screen, where a taller one would show it.
+namespace ht::aspect {
+inline bool Below(PPCContext& ctx, uint8_t* base, uint32_t box) {
+  if (!g_page || Down() >= 1.0) return false;
+  PPCContext in = ctx;
+  in.r3.u64 = REX_LOAD_U32(0x82961810);
+  sub_82136770(in, base);
+  const double top = Read(base, in.r3.u32 + 52) + Read(base, in.r3.u32 + 20) * Read(base, box + 4);
+  return top > (1.0 + Down()) * 0.5 - 0.005;
+}
+}  // namespace ht::aspect
+REX_EXTERN(rex_original_sub_82136F50);
+REX_HOOK_RAW(sub_82136F50) { if (!ht::aspect::Below(ctx, base, ctx.r6.u32)) rex_original_sub_82136F50(ctx, base); }

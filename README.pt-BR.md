@@ -14,6 +14,12 @@ Hydro Thunder Hurricane rodando como código nativo no Windows e no Linux, com u
 
 > O jogo não vem junto. Você precisa da sua própria cópia, da atualização 0.0.2.1 e, se tiver, da DLC.
 
+## Corrigido na 2.2.1
+
+- **Pistas da DLC**: os sons do cenário voltam para quem importou a DLC por pacote. Não precisa importar de novo. Obrigado a [Koufu765](https://github.com/Koufu765) pelo relato e pelo registro.
+- **Monitores ultrawide**: a tela cheia exclusiva não abre mais em 16:9 com faixas pretas, e o tutorial ocupa a tela inteira. Obrigado a [ahmetmete2434-rgb](https://github.com/ahmetmete2434-rgb) pelo relato.
+- **RecompLauncher**: a escolha entre Reworked e Original fica no topo das opções.
+
 ## Novo na 2.2.0
 
 - **Equilíbrio dos barcos**: no Profissional, no Especialista e na Insana, os barcos mais fracos, originais e de mod, recebem velocidade e aceleração para disputar. O Novato não muda. Vale no Original e no Reworked. Obrigado a [avidichard](https://github.com/avidichard) pela ideia.
@@ -172,6 +178,7 @@ Esta versão não tem partidas online pela internet, só rede local e VPN. O onl
 
 | | |
 | --- | --- |
+| **2.2.1 REWORKED** | Correções: sons das pistas da DLC, monitores ultrawide, opções do RecompLauncher |
 | **2.2.0 REWORKED** | Equilíbrio dos barcos por dificuldade, desafio do dia, lista de mods melhor, notas sem conta, 13 idiomas |
 | **2.1.0 REWORKED** | Corrida em rede local no Original, as skins da Xbox LIVE abrem offline, proteção contra o travamento em tela cheia no Wayland, texturas HD no RecompLauncher |
 | **2.0.0 REWORKED** | Renderizador Vulkan nativo, modo Reworked, efeitos gráficos, barcos feitos por jogadores, launcher novo |

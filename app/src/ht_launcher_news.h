@@ -19,6 +19,19 @@ struct Entry {
   std::size_t count;
 };
 
+// ---- 2.2.1 REWORKED ----
+inline constexpr Text k221Items[] = {
+  {"Pistas da DLC: os sons do cenário voltam para quem importou a DLC por pacote. Não precisa importar de novo.",
+   "DLC tracks: the sounds of the scenery are back for those who imported the DLC from a package. No need to import it again.",
+   "Pistas del DLC: vuelven los sonidos del escenario para quien importó el DLC desde un paquete. No hace falta importarlo de nuevo."},
+  {"Monitor ultrawide: a tela cheia exclusiva não abre mais em 16:9 com faixas pretas.",
+   "Ultrawide monitors: exclusive full screen no longer opens in 16:9 with black bars.",
+   "Monitores ultrawide: la pantalla completa exclusiva ya no se abre en 16:9 con franjas negras."},
+  {"RecompLauncher: a escolha entre Reworked e Original fica no topo das opções.",
+   "RecompLauncher: the choice between Reworked and Original is at the top of the options.",
+   "RecompLauncher: la elección entre Reworked y Original está arriba de las opciones."},
+};
+
 // ---- 2.2.0 REWORKED ----
 inline constexpr Text k220Items[] = {
   {"Equilíbrio dos barcos: no Profissional, no Especialista e na Insana, os barcos mais fracos, originais e de mod, recebem velocidade e aceleração para disputar de verdade. No Novato nada muda. Vale no Original e no Reworked.",
@@ -240,6 +253,7 @@ inline constexpr Text k100Items[] = {
 };
 
 inline constexpr Entry kNews[] = {
+  {{"2.2.1 REWORKED", "2.2.1 REWORKED", "2.2.1 REWORKED"}, {"", "", ""}, k221Items, std::size(k221Items)},
   {{"2.2.0 REWORKED", "2.2.0 REWORKED", "2.2.0 REWORKED"}, {"", "", ""}, k220Items, std::size(k220Items)},
   {{"2.1.0 REWORKED", "2.1.0 REWORKED", "2.1.0 REWORKED"}, {"", "", ""}, k210Items, std::size(k210Items)},
   {{"2.0.0 REWORKED", "2.0.0 REWORKED", "2.0.0 REWORKED"}, {"", "", ""}, k200Items, std::size(k200Items)},
