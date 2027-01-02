@@ -165,6 +165,9 @@ def recomplauncher(folder):
 
 def windows(source, out, version, stamp):
     binaries(source, WINDOWS)
+    for name in ('HydroThunder.exe', 'Launcher-Config.exe', 'hydrothunder.exe', 'ht-import.exe'):  # the Properties window
+        if f'FileVersion\0{version}\0'.encode('utf-16le') not in (source / name).read_bytes().replace(b'\0\0\0\0', b'\0\0'):
+            fail(f'{name}: its version is not {version}, see app/src/ht_version.h')
     folder = out / f"HydroThunderPORT-{version}-Windows"
     data = folder / "data"
     data.mkdir(parents=True)

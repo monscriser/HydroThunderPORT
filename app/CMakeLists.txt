@@ -246,12 +246,13 @@ target_compile_definitions(hydrothunder PRIVATE HT_STARTUP_TRACE=$<BOOL:${HT_STA
 if(HT_D3D_OBSERVER_PROBE)
     target_compile_definitions(hydrothunder PRIVATE HT_D3D_OBSERVER_PROBE=1)
 endif()
-# Written in the program and compared by the updater (app/src/ht_version.h). tools/wsl/build_lab.sh gives them.
+# Written in the program and compared by the updater (app/src/ht_version.h). tools/wsl/build_lab.sh gives them. Not to the
+# resources, whose compiler loses the quotes: those take the version of ht_version.h (checked by package_200.py).
 foreach(_name HT_BUILD_VERSION HT_BUILD_ID)
     set(${_name} "" CACHE STRING "Empty: the value of ht_version.h")
     if(NOT "${${_name}}" STREQUAL "")
-        target_compile_definitions(hydrothunder PRIVATE "${_name}=\"${${_name}}\"")
-        target_compile_definitions(ht-import PRIVATE "${_name}=\"${${_name}}\"")
+        target_compile_definitions(hydrothunder PRIVATE "$<$<COMPILE_LANGUAGE:C,CXX>:${_name}=\"${${_name}}\">")
+        target_compile_definitions(ht-import PRIVATE "$<$<COMPILE_LANGUAGE:C,CXX>:${_name}=\"${${_name}}\">")
     endif()
 endforeach()
 # Measuring build: records a play session, per track (app/src/ht_diag.h). Never ON for a release.

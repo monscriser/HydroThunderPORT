@@ -21,6 +21,12 @@ struct Entry {
 
 // ---- 2.2.1 REWORKED ----
 inline constexpr Text k221Items[] = {
+  {"Abertura: se algo segurar ou bloquear o início, como um antivírus, cliques repetidos não se acumulam mais e o programa diz o que aconteceu.",
+   "Opening: if something holds or blocks the start, such as an antivirus, repeated clicks no longer pile up and the program says what happened.",
+   "Inicio: si algo retiene o bloquea la apertura, como un antivirus, los clics repetidos ya no se acumulan y el programa dice qué pasó."},
+  {"Barcos de mod: a fumaça dos escapamentos agora aparece na corrida quando o nitro sopra, como no Brutus V8.",
+   "Mod boats: the smoke of the exhausts now shows in the race when the boost blows, as in Brutus V8.",
+   "Lanchas de mod: el humo de los escapes ahora se ve en la carrera cuando sopla el nitro, como en Brutus V8."},
   {"Pistas da DLC: os sons do cenário voltam para quem importou a DLC por pacote. Não precisa importar de novo.",
    "DLC tracks: the sounds of the scenery are back for those who imported the DLC from a package. No need to import it again.",
    "Pistas del DLC: vuelven los sonidos del escenario para quien importó el DLC desde un paquete. No hace falta importarlo de nuevo."},

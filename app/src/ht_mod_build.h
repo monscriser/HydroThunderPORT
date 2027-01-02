@@ -9,6 +9,7 @@
 #include "ht_glb.h"
 #include "ht_mod_mesh.h"
 #include "ht_mod_shapes.h"
+#include "ht_mod_smoke.h"
 #include "ht_pack.h"
 #include "ht_render.h"
 
@@ -16,7 +17,7 @@ namespace ht::mods {
 using glb::Matrix;
 using model::Vec;
 inline constexpr float kBlowFaster = 2.5f;  // the loop of a turbo turns this much faster while it blows
-inline constexpr int kBuilder = 16;  // a new number builds every mod again
+inline constexpr int kBuilder = 17;  // a new number builds every mod again
 
 // What the owner of a boat chooses for it, as the bars of the game: 1 to 10 each, kSpecBudget for the five together. An
 // original has 19 to 33 in the first four. Who asks for more gets less of what is highest, whatever wrote the file.
@@ -57,7 +58,7 @@ inline std::string SetOf(int set) { return set ? std::to_string(set) + "/" : std
 struct Report {
   std::string shape;
   Vec low, high;
-  int turn = 0, bones = 0;
+  int turn = 0, bones = 0, smokes = 0;    // smokes: exhausts
   float scale = 1, open = 0, close = 0, loop = 0;  // seconds; loop: 0 when the open turbo stands still
   size_t triangles = 0, drawn = 0, vertices = 0, second = 0, third = 0;
   std::vector<Nozzle> jets, wakes;
@@ -308,7 +309,7 @@ inline akjb::Value Vector(Vec v) { auto m = akjb::Value::Map(); m.Set("X", akjb:
 // exhausts inside (Vector_engine, on a mod, burnt in the air two metres from it): a mod may use only these.
 inline constexpr std::string_view kPlacedEffects[] = {
     "Generic/Boat/Boost/Razorback_Rocket_Fire", "Generic/Boat/Churn/SmallL", "Generic/Boat/Churn/SmallR", "Generic/Boat/Churn/BigCenter",
-    "Generic/Boat/Thrust/Jet", "Generic/Boat/Speed/MissB_Wing"};
+    "Generic/Boat/Thrust/Jet", "Generic/Boat/Speed/MissB_Wing", smoke::kName};
 inline bool Placed(std::string_view effect) { return std::find(std::begin(kPlacedEffects), std::end(kPlacedEffects), effect) != std::end(kPlacedEffects); }
 inline akjb::Value Effect(const std::string& what, const std::string& bone, Vec at, Vec turn = {}) {
   auto m = akjb::Value::Map();
@@ -613,6 +614,18 @@ inline std::optional<Built> Build(const glb::Scene& s, const Plan& plan, pack::G
     rig.bones.push_back({jet_bones.back(), k < 0 ? 0 : bone[size_t(k)], glb::ToPose(m)});
     node_of.push_back(-1);
   }
+  std::vector<std::pair<std::string, Vec>> smokes;  // the bone of each exhaust, or only its place when there is no room for more
+  for (const auto& e : s.exhausts) {
+    const size_t k = size_t(e.node);
+    if (group[k] >= 0) continue;  // of one skin only
+    const Vec at = bind[k].Point({}), y = model::Unit(bind[k].Direction(e.way)) * -1;
+    if (rig.bones.size() >= 64) { smokes.push_back({"", at}); continue; }
+    const Vec x = model::Unit(model::Cross(y, std::fabs(y.z) < 0.95f ? Vec{0, 0, 1} : Vec{0, 1, 0})), z = model::Cross(x, y);
+    smokes.push_back({"Smoke" + std::to_string(smokes.size() + 1), {}});
+    rig.bones.push_back({smokes.back().first, bone[k], glb::ToPose(Matrix{{{x.x, y.x, z.x, at.x}, {x.y, y.y, z.y, at.y}, {x.z, y.z, z.z, at.z}}})});
+    node_of.push_back(-1);
+  }
+  r.smokes = int(smokes.size());
   for (const auto& name : wake) if (const int k = s.Find(name); k >= 0) r.wakes.push_back({name, still[size_t(k)].Point({}), {0, -1, 0}, 0.3f});
   if (r.wakes.empty()) for (const float x : {-1.0f, 1.0f}) r.wakes.push_back({"", {x * (high.x - low.x) * 0.22f, low.y + 0.25f, 0}, {0, -1, 0}, 0.3f});
   for (size_t b = 1; b < rig.bones.size(); ++b) if (node_of[b] >= 0) rig.bones[b].pose = glb::ToPose(bind[size_t(node_of[b])]);
@@ -1061,6 +1074,7 @@ inline std::optional<Built> Build(const glb::Scene& s, const Plan& plan, pack::G
     const bool guessed = std::find(r.notes.begin(), r.notes.end(), "jets-guessed") != r.notes.end();  // no fire until somebody looks at them
     if (guessed) jet_bones.clear();
     for (const auto& name : jet_bones) boost.push_back(Effect("Generic/Boat/Boost/Razorback_Rocket_Fire", name, {}));
+    for (const auto& [name, at] : smokes) boost.push_back(Effect(smoke::kName, name, at));
     Vec stern{0, low.y + 0.1f, 0};
     for (const auto& w : r.wakes) stern.y = std::min(stern.y, w.at.y);
     if (r.wakes.size() == 2 && std::fabs(r.wakes[0].at.x - r.wakes[1].at.x) > 1.6f) {

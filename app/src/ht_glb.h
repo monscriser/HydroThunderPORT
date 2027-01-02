@@ -98,6 +98,7 @@ struct Look { std::string name; std::vector<int> wears; };  // KHR_materials_var
 // extras.htpSkins, one for each skin: its rarity, the node with the pieces only it has and the turbo of its own.
 struct Wear { std::string key, tier; int group = -1; bool own = false; std::string on, off, loop; };
 inline bool Tier(std::string_view t) { return t == "common" || t == "epic" || t == "legendary"; }
+struct Exhaust { int node = -1; Vec way; };  // extras.htpExhaust: where the smoke of an engine comes out, and to where in that node
 struct Clip { std::string name; float length = 0; std::vector<Track> tracks; };
 struct Scene {
   std::vector<Node> nodes;  // a parent always comes before its children
@@ -107,6 +108,7 @@ struct Scene {
   std::vector<Clip> clips;
   std::vector<Look> looks;  // the skins of the file; none: only what the pieces have
   std::vector<Wear> wears;  // empty, or as many as the skins (one without skins)
+  std::vector<Exhaust> exhausts;  // none: the boat has no smoke
   std::string trouble;      // why what the file says of its skins cannot be used: only the first is left
   size_t triangles = 0;
   int Find(std::string_view name) const { for (size_t i = 0; i < nodes.size(); ++i) if (nodes[i].name == name) return int(i); return -1; }
@@ -153,6 +155,35 @@ struct Scene {
     return all;
   }
 };
+
+// Where the smoke of the exhausts comes out (extras.htpExhaust, version 1). The game blows it with particles of its own, so the cards
+// of the animation that showed it in other programs (`animatedMeshPrefix`, of a see-through material) are left out: one smoke, not two.
+// What cannot be used leaves the file as it is.
+inline void Exhausts(const json::Value& table, Scene& s) {
+  if (table["version"].Number(0) != 1 || table["style"].Text() != "diesel") return;
+  const auto& to = table["localDirection"];
+  Vec way{0, 0, -1};
+  if (to.Size() == 3) way = {float(to[0].Number()), float(to[1].Number()), float(to[2].Number())};
+  if (!(model::Dot(way, way) > 1e-6f)) return;
+  for (const auto& name : table["markers"].list) {
+    const int k = name.Text().empty() ? -1 : s.Find(name.Text());
+    if (k >= 0 && s.exhausts.size() < 8 && std::none_of(s.exhausts.begin(), s.exhausts.end(), [&](const Exhaust& e) { return e.node == k; })) s.exhausts.push_back({k, model::Unit(way)});
+  }
+  const auto prefix = table["animatedMeshPrefix"].Text();
+  if (s.exhausts.empty() || prefix.empty()) return;
+  std::vector<uint8_t> card(s.nodes.size());
+  for (size_t i = 0; i < s.nodes.size(); ++i) {
+    auto& n = s.nodes[i];
+    if (!n.name.starts_with(prefix) || n.mesh < 0) continue;
+    const auto& pieces = s.meshes[size_t(n.mesh)];
+    if (!std::all_of(pieces.begin(), pieces.end(), [&](const Piece& p) { return p.material >= 0 && s.materials[size_t(p.material)].clear; })) continue;
+    for (const auto& p : pieces) s.triangles -= p.indices.size() / 3;
+    n.mesh = -1;
+    card[i] = 1;
+  }
+  for (size_t i = 0; i < s.nodes.size(); ++i) if (const int p = s.nodes[i].parent; p >= 0 && !card[i]) card[size_t(p)] = 0;  // it carries something else
+  for (auto& c : s.clips) std::erase_if(c.tracks, [&](const Track& t) { return card[size_t(t.node)] != 0; });
+}
 
 // What the file says of each skin (extras.htpSkins, version 1). The pieces of a skin hang from one node. That node is full size
 // here, whatever the file says: who draws the boat leaves out the pieces of the others. Returns false when not even
@@ -466,6 +497,7 @@ inline std::optional<Scene> Read(std::span<const uint8_t> file, const Decode& de
     if (clip.length > 0 && clip.length <= 60) s.clips.push_back(std::move(clip));
   }
   if (const auto& table = j["extras"]["htpSkins"]; table && !Skins(table, s)) return fail("mod-skins");
+  if (const auto& table = j["extras"]["htpExhaust"]) Exhausts(table, s);
   return s;
 }
 }  // namespace ht::glb

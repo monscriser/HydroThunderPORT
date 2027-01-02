@@ -70,7 +70,7 @@ inline std::string& LastSeen() { static std::string seen; return seen; }
 inline bool Data(std::span<const uint8_t> file) {  // one of the databases the boats go in
   using reworked::Has;
   if (Boats().empty() && Absent().empty() && !mode::Reworked()) return false;
-  return (Has(file, "InertiaFactor") && Has(file, "RubberDucky")) || (Has(file, "VectorSkin01") && (Has(file, "DiffuseTexture") || Has(file, "LiveCreateMatch"))) || Has(file, "BoatContextValues") || Has(file, "Unlockables");
+  return (Has(file, "InertiaFactor") && Has(file, "RubberDucky")) || (Has(file, "VectorSkin01") && (Has(file, "DiffuseTexture") || Has(file, "LiveCreateMatch"))) || Has(file, "BoatContextValues") || Has(file, "Unlockables") || (Has(file, "AkPfxEmitBoatBody") && Has(file, "Razorback_Rocket_Fire"));
 }
 inline void Amend(const std::string& database, akjb::Value& entries) {
   if (database == "BoatBodyDB") for (const auto& b : Boats()) entries.Set(b.boat, b.body);
@@ -83,6 +83,7 @@ inline void Amend(const std::string& database, akjb::Value& entries) {
 }
 inline bool Change(akjb::Value& tree) {
   using akjb::Value;
+  if (smoke::Put(tree)) { REXLOG_INFO("[ht-mods] the smoke of the exhausts is in the effects"); return true; }
   auto* db = tree.Find("AkDBAsset");
   if (!db || db->kind != Value::kMap) return false;
   if (auto* v = db->Find("Vector"); v && v->Find("InertiaFactor")) {

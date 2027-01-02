@@ -1586,6 +1586,8 @@ The update could not be started.	無法開始更新。
 Something went wrong. Detail:	出現問題。詳情：
 DLC tracks: the sounds of the scenery are back for those who imported the DLC from a package. No need to import it again.	DLC賽道：從安裝包匯入DLC的玩家，場景聲音已恢復，無需重新匯入。
 Ultrawide monitors: exclusive full screen no longer opens in 16:9 with black bars.	超寬顯示器：獨佔全螢幕不再以16:9開啟並出現黑邊。
+Opening: if something holds or blocks the start, such as an antivirus, repeated clicks no longer pile up and the program says what happened.	啟動：如果防毒軟體等程式拖住或阻止了啟動，重複點擊不再堆積，程式會說明發生了什麼。
+Mod boats: the smoke of the exhausts now shows in the race when the boost blows, as in Brutus V8.	模組船隻：使用氮氣時，比賽中現在會顯示排氣管的煙霧，例如Brutus V8。
 RecompLauncher: the choice between Reworked and Original is at the top of the options.	RecompLauncher：Reworked與Original的選擇位於選項頂端。
 Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.	船隻平衡：在職業、專家和瘋狂難度下，較弱的船隻（原版和模組）會獲得速度和加速，真正具備競爭力。新手難度不變。Original和Reworked均適用。
 When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.	選船時，橙色條表示難度增加的部分。車庫中購買的仍為綠色，並在其上疊加。

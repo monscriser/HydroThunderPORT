@@ -57,19 +57,20 @@ inline void WaitForPreviousGame() {
   if(const HANDLE old=OpenProcess(SYNCHRONIZE,FALSE,DWORD(_wtoi(text)))){WaitForSingleObject(old,10000);CloseHandle(old);}
 #endif
 }
-inline void LaunchGame(const std::filesystem::path& root, bool launcher=false) {
+// `opened` (Windows): the handle of the new process, for the caller to close.
+inline void LaunchGame(const std::filesystem::path& root, bool launcher=false, [[maybe_unused]] void** opened=nullptr) {
 #if defined(_WIN32)
   const auto exe=root/L"hydrothunder.exe";
   std::wstring command=L"\""+exe.wstring()+L"\" "+(launcher ? L"--ht_import_on_start=true" : L"--ht_direct_launch=true");
   STARTUPINFOW start{};start.cb=sizeof(start);start.dwFlags=STARTF_USESHOWWINDOW;
   start.wShowWindow=SW_SHOWNORMAL;PROCESS_INFORMATION process{};
   if(!CreateProcessW(exe.c_str(),command.data(),nullptr,nullptr,FALSE,0,nullptr,root.c_str(),&start,&process))
-    throw std::runtime_error("Nao foi possivel abrir o jogo.");
+    throw std::runtime_error("Windows "+std::to_string(GetLastError()));
   if(std::getenv("HT_LAUNCH_TRACE")){
     std::ofstream log(root/"launcher-test.log",std::ios::app);log<<"child="<<process.dwProcessId<<" launcher="<<launcher<<"\n";
     WaitForSingleObject(process.hProcess,5000);DWORD code;GetExitCodeProcess(process.hProcess,&code);log<<"exit="<<code<<"\n";
   }
-  CloseHandle(process.hThread);CloseHandle(process.hProcess);
+  CloseHandle(process.hThread);if(opened)*opened=process.hProcess;else CloseHandle(process.hProcess);
 #else
   auto exe=root/"hydrothunder";
   if(const char* image=std::getenv("APPIMAGE");image && std::filesystem::is_regular_file(image))

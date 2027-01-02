@@ -1585,6 +1585,8 @@ The update could not be started.	Güncelleme başlatılamadı.
 Something went wrong. Detail:	Bir şeyler ters gitti. Ayrıntı:
 DLC tracks: the sounds of the scenery are back for those who imported the DLC from a package. No need to import it again.	DLC pistleri: DLC'yi paketten içe aktaranlarda çevre sesleri geri geldi. Yeniden içe aktarmak gerekmez.
 Ultrawide monitors: exclusive full screen no longer opens in 16:9 with black bars.	Ultra geniş monitörler: tam ekran artık 16:9 olarak siyah çubuklarla açılmıyor.
+Opening: if something holds or blocks the start, such as an antivirus, repeated clicks no longer pile up and the program says what happened.	Açılış: antivirüs gibi bir şey başlatmayı bekletir veya engellerse, art arda tıklamalar artık birikmiyor ve program ne olduğunu söylüyor.
+Mod boats: the smoke of the exhausts now shows in the race when the boost blows, as in Brutus V8.	Mod tekneleri: egzoz dumanı artık yarışta nitro çalışırken görünüyor, Brutus V8'de olduğu gibi.
 RecompLauncher: the choice between Reworked and Original is at the top of the options.	RecompLauncher: Reworked ve Original seçimi artık seçeneklerin en üstünde.
 Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.	Tekne dengesi: Profesyonel, Uzman ve Çılgın'da zayıf tekneler, özgün ve mod, gerçekten yarışabilmek için hız ve ivme alır. Acemi'de hiçbir şey değişmez. Original ve Reworked'da.
 When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.	Tekne seçerken çubuklarda turuncu, zorluğun eklediğini gösterir. Garajda aldıkların yeşil kalır ve üstüne eklenir.

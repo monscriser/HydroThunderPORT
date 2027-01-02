@@ -50,7 +50,7 @@ template <size_t N> void Raise(uint8_t* base, uint32_t object, const Change (&ch
 }
 
 // Bench only: HT_TEST_TELEMETRY=<file> writes what the boat of the player does, one line per tick of its engine, and
-// HT_TEST_BOOST=<seconds of the event> keeps the boost on from then on.
+// HT_TEST_BOOST=<seconds of the event> keeps the boost on from then on; <seconds>/<on>/<off> turns it on and off.
 inline void Telemetry(uint8_t* base, uint32_t engine, uint32_t boat) {
   static const char* path = std::getenv("HT_BOOT_TEST") ? std::getenv("HT_TEST_TELEMETRY") : nullptr;
   if (!path || !Local(base, boat)) return;
@@ -109,7 +109,9 @@ REX_HOOK_RAW(sub_822852D0) {
     const uint32_t engine = ctx.r3.u32, boat = REX_LOAD_U32(engine);
     if (static const char* on = std::getenv("HT_TEST_BOOST"); on && ht::upgrades::Local(base, boat)) {
       static int ticks = 0;  // 60 in a second
-      if (++ticks > std::atof(on) * 60) REX_STORE_U8(boat + 656, 1);
+      static const auto plan = [] { std::array<float, 3> v{}; std::sscanf(on, "%f/%f/%f", &v[0], &v[1], &v[2]); return v; }();
+      const float past = float(++ticks) / 60 - plan[0];
+      if (past > 0 && (plan[1] <= 0 || std::fmod(past, plan[1] + plan[2]) < plan[1])) REX_STORE_U8(boat + 656, 1);
     }
     ht::upgrades::Telemetry(base, engine, boat);
   }

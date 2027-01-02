@@ -15,6 +15,7 @@
 #ifndef HT_BUILD_VERSION
 #define HT_BUILD_VERSION "2.2.1"
 #endif
+#define HT_BUILD_NUMBERS 2,2,1,0  // the same, for the properties of the Windows programs
 // The commit, given by the build. Shown with the version and checked by tools/wsl/package_200.py.
 #ifndef HT_BUILD_ID
 #define HT_BUILD_ID "dev"

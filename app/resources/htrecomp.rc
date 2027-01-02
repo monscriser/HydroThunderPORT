@@ -10,3 +10,29 @@ IDI_ICON1 ICON "icon.ico"
 // Narrow file names are UTF-8. Without it the engine cannot open the settings
 // and the achievements when a folder of the path has an accent.
 1 24 "utf8.manifest"
+
+// The Properties window of Windows, and what an antivirus shows. Programs with no name or version look suspicious.
+#include "../src/ht_version.h"
+1 VERSIONINFO
+FILEVERSION HT_BUILD_NUMBERS
+PRODUCTVERSION HT_BUILD_NUMBERS
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Monscriser"
+      VALUE "FileDescription", "HydroThunderPORT"
+      VALUE "ProductName", "HydroThunderPORT Reworked"
+      VALUE "FileVersion", HT_BUILD_VERSION
+      VALUE "ProductVersion", HT_BUILD_VERSION
+      VALUE "Comments", "https://github.com/monscriser/HydroThunderPORT"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 0x04B0
+  END
+END

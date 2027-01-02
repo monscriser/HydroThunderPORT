@@ -1586,6 +1586,8 @@ The update could not be started.	업데이트를 시작할 수 없었습니다.
 Something went wrong. Detail:	문제가 생겼습니다. 자세한 내용:
 DLC tracks: the sounds of the scenery are back for those who imported the DLC from a package. No need to import it again.	DLC 트랙: 패키지로 DLC를 가져온 경우에도 배경 소리가 다시 나옵니다. 다시 가져올 필요가 없습니다.
 Ultrawide monitors: exclusive full screen no longer opens in 16:9 with black bars.	울트라와이드 모니터: 전체 화면이 더 이상 검은 막대가 있는 16:9로 열리지 않습니다.
+Opening: if something holds or blocks the start, such as an antivirus, repeated clicks no longer pile up and the program says what happened.	실행: 백신 등이 실행을 붙잡거나 막으면 반복 클릭이 더 이상 쌓이지 않고, 프로그램이 무슨 일이 있었는지 알려 줍니다.
+Mod boats: the smoke of the exhausts now shows in the race when the boost blows, as in Brutus V8.	모드 보트: 니트로를 사용할 때 배기관 연기가 이제 레이스에서 보입니다(예: Brutus V8).
 RecompLauncher: the choice between Reworked and Original is at the top of the options.	RecompLauncher: Reworked와 Original 선택이 옵션 위쪽에 있습니다.
 Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.	보트 균형: 프로, 전문가, 광란에서 약한 보트(원본과 모드)가 속도와 가속을 얻어 제대로 겨룰 수 있습니다. 초보는 그대로입니다. Original과 Reworked 모두 해당합니다.
 When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.	보트를 고를 때 막대의 주황색은 난이도가 더한 것입니다. 차고에서 산 것은 초록색으로 그 위에 더해집니다.

@@ -11,7 +11,7 @@ for z in pathlib.Path(sys.argv[1]).glob('*.zip'):
     f = zipfile.ZipFile(z)
     for n in f.namelist():
         if not n.endswith('/'): (to / pathlib.Path(n).name).write_bytes(f.read(n))" "$O/barcos-teste" "$W.kit/BARCOS"
-HT_SKINS_GLB="$O/barcos-skins/Kyuubi.glb" bash "$(dirname "$0")/run_all.sh" $M/Documents/ChatGPT/HydroThunder/reworked/bench-skins/game_data/Base.apf "$O/barcos-teste" \
+HT_SKINS_GLB="$O/barcos-skins/Kyuubi.glb" HT_SMOKE_GLB="$O/barcos-skins/Brutus.glb" bash "$(dirname "$0")/run_all.sh" $M/Documents/ChatGPT/HydroThunder/reworked/bench-skins/game_data/Base.apf "$O/barcos-teste" \
   $W.kit $M/Documents/ChatGPT/HydroThunder/reworked/bench-skins/user_data_reworked \
   $W.png - $L/sdk $L/llvm-mingw/bin/clang++ $W
 rm -rf "$W" "$W.png" "$W.kit"

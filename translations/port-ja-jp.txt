@@ -1586,6 +1586,8 @@ The update could not be started.	更新を開始できませんでした。
 Something went wrong. Detail:	問題が発生しました。詳細:
 DLC tracks: the sounds of the scenery are back for those who imported the DLC from a package. No need to import it again.	DLCコース：パッケージからDLCをインポートした場合も、背景の音が鳴るようになりました。再インポートは不要です。
 Ultrawide monitors: exclusive full screen no longer opens in 16:9 with black bars.	ウルトラワイドモニター：フルスクリーンが黒い帯のある16:9で開かなくなりました。
+Opening: if something holds or blocks the start, such as an antivirus, repeated clicks no longer pile up and the program says what happened.	起動：ウイルス対策ソフトなどが起動を止めている場合、連続クリックしても溜まらなくなり、何が起きたかを表示します。
+Mod boats: the smoke of the exhausts now shows in the race when the boost blows, as in Brutus V8.	MODボート：ニトロ使用時に排気管の煙がレース中に表示されるようになりました（Brutus V8など）。
 RecompLauncher: the choice between Reworked and Original is at the top of the options.	RecompLauncher：ReworkedとOriginalの選択が設定の一番上になりました。
 Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.	ボートのバランス: プロ、エキスパート、インセインでは、弱いボート(オリジナルとMOD)の速度と加速が上がり、対等に戦えます。ノービスは変わりません。OriginalとReworkedの両方。
 When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.	ボート選択のバーでは、難易度による上乗せがオレンジで表示されます。ガレージで買った分は緑のまま加算されます。
