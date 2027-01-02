@@ -4,7 +4,7 @@ import re, shutil, subprocess, sys
 from pathlib import Path
 src, out = Path(__file__).resolve().parents[2], Path(sys.argv[1])
 ls = lambda d: subprocess.run(['git', '-c', 'core.quotepath=off', 'ls-files'], cwd=d, capture_output=True, encoding='utf8').stdout.splitlines()
-private = re.compile(r'^(_to_delete/|docs/(?!BUILDING\.md)|reports/|research_notes/|README|index\.html|boats\.png|AGENTS|CLAUDE|COMO-CONTINUAR|PLANO-)|HANDOFF|RETOMADA')
+private = re.compile(r'^(_to_delete/|docs/(?!BUILDING\.md|history/)|reports/|research_notes/|README|index\.html|boats\.png|AGENTS|CLAUDE|COMO-CONTINUAR|PLANO-)|HANDOFF|RETOMADA')
 public = set(ls(out)); mine = {f for f in ls(src) if not private.search(f)}
 gone = [f for f in public if f.startswith(('app/', 'native/', 'tools/', 'translations/', 'ui/')) and f not in mine and not (src / f).exists()]
 new = changed = 0

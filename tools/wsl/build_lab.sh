@@ -16,7 +16,7 @@ bash "$here/sync_lab.sh"
 [ -d "$lab/generated" ] || [ -z "$generated" ] || rsync -a "$generated/" "$lab/generated/"
 [ -z "$dlss" ] || rsync -rc "$dlss/" "$lab/dlss/"
 [ -d "$lab/abseil" ] || [ -z "$abseil" ] || rsync -a --exclude=/.git "$abseil/" "$lab/abseil/"
-rsync -rc "$repo/pgo/" "$repo/windows-toolchain.cmake" "$lab/pgo/"
+rsync -rc "$repo/pgo/" "$repo/tools/windows-toolchain.cmake" "$lab/pgo/"
 export HT_LLVM_MINGW_ROOT=$lab/llvm-mingw
 one() {
   local build=$lab/$1 log=$lab/$1.log target renderer=${RENDERER:-USE} profile=$lab/pgo/renderer-$1.profdata; shift

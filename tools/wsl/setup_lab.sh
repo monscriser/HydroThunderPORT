@@ -26,9 +26,9 @@ clone() {
   git -C "$3.new" submodule update -q --init --recursive --depth 1 --jobs 8; mv "$3.new" "$3"
 }
 [ -d sdk-base ] || if [ -n "$archive" ]; then rsync -a --exclude=/out/ "$archive/rexglue-sdk/" sdk-base/; else
-  clone https://github.com/rexglue/rexglue-sdk.git "$(python3 -c "import json;print(json.load(open('$repo/provenance.json'))['sdk']['revision'])")" sdk-base; fi
+  clone https://github.com/rexglue/rexglue-sdk.git "$(python3 -c "import json;print(json.load(open('$repo/patches/provenance.json'))['sdk']['revision'])")" sdk-base; fi
 rm -rf sdk; cp -a sdk-base sdk
-revision=$(python3 -c "import json;print(json.load(open('$repo/provenance.json'))['sdk']['revision'])")
+revision=$(python3 -c "import json;print(json.load(open('$repo/patches/provenance.json'))['sdk']['revision'])")
 test "$(git -C sdk rev-parse HEAD)" = "$revision"
 clean() { git -C "$1" config core.autocrlf false; git -C "$1" config core.fileMode true; rm -f "$1/.git/index"; git -C "$1" reset -q --hard; }
 clean sdk

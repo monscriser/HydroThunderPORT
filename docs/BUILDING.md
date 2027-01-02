@@ -25,7 +25,7 @@ bash tools/wsl/setup_lab.sh
 
 | What | Version |
 | --- | --- |
-| [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) | commit in [`provenance.json`](../provenance.json) |
+| [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) | commit in [`patches/provenance.json`](../patches/provenance.json) |
 | [DiligentCore](https://github.com/DiligentGraphics/DiligentCore) | commit `074060cfd1db73064d7a18cf40df86af6531520c` |
 | [LLVM-MinGW](https://github.com/mstorsjo/llvm-mingw) | 20261006, checked by SHA-256 |
 

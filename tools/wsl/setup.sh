@@ -21,7 +21,7 @@ rsync -a "$SRC/../toolchain/llvm-mingw-20261006-ucrt-ubuntu-22.04-x86_64/" "$HT/
 "$HT/llvm-mingw/bin/clang" --version | head -1
 
 echo "== sdk"
-REV=$(python3 -c "import json;print(json.load(open('$SRC/provenance.json'))['sdk']['revision'])")
+REV=$(python3 -c "import json;print(json.load(open('$SRC/patches/provenance.json'))['sdk']['revision'])")
 LOCAL_SDK="$SRC/../rexglue-sdk"
 if [ ! -d "$HT/sdk/.git" ]; then
   if [ -d "$LOCAL_SDK/.git" ]; then
@@ -37,17 +37,17 @@ git checkout -q -f "$REV"
 git clean -qfdx -e out
 git submodule foreach --recursive -q 'git checkout -q -f . && git clean -qfdx' || true
 git submodule update --init --recursive --jobs 8 -q
-git apply --whitespace=nowarn "$SRC/rexglue-modifications.patch"
+git apply --whitespace=nowarn "$SRC/patches/rexglue-modifications.patch"
 cp -a "$SRC/sdk-extra/." "$HT/sdk/"
-if [ -s "$SRC/ffmpeg-modifications.patch" ]; then
-  (cd thirdparty/FFmpeg && git checkout -q -f . && git apply --whitespace=nowarn "$SRC/ffmpeg-modifications.patch")
+if [ -s "$SRC/patches/ffmpeg-modifications.patch" ]; then
+  (cd thirdparty/FFmpeg && git checkout -q -f . && git apply --whitespace=nowarn "$SRC/patches/ffmpeg-modifications.patch")
 fi
 
 echo "== app"
 mkdir -p "$HT/src"
 rm -rf "$HT/src/app"
 cp -a "$SRC/app" "$HT/src/app"
-cp "$SRC/windows-toolchain.cmake" "$SRC/fidelityfx-mingw-alignment.patch" "$HT/src/"
+cp "$SRC/tools/windows-toolchain.cmake" "$SRC/patches/fidelityfx-mingw-alignment.patch" "$HT/src/"
 rm -rf "$HT/src/ffx-linux-build"
 cp -a "$SRC/tools/ffx-linux-build" "$HT/src/ffx-linux-build"
 echo "SETUP OK"
