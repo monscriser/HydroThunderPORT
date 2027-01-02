@@ -9,7 +9,13 @@
 | [`HydroThunderPORT-2.2.0-windows-x64.zip`](https://github.com/monscriser/HydroThunderPORT/releases/download/v2.2.0/HydroThunderPORT-2.2.0-windows-x64.zip) | [`HydroThunderPORT-2.2.0-linux-x64.AppImage`](https://github.com/monscriser/HydroThunderPORT/releases/download/v2.2.0/HydroThunderPORT-2.2.0-linux-x64.AppImage) |
 | [VirusTotal](https://www.virustotal.com/gui/file/6b68e57e69d35dd926ab376eb13921ab52d6ac0132e9310a90e7d5d4a7f9382e) | [VirusTotal](https://www.virustotal.com/gui/file/99b4176dea0f91803b727be73f4370722ea63fc64559745f7752f8a7d0396c1d) |
 
-VirusTotal, January 2, 2027: Windows 0 of 64, Linux 1 of 64. The one alert on Linux is from Microsoft (`Wacatac.B!ml`, a name ending in "ml", an automatic guess). We believe it is a false alarm: no other antivirus reports it and Microsoft Defender on our own PC finds nothing in the file. The source code is in this repository.
+VirusTotal, January 2, 2027: Windows 0 of 64, Linux 1 of 64.
+
+> **EN:** the one alert on the AppImage is from Microsoft only. We believe it is a false positive, possibly from a recent change in its detection. We are studying the cause and will fix it in the next builds, or replace the file of this same version.
+>
+> **PT:** o único alerta no AppImage é só da Microsoft. Acreditamos ser um falso positivo, talvez por uma mudança recente na detecção dela. Estamos estudando a causa e vamos corrigir nas próximas builds, ou trocar o arquivo desta mesma versão.
+>
+> **ES:** la única alerta en el AppImage es solo de Microsoft. Creemos que es un falso positivo, quizá por un cambio reciente en su detección. Estamos estudiando la causa y lo corregiremos en las próximas builds, o cambiaremos el archivo de esta misma versión.
 
 
 ## Release notes · Notas da versão · Notas de la versión

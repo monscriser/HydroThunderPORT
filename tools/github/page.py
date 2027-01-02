@@ -378,7 +378,13 @@ def release():
 | [`{WIN}`]({REPO}/releases/download/v{V}/{WIN}) | [`{LIN}`]({REPO}/releases/download/v{V}/{LIN}) |
 | [VirusTotal]({VT}{pkg["packages"][WIN]["sha256"]}) | [VirusTotal]({VT}{pkg["packages"][LIN]["sha256"]}) |
 
-VirusTotal, January 2, 2027: Windows 0 of 64, Linux 1 of 64. The one alert on Linux is from Microsoft (`Wacatac.B!ml`, a name ending in "ml", an automatic guess). We believe it is a false alarm: no other antivirus reports it and Microsoft Defender on our own PC finds nothing in the file. The source code is in this repository.
+VirusTotal, January 2, 2027: Windows 0 of 64, Linux 1 of 64.
+
+> **EN:** the one alert on the AppImage is from Microsoft only. We believe it is a false positive, possibly from a recent change in its detection. We are studying the cause and will fix it in the next builds, or replace the file of this same version.
+>
+> **PT:** o único alerta no AppImage é só da Microsoft. Acreditamos ser um falso positivo, talvez por uma mudança recente na detecção dela. Estamos estudando a causa e vamos corrigir nas próximas builds, ou trocar o arquivo desta mesma versão.
+>
+> **ES:** la única alerta en el AppImage es solo de Microsoft. Creemos que es un falso positivo, quizá por un cambio reciente en su detección. Estamos estudiando la causa y lo corregiremos en las próximas builds, o cambiaremos el archivo de esta misma versión.
 
 
 ## Release notes · Notas da versão · Notas de la versión
