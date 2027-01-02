@@ -9,6 +9,7 @@
 #include <string_view>
 #include <vector>
 
+#include "ht_say.h"
 #include "ht_upgrades.h"
 #include "ht_wallet.h"
 
@@ -35,10 +36,9 @@ inline Prize Of(uint32_t id) {
 // "+400 créditos, +1 ponto"; language: 0 Portuguese, 1 English, 2 Spanish. Short: "+400 cr +1 pt".
 inline std::string Words(int credits, int points, int language, bool brief = false) {
   std::string text;
-  if (credits) text = "+" + std::to_string(credits) + (brief ? " cr" : language == 1 ? " credits" : " créditos");
-  if (points) text += (text.empty() ? "+" : brief ? " +" : ", +") + std::to_string(points) +
-                      (brief ? points == 1 ? " pt" : " pts" : language == 1 ? points == 1 ? " boat point" : " boat points" : language == 2 ? points == 1 ? " punto de mejora" : " puntos de mejora"
-                                                                                                                              : points == 1 ? " ponto de melhoria" : " pontos de melhoria");
+  if (credits) text = "+" + std::to_string(credits) + " " + (brief ? "cr" : Say("créditos", "credits", "créditos", language));
+  if (points) text += (text.empty() ? "+" : brief ? " +" : ", +") + std::to_string(points) + " " +
+                      (brief ? points == 1 ? "pt" : "pts" : points == 1 ? Say("ponto de melhoria", "boat point", "punto de mejora", language) : Say("pontos de melhoria", "boat points", "puntos de mejora", language));
   return text;
 }
 // Pays those not paid yet and says how much that was.

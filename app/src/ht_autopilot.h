@@ -148,9 +148,8 @@ class Run {
         {"Desligado.", "Off.", "Apagado."},
         {"Pronto: chegou ao fim da lista.", "Done: the end of the list.", "Listo: fin de la lista."},
         {"Entre na lista de pistas ou numa corrida e aperte L3 + R3.", "Enter a list of tracks or a race and press L3 + R3.", "Entra en una lista de pistas o en una carrera y pulsa L3 + R3."}};
-    const auto language = rex::cvar::GetFlagByName("ht_ui_language");
-    const int k = language.starts_with("pt") ? 0 : language.starts_with("es") ? 2 : 1;
-    notice::Say(title[k], text[int(what)][k]);
+    const auto say = UiText();
+    notice::Say(say(title[0], title[1], title[2]), say(text[int(what)][0], text[int(what)][1], text[int(what)][2]));
     REXLOG_INFO("[ht-pilot] {}", text[int(what)][1]);
   }
   void Toggle(int64_t now) {

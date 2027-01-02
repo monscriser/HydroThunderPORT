@@ -7,6 +7,14 @@ def read(p):
     t=pathlib.Path(p).read_text(encoding='utf-8-sig')
     return {k:html.unescape(x).replace('\r','').replace('\t','\\t').replace('\n','\\n') for k,x in re.findall(r'(?s)<data name="([^"]*)".*?<value>(.*?)</value>',t)}
 def rows(name): return [l.split('|') for l in (here/name).read_text(encoding='utf-8').splitlines() if l and l[0]!='#']
+names=[l.split('\t') for l in (here/'game_letters.txt').read_text(encoding='utf-8').splitlines() if l[0]!='#']
+def port():  # also alone: make_game.py port
+    for i,locale in enumerate(LOCALES+('de-de','fr-fr','it-it','ja-jp','ko-kr','zh-cht')):
+        lines=[f'{r[0]}\t{r[i+1]}' for r in rows('port.txt')]
+        lines=[f'# {c}' for l,c in names+[('zh-chs',''.join(sorted({c for c in (out/'game-zh-chs.txt').read_text(encoding='utf-8') if ord(c)>=0x2000})))] if l==locale]+lines  # read only as letters, by the fonts of the launcher
+        (out/f'port-{locale}.txt').write_text('# Menus of the port: English<TAB>text. Made by tools/languages/make_game.py.\n'+'\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
+port()
+if sys.argv[1:]==['port']: sys.exit()
 english={**read(pathlib.Path(sys.argv[1])/'en-us.resx'),**read(pathlib.Path(sys.argv[2])/'en-us.resx')}
 game={r[0]:r[1:] for r in rows('game.txt')}
 same={english[k]:v for k,v in game.items() if k in english}  # another key with the same words
@@ -64,7 +72,5 @@ for i,locale in enumerate(LOCALES):
         if not m: print('no text',k); continue
         mine.append(f'{k}\t'+ANY[i].format(LEVEL[m[1]][i])+('' if i==3 else ' ')+COUNT[i].format(m[2],KIND[m[3]][i]))
     (out/f'reworked-{locale}.txt').write_text('# Texts of Reworked: key<TAB>value. Made by tools/languages/make_game.py.\n'+'\n'.join(mine)+'\n',encoding='utf-8',newline='\n')
-    port=[f'{r[0]}\t{r[i+1]}' for r in rows('port.txt')]
-    (out/f'port-{locale}.txt').write_text('# Menus of the port: English<TAB>text. Made by tools/languages/make_game.py.\n'+'\n'.join(port)+'\n',encoding='utf-8',newline='\n')
     print(locale,len(lines),'of',len(english),'+',len(mine),'of',len(base))
 if '-v' in sys.argv: print('\n'.join(f'{k}|{english[k]}' for k in missing))

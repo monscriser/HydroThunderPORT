@@ -19,6 +19,40 @@ struct Entry {
   std::size_t count;
 };
 
+// ---- 2.2.0 REWORKED ----
+inline constexpr Text k220Items[] = {
+  {"Equilíbrio dos barcos: no Profissional, no Especialista e na Insana, os barcos mais fracos, originais e de mod, recebem velocidade e aceleração para disputar de verdade. No Novato nada muda. Vale no Original e no Reworked.",
+   "Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.",
+   "Equilibrio de las lanchas: en Profesional, Experto y Demencial, las lanchas más débiles, originales y de mod, reciben velocidad y aceleración para competir de verdad. En Novato nada cambia. En Original y en Reworked."},
+  {"Na escolha do barco, as barras mostram em laranja o que a dificuldade acrescentou. O que você comprou na garagem continua em verde e soma por cima.",
+   "When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.",
+   "Al elegir la lancha, las barras muestran en naranja lo que añadió la dificultad. Lo que compraste en el garaje sigue en verde y se suma encima."},
+  {"Mods dentro do jogo: a lista agora rola para baixo, com dez barcos por vez e as barras de cada um.",
+   "Mods in the game: the list now goes down, ten boats at a time, with the bars of each one.",
+   "Mods dentro del juego: la lista ahora baja, con diez lanchas a la vez y las barras de cada una."},
+  {"Os barcos mais baixados aparecem primeiro, no launcher e no jogo, com o número de downloads.",
+   "The most downloaded boats come first, in the launcher and in the game, with the number of downloads.",
+   "Las lanchas más descargadas aparecen primero, en el launcher y en el juego, con el número de descargas."},
+  {"Launcher nos 13 idiomas do jogo, pelo idioma do sistema. Ainda dá para trocar na mão, e os menus do jogo não misturam mais inglês.",
+   "Launcher in the 13 languages of the game, by the language of the system. It can still be changed by hand, and the menus of the game no longer mix English.",
+   "Launcher en los 13 idiomas del juego, según el idioma del sistema. Aún se puede cambiar a mano, y los menús del juego ya no mezclan inglés."},
+  {"Botão Pedidos de barcos na aba Mods do jogo: abre os pedidos do site.",
+   "Boat requests button in the Mods tab of the game: it opens the requests of the site.",
+   "Botón Pedidos de lanchas en la pestaña Mods del juego: abre los pedidos del sitio."},
+  {"Até 100 barcos instalados ao mesmo tempo, e o jogo usa bem menos memória com muitos deles. Também não fecha mais no começo com muitos barcos.",
+   "Up to 100 boats installed at once, and the game uses much less memory with many of them. It also no longer closes at the start with many boats.",
+   "Hasta 100 lanchas instaladas a la vez, y el juego usa mucha menos memoria con muchas. Tampoco se cierra ya al empezar con muchas lanchas."},
+  {"Desafio do dia no Reworked: um por dia, 365 diferentes, com prêmio em créditos ou pontos de melhoria. Sete formam uma rodada, cada um mais difícil que o anterior. Dá para desligar em Jogo e trapaças.",
+   "Daily challenge in Reworked: one each day, 365 different ones, with credits or upgrade points. Seven make a round, each harder than the last. It can be turned off in Game and cheats.",
+   "Reto del día en Reworked: uno por día, 365 diferentes, con créditos o puntos de mejora. Siete forman una ronda, cada uno más difícil que el anterior. Se puede apagar en Juego y trucos."},
+  {"Avalie os barcos do site sem conta, no launcher e agora também dentro do jogo.",
+   "Rate the boats of the site without an account, in the launcher and now also inside the game.",
+   "Valora las lanchas del sitio sin cuenta, en el launcher y ahora también dentro del juego."},
+  {"Um sinal dourado no botão Reworked avisa quando o site tem um barco novo, até você ir ver. Dá para desligar.",
+   "A gold mark on the Reworked button tells when the site has a new boat, until you see it. It can be turned off.",
+   "Una señal dorada en el botón Reworked avisa cuando el sitio tiene una lancha nueva, hasta que la veas. Se puede apagar."},
+};
+
 // ---- 2.1.0 REWORKED ----
 inline constexpr Text k210Items[] = {
   {"Corrida em rede local no modo Original: em Multijogador, procure, crie ou entre numa partida pelo endereço, com código de sala se quiser. Trabalho de Xarishark.",
@@ -206,6 +240,7 @@ inline constexpr Text k100Items[] = {
 };
 
 inline constexpr Entry kNews[] = {
+  {{"2.2.0 REWORKED", "2.2.0 REWORKED", "2.2.0 REWORKED"}, {"", "", ""}, k220Items, std::size(k220Items)},
   {{"2.1.0 REWORKED", "2.1.0 REWORKED", "2.1.0 REWORKED"}, {"", "", ""}, k210Items, std::size(k210Items)},
   {{"2.0.0 REWORKED", "2.0.0 REWORKED", "2.0.0 REWORKED"}, {"", "", ""}, k200Items, std::size(k200Items)},
   {{"FINAL BUILD", "FINAL BUILD", "FINAL BUILD"}, {"12/11/2026", "2026-11-12", "12/11/2026"},

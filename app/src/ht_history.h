@@ -75,18 +75,20 @@ class History {
     if (!std::isfinite(speed) || speed > kMost) return;
     if (state_ == kWaiting) {
       if (speed < kOff) return;
-      state_ = kRunning; open_ = now_; ++boats_[now_].races;
+      state_ = kRunning; race_ = {}; open_ = now_; ++boats_[now_].races;
       if (!since_) since_ = std::time(nullptr);
       Save();
       return;
     }
     if (!whole) return;
     auto& b = boats_[now_];
-    b.seconds += seconds;
+    b.seconds += seconds; race_.seconds += seconds;
     if (gone > float(speed * seconds) * 3 + 2) return;  // put back on the course
-    b.metres += gone;
-    b.top = std::max(b.top, double(speed));
+    b.metres += gone; race_.metres += gone;
+    b.top = std::max(b.top, double(speed)); race_.top = std::max(race_.top, double(speed));
   }
+  struct Race { double metres = 0, top = 0, seconds = 0; };  // of the one going on, or the last
+  Race Last() { std::lock_guard guard(lock_); return race_; }
   void Finish(int place) {  // 0: first; the official one
     std::lock_guard guard(lock_);
     if (state_ != kRunning) return;
@@ -126,6 +128,7 @@ class History {
   std::string open_, now_;
   int64_t since_ = 0;
   State state_ = kNone;
+  Race race_;
   float x_ = 0, y_ = 0;
   bool placed_ = false;
 };

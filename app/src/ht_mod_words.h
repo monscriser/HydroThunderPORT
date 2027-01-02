@@ -4,7 +4,10 @@
 #include <string>
 #include <string_view>
 
+#include "ht_say.h"
+
 namespace ht::mods {
+inline constexpr const char* kVoteRefused[3] = {"O site não aceitou essa nota. Cada barco recebe uma nota por conexão, e ninguém avalia o próprio barco.", "The site did not take that rating. A boat gets one rating from each connection, and nobody rates their own boat.", "El sitio no aceptó esa nota. Cada barco recibe una nota por conexión y nadie valora su propio barco."};
 struct Word { const char *code, *pt, *en, *es; };
 inline constexpr Word kWords[] = {
     {"zip-damaged", "O ZIP está danificado ou incompleto. Baixe ou copie de novo.", "The ZIP is damaged or incomplete. Download or copy it again.", "El ZIP está dañado o incompleto. Descárgalo o cópialo de nuevo."},
@@ -36,6 +39,7 @@ inline constexpr Word kWords[] = {
     {"mod-vertices", "O modelo tem detalhes demais e não pôde ser reduzido.", "The model has too much detail and could not be reduced.", "El modelo tiene demasiados detalles y no se pudo reducir."},
     {"mod-game-files", "Os arquivos do jogo não puderam ser lidos.", "The game files could not be read.", "No se pudieron leer los archivos del juego."},
     {"no-game", "Prepare o jogo primeiro, em Configurações > Jogo e DLC.", "Prepare the game first, in Settings > Game and DLC.", "Prepara el juego primero, en Configuración > Juego y DLC."},
+    {"mod-full", "Você já tem 100 barcos instalados, o máximo ao mesmo tempo. Apague um para instalar outro.", "You already have 100 boats, the most at once. Remove one to install another.", "Ya tienes 100 barcos instalados, el máximo a la vez. Borra uno para instalar otro."},
     {"id-taken", "Outro mod já usa o código deste barco.", "Another mod already uses this boat's id.", "Otro mod ya usa el código de este barco."},
     {"folder-create", "Não foi possível criar a pasta MODS ao lado do jogo.", "The MODS folder beside the game could not be created.", "No se pudo crear la carpeta MODS junto al juego."},
     {"folder-write", "A pasta MODS ou a de configurações não permite gravação. Mova o jogo para uma pasta sua, como Documentos.", "The MODS folder or the settings folder cannot be written. Move the game to a folder of yours, such as Documents.", "La carpeta MODS o la de configuración no permite escritura. Mueve el juego a una carpeta tuya, como Documentos."},
@@ -76,20 +80,22 @@ inline std::string Reason(const std::string& code, int lang) {
   const auto cut = code.find(':');
   const std::string_view key = std::string_view(code).substr(0, cut);
   for (const auto& w : kWords)
-    if (key == w.code) return std::string(lang == 1 ? w.en : lang == 2 ? w.es : w.pt) + (cut == code.npos ? "" : " (" + code.substr(cut + 1) + ").");
+    if (key == w.code) return std::string(Say(w.pt, w.en, w.es, lang)) + (cut == code.npos ? "" : " (" + code.substr(cut + 1) + ").");
   return code;
 }
 inline std::string ShapeName(const std::string& shape, int lang) {
-  if (shape == "DeepV") return lang == 1 ? "Deep V" : "V profundo";
-  if (shape == "Catamaran") return lang == 1 ? "Catamaran" : lang == 2 ? "Catamarán" : "Catamarã";
-  if (shape == "Flatbottom") return lang == 1 ? "Flat bottom" : lang == 2 ? "Fondo plano" : "Fundo plano";
+  if (shape == "DeepV") return Say("V profundo", "Deep V", "V profundo", lang);
+  if (shape == "Catamaran") return Say("Catamarã", "Catamaran", "Catamarán", lang);
+  if (shape == "Flatbottom") return Say("Fundo plano", "Flat bottom", "Fondo plano", lang);
   return shape;
 }
+// The hull of a boat of the site, which writes it in Portuguese.
+inline std::string HullName(const std::string& hull, int lang) { return hull == "V profundo" ? ShapeName("DeepV", lang) : hull == "Catamarã" ? ShapeName("Catamaran", lang) : hull == "Fundo chato" || hull == "Fundo plano" ? ShapeName("Flatbottom", lang) : hull; }
 // The rarity of a skin, in words: the colour alone does not say it.
 inline std::string TierName(std::string_view tier, int lang) {
-  if (tier == "common") return lang == 1 ? "Common" : lang == 2 ? "Común" : "Comum";
-  if (tier == "epic") return lang == 1 ? "Epic" : "Épica";
-  if (tier == "legendary") return lang == 1 ? "Legendary" : lang == 2 ? "Legendaria" : "Lendária";
+  if (tier == "common") return Say("Comum", "Common", "Común", lang);
+  if (tier == "epic") return Say("Épica", "Epic", "Épica", lang);
+  if (tier == "legendary") return Say("Lendária", "Legendary", "Legendaria", lang);
   return {};
 }
 }  // namespace ht::mods

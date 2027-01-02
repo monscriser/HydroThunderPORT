@@ -15,6 +15,7 @@
 
 #include "ht_button_icons.h"
 #include "ht_launcher_view.h"
+#include "ht_say.h"
 #include "ht_theme.h"
 
 #include <algorithm>
@@ -146,7 +147,7 @@ inline std::string Label(const std::string& key, int lang) {
       {"Down", "Seta baixo", "Down arrow", "Flecha abajo"},
   };
   for (const auto& n : kNames) {
-    if (key == n.key) return lang == 1 ? n.en : lang == 2 ? n.es : n.pt;
+    if (key == n.key) return ht::Say(n.pt, n.en, n.es, lang);
   }
   return buttons::KeyCap(key);
 }
@@ -178,7 +179,7 @@ class Editor {
   }
   // Returns true when a key changed. `lang`: 0 pt, 1 en, 2 es. `pad`: the family of controller shown beside the actions.
   bool Draw(Binds& binds, int lang, float scale, buttons::Kind pad) {
-    const auto tr = [lang](const char* pt, const char* en, const char* es) { return lang == 1 ? en : lang == 2 ? es : pt; };
+    const auto tr = [lang](const char* pt, const char* en, const char* es) { return ht::Say(pt, en, es, lang); };
     bool changed = false;
     ImGuiIO& io = ImGui::GetIO();
     // While waiting for a key, keyboard navigation is off: otherwise Space/Enter would
@@ -280,7 +281,7 @@ class Editor {
 
   // Keys in use are blue. A click on one starts changing it; while a new key is awaited, a click picks it.
   bool DrawMap(Binds& binds, int lang, float scale) {
-    const auto tr = [lang](const char* pt, const char* en, const char* es) { return lang == 1 ? en : lang == 2 ? es : pt; };
+    const auto tr = [lang](const char* pt, const char* en, const char* es) { return ht::Say(pt, en, es, lang); };
     struct Key {
       const char* name;  // nullptr: a key the game cannot use, with its text in `cap`
       float units = 1;

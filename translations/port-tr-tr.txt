@@ -655,3 +655,1020 @@ No match answers there. Is it open? Does the firewall there let the game through
 You are the host now. The code stays the same.	Artık maçı sen yönetiyorsun. Kod aynı kalır.
 Give it to the players you want in the match.	Maçta istediğin oyunculara ver.
 Could not join	Katılınamadı
+Most downloaded	En çok indirilenler
+downloads	indirme
+download	indirme
+Up and down: another boat.  Sides: category.  LB and RB: a page.	Yukarı ve aşağı: tekne.  Yanlar: kategori.  LB ve RB: sayfa.
+Up and down: another boat.  LB and RB: a page.	Yukarı ve aşağı: tekne.  LB ve RB: sayfa.
+Speed	Hız
+Air	Hava
+Nitro	Nitro
+In use	Kullanımda
+To review	Gözden geçir
+Other version	Diğer sürüm
+New version	Yeni sürüm
+Can come back	Geri getirilebilir
+With a problem	Sorunlu
+ORDER	SIRALA
+SEARCH	ARA
+INSTALL	KUR
+LOOK AGAIN	YENİLE
+DOWNLOAD AGAIN	YENİDEN İNDİR
+DELETE ALL	TÜMÜNÜ SİL
+USE THIS	BUNU KULLAN
+new	yeni
+for another boat	başka tekne için
+for other boats	başka tekneler için
+of a boat to be installed	kurulmamış bir tekne için
+of boats to be installed	kurulmamış tekneler için
+was already here	zaten vardı
+were already here	zaten vardı
+refused	reddedildi
+The model of this boat could not be opened to write on it.	Yazı yazmak için bu teknenin modeli açılamadı.
+is already on the hull.\nTo move or resize it: Stickers, Move it.	zaten gövdede.\nTaşımak veya boyutlandırmak için: Çıkartmalar, Taşı.
+No flat side was found on this hull for the name.\nUse Stickers, Write to put the words where you like.	Bu gövdede ad için düz bir yan bulunamadı.\nYazıyı istediğiniz yere koymak için: Çıkartmalar, Yaz.
+written on both sides of the hull and saved.	gövdenin iki yanına yazıldı ve kaydedildi.
+written on one side of the hull and saved.	gövdenin bir yanına yazıldı ve kaydedildi.
+To move it: Stickers, Move it.	Taşımak için: Çıkartmalar, Taşı.
+Turns the boat 90 degrees at a time, if the bow is wrong.	Pruva yanlışsa tekneyi 90 derece döndürür.
+The size of the whole boat. The boats of the game have about 7 metres.	Teknenin tüm boyutu. Oyunun tekneleri yaklaşık 7 metredir.
+Raises or lowers the hull. The blue sheet is the water.	Gövdeyi yükseltir veya alçaltır. Mavi düzlem sudur.
+Changes collisions and how it cuts the water. Strength and points stay.	Çarpışmaları ve suyu yarışını değiştirir. Güç ve puanlar kalır.
+Opens the parts of the turbo little by little, to check the nozzles.	Memeleri denetlemek için turbo parçalarını yavaş yavaş açar.
+Confirmed: no flame. The boost keeps working.	Onaylandı: alev yok. Turbo çalışmayı sürdürür.
+The picked nozzle is yellow in the picture.	Seçilen meme resimde sarıdır.
+Sideways	Yana
+Moves the nozzle to the left or the right of the boat.	Memeyi teknenin soluna veya sağına taşır.
+Forward	İleri
+Moves the nozzle towards the bow or the stern.	Memeyi pruvaya veya kıça doğru taşır.
+Raises or lowers the nozzle.	Memeyi yükseltir veya alçaltır.
+Points the flame to a side.	Alevi yana yöneltir.
+Points the flame up or down.	Alevi yukarı veya aşağı yöneltir.
+The width of the flame.	Alevin genişliği.
+The part that carries the nozzle as it moves. The hull does not move.	Memeyi hareketle taşıyan parça. Gövde oynamaz.
+-  official	-  resmî
+Rated	Puan
+of 5	/ 5
+vote	oy
+votes	oy
+The ZIP brings more than one model: see each one and choose.	ZIP birden çok model içeriyor: bakın ve seçin.
+Make it a boat apart	Ayrı bir tekne yap
+It stops being a version of another boat and has its own garage again.	Başka bir teknenin sürümü olmaktan çıkar, kendi garajına döner.
+New version of...	Şunun yeni sürümü...
+Says which boat this model replaces, to keep its garage.	Garajı korumak için bu modelin hangi teknenin yerini aldığını belirtir.
+Use as a new version	Yeni sürüm olarak kullan
+Use this version	Bu sürümü kullan
+This boat has more than one file in the folder; this one is used.	Klasörde bu teknenin birden çok dosyası var; bu kullanılıyor.
+Makes the boat with the model in the picture.	Resimdeki modelle tekneyi oluşturur.
+Sticks: turn.  RT and LT: closer and away.	Çubuklar: döndür.  RT ve LT: yakınlaş ve uzaklaş.
+Name, author or hull. Empty shows them all.	Ad, yapan veya gövde. Boşsa hepsi görünür.
+The game looks in Downloads, on the desktop and beside the game.	Oyun İndirilenler'e, masaüstüne ve kendi klasörüne bakar.
+It is in:	Yeri:
+The file stays where it is. It is checked before it goes in the game.	Dosya yerinde kalır. Oyuna girmeden önce denetlenir.
+Checks the whole file and makes the boat or the paint ready.	Tüm dosyayı denetler, tekneyi veya boyayı hazırlar.
+Use it after you download or copy a file.	Bir dosya indirdikten veya kopyaladıktan sonra kullanın.
+No boat removed	Kaldırılan tekne yok
+It can be downloaded again.	Yeniden indirilebilir.
+Looking on the site...	Sitede aranıyor...
+Not on the site now. To bring it back, install its ZIP.	Şu anda sitede yok. Geri getirmek için ZIP dosyasını kurun.
+The boat comes back with the paint and the upgrades it had.	Tekne eski boyası ve yükseltmeleriyle döner.
+Paint received	Boya alındı
+Boat:	Tekne:
+picture did not come along and stays empty.	resim gelmedi ve boş kalır.
+You do not have this boat yet. The paint is kept and shows up once it is installed.	Bu tekne sizde henüz yok. Boya saklanır ve tekne kurulunca görünür.
+Keep as a new one	Yeni olarak sakla
+It goes to My paints, in the garage of the boat.	Teknenin garajında Boyalarım'a gider.
+Replace mine	Benimkini değiştir
+You already have a paint with this name on this boat.	Bu teknede bu adda bir boyanız zaten var.
+Replace your paint	Değiştirilecek boyanız:
+with this one?	. Onaylıyor musunuz?
+See the boat on the site	Tekneyi sitede gör
+Keeps the paint and shows its boat to install.	Boyayı saklar ve kurulacak teknesini gösterir.
+Opening the boat...	Tekne açılıyor...
+Left stick: aim. A: puts the nozzle. B: gives up.	Sol çubuk: nişan. A: memeyi koy. B: vazgeç.
+Right stick: turn. RT and LT: closer and away. X: turbo.	Sağ çubuk: döndür. RT ve LT: yakınlaş ve uzaklaş. X: turbo.
+Where the flame of the turbo comes out: move, add, mirror and delete.	Turbo alevinin çıktığı yer: taşı, ekle, aynala ve sil.
+Everything goes back to what the game detected. Undo brings it back.	Her şey oyunun algıladığına döner. Geri al eski hâline getirir.
+Keeps the corrections and makes the boat again.	Düzeltmeleri saklar ve tekneyi yeniden oluşturur.
+Aim at the nozzle with the left stick and press A.	Sol çubukla memeye nişan alın ve A'ya basın.
+Makes one like it on the other side of the boat.	Teknenin öbür yanına aynısını koyar.
+Takes the picked nozzle off. Undo brings it back.	Seçilen memeyi kaldırır. Geri al geri getirir.
+Takes them all off. The boost keeps working.	Hepsini kaldırır. Turbo çalışmayı sürdürür.
+This boat has no such page.	Bu teknenin böyle bir sayfası yok.
+The browser could not be opened. The address is:	Tarayıcı açılamadı. Adres:
+Desktop	Masaüstü
+Folder of the game	Oyun klasörü
+Wait for this to end:	Bitmesini bekleyin:
+The address of the site is turned off in the options.	Sitenin adresi seçeneklerde kapalı.
+There is no other mod boat, installed or removed.	Kurulu veya kaldırılmış başka mod teknesi yok.
+This boat is not on the site now. If you have its ZIP, use Install a ZIP.	Bu tekne şu anda sitede yok. ZIP dosyası sizdeyse ZIP kur'u kullanın.
+No connection to the site now. Leave Mods and come in again to retry.	Şu anda siteye bağlantı yok. Mods'tan çıkıp yeniden girin.
+was kept. Use it in the garage of the boat, in My paints.	saklandı. Teknenin garajında, Boyalarım'da kullanın.
+The limit is 8 nozzles.	Sınır 8 memedir.
+Pick a nozzle in the first line.	İlk satırdan bir meme seçin.
+The boat could not be opened.	Tekne açılamadı.
+The aim was not over the boat.	Nişan teknenin üzerinde değildi.
+V-Sync	Dikey eşitleme
+Achievement options	Başarım seçenekleri
+Notices, sound and prizes of the achievements.	Başarımların bildirimleri, sesi ve ödülleri.
+Notices and sound of the achievements.	Başarımların bildirimleri ve sesi.
+Does not fit the free memory of this GPU. The most now is	Ekran kartının boş belleğine sığmıyor. Şu anki en büyük boyut:
+Those larger than the screen are drawn again at that size, not stretched.	Ekrandan büyükler o boyutta yeniden çizilir, esnetilmez.
+Left stick or WASD: move	Sol çubuk veya WASD: hareket
+Right stick or mouse drag: look	Sağ çubuk veya fareyle sürükle: bak
+RT and LT, or E and Q: up and down	RT ve LT veya E ve Q: yukarı ve aşağı
+RB and LB, or C and Z: tilt. Shift: faster	RB ve LB veya C ve Z: eğ. Shift: daha hızlı
+The last picture is still being kept.	Son fotoğraf hâlâ kaydediliyor.
+Pictures need the native Vulkan renderer.	Fotoğraflar yerel Vulkan işleyicisini gerektirir.
+Not enough free memory for that size. Changed to:	Bu boyut için boş bellek yetersiz. Değiştirildi:
+The picture could not be taken. Try again.	Fotoğraf çekilemedi. Yeniden deneyin.
+Kept in FOTOS:	FOTOS klasörüne kaydedildi:
+It could not be written. Check the free space on the disk.	Yazılamadı. Diskteki boş alanı denetleyin.
+Futuristic	Fütüristik
+Anime	Anime
+Pirate	Korsan
+Racing	Yarış
+Military	Askerî
+Classic	Klasik
+Animals	Hayvanlar
+Horror	Korku
+Movies and games	Filmler ve oyunlar
+Other	Diğer
+Deep V	Derin V
+Catamaran	Katamaran
+Flat bottom	Düz taban
+Common	Sıradan
+Epic	Epik
+Legendary	Efsanevi
+skins	boya
+, free	, ücretsiz
+to	-
+credits each	kredi (her biri)
+Downloading	İndiriliyor:
+Checking	Denetleniyor:
+is ready. Restart the game to race with it.	hazır. Onunla yarışmak için oyunu yeniden başlatın.
+Preparing	Hazırlanıyor:
+Checking the boats...	Tekneler denetleniyor...
+The hull changed since this paint:	Bu boyadan sonra gövde değişti:
+stickers moved,	çıkartma taşındı,
+without a place.	yersiz kaldı.
+Pictures that did not come:	Gelmeyen resimler:
+Made on another skin.	Başka bir boya üzerinde yapılmış.
+Space	Boşluk
+Enter	Enter
+Backspace	Backspace
+Left arrow	Sol ok
+Right arrow	Sağ ok
+Up arrow	Yukarı ok
+Down arrow	Aşağı ok
+The ZIP is damaged or incomplete. Download or copy it again.	ZIP bozuk veya eksik. Yeniden indirin veya kopyalayın.
+The ZIP is too large (at most 256 MB and 512 files).	ZIP çok büyük (en çok 256 MB ve 512 dosya).
+The ZIP has paths that leave its own folder. Refused for safety.	ZIP'te kendi klasörünün dışına çıkan yollar var. Güvenlik için reddedildi.
+The ZIP has links instead of files. Refused for safety.	ZIP'te dosya yerine bağlantı var. Güvenlik için reddedildi.
+The ZIP has the same file twice.	ZIP'te aynı dosya iki kez var.
+The ZIP has programs or scripts. Boat mods carry only a model and pictures.	ZIP'te program veya betik var. Tekne modlarında yalnızca model ve resim olur.
+The paint file is too large or could not be read.	Boya dosyası çok büyük veya okunamadı.
+The paint file is damaged or has something that does not belong in a paint. Nothing was changed.	Boya dosyası bozuk veya boyaya ait olmayan bir şey içeriyor. Hiçbir şey değişmedi.
+Paints only work in Reworked mode. Change the mode in the launcher and drop the file again.	Boyalar yalnızca Reworked modunda çalışır. Başlatıcıda modu değiştirip dosyayı yeniden bırakın.
+You already have this paint.	Bu boya sizde zaten var.
+There is no .glb model in the ZIP.	ZIP'te .glb modeli yok.
+The ZIP only has a .blend file. In Blender, export it as binary glTF (.glb) and put it in the ZIP.	ZIP'te yalnızca .blend dosyası var. Blender'da ikili glTF (.glb) olarak dışa aktarıp ZIP'e koyun.
+The ZIP has more than one model. Choose which one to use.	ZIP'te birden çok model var. Hangisinin kullanılacağını seçin.
+The ZIP has more than one mod.json. Each ZIP carries one boat.	ZIP'te birden çok mod.json var. Her ZIP bir tekne taşır.
+mod.json could not be read.	mod.json okunamadı.
+This mod was made for a newer version of the game.	Bu mod oyunun daha yeni bir sürümü için yapılmış.
+The model named in mod.json is not in the ZIP.	mod.json'da adı geçen model ZIP'te yok.
+The boat's id in mod.json is not valid.	mod.json'daki tekne kodu geçersiz.
+mod.json gives a direction the game does not know.	mod.json oyunun bilmediği bir yön veriyor.
+The boat is too small or too large. Its length has to be between 2.5 and 20 metres.	Tekne çok küçük veya çok büyük. Uzunluğu 2,5 ile 20 metre arasında olmalı.
+The model has no volume.	Modelin hacmi yok.
+The ZIP is of another boat or another version. Nothing was replaced.	ZIP başka bir teknenin veya sürümün. Hiçbir şey değiştirilmedi.
+The model asked for too much memory and could not be analysed.	Model çok fazla bellek istedi ve incelenemedi.
+The model has too many moving parts (at most 55).	Modelde çok fazla hareketli parça var (en çok 55).
+The hull for collisions and water could not be made.	Çarpışma ve su için gövde oluşturulamadı.
+The model has too many parts for the paint sheet.	Modelin parçaları boya sayfası için çok fazla.
+The model has too much detail and could not be reduced.	Model çok ayrıntılı ve sadeleştirilemedi.
+The game files could not be read.	Oyun dosyaları okunamadı.
+Prepare the game first, in Settings > Game and DLC.	Önce oyunu hazırlayın: Ayarlar > Oyun ve DLC.
+Another mod already uses this boat's id.	Bu teknenin kodunu başka bir mod kullanıyor.
+The MODS folder beside the game could not be created.	Oyunun yanında MODS klasörü oluşturulamadı.
+The MODS folder or the settings folder cannot be written. Move the game to a folder of yours, such as Documents.	MODS veya ayarlar klasörüne yazılamıyor. Oyunu Belgeler gibi kendi klasörünüze taşıyın.
+There is not enough free disk space for this boat.	Bu tekne için diskte yeterli boş alan yok.
+The download did not finish. Check the connection and try again.	İndirme tamamlanmadı. Bağlantıyı denetleyip yeniden deneyin.
+The downloaded file is not the size the site says. Nothing was installed.	İndirilen dosya sitenin bildirdiği boyutta değil. Hiçbir şey kurulmadı.
+The downloaded file is not the one published on the site. Nothing was installed.	İndirilen dosya sitede yayımlananla aynı değil. Hiçbir şey kurulmadı.
+The site did not give all that is needed to install this boat safely.	Site bu tekneyi güvenle kurmak için gereken her şeyi vermedi.
+The .glb model is damaged.	.glb modeli bozuk.
+The .glb model is empty.	.glb modeli boş.
+The model is too heavy.	Model çok ağır.
+The model needs files from outside. Export everything inside a single .glb.	Model dış dosyalara bağlı. Her şeyi tek bir .glb içinde dışa aktarın.
+The model uses compression (Draco or Meshopt). Export it without compression.	Model sıkıştırma kullanıyor (Draco veya Meshopt). Sıkıştırmasız dışa aktarın.
+A texture of the model could not be read. Use PNG or JPEG.	Modelin bir dokusu okunamadı. PNG veya JPEG kullanın.
+The model uses a deforming skeleton. Animate the parts as separate objects.	Model şekil değiştiren iskelet kullanıyor. Parçaları ayrı nesneler olarak canlandırın.
+The model uses a kind of mesh the game does not read. Export it as triangles.	Model oyunun okumadığı bir ağ türü kullanıyor. Üçgen olarak dışa aktarın.
+The model's animation is damaged.	Modelin animasyonu bozuk.
+No turbo nozzle found. The boost works, but without the flame at the nozzle.	Turbo memesi bulunamadı. Turbo çalışır, ama alev çıkmaz.
+The nozzles were guessed from the shape of the boat. Check that they are right.	Memeler teknenin şeklinden tahmin edildi. Doğru olduklarını denetleyin.
+The package names a nozzle the model does not have	Pakette modelde olmayan bir meme var
+Nozzle with something in front of it, turned off	Önü kapalı meme, kapatıldı
+Nozzle mark away from the metal, turned off	Metalden uzak meme işareti, kapatıldı
+The mark of the wake is not a nozzle, turned off	Dümen suyu işareti meme değil, kapatıldı
+A nozzle mark of the package was wrong. The place was corrected from the shape of the boat.	Paketteki bir meme işareti yanlıştı. Yeri teknenin şekline göre düzeltildi.
+Nozzle that does not point astern, turned off	Arkaya bakmayan meme, kapatıldı
+The pieces of each skin could not be told apart. Whoever made the mod has to correct the model.	Boyaların parçaları ayırt edilemedi. Modu yapan modeli düzeltmeli.
+The skins of this boat were made for a newer version of the game. Only the first is shown.	Bu teknenin boyaları oyunun yeni bir sürümü için. Yalnızca ilki görünür.
+The list of skins of the model does not match its paints. Only the first is shown.	Modelin boya listesi boyalarıyla uyuşmuyor. Yalnızca ilki görünür.
+Two skins of the model have the same code, or one is missing. Only the first is shown.	İki boyanın kodu aynı veya biri eksik. Yalnızca ilki görünür.
+A skin of the model has an unknown rarity. Only the first is shown.	Bir boyanın nadirliği bilinmiyor. Yalnızca ilki görünür.
+A turbo animation of a skin is missing, or two have the same name. Only the first is shown.	Bir boyanın turbo animasyonu eksik veya iki tanesi aynı adda. Yalnızca ilki görünür.
+The size was guessed. Check that it is right.	Boyut tahmin edildi. Doğru olduğunu denetleyin.
+The parts that take paint were chosen by the area of each material.	Boyanan parçalar her malzemenin alanına göre seçildi.
+Open as it is	Olduğu gibi aç
+Use safe video	Güvenli görüntüyü kullan
+The game could not open the last few times. Safe video uses 720p in a window, without effects. Saves and other options stay the same.	Oyun son birkaç seferde açılamadı. Güvenli görüntü 720p pencere kullanır, efektsizdir. Kayıtlar ve diğer seçenekler aynı kalır.
+no save yet	henüz kayıt yok
+Autopilot	Otopilot
+On: it races the tracks left. L3 + R3 turns it off.	Açık: kalan parkurları yarışır. L3 + R3 kapatır.
+On: it drives, you choose the tracks. L3 + R3 turns it off.	Açık: o sürer, parkurları sen seçersin. L3 + R3 kapatır.
+Off.	Kapalı.
+Done: the end of the list.	Bitti: listenin sonu.
+Enter a list of tracks or a race and press L3 + R3.	Bir parkur listesine ya da yarışa gir ve L3 + R3'e bas.
+%d on screen (%d generated)	ekranda %d (%d üretilen)
+Frame generation is not running	Kare üretimi çalışmıyor
+worst frame %.1f ms	en kötü kare %.1f ms
+Footer	Alt bilgi
+Flames	Alevler
+Blue flames	Mavi alevler
+Green flames	Yeşil alevler
+Purple flames	Mor alevler
+Long flames	Uzun alevler
+Blue lightning	Mavi şimşek
+Purple lightning	Mor şimşek
+Golden lightning	Altın şimşek
+Water splash	Su sıçraması
+Lava splash	Lav sıçraması
+Ink	Mürekkep
+Smoke	Duman
+Claws	Pençeler
+Shark mouth	Köpekbalığı ağzı
+Beast eye	Canavar gözü
+Tribal blade	Tribal bıçak
+Twin tribal	Çift tribal
+Tribal wave	Tribal dalga
+Maori sun	Maori güneşi
+Wing	Kanat
+Waves	Dalgalar
+Scales	Pullar
+Skull	Kafatası
+Compass rose	Pusula gülü
+Anchor	Çapa
+Trident	Üç dişli mızrak
+Shark	Köpekbalığı
+Star	Yıldız
+Bolt	Yıldırım
+Stripes	Şeritler
+Checkers	Damalı
+Chevrons	Ok şeritleri
+Crown	Taç
+Brazil	Brezilya
+Portugal	Portekiz
+Argentina	Arjantin
+Uruguay	Uruguay
+Paraguay	Paraguay
+Chile	Şili
+Colombia	Kolombiya
+Peru	Peru
+United States	ABD
+Canada	Kanada
+Jamaica	Jamaika
+United Kingdom	Birleşik Krallık
+Ireland	İrlanda
+France	Fransa
+Spain	İspanya
+Italy	İtalya
+Germany	Almanya
+Netherlands	Hollanda
+Belgium	Belçika
+Switzerland	İsviçre
+Austria	Avusturya
+Sweden	İsveç
+Norway	Norveç
+Denmark	Danimarka
+Finland	Finlandiya
+Poland	Polonya
+Czechia	Çekya
+Ukraine	Ukrayna
+Greece	Yunanistan
+Turkey	Türkiye
+Japan	Japonya
+South Korea	Güney Kore
+China	Çin
+India	Hindistan
+Australia	Avustralya
+South Africa	Güney Afrika
+Nigeria	Nijerya
+Cape Verde	Yeşil Burun
+Israel	İsrail
+Russia	Rusya
+Action	Eylem
+Key	Tuş
+Alternative	Alternatif
+Press a key...	Bir tuşa bas...
+Restore defaults	Varsayılanlara dön
+Blue keys have an action. Click one to change it.	Mavi tuşların bir eylemi var. Değiştirmek için tıkla.
+press the new key or pick it on the drawing. Esc cancels.	yeni tuşa bas ya da çizimden seç. Esc iptal eder.
+Correct the boat	Tekneyi düzelt
+error	hata
+check	kontrol et
+Install ZIP...	ZIP kur...
+Get ready boats in the Discover tab or drag a ZIP onto this window.	Keşfet sekmesinden hazır tekne al ya da bir ZIP'i bu pencereye sürükle.
+See the boats of the site	Sitedeki tekneleri gör
+Open MODS folder	MODS klasörünü aç
+Send a boat	Tekne gönder
+You can also drag the ZIP of a boat or a paint onto this window or copy it to the MODS folder.	Bir tekne ya da boya ZIP'ini bu pencereye sürükleyebilir veya MODS klasörüne kopyalayabilirsin.
+Paint, upgrades and settings are still kept. The ZIP was deleted.	Boya, yükseltmeler ve ayarlar duruyor. ZIP silindi.
+Delete all...	Hepsini sil...
+Delete all	Hepsini sil
+Paint, upgrades, settings and statistics do not come back, nor the credits spent on it.	Boya, yükseltmeler, ayarlar ve istatistikler geri gelmez, harcanan krediler de.
+Keep	Sakla
+No connection to the site. This is the last whole list; to install, try again online.	Siteye bağlantı yok. Bu son tam liste; kurmak için çevrimiçi tekrar dene.
+The site sent only part of the list. The missing boats can be seen but not installed now.	Site listenin yalnızca bir kısmını gönderdi. Eksik tekneler görülebilir ama şu an kurulamaz.
+The best rated come first. Each boat has 60 days to get 10 ratings and stay on the site.	En yüksek puanlılar önce gelir. Her teknenin sitede kalmak için 60 günde 10 puan alması gerekir.
+The most downloaded come first. Each boat has 60 days to get 10 ratings and stay on the site.	En çok indirilenler önce gelir. Her teknenin sitede kalmak için 60 günde 10 puan alması gerekir.
+No boat with this filter.	Bu filtreyle tekne yok.
+Drag to turn, use the wheel to come closer. Correct only what is wrong.	Döndürmek için sürükle, yaklaşmak için tekerleği kullan. Yalnızca yanlış olanı düzelt.
+Leave without saving	Kaydetmeden çık
+Unlink account	Hesap bağlantısını kes
+Link account to rate	Puanlamak için hesabı bağla
+Search by name, author or hull	Ada, yapana ya da gövdeye göre ara
+All categories	Tüm kategoriler
+Best rated first	Önce en yüksek puanlılar
+Account of the site:	Site hesabı:
+Cancel	İptal
+is ready. It is in the boat selection of the game.	hazır. Oyundaki tekne seçiminde.
+Review the thrusters. The boat works; check the nozzles in Set up.	İticileri gözden geçir. Tekne çalışıyor; memeleri Ayarla'dan kontrol et.
+Choose the model...	Modeli seç...
+It is a new version of...	Şunun yeni sürümü...
+Set up	Ayarla
+Previous version	Önceki sürüm
+Remove...	Kaldır...
+rated	puanı
+Low rating: it leaves the site unless it improves,	Düşük puan: iyileşmezse siteden kalkar,
+Approved so far,	Şimdilik onaylı,
+Being rated:	Puanlanıyor:
+ratings,	puan,
+last day	son gün
+days left	gün kaldı
+This boat is yours. The stars come from the other players.	Bu tekne senin. Yıldızları diğer oyuncular verir.
+star	yıldız
+stars	yıldız
+Remove rating	Puanı kaldır
+Give your rating	Puanını ver
+The code expired. Ask for another one.	Kodun süresi doldu. Yeni bir tane iste.
+The site did not take that rating. You cannot rate your own boat, and the boat has to be online.	Site bu puanı kabul etmedi. Kendi tekneni puanlayamazsın ve teknenin yayında olması gerekir.
+The link to the account of the site ended. Link it again to rate.	Site hesabıyla bağlantı sona erdi. Puanlamak için yeniden bağla.
+No connection to the site. The rating was not sent.	Siteye bağlantı yok. Puan gönderilmedi.
+Your boat left the site:	Teknen siteden kalktı:
+rating	puan
+ratings	puan
+The rating was too low: average	Puan çok düşüktü: ortalama
+of 5 in	/ 5, puan sayısı:
+It got	Aldığı:
+in 60 days and needed 10. You can publish it again.	60 günde; 10 gerekiyordu. Yeniden yayımlayabilirsin.
+Got it	Anladım
+Link to the account of the site	Site hesabına bağla
+So that each player votes only once, the stars are kept in your account of the site. You do this only once.	Her oyuncu bir kez oy versin diye yıldızlar site hesabında tutulur. Bunu yalnızca bir kez yaparsın.
+Click Open the site and confirm this code. To use your phone, open	Siteyi aç'a tıkla ve bu kodu onayla. Telefonla yapmak için şunu aç:
+and tap Ligar o launcher.	ve Launcher'ı bağla'ya dokun.
+Waiting for the confirmation... This window closes by itself.	Onay bekleniyor... Bu pencere kendiliğinden kapanır.
+Open the site	Siteyi aç
+No connection to the site.	Siteye bağlantı yok.
+Try again	Tekrar dene
+Asking the site for a code...	Siteden kod isteniyor...
+Remove boat	Tekneyi kaldır
+will be deleted from the MODS folder.	MODS klasöründen silinecek.
+Deletes the ZIP. Paint, upgrades, settings and statistics are kept for when it comes back.	ZIP'i siler. Boya, yükseltmeler, ayarlar ve istatistikler geri dönüşü için saklanır.
+Deletes all of the boat, with no way back: ZIP, paint, upgrades, settings and statistics. The credits spent on it do not come back.	Her şeyi geri dönüşsüz siler: ZIP, boya, yükseltmeler, ayarlar ve istatistikler. Harcanan krediler geri gelmez.
+Use this one	Bunu kullan
+Close	Kapat
+A new version of which boat?	Hangi teknenin yeni sürümü?
+This model brings no identification. Choose the boat it replaces: name, paint, upgrades and points go to it.	Bu modelde kimlik yok. Yerine geçtiği tekneyi seç: ad, boya, yükseltmeler ve puanlar ona geçer.
+(removed)	(kaldırıldı)
+picture of the author did not come along; that sticker stays empty.	yapanın resmi gelmedi; o çıkartma boş kalır.
+You do not have this boat yet. The paint is kept and shows up once it is installed; it does not unlock the boat.	Bu teknen henüz yok. Boya saklanır ve tekne kurulunca görünür; teknenin kilidini açmaz.
+Yes, replace	Evet, değiştir
+Stop turbo	Turboyu durdur
+Try the turbo	Turboyu dene
+Turbo opening: %.0f%%	Turbo açılması: %.0f%%
+Detected:	Algılanan:
+triangles	üçgen
+Turn 90°	90° döndür
+The hull changes collisions and how it cuts the water. The blue sheet is the surface. Strength, price and points do not change here.	Gövde çarpışmaları ve suyu kesişini değiştirir. Mavi düzlem su yüzeyidir. Güç, fiyat ve puanlar burada değişmez.
+Confirmed: no flame at a nozzle. The boost keeps working.	Onaylandı: memede alev yok. Takviye çalışmaya devam eder.
+Nozzles corrected by you.	Memeleri sen düzelttin.
+Nozzles found. Choose one to correct.	Memeler bulundu. Düzeltmek için birini seç.
+Click the nozzle...	Memeye tıkla...
+Confirm no flame	Alev olmadığını onayla
+Click the centre of the nozzle in the picture. The flame goes astern and follows the part.	Resimde memenin ortasına tıkla. Alev geriye çıkar ve parçayı izler.
+Hull (does not move)	Gövde (hareketsiz)
+Controls	Kontroller
+Opening the profile...	Profil açılıyor...
+The boats of the game could not be read.	Oyunun tekneleri okunamadı.
+Boats	Tekneler
+Maps and boats	Haritalar ve tekneler
+History	Geçmiş
+Players	Oyuncular
+Save changes	Değişiklikleri kaydet
+Discard	Vazgeç
+Undo edit	Düzenlemeyi geri al
+The last edit was undone.	Son düzenleme geri alındı.
+It could not be undone. Nothing changed.	Geri alınamadı. Hiçbir şey değişmedi.
+Puts the profile back as it was before the last saved edit. Until the next race.	Profili son kaydedilen düzenlemeden önceki haline getirir. Sonraki yarışa kadar.
+Insane	Çılgın
+Expert	Uzman
+Pro	Profesyonel
+Novice	Acemi
+The game is open: this is view only. Close the game to change something.	Oyun açık: yalnızca görüntüleme. Bir şey değiştirmek için oyunu kapat.
+The balance and the upgrades show up here once the game has been opened in Reworked.	Bakiye ve yükseltmeler, oyun Reworked modunda açıldıktan sonra burada görünür.
+Credits	Kredi
+Last difficulty	Son zorluk
+missing	eksik
+This boat is not installed. Paint, upgrades and history are still kept.	Bu tekne kurulu değil. Boya, yükseltmeler ve geçmiş duruyor.
+Painting...	Boyanıyor...
+< Turn	< Döndür
+Turn >	Döndür >
+It is the boat of the last race.	Son yarışın teknesi.
+Look	Görünüm
+Blue: what the boat has. Green: what you are adding. Orange: what you are taking.	Mavi: teknede olan. Yeşil: eklediğin. Turuncu: çıkardığın.
+Free points (all boats)	Serbest puanlar (tüm tekneler)
+All to the top	Hepsini en üste
+Factory	Fabrika
+As in the save	Kayıttaki gibi
+This neither spends nor gives back credits. It is noted as an adjustment of the editor.	Kredi harcamaz ve iade etmez. Düzenleyici ayarı olarak kaydedilir.
+Install the boat to change its look.	Görünümünü değiştirmek için tekneyi kur.
+Name of the boat	Teknenin adı
+Unlock this skin	Bu görünümü aç
+Unchecked, it costs %d credits in the game.	İşaretsizken oyunda %d kredi tutar.
+Unchecked, it depends on the challenge of the game.	İşaretsizken oyundaki mücadeleye bağlıdır.
+Use in the next race	Sonraki yarışta kullan
+Colours and stickers	Renkler ve çıkartmalar
+Detail	Detay
+Plain hull, without the drawings of the skin	Düz gövde, görünümün çizimleri olmadan
+Stickers:	Çıkartmalar:
+visible %d%%	görünürlük %d%%
+Factory paint	Fabrika boyası
+This skin already has 2 paints of yours. Pick one of them to change it.	Bu görünümde zaten 2 boyan var. Değiştirmek için birini seç.
+Name on the list of skins	Görünüm listesindeki ad
+New stickers are placed in the garage of the game.	Yeni çıkartmalar oyunun garajında yerleştirilir.
+None kept	Saklanan yok
+Pick a kept one...	Saklananlardan seç...
+Save as...	Farklı kaydet...
+Export...	Dışa aktar...
+Keep the paint	Boyayı sakla
+Name of the paint	Boyanın adı
+The paint could not be kept.	Boya saklanamadı.
+Send my pictures along (only if I may share them)	Resimlerimi de gönder (yalnızca paylaşma hakkım varsa)
+Send the name I gave the boat	Tekneye verdiğim adı gönder
+Make the ZIP	ZIP'i oluştur
+Maps and events	Haritalar ve etkinlikler
+Championships	Şampiyonalar
+(free)	(ücretsiz)
+Checking or unchecking here neither buys nor gives credits back. Free items stay open, so there is always a boat and a map to play.	Buradaki işaretler satın almaz, kredi iade etmez. Ücretsizler açık kalır; hep bir tekne ve harita olur.
+Nothing has happened in this profile yet.	Bu profilde henüz bir şey olmadı.
+Race prize	Yarış ödülü
+Purchase	Satın alma
+Free point	Serbest puan
+Achievement prize	Başarım ödülü
+Editor: balance	Düzenleyici: bakiye
+Editor: given	Düzenleyici: verildi
+Editor: taken	Düzenleyici: alındı
+Upgrade points	Yükseltme puanları
+Save read	Kayıt okundu
+Credits:	Kredi:
+given	verildi
+locked	kilitli
+Difficulty:	Zorluk:
+Next race:	Sonraki yarış:
+: name or paint	: ad ya da boya
+and	ve
+more	daha
+Changes the progress	İlerlemeyi değiştirir
+Changes only looks and choices	Yalnızca görünüm ve seçimleri değiştirir
+A copy of everything is kept first. It can be undone until the next race.	Önce her şeyin kopyası saklanır. Sonraki yarışa kadar geri alınabilir.
+Changes saved. The state before was kept.	Değişiklikler kaydedildi. Önceki durum saklandı.
+The profile changed while you were editing. It was read again; nothing was written.	Sen düzenlerken profil değişti. Yeniden okundu; hiçbir şey yazılmadı.
+The backup could not be made. Nothing changed.	Yedek alınamadı. Hiçbir şey değişmedi.
+It could not be written. The profile is back as it was.	Yazılamadı. Profil eski haline döndü.
+The update did not work. The previous version is back and nothing was lost.	Güncelleme başarısız. Önceki sürüm geri geldi, hiçbir şey kaybolmadı.
+First time in Reworked	Reworked'da ilk kez
+Reworked has a save of its own and starts from zero: boats, tracks and upgrades are bought with the credits won in it.	Reworked'un kendi kaydı vardır ve sıfırdan başlar: tekneler, parkurlar ve yükseltmeler orada kazanılan kredilerle alınır.
+The save of Original does not change. You can switch modes whenever you like.	Original kaydı değişmez. Modlar arasında istediğin zaman geçebilirsin.
+Start	Başla
+Reworked is ready, starting from zero.	Reworked hazır, sıfırdan başlıyor.
+credits	kredi
+· no progress yet	· henüz ilerleme yok
+Select a folder with the game and update already prepared. For original packages, use the Game/DLC/Update steps.	Oyunun ve güncellemenin hazır olduğu bir klasör seç. Özgün paketler için Oyun/DLC/Güncelleme adımlarını kullan.
+Game folder registered, no files copied:	Oyun klasörü kaydedildi, dosya kopyalanmadı:
+Diagnostics saved to:	Tanılama şuraya kaydedildi:
+Saves backup created in:	Kayıt yedeği şurada oluşturuldu:
+Saves imported. The previous saves were kept in save_backups.	Kayıtlar içe aktarıldı. Öncekiler save_backups içinde.
+Progress brought from the other mode. What you had here was copied to the backup folder first.	İlerleme diğer moddan getirildi. Buradakiler önce yedek klasörüne kopyalandı.
+Shortcut created. Open Steam: the game starts directly, skipping the launcher.	Kısayol oluşturuldu. Steam'i aç: oyun launcher'ı atlayıp doğrudan başlar.
+Shader cache cleared:	Gölgelendirici önbelleği temizlendi:
+files. It will be rebuilt in the next race; saves kept.	dosya. Sonraki yarışta yeniden oluşur; kayıtlar korunur.
+Xenia save imported. The previous save was kept in save_backups.	Xenia kaydı içe aktarıldı. Önceki kayıt save_backups içinde.
+DLC installed. It shows up in the game the next time it starts.	DLC kuruldu. Oyun bir sonraki açılışta gösterir.
+The data is already in that folder.	Veriler zaten o klasörde.
+Copying the data folder... please wait.	Veri klasörü kopyalanıyor... lütfen bekle.
+Folder changed. The data already there will be used; the previous folder was not changed.	Klasör değişti. Oradaki veriler kullanılacak; önceki klasöre dokunulmadı.
+Folder changed:	Klasör değişti:
+files copied. The previous folder was kept as a backup.	dosya kopyalandı. Önceki klasör yedek olarak kaldı.
+What was at the destination became user_data-anterior.	Hedefteki eski içerik user_data-anterior oldu.
+Remove the DLC?	DLC kaldırılsın mı?
+The extra tracks and boats leave the game (%d MB). Your saves stay the same. The files go to the dlc_removida folder, inside user_data, and you can restore them later.	Ek parkurlar ve tekneler oyundan çıkar (%d MB). Kayıtların aynı kalır. Dosyalar user_data içindeki dlc_removida klasörüne gider; sonra geri yükleyebilirsin.
+DLC removed. To bring it back, use Restore removed DLC.	DLC kaldırıldı. Geri getirmek için Kaldırılan DLC'yi geri yükle'yi kullan.
+The chosen folder already has data	Seçilen klasörde zaten veri var
+There is already a user_data folder with files there. What do you want to do? Nothing will be deleted.	Orada dosya içeren bir user_data klasörü var. Ne yapmak istersin? Hiçbir şey silinmez.
+Bring my current data	Mevcut verilerimi getir
+Use the data there	Oradaki verileri kullan
+Bring: what is there becomes a copy (user_data-anterior-...). Use: your current data stays where it is.	Getir: oradakiler kopya olur (user_data-anterior-...). Kullan: mevcut verilerin yerinde kalır.
+Safe video in use: 720p in a window, without effects. Change it in Graphics whenever you like.	Güvenli görüntü kullanılıyor: 720p pencere, efektsiz. İstediğinde Grafik'ten değiştir.
+The video options from the last time the game worked are back.	Oyunun en son çalıştığı görüntü seçenekleri geri geldi.
+Updated to version	Şu sürüme güncellendi:
+Not now	Şimdi değil
+Version %s is available (%.0f MB). You have %s.	%s sürümü hazır (%.0f MB). Sendeki: %s.
+Saves, game, textures and options stay the same. If the new version does not open, the current one comes back by itself.	Kayıtlar, oyun, dokular ve seçenekler aynı kalır. Yeni sürüm açılmazsa şimdiki kendiliğinden döner.
+Downloading...	İndiriliyor...
+Checking the files...	Dosyalar kontrol ediliyor...
+Ready. The launcher will close and open in the new version.	Hazır. Launcher kapanıp yeni sürümde açılacak.
+Nothing was changed.	Hiçbir şey değişmedi.
+You already have the latest version.	En son sürüm sende var.
+Updates	Güncellemeler
+Installed version:	Kurulu sürüm:
+Look when the launcher opens	Launcher açılınca denetle
+Look for an update	Güncelleme ara
+Go back to version	Şu sürüme dön:
+Open the versions page	Sürümler sayfasını aç
+Could not open the browser.	Tarayıcı açılamadı.
+This copy does not update itself.	Bu kopya kendini güncellemez.
+Back to the video that worked	Çalışan görüntüye dön
+The game did not close properly	Oyun düzgün kapanmadı
+Last time it did not get to open. If the video was the cause, choose an option below.	Geçen sefer açılamadı. Sebep görüntüyse aşağıdan bir seçenek seç.
+Last time it stopped midway. If the screen went black or froze, choose an option below.	Geçen sefer yarıda durdu. Ekran karardı ya da dondaysa aşağıdan bir seçenek seç.
+Saves and other options stay the same.	Kayıtlar ve diğer seçenekler aynı kalır.
+Continue without changes	Değiştirmeden devam et
+Home	Ana sayfa
+Save editor	Kayıt düzenleyici
+Achievements	Başarımlar
+Settings	Ayarlar
+PLAY	OYNA
+What's new	Yenilikler
+Display and image	Ekran ve görüntü
+Frames and profile	Kareler ve profil
+to update	güncellenecek
+Discover	Keşfet
+General	Genel
+Saves and data	Kayıtlar ve veriler
+Game and DLC	Oyun ve DLC
+Prepare the game	Oyunu hazırla
+The game is running. Close it before continuing.	Oyun çalışıyor. Devam etmek için kapat.
+detecting the GPU...	GPU algılanıyor...
+READY TO PLAY	OYNAMAYA HAZIR
+Back to Home	Ana sayfaya dön
+Prepare the game files to enable Play.	Oyna'yı açmak için oyun dosyalarını hazırla.
+Game and title update	Oyun ve güncelleme
+Ready to play (title update 0.0.2.1)	Oynamaya hazır (güncelleme 0.0.2.1)
+Change game folder...	Oyun klasörünü değiştir...
+Manage installation	Kurulumu yönet
+Additional content (DLC)	Ek içerik (DLC)
+Installed: extra tracks and boats active.	Kurulu: ek parkurlar ve tekneler etkin.
+Remove DLC...	DLC'yi kaldır...
+Optional: LIVE/CON/PIRS package or a folder with Pack01.apf. The chosen files are only read.	İsteğe bağlı: LIVE/CON/PIRS paketi ya da Pack01.apf içeren klasör. Seçilen dosyalar yalnızca okunur.
+Install DLC (file)...	DLC kur (dosya)...
+Folder...	Klasör...
+Restore removed DLC	Kaldırılan DLC'yi geri yükle
+DLC restored. It shows up in the game the next time it starts.	DLC geri yüklendi. Oyun bir sonraki açılışta gösterir.
+Checking...	Kontrol ediliyor...
+Can be used.	Kullanılabilir.
+Replace the file marked in orange.	Turuncu işaretli dosyayı değiştir.
+The game is still missing.	Oyun hâlâ eksik.
+The title update is still missing.	Güncelleme hâlâ eksik.
+Choose above what to install or replace.	Kurulacak ya da değiştirilecek şeyi yukarıdan seç.
+Prepare the files	Dosyaları hazırla
+Use your copy of the game. The chosen files are only read; the prepared version goes to a separate folder.	Kendi oyun kopyanı kullan. Dosyalar yalnızca okunur; hazır sürüm ayrı klasöre gider.
+Use an already prepared game folder...	Hazır bir oyun klasörü kullan...
+Use the game found nearby	Yakında bulunan oyunu kullan
+The previous preparation did not finish. The files you had chosen are below: check them and click Prepare files.	Önceki hazırlık bitmedi. Seçtiğin dosyalar aşağıda: kontrol et ve Dosyaları hazırla'ya tıkla.
+You can skip this for now: the other tabs already work without the game.	Şimdilik geçebilirsin: diğer sekmeler oyunsuz da çalışır.
+1. Game	1. Oyun
+3. Title update	3. Güncelleme
+Folder with default.xex and Base.apf, Xbox 360 ISO or original package.	default.xex ve Base.apf içeren klasör, Xbox 360 ISO'su ya da özgün paket.
+LIVE/CON/PIRS package, even without an extension, or a folder with Pack01.apf. Optional.	Uzantısız da olsa LIVE/CON/PIRS paketi ya da Pack01.apf içeren klasör. İsteğe bağlı.
+UPDATE file, default.xexp or extracted folder. This build uses title update 0.0.2.1.	UPDATE dosyası, default.xexp ya da çıkarılmış klasör. Bu sürüm 0.0.2.1 güncellemesini kullanır.
+installed	kurulu
+optional	isteğe bağlı
+required	gerekli
+Folder	Klasör
+Prepare files	Dosyaları hazırla
+Game folder registered. Saves stay next to the game (you can change it in Saves and logs).	Oyun klasörü kaydedildi. Kayıtlar oyunun yanında kalır (Kayıtlar ve veriler'den değiştirebilirsin).
+The scene is drawn at %dx%d, same as the output.	Sahne %dx%d çizilir, çıkışla aynı.
+The scene is drawn at %dx%d and enlarged to the output.	Sahne %dx%d çizilir ve çıkışa büyütülür.
+The scene is drawn at %dx%d and reduced to the output.	Sahne %dx%d çizilir ve çıkışa küçültülür.
+Display	Ekran
+Applied the next time the game starts.	Oyun bir sonraki açılışta uygular.
+Borderless fills the screen and lets you switch programs at once. Fullscreen keeps the screen for the game alone.	Çerçevesiz ekranı doldurur ve programlar arasında hemen geçiş sağlar. Tam ekran, ekranı yalnızca oyuna ayırır.
+Automatic (your screen's)	Otomatik (ekranınki)
+A wider picture shows more to the sides; a taller one, more above and below. Nothing is stretched.	Daha geniş görüntü yanlardan, daha uzun görüntü üstten ve alttan fazlasını gösterir. Hiçbir şey esnetilmez.
+Size of the picture sent to the screen. Your screen's own size is best.	Ekrana gönderilen görüntünün boyutu. En iyisi ekranın kendi boyutudur.
+Image	Görüntü
+Same as the output (%dp)	Çıkışla aynı (%dp)
+Size the game draws the 3D scene at.\nSame as the output: every pixel of the screen is really drawn.\nLarger than the output: even smoother edges, much heavier GPU load.\nSmaller: lighter and less sharp.	Oyunun 3B sahneyi çizdiği boyut.\nÇıkışla aynı: ekranın her pikseli gerçekten çizilir.\nDaha büyük: daha da yumuşak kenarlar, çok daha fazla GPU yükü.\nDaha küçük: daha hafif ama daha az keskin.
+Combines several frames to smooth the edges and can draw the scene smaller, with more FPS.\nDLSS needs an NVIDIA RTX card. When one is not available, the reason is beside it.	Kenarları yumuşatmak için birkaç kareyi birleştirir ve sahneyi küçük çizip FPS'yi artırabilir.\nDLSS için NVIDIA RTX kart gerekir. Biri kullanılamıyorsa nedeni yanında yazar.
+. The game will use SMAA.	. Oyun SMAA kullanacak.
+Verified	Doğrulandı
+NVIDIA DLSS ready	NVIDIA DLSS hazır
+Cancel DLSS download	DLSS indirmesini iptal et
+NVIDIA DLSS installed (nvngx_dlss.dll and nvngx_dlssg.dll).	NVIDIA DLSS kuruldu (nvngx_dlss.dll ve nvngx_dlssg.dll).
+Remove DLSS	DLSS'i kaldır
+I accept the NVIDIA RTX SDK license to download DLSS	DLSS'i indirmek için NVIDIA RTX SDK lisansını kabul ediyorum
+Download NVIDIA DLSS (63 MB)	NVIDIA DLSS indir (63 MB)
+Connecting to NVIDIA...	NVIDIA'ya bağlanılıyor...
+View license	Lisansı gör
+Native size	Yerel boyut
+Ultra performance	Ultra performans
+Native size is the maximum quality. The others draw the scene smaller and enlarge it: lighter at each step.	Yerel boyut en yüksek kalitedir. Diğerleri sahneyi küçük çizip büyütür: her adımda daha hafif.
+Enhances the detail of the finished picture. 0 = no extra sharpening (the picture as drawn).	Biten görüntünün ayrıntısını artırır. 0 = ek keskinlik yok (çizildiği gibi).
+Textures remade in high resolution, from the hd_textures folder. Uses more video memory; turn off to see the originals.	hd_textures klasöründeki, yüksek çözünürlükte yeniden yapılmış dokular. Daha çok video belleği kullanır; özgünleri görmek için kapat.
+HD textures: %d%%	HD dokular: %d%%
+HD textures: see the error	HD dokular: hatayı gör
+Go on with HD textures	HD dokulara devam et
+Update HD textures	HD dokuları güncelle
+Download HD textures	HD dokuları indir
+HD textures on	HD dokular açık
+HD textures off	HD dokular kapalı
+Downloads about 3.4 GB and takes 4.5 GB. Needs 6 GB free while installing.	Yaklaşık 3,4 GB indirir, 4,5 GB yer kaplar. Kurulurken 6 GB boş yer gerekir.
+There is a new version of the pack. The current one stays until the new one is ready.	Paketin yeni sürümü var. Yenisi hazır olana kadar şimdiki kalır.
+Installed. Turn it on or off whenever you want.	Kuruldu. İstediğin zaman aç ya da kapat.
+There is a pack you installed in the hd_textures folder. Turn it on or off whenever you want.	hd_textures klasöründe senin kurduğun bir paket var. İstediğin zaman aç ya da kapat.
+The download stopped midway. It goes on from where it stopped.	İndirme yarıda kaldı. Kaldığı yerden devam eder.
+Use the HD textures	HD dokuları kullan
+Downloading part %d of %d: %.0f of %.0f MB	Parça %d / %d indiriliyor: %.0f / %.0f MB
+Unpacking part %d of %d: %d of %d files	Parça %d / %d açılıyor: %d / %d dosya
+Removing...	Kaldırılıyor...
+Finishing...	Bitiriliyor...
+Connecting...	Bağlanılıyor...
+If you close the launcher or open the game, the download stops and later goes on from there.	Launcher'ı kapatır ya da oyunu açarsan indirme durur, sonra kaldığı yerden sürer.
+Cancelling...	İptal ediliyor...
+Go on with the download	İndirmeye devam et
+Discard what was downloaded	İndirileni at
+Remove HD textures	HD dokuları kaldır
+The game goes back to the original textures and 4.5 GB are freed. To use them again you will have to download them again.	Oyun özgün dokulara döner ve 4,5 GB boşalır. Yeniden kullanmak için tekrar indirmen gerekir.
+With FSR, DLSS or XeSS on, that one smooths the edges. To pick another, turn Upscaling off in Display and image.	FSR, DLSS veya XeSS açıkken kenarları o yumuşatır. Başkasını seçmek için Ekran ve görüntü'den ölçeklemeyi kapat.
+SMAA: smooth outlines at a very low cost.\nMSAA 2x and 4x: every edge is drawn with more samples; more GPU.	SMAA: çok düşük maliyetle yumuşak kenarlar.\nMSAA 2x ve 4x: her kenar daha çok örnekle çizilir; daha fazla GPU.
+How sharp the edges of the shadows are.\nLight: as on the Xbox 360, easier on the GPU. High: sharper edges and more video memory.\nAt 4K, "High" is already what the internal resolution uses.	Gölge kenarlarının keskinliği.\nHafif: Xbox 360'taki gibi, GPU'ya daha kolay. Yüksek: daha keskin kenarlar, daha çok video belleği.\n4K'da iç çözünürlük zaten "Yüksek" kullanır.
+From how far the scenery and its details appear.\nOriginal: as on the Xbox 360. Intermediate and Maximum: fewer things popping up and more GPU use.	Manzara ve ayrıntıların ne kadar uzaktan göründüğü.\nOriginal: Xbox 360'taki gibi. Orta ve En yüksek: aniden beliren nesneler azalır, GPU kullanımı artar.
+Game default	Oyunun varsayılanı
+Keeps the track and textures seen at an angle sharp in the distance.\n16x is the maximum; very low GPU cost. "Game default" uses the original filtering.	Parkuru ve açıyla görülen dokuları uzakta keskin tutar.\n16x en yüksektir; GPU maliyeti çok düşük. "Oyunun varsayılanı" özgün filtreyi kullanır.
+Graphics effects	Grafik efektleri
+With everything on "The game's", the picture is exactly the original one. The first time, each track takes a few seconds more to open.	Her şey oyunun kendi ayarındaysa görüntü tam olarak özgündür. İlk seferde her parkur birkaç saniye geç açılır.
+Hide advanced settings	Gelişmiş ayarları gizle
+Advanced settings	Gelişmiş ayarlar
+One by one	Tek tek
+Frame rate	Kare hızı
+FPS counter (F6)	FPS sayacı (F6)
+Shows the frames per second in the corner of the screen. F6 turns it on and off during the game.	Ekranın köşesinde saniyedeki kare sayısını gösterir. Oyunda F6 ile açılıp kapanır.
+Graphics profile	Grafik profili
+Sets the internal resolution, anti-aliasing and texture filtering at once. Maximum uses MSAA 4x; Balanced, SMAA; Performance draws the scene smaller, with FXAA.	İç çözünürlüğü, kenar yumuşatmayı ve doku filtresini birlikte ayarlar. En yüksek MSAA 4x, Dengeli SMAA kullanır; Performans sahneyi küçük, FXAA ile çizer.
+On Automatic, the buttons of the connected controller are shown; with no controller, the keys. Xbox keeps the game's original icons.	Otomatik, bağlı kolun tuşlarını gösterir; kol yoksa klavyeyi. Xbox oyunun özgün simgelerini korur.
+confirms	onaylar
+goes back	geri döner
+switch pages	sayfa değiştirir
+Xbox, PlayStation and Nintendo controllers work without setup. Controller buttons cannot be remapped in this version.	Xbox, PlayStation ve Nintendo kolları kurulum istemez. Bu sürümde kol tuşları değiştirilemez.
+Controller detected.	Kol algılandı.
+No controller detected right now.	Şu an kol algılanmadı.
+Mouse and controller	Fare ve kol
+Click a key, on the drawing or in the table, and press the new one. Each action takes two keys; if the key is already used by another action, the two swap. Esc cancels.	Çizimde ya da tabloda bir tuşa tıkla ve yenisine bas. Her eylemin iki tuşu var; tuş başka eylemdeyse ikisi yer değiştirir. Esc iptal eder.
+Achievements appear here once the game is set up.	Oyun hazırlanınca başarımlar burada görünür.
+Achievements are saved next to your saves, in this folder:	Başarımlar kayıtlarının yanında, şu klasörde saklanır:
+Open folder	Klasörü aç
+Language and startup	Dil ve başlangıç
+Game language	Oyun dili
+It also changes inside the game, at once, in Sound and languages. The launcher language is at the top right.	Oyun içinde Ses ve diller'den de hemen değişir. Launcher dili sağ üsttedir.
+Open the launcher on start	Başlangıçta launcher'ı aç
+When off, HydroThunder.exe opens the game directly. Launcher-Config.exe always opens this window.	Kapalıyken HydroThunder.exe doğrudan oyunu açar. Launcher-Config.exe her zaman bu pencereyi açar.
+Animated	Hareketli
+Still	Sabit
+Light (no picture)	Hafif (resimsiz)
+Launcher background	Launcher arka planı
+The animation stops by itself when the window is minimized or unfocused and when the game starts.	Pencere simge durumunda ya da odak dışındayken ve oyun başlarken animasyon kendiliğinden durur.
+On Linux the launcher always opens first. The Steam shortcut starts the game directly.	Linux'ta her zaman önce launcher açılır. Steam kısayolu oyunu doğrudan başlatır.
+Creates a Steam shortcut that opens the game directly, skipping the launcher.	Launcher'ı atlayıp oyunu doğrudan açan bir Steam kısayolu oluşturur.
+Add to Steam	Steam'e ekle
+This computer	Bu bilgisayar
+What the game will use the next time it starts.	Oyunun bir sonraki açılışta kullanacakları.
+Graphics backend	Grafik altyapısı
+not detected (Vulkan unavailable?)	algılanmadı (Vulkan yok mu?)
+Processor	İşlemci
+Game folder	Oyun klasörü
+Data folder	Veri klasörü
+Preferences	Tercihler
+The game was made for 6 threads. With fewer it opens, but may stutter.	Oyun 6 iş parçacığı için yapıldı. Daha azıyla açılır ama takılabilir.
+Black screen?	Siyah ekran mı?
+Changes the video options only. Saves and everything else stay as they are.	Yalnızca görüntü seçeneklerini değiştirir. Kayıtlar ve diğer her şey aynı kalır.
+Performance analyzer	Performans analizcisi
+Measures the races and makes a page with charts, drops and the likely cause of each.	Yarışları ölçer; grafikler, düşüşler ve olası nedenleriyle bir sayfa hazırlar.
+Always on in this measuring build	Bu ölçüm sürümünde hep açık
+Light: can stay on	Hafif: açık kalabilir
+Detailed: to investigate	Ayrıntılı: araştırma için
+Open analyses	Analizleri aç
+The ZIP of each session is ready after a race and when the game closes, without your name or folders.	Her oturumun ZIP'i yarıştan sonra ve oyun kapanınca hazır olur; adın ve klasörlerin yer almaz.
+Logs	Günlükler
+To investigate a problem.	Bir sorunu araştırmak için.
+Write log files	Günlük dosyası yaz
+Logs help investigate problems. When off, the game writes no log files (applies the next time it starts).	Günlükler sorunları araştırmaya yarar. Kapalıyken oyun günlük yazmaz (bir sonraki açılışta geçerli).
+Open logs	Günlükleri aç
+Export diagnostics (ZIP)...	Tanılamayı dışa aktar (ZIP)...
+Report a problem (GitHub)	Sorun bildir (GitHub)
+The ZIP holds only the version, system, graphics options and the last error. Nothing is sent: attaching it is up to you.	ZIP yalnızca sürümü, sistemi, grafik seçeneklerini ve son hatayı içerir. Hiçbir şey gönderilmez: eklemek sana kalmış.
+Data folder (user_data)	Veri klasörü (user_data)
+Holds the saves, the installed DLC and the achievements. Default: next to the game. You can pick any other folder; when you change it the data is copied and the old folder stays as a backup.	Kayıtları, kurulu DLC'yi ve başarımları içerir. Varsayılan: oyunun yanında. Başka klasör seçebilirsin; veriler kopyalanır, eski klasör yedek kalır.
+Folder chosen by you	Senin seçtiğin klasör
+Default: next to the game	Varsayılan: oyunun yanında
+Choose another folder...	Başka klasör seç...
+Back to default	Varsayılana dön
+Saves backup	Kayıt yedeği
+Exports just the saves to a folder, or brings a backup back.	Yalnızca kayıtları bir klasöre aktarır ya da yedeği geri getirir.
+Import...	İçe aktar...
+Import from Xenia...	Xenia'dan içe aktar...
+Pick the Xenia folder (or its content folder). The ht2save.dat is found automatically;\nthe current save goes to save_backups first.	Xenia klasörünü (ya da content klasörünü) seç. ht2save.dat kendiliğinden bulunur;\nşimdiki kayıt önce save_backups'a gider.
+Bring the progress of Reworked...	Reworked ilerlemesini getir...
+Bring the progress?	İlerleme getirilsin mi?
+The save of Reworked takes the place of the one of Original. What you have in Original is copied to the backup folder first.	Reworked kaydı Original'in yerini alır. Original'deki kaydın önce yedek klasörüne kopyalanır.
+Bring	Getir
+The save file is the same in the FINAL BUILD, in Original and in Reworked: a copy made in any of them can be imported in the others.	Kayıt dosyası FINAL BUILD, Original ve Reworked'da aynıdır: birinde alınan kopya diğerlerine aktarılabilir.
+Automatic copy when the game starts	Oyun başlarken otomatik kopya
+Only when the save changed. The last 10 are kept in save_backups/automatic; your own copies are never deleted.	Yalnızca kayıt değiştiyse. Son 10'u save_backups/automatic içinde durur; kendi kopyaların asla silinmez.
+Restore this copy	Bu kopyayı geri yükle
+Shaders	Gölgelendiriciler
+The game keeps the shaders already prepared for your card. Clear them only if the picture is wrong after a driver change.	Oyun, kartın için hazırlanmış gölgelendiricileri saklar. Yalnızca sürücü değişiminden sonra görüntü bozuksa temizle.
+Clear shaders	Gölgelendiricileri temizle
+Preferences file	Tercihler dosyası
+Every launcher option is saved here as soon as you change it.	Her launcher seçeneği değiştirir değiştirmez buraya kaydedilir.
+The balance shows up here once the game has been opened in Reworked.	Bakiye, oyun Reworked modunda açıldıktan sonra burada görünür.
+Balance now:	Şimdiki bakiye:
+Earned since the start:	Başından beri kazanılan:
+· spent:	· harcanan:
+Save balance	Bakiyeyi kaydet
+What you already bought does not change. Every change is noted apart from races and purchases.	Satın aldıkların değişmez. Her değişiklik yarış ve alımlardan ayrı not edilir.
+Balance saved:	Bakiye kaydedildi:
+The balance could not be changed. Nothing changed.	Bakiye değiştirilemedi. Hiçbir şey değişmedi.
+Player names (split screen) and the save's credits. Close the game before changing credits.	Oyuncu adları (bölünmüş ekran) ve kayıttaki krediler. Kredileri değiştirmeden önce oyunu kapat.
+Player %d	Oyuncu %d
+Up to 15 letters, no accents (the game font lacks them). Applied the next time the game starts.	En fazla 15 harf, aksansız (oyunun yazı tipinde yok). Bir sonraki açılışta uygulanır.
+No save found. Play one race so the game creates the save, then come back here.	Kayıt bulunamadı. Oyun kaydı oluştursun diye bir yarış yap, sonra buraya dön.
+Player save	Oyuncu kaydı
+In the save now: %d credits	Şu an kayıtta: %d kredi
+Save credits	Kredileri kaydet
+Credits saved:	Krediler kaydedildi:
+. The previous save was kept in save_backups.	. Önceki kayıt save_backups içinde.
+Could not change the credits:	Krediler değiştirilemedi:
+Credits unlock new tracks and boats. Before saving, a copy goes to save_backups beside default.xex or the ISO.	Krediler yeni parkur ve tekne açar. Kaydetmeden önce default.xex ya da ISO'nun yanındaki save_backups'a kopya alınır.
+Player %d's save could not be read (%s); it will not be changed.	Oyuncu %d kaydı okunamadı (%s); değiştirilmeyecek.
+Confirm shader cache cleanup	Gölgelendirici temizliğini onayla
+Close other game windows before continuing.\nShaders will be rebuilt and may cause some stutter at first.\nSaves, game, DLC and update are kept.	Devam etmeden önce diğer oyun pencerelerini kapat.\nGölgelendiriciler yeniden oluşur, başta takılma olabilir.\nKayıtlar, oyun, DLC ve güncelleme korunur.
+Clear now	Şimdi temizle
+Makes a new frame between each two of the game's: 30 become 60, 60 become 120.	Oyunun her iki karesi arasına yeni bir kare koyar: 30, 60 olur; 60, 120 olur.
+Controls keep the pace of the game's own frames. The counter (F6) shows both numbers.	Kontroller oyunun kendi karelerinin temposunda kalır. Sayaç (F6) iki sayıyı da gösterir.
+The game draws at most half of your screen's Hz, even with a higher FPS limit: on 120 Hz, 60 drawn become 120. On a 60 Hz screen it only works with the limit at 30 FPS.	FPS sınırı yüksek olsa da oyun ekran Hz'inin en çok yarısını çizer: 120 Hz'de 60, 120 olur. 60 Hz ekranda yalnızca 30 FPS sınırıyla çalışır.
+With generation on, MSAA becomes SMAA.	Üretim açıkken MSAA, SMAA olur.
+They work while they are on. Also in the options of the game.	Açık oldukları sürece çalışır. Oyunun seçeneklerinde de var.
+Could not save the options. Check that the preferences folder can be written to.	Seçenekler kaydedilemedi. Tercihler klasörüne yazılabildiğini kontrol et.
+Close Steam before adding. Pick the account:	Eklemeden önce Steam'i kapat. Hesabı seç:
+Account	Hesap
+Preparing shaders	Gölgelendiriciler hazırlanıyor
+Reading the shader cache...	Gölgelendirici önbelleği okunuyor...
+%u of %u  (only slow the first time)	%u / %u  (yalnızca ilk seferde yavaş)
+Preparing graphics effects: %u of %u	Grafik efektleri hazırlanıyor: %u / %u
+Only the first time. Worth waiting about 2 minutes.	Yalnızca ilk seferde. Yaklaşık 2 dakika beklemeye değer.
+Races started	Başlanan yarışlar
+Wins	Galibiyetler
+Podiums	Podyumlar
+Win rate	Kazanma oranı
+Abandoned and restarted	Bırakılan ve yeniden başlatılan
+Distance	Mesafe
+Time in use	Kullanım süresi
+Credits: boat and upgrades	Kredi: tekne ve yükseltmeler
+Counting since	Sayım başlangıcı
+Counting starts with the next race.	Sayım bir sonraki yarışla başlar.
+Win 10 races in split screen.	Bölünmüş ekranda 10 yarış kazan.
+Unlocked	Açıldı
+Locked	Kilitli
+Filter	Filtre
+Unlocked on	Açılma tarihi:
+No results	Sonuç yok
+Import cancelled. You can continue later.	İçe aktarma iptal edildi. Sonra devam edebilirsin.
+The files could not be copied. Check the free disk space and that the folder can be written to.	Dosyalar kopyalanamadı. Boş disk alanını ve klasöre yazılabildiğini kontrol et.
+There is not enough free disk space to copy the game.	Oyunu kopyalamak için yeterli boş alan yok.
+That folder has no default.xex. Choose the extracted game folder.	O klasörde default.xex yok. Çıkarılmış oyun klasörünü seç.
+The game folder is incomplete: Base.apf is missing.	Oyun klasörü eksik: Base.apf yok.
+default.xex is damaged. Copy the game again.	default.xex bozuk. Oyunu yeniden kopyala.
+File or folder not found.	Dosya ya da klasör bulunamadı.
+The ISO is invalid, incomplete or not from this game.	ISO geçersiz, eksik ya da bu oyuna ait değil.
+That folder does not have the DLC: Pack01.apf is missing.	O klasörde DLC yok: Pack01.apf eksik.
+That folder does not have the update: default.xexp is missing.	O klasörde güncelleme yok: default.xexp eksik.
+The update is damaged or is not version 0.0.2.1.	Güncelleme bozuk ya da sürümü 0.0.2.1 değil.
+That file is not an Xbox 360 package.	O dosya bir Xbox 360 paketi değil.
+That package is from another game.	O paket başka bir oyuna ait.
+The package is damaged and could not be read.	Paket bozuk, okunamadı.
+The DLC is not installed.	DLC kurulu değil.
+There is no removed DLC to restore.	Geri yüklenecek kaldırılmış DLC yok.
+The chosen folder does not exist.	Seçilen klasör yok.
+Choose the original game folder, outside the destination folder.	Hedef klasörün dışındaki özgün oyun klasörünü seç.
+The destination cannot be inside the original folder.	Hedef, özgün klasörün içinde olamaz.
+That folder has links instead of files. Use a copy with the real files.	O klasörde dosya yerine bağlantılar var. Gerçek dosyalı bir kopya kullan.
+Choose an extracted folder or a valid Xbox 360 package.	Çıkarılmış bir klasör ya da geçerli bir Xbox 360 paketi seç.
+That package is not from Hydro Thunder Hurricane.	O paket Hydro Thunder Hurricane'e ait değil.
+The package could not be extracted. Check that the file is complete and that the disk has free space.	Paket çıkarılamadı. Dosyanın tam olduğunu ve diskte yer olduğunu kontrol et.
+The temporary folder could not be created. Check the free disk space.	Geçici klasör oluşturulamadı. Boş disk alanını kontrol et.
+The ISO could not be read. It must contain default.xex and Base.apf.	ISO okunamadı. default.xex ve Base.apf içermeli.
+default.xex is missing from the game folder.	Oyun klasöründe default.xex eksik.
+That package is not the game's DLC: Pack01.apf is missing.	O paket oyunun DLC'si değil: Pack01.apf eksik.
+That package is not the game's update: default.xexp is missing.	O paket oyunun güncellemesi değil: default.xexp eksik.
+Choose the original game first.	Önce özgün oyunu seç.
+The game update is missing. Version 0.0.2.1 is required.	Oyun güncellemesi eksik. 0.0.2.1 sürümü gerekli.
+The preparation tool could not be located.	Hazırlama aracı bulunamadı.
+The xextool-re tool is missing. Keep all the files of the package together.	xextool-re aracı eksik. Paketin tüm dosyalarını bir arada tut.
+The update does not match the chosen game.	Güncelleme seçilen oyunla uyuşmuyor.
+The game program could not be prepared.	Oyun programı hazırlanamadı.
+The game files could not be prepared.	Oyun dosyaları hazırlanamadı.
+That update is not version 0.0.2.1.	O güncelleme 0.0.2.1 sürümü değil.
+The game or its matching update is still missing.	Oyun ya da uygun güncellemesi hâlâ eksik.
+1/3 - Copying the game files...	1/3 - Oyun dosyaları kopyalanıyor...
+2/3 - Copying the DLC...	2/3 - DLC kopyalanıyor...
+3/3 - Copying the update...	3/3 - Güncelleme kopyalanıyor...
+Preparing the game with the update...	Oyun güncellemeyle hazırlanıyor...
+Files ready. The game can now be started.	Dosyalar hazır. Oyun başlatılabilir.
+The settings folder could not be found.	Ayarlar klasörü bulunamadı.
+The data folder choice could not be saved.	Veri klasörü seçimi kaydedilemedi.
+The game folder does not exist.	Oyun klasörü yok.
+The game folder could not be saved.	Oyun klasörü kaydedilemedi.
+The game's source could not be saved.	Oyunun kaynağı kaydedilemedi.
+The save_backups folder could not be created. Check that the game folder can be written to.	save_backups klasörü oluşturulamadı. Oyun klasörüne yazılabildiğini kontrol et.
+The game could not be started.	Oyun başlatılamadı.
+Choose a folder that is not inside the current data folder and does not contain it.	Şimdiki veri klasörünün içinde olmayan ve onu içermeyen bir klasör seç.
+The chosen path is too long. Choose a folder closer to the root of the disk (e.g. D:\\Games).	Seçilen yol çok uzun. Disk köküne daha yakın bir klasör seç (ör. D:\\Games).
+That folder cannot be written to. Choose another one.	O klasöre yazılamıyor. Başka bir tane seç.
+The settings are in use by another program. Try again.	Ayarlar başka bir program tarafından kullanılıyor. Tekrar dene.
+The settings could not be read.	Ayarlar okunamadı.
+The settings could not be saved.	Ayarlar kaydedilemedi.
+The diagnostic file could not be created.	Tanılama dosyası oluşturulamadı.
+The diagnostic file is incomplete. Check the free disk space.	Tanılama dosyası eksik. Boş disk alanını kontrol et.
+That folder cannot be used. Choose another one.	O klasör kullanılamaz. Başka bir tane seç.
+The chosen folder could not be saved.	Seçilen klasör kaydedilemedi.
+The save in this copy is damaged. Nothing was changed.	Bu kopyadaki kayıt bozuk. Hiçbir şey değiştirilmedi.
+The backup has an invalid path and was not used.	Yedekte geçersiz bir yol var, kullanılmadı.
+The save folder has a link or an invalid path. Nothing was changed.	Kayıt klasöründe bağlantı ya da geçersiz yol var. Hiçbir şey değiştirilmedi.
+Choose a folder outside user_data for the backup.	Yedek için user_data dışında bir klasör seç.
+The backup could not be created. Check that the folder can be written to.	Yedek oluşturulamadı. Klasöre yazılabildiğini kontrol et.
+No saves found. Play once before exporting.	Kayıt bulunamadı. Dışa aktarmadan önce bir kez oyna.
+The achievements file has an invalid path.	Başarım dosyasının yolu geçersiz.
+The achievements file could not be read.	Başarım dosyası okunamadı.
+The achievements could not be copied.	Başarımlar kopyalanamadı.
+The backup could not be finished.	Yedek tamamlanamadı.
+Choose the Xenia folder, not this game's save folder.	Bu oyunun kayıt klasörünü değil, Xenia klasörünü seç.
+No save of this game (ht2save.dat) was found. Choose the Xenia folder or its content folder.	Bu oyunun kaydı (ht2save.dat) bulunamadı. Xenia klasörünü ya da content klasörünü seç.
+Start the game once and let it save. Then import the Xenia save.	Oyunu bir kez başlat ve kaydetmesini bekle. Sonra Xenia kaydını içe aktar.
+Choose the Hydro-Thunder-saves folder created by the export.	Dışa aktarmanın oluşturduğu Hydro-Thunder-saves klasörünü seç.
+That backup has no saves of this game.	O yedekte bu oyunun kaydı yok.
+incomplete file	eksik dosya
+unknown format	bilinmeyen biçim
+not a Hydro Thunder save	Hydro Thunder kaydı değil
+unknown save version	bilinmeyen kayıt sürümü
+the file could not be opened	dosya açılamadı
+file too large	dosya çok büyük
+value out of range	değer aralık dışında
+invalid profile path	geçersiz profil yolu
+invalid save path	geçersiz kayıt yolu
+the save is damaged	kayıt bozuk
+invalid player	geçersiz oyuncu
+the save has no credits entry	kayıtta kredi bilgisi yok
+the final check failed and nothing was changed	son denetim başarısız oldu, hiçbir şey değişmedi
+the save could not be written	kayıt yazılamadı
+The shader folder was not recognised. Nothing was removed.	Gölgelendirici klasörü tanınmadı. Hiçbir şey kaldırılmadı.
+The shader folder is a link and cannot be cleared here.	Gölgelendirici klasörü bir bağlantı, buradan temizlenemez.
+Steam's shortcuts file is too large. Nothing was changed.	Steam kısayol dosyası çok büyük. Hiçbir şey değiştirilmedi.
+Steam's shortcuts file is incomplete. Nothing was changed.	Steam kısayol dosyası eksik. Hiçbir şey değiştirilmedi.
+Steam's shortcuts file is invalid. Nothing was changed.	Steam kısayol dosyası geçersiz. Hiçbir şey değiştirilmedi.
+Unknown Steam shortcuts format. Nothing was changed.	Bilinmeyen Steam kısayol biçimi. Hiçbir şey değiştirilmedi.
+Close Steam completely and click again. While open, it may erase the shortcut.	Steam'i tamamen kapat ve tekrar tıkla. Açıkken kısayolu silebilir.
+Choose your account's config folder, inside Steam/userdata.	Steam/userdata içindeki hesabının config klasörünü seç.
+Steam's shortcuts file is a link. Nothing was changed.	Steam kısayol dosyası bir bağlantı. Hiçbir şey değiştirilmedi.
+Steam's shortcuts file has unknown data. Nothing was changed.	Steam kısayol dosyasında bilinmeyen veri var. Hiçbir şey değiştirilmedi.
+That Steam file has no shortcuts. Nothing was changed.	O Steam dosyasında kısayol yok. Hiçbir şey değiştirilmedi.
+The game program was not found.	Oyun programı bulunamadı.
+The shortcut could not be saved.	Kısayol kaydedilemedi.
+Steam's shortcuts could not be updated.	Steam kısayolları güncellenemedi.
+The update server could not be reached. Check the connection and try again.	Güncelleme sunucusuna ulaşılamadı. Bağlantıyı kontrol edip tekrar dene.
+This system lacks the libcurl library. Download the new version from the project's page.	Bu sistemde libcurl kitaplığı yok. Yeni sürümü proje sayfasından indir.
+The list of versions failed the security check.	Sürüm listesi güvenlik denetimini geçemedi.
+The downloaded file is damaged. Try again.	İndirilen dosya bozuk. Tekrar dene.
+The new version's package is not valid.	Yeni sürümün paketi geçersiz.
+There is not enough disk space for the update.	Güncelleme için yeterli disk alanı yok.
+The game's folder cannot be written. Move it elsewhere or check its permissions.	Oyun klasörüne yazılamıyor. Başka yere taşı ya da izinlerini kontrol et.
+There is not enough disk space. Free about 6 GB and go on from where it stopped.	Yeterli disk alanı yok. Yaklaşık 6 GB boşalt ve kaldığı yerden devam et.
+The HD textures are already being downloaded in another launcher window.	HD dokular başka bir launcher penceresinde zaten indiriliyor.
+The HD textures are in use. Close the game and try again.	HD dokular kullanımda. Oyunu kapatıp tekrar dene.
+The hd_textures folder is a link. Install the pack by hand.	hd_textures klasörü bir bağlantı. Paketi elle kur.
+This installation uses links and cannot update itself.	Bu kurulum bağlantı kullanıyor ve kendini güncelleyemez.
+Another update is under way.	Başka bir güncelleme sürüyor.
+The update could not be started.	Güncelleme başlatılamadı.
+Something went wrong. Detail:	Bir şeyler ters gitti. Ayrıntı:
+Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.	Tekne dengesi: Profesyonel, Uzman ve Çılgın'da zayıf tekneler, özgün ve mod, gerçekten yarışabilmek için hız ve ivme alır. Acemi'de hiçbir şey değişmez. Original ve Reworked'da.
+When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.	Tekne seçerken çubuklarda turuncu, zorluğun eklediğini gösterir. Garajda aldıkların yeşil kalır ve üstüne eklenir.
+Mods in the game: the list now goes down, ten boats at a time, with the bars of each one.	Oyundaki modlar: liste artık aşağı iniyor, onar tekne, her birinin çubuklarıyla.
+The most downloaded boats come first, in the launcher and in the game, with the number of downloads.	En çok indirilen tekneler launcher'da ve oyunda indirme sayısıyla önce gelir.
+stickers	çıkartmalar
+handling	yol tutuş
+nozzle	meme
+vent	havalandırma
+colour	renk
+tint	ton
+Boat requests	Tekne istekleri
+Opens the requests on the site: ask for a boat or make one somebody asked for.	Sitedeki istekleri açar: bir tekne iste ya da istenen birini yap.
+Launcher in the 13 languages of the game, by the language of the system. It can still be changed by hand, and the menus of the game no longer mix English.	Launcher, oyunun 13 dilinde ve sistem diline göre açılır. Elle değiştirilebilir; oyun menülerinde artık İngilizce karışmaz.
+Boat requests button in the Mods tab of the game: it opens the requests of the site.	Oyunun Modlar sekmesinde Tekne istekleri düğmesi: sitedeki istekleri açar.
+Splish Splash	Şıpır Şıpır
+Earn a bronze or better in any Single Player event.	Herhangi bir tek oyunculu etkinlikte bronz ya da daha iyisini kazan.
+It's a Start	Başlangıç Sayılır
+Earn a bronze trophy or better on every track in Single Player Race Mode.	Tek oyunculu Yarış modunda her parkurda bronz ya da daha iyi kupa kazan.
+Medal Master	Madalya Ustası
+Earn a bronze trophy or better in every event in the Single Player game.	Tek oyunculu oyundaki her etkinlikte bronz ya da daha iyi kupa kazan.
+Special Delivery	Özel Teslimat
+Collect 80 hidden packages.	80 gizli paket topla.
+Golden Delicious	Altın Lezzet
+Earn a gold trophy in every event in the Single Player game.	Tek oyunculu oyundaki her etkinlikte altın kupa kazan.
+Taste My Wake	Dalgamı Tat
+People Person	Sosyal Kelebek
+Earn 10,000 credits playing online or local Multiplayer events.	Çevrimiçi ya da yerel çok oyunculu etkinliklerde 10.000 kredi kazan.
+Humans Gooood	İnsanlar İyiii
+Play a 4 way local Multiplayer race in which all the humans beat all the AI.	Tüm insanların tüm yapay zekâyı yendiği 4 kişilik yerel bir yarış yap.
+Ding Dong	Ding Dong
+Hit one buoy at every checkpoint while racing Lake Powell and still take first.	Powell Gölü'nde her kontrol noktasında bir şamandıraya çarp ve yine de birinci ol.
+Spare Change	Bozuk Para
+Earn 1,000 credits.	1.000 kredi kazan.
+Cha Ching!	Şak Şak Para!
+Earn 5,000 credits.	5.000 kredi kazan.
+Loco For Thunder Pops	Thunder Pops Delisi
+Earn 100,000 credits.	100.000 kredi kazan.
+You already have 100 boats, the most at once. Remove one to install another.	Zaten 100 teknen var, en fazla bu kadar. Başka birini kurmak için birini kaldır.
+Up to 100 boats installed at once, and the game uses much less memory with many of them. It also no longer closes at the start with many boats.	Aynı anda 100 tekneye kadar; oyun çok tekneyle çok daha az bellek kullanır ve açılışta artık kapanmaz.
+Daily challenge	Günün görevi
+Daily challenge done!	Günün görevi tamam!
+Another one tomorrow.	Yarın yenisi var.
+Done!	Tamam!
+Prize:	Ödül:
+Finish on the podium at {t}.	{t} pistinde podyuma çık.
+Finish on the podium {n} times at {t}.	{t} pistinde {n} kez podyuma çık.
+Win a race at {t}.	{t} pistinde bir yarış kazan.
+Win {n} times at {t}.	{t} pistinde {n} kez kazan.
+Finish on the podium in Ring Master at {t}.	{t} pistinde Kapı Ustası'nda podyuma çık.
+Finish on the podium {n} times in Ring Master at {t}.	{t} pistinde Kapı Ustası'nda {n} kez podyuma çık.
+Win in Ring Master at {t}.	{t} pistinde Kapı Ustası'nı kazan.
+Win {n} times in Ring Master at {t}.	{t} pistinde Kapı Ustası'nı {n} kez kazan.
+Finish on the podium in Gauntlet at {t}.	{t} pistinde Engel Parkuru'nda podyuma çık.
+Finish on the podium {n} times in Gauntlet at {t}.	{t} pistinde Engel Parkuru'nda {n} kez podyuma çık.
+Win in Gauntlet at {t}.	{t} pistinde Engel Parkuru'nu kazan.
+Win {n} times in Gauntlet at {t}.	{t} pistinde Engel Parkuru'nu {n} kez kazan.
+Go over {n} mph at {t}.	{t} pistinde {n} mph hızı geç.
+Finish the race at {t} within {n}.	{t} yarışını {n} içinde bitir.
+Finish on the podium {n} times today.	Bugün {n} kez podyuma çık.
+Win {n} events today.	Bugün {n} yarış kazan.
+Race {n} km today.	Bugün {n} km yarış.
+Finish on the podium on {n} different tracks today.	Bugün {n} farklı pistte podyuma çık.
+Win on {n} different tracks today.	Bugün {n} farklı pistte kazan.
+Win {n} events in a row.	Üst üste {n} yarış kazan.
+Level Pro or higher.	Seviye: Profesyonel veya üstü.
+Level Expert or Insane.	Seviye: Uzman veya Çılgın.
+Shows a challenge a day in the main menu, with a prize in credits.	Ana menüde her gün kredi ödüllü bir görev gösterir.
+New boat notice	Yeni tekne bildirimi
+Puts a gold mark on the Reworked button when the site gets a new boat.	Siteye yeni bir tekne gelince Reworked düğmesine altın rengi bir işaret koyar.
+Notices	Bildirimler
+New	Yeni
+Rate	Puanla
+Give 1 to 5 stars. No account is needed.	1 ile 5 yıldız ver. Hesap gerekmez.
+Your rating:	Puanın:
+Rating sent. Thank you!	Puan gönderildi. Teşekkürler!
+Rating removed.	Puan kaldırıldı.
+Takes back the rating you gave this boat.	Bu tekneye verdiğin puanı geri alır.
+Link account of the site	Site hesabını bağla
+The link to the account of the site ended. Link it again if you want.	Site hesabı bağlantısı sona erdi. İstersen yeniden bağla.
+The link to the account of the site ended. Rate again to send the rating without an account.	Site hesabı bağlantısı sona erdi. Hesapsız göndermek için yeniden puanla.
+The site did not take that rating. A boat gets one rating from each connection, and nobody rates their own boat.	Site bu puanı kabul etmedi. Her tekne bağlantı başına bir puan alır ve kimse kendi teknesini puanlayamaz.
+You do not need an account to rate. With one, your ratings are kept on the site and you get the notices of your boats.	Puanlamak için hesap gerekmez. Hesapla puanların sitede saklanır ve teknelerinin bildirimlerini alırsın.
+boat point	geliştirme puanı
+boat points	geliştirme puanı
+Daily challenge in Reworked: one each day, 365 different ones, with credits or upgrade points. Seven make a round, each harder than the last. It can be turned off in Game and cheats.	Reworked'de günün görevi: her gün bir tane, 365 farklı görev, kredi veya geliştirme puanı ödüllü. Yedisi bir tur yapar ve her biri öncekinden zordur. Oyun ve hileler bölümünden kapatılabilir.
+Rate the boats of the site without an account, in the launcher and now also inside the game.	Sitedeki tekneleri hesapsız puanla: başlatıcıda ve artık oyunun içinde de.
+A gold mark on the Reworked button tells when the site has a new boat, until you see it. It can be turned off.	Reworked düğmesindeki altın rengi işaret, sen görene kadar sitede yeni bir tekne olduğunu bildirir. Kapatılabilir.
+Mods	Modlar
+Letters of the launcher	ÇĞİÖŞÜçğıöşü

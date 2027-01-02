@@ -16,12 +16,11 @@
 #include <rex/ht_progress.h>
 #include <rex/ui/imgui_dialog.h>
 #include "ht_theme.h"
+#include "ht_ui_text.h"
 
 class HtShaderProgress : public rex::ui::ImGuiDialog {
  public:
   explicit HtShaderProgress(rex::ui::ImGuiDrawer* drawer) : rex::ui::ImGuiDialog(drawer) {
-    const std::string ui = rex::cvar::GetFlagByName("ht_ui_language");
-    lang_ = ui == "en" ? 1 : ui == "es" ? 2 : 0;
   }
   // Keep painting until the start-up pre-compilation is over (nothing else repaints then).
   bool WantsContinuousRepaint() const override { return !rex::ht_progress::GetShaderPreload().finished; }
@@ -66,8 +65,7 @@ class HtShaderProgress : public rex::ui::ImGuiDialog {
   }
 
  private:
-  const char* T(const char* pt, const char* en, const char* es) const { return lang_ == 1 ? en : lang_ == 2 ? es : pt; }
-  int lang_ = 0;
+  const char* T(const char* pt, const char* en, const char* es) const { return ht::UiText()(pt, en, es); }
 };
 
 // "Preparando efeitos gráficos  120 de 408": what the menus make the first time the effects are turned on (ht_fx_shaders.h, MakeAhead).
@@ -82,8 +80,7 @@ class HtEffectsProgress : public rex::ui::ImGuiDialog {
   void OnDraw(ImGuiIO& io) override {
     const auto p = now_();
     if (!p.total) return;
-    const std::string ui = rex::cvar::GetFlagByName("ht_ui_language");
-    const auto T = [&](const char* pt, const char* en, const char* es) { return ui == "en" ? en : ui == "es" ? es : pt; };
+    const auto T = ht::UiText();
     const float scale = std::clamp(std::min(io.DisplaySize.x / 1280.0f, io.DisplaySize.y / 720.0f), 0.6f, 3.0f);
     ImGui::SetNextWindowPos(ImVec2(io.DisplaySize.x - 12.0f * scale, 8.0f * scale), ImGuiCond_Always, ImVec2(1.0f, 0.0f));
     ImGui::SetNextWindowSize(ImVec2(390.0f * scale, 0.0f), ImGuiCond_Always);

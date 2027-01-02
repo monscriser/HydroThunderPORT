@@ -6,6 +6,10 @@
 #include <imgui.h>
 #include <algorithm>
 #include <filesystem>
+#include <fstream>
+#include <iterator>
+#include <map>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -54,23 +58,54 @@ inline ImFont* FontFor(float size) {
 }
 inline void PushSize(float size) { ImGui::PushFont(FontFor(size), size); }
 
-inline void LoadFonts(ImFontAtlas* atlas, const std::filesystem::path& ui) {
-  const auto load = [&](const char* name) -> ImFont* {
+// The language the fonts in use can write (translations/port-<locale>.txt), or "" for the three of the port.
+inline std::string& Letters() { static std::string locale; return locale; }
+
+// Again for another language: new fonts, the old ones stay for what is on the screen. Every letter of that language's file is
+// drawn ahead, from Barlow when it has it: Cyrillic comes from Roboto, Japanese, Korean and Chinese from a small Noto Sans each.
+inline void LoadFonts(ImFontAtlas* atlas, const std::filesystem::path& ui, const std::string& locale = {}) {
+  static std::map<std::string, ImVector<ImWchar>> all;  // the fonts keep pointing here
+  ImVector<ImWchar>* ranges = nullptr;
+  if (!locale.empty()) {
+    ranges = &all[locale];
+    if (ranges->empty()) {
+      ImFontGlyphRangesBuilder builder;
+      std::ifstream file(ui.parent_path() / "translations" / ("port-" + locale + ".txt"), std::ios::binary);
+      const std::string text((std::istreambuf_iterator<char>(file)), {});
+      builder.AddRanges(atlas->GetGlyphRangesDefault());
+      builder.AddText(text.data(), text.data() + text.size());
+      builder.BuildRanges(ranges);
+    }
+  }
+  const auto load = [&](const std::string& name, ImFont* into = nullptr) -> ImFont* {
     const auto path = ui / name;
     std::error_code ec;
     if (!std::filesystem::exists(path, ec)) return nullptr;
     const auto u8 = path.u8string();  // ImGui opens UTF-8 paths on both systems
-    return atlas->AddFontFromFileTTF(reinterpret_cast<const char*>(u8.c_str()), kSizeGame);
+    ImFontConfig config;
+    config.MergeMode = into != nullptr;
+    config.DstFont = into;
+    return atlas->AddFontFromFileTTF(reinterpret_cast<const char*>(u8.c_str()), kSizeGame, &config, ranges ? ranges->Data : nullptr);
   };
+  const std::string more = locale == "ru-ru" ? "Roboto-Medium.ttf" : "letters-" + locale + ".ttf";
+  const auto cut = [&](const char* name) {
+    ImFont* font = load(name);
+    if (font && !locale.empty()) load(more, font);
+    return font;
+  };
+  const bool locked = atlas->Locked;
+  atlas->Locked = false;  // ImGui locks it again in the next frame
   Fonts& fonts = GetFonts();
-  fonts.controls = load("Barlow-SemiBold.ttf");
+  fonts.controls = cut("Barlow-SemiBold.ttf");
   if (!fonts.controls) fonts.controls = load("Roboto-Medium.ttf");  // a folder updated from an older version
   if (!fonts.controls) fonts.controls = atlas->AddFontDefault();
-  fonts.body = load("Barlow-Regular.ttf");
-  fonts.display = load("Barlow-ExtraBoldItalic.ttf");
+  fonts.body = cut("Barlow-Regular.ttf");
+  fonts.display = cut("Barlow-ExtraBoldItalic.ttf");
   if (!fonts.body) fonts.body = fonts.controls;
   if (!fonts.display) fonts.display = fonts.controls;
+  atlas->Locked = locked;
   ImGui::GetIO().FontDefault = fonts.controls;
+  Letters() = locale;
 }
 
 // Every (font, size) pair the launcher draws at a scale.

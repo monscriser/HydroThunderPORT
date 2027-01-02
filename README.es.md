@@ -14,12 +14,12 @@ Hydro Thunder Hurricane como código nativo en Windows y Linux, con un renderiza
 
 > El juego no está incluido. Necesitas tu propia copia, su actualización 0.0.2.1 y, si lo tienes, el DLC.
 
-## Nuevo en la 2.1.0
+## Nuevo en la 2.2.0
 
-- **Carreras en red local** en el Original: en Multijugador, busca una partida, créala o entra por dirección, también por VPN, con código de sala si quieres. Probadas con dos juegos, Windows con Windows y Windows con Linux, en un solo ordenador; una VPN, más de dos jugadores y dos equipos separados aún no se han probado. Trabajo de Xarishark.
-- **Las cinco skins de Xbox LIVE se abren sin conexión**: Cutthroat, Razorback, Rad Hazard, Whiplash y Psyclone piden Oro en solitario o en pantalla dividida, en la misma pista y con la misma lancha. Si ya tenías ese Oro, gana la carrera una vez más. Cutthroat y Razorback se probaron en el juego; las otras tres usan el mismo camino.
-- **Linux con Wayland**: protección contra la imagen que se congelaba en pantalla completa. Se probó en una simulación; aún falta la confirmación de quienes tenían el problema.
-- **RecompLauncher**: las texturas HD se pueden descargar en la instalación, y los mods, texturas y copias de las partidas quedan en la carpeta que usa. Si pusiste mods en `data\MODS` o junto a tu ISO, mueve los archivos a mano a `recompdata\library\MODS`. Trabajo de Xarishark.
+- **Equilibrio de las lanchas**: en Profesional, Experto y Demencial, las lanchas más débiles, originales y de mod, reciben velocidad y aceleración para competir. Novato no cambia. En Original y en Reworked. Gracias a [avidichard](https://github.com/avidichard) por la idea.
+- **Desafío del día** en Reworked: son 365, pagados en créditos o puntos de mejora.
+- **Mods**: lista que baja, las más descargadas primero, con las barras de cada lancha. Puntúa sin cuenta, en el launcher y en el juego. Hasta 100 lanchas instaladas, con mucha menos memoria, y una señal dorada cuando hay una nueva.
+- **13 idiomas** en el launcher y en el sitio de mods, según tu sistema.
 
 ## Qué cambió desde la FINAL BUILD
 
@@ -172,6 +172,7 @@ Esta versión no tiene partidas en línea por internet, solo red local y VPN. El
 
 | | |
 | --- | --- |
+| **2.2.0 REWORKED** | Equilibrio de las lanchas por dificultad, desafío del día, mejor lista de mods, puntuación sin cuenta, 13 idiomas |
 | **2.1.0 REWORKED** | Carreras en red local en el Original, las skins de Xbox LIVE se abren sin conexión, protección contra el bloqueo en pantalla completa en Wayland, texturas HD en RecompLauncher |
 | **2.0.0 REWORKED** | Renderizador Vulkan nativo, modo Reworked, efectos gráficos, lanchas hechas por jugadores, launcher nuevo |
 | **1.3.0 FINAL BUILD** | Shaders de todas las pistas preparados antes del menú |
@@ -249,8 +250,9 @@ Gracias a cada persona y proyecto de abajo. Las licencias están en [`licenses/`
 **Comunidad**
 
 - [Xarishark](https://github.com/Xarishark): el soporte de RecompLauncher y las carreras en red local
+- [avidichard](https://github.com/avidichard): la idea del equilibrio de las lanchas por dificultad y de las barras de cada mod
 - [undecuple](https://github.com/undecuple): el límite de FPS que no se guardaba
-- [Informes](https://github.com/monscriser/HydroThunderPORT/issues?q=is%3Aissue): I-IALIL, CasePB85, suxel33, FaboDiaz, LanderExtremo, ncflagg, socraiorio-max, avidichard, KChito-HDMI y game713
+- [Informes](https://github.com/monscriser/HydroThunderPORT/issues?q=is%3Aissue): I-IALIL, CasePB85, suxel33, FaboDiaz, LanderExtremo, ncflagg, socraiorio-max, KChito-HDMI y game713
 - [Lanchas](https://hydrothunderport.pages.dev/): todos los que las crean, puntúan y corren con ellas
 
 Proyecto no oficial de la comunidad, sin relación con Microsoft, Xbox ni Vector Unit. Los nombres y el arte del juego son de sus dueños. No se distribuye ningún archivo del juego.

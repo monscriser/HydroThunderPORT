@@ -10,6 +10,7 @@
 // The level is one more row of the game's own list of options, "Difficulty", so arrows, focus, sounds and the last
 // choice are the game's.
 #include "ht_paint_store.h"
+#include "ht_balance.h"
 #include "ht_upgrades.h"
 #include "ht_akjb.h"
 #include "ht_last_choice.h"
@@ -388,27 +389,49 @@ REX_HOOK_RAW(sub_821F0B08) {
 namespace ht::reworked { inline uint32_t& List() { static uint32_t screen = 0; return screen; } }  // the list on screen
 namespace ht::reworked {
 inline std::string& Shown() { static std::string boat; return boat; }  // the boat of the list that is on the screen
-struct StatBars { bool on = false; upgrades::Levels levels = upgrades::kStock, limits = upgrades::kWhole; std::string name; int factory = -1; };
+struct StatBars { bool on = false; uint32_t screen = 0; balance::Raised raised; upgrades::Levels levels = upgrades::kStock, limits = upgrades::kWhole; std::string name; int which = -1, factory = -1; };
 inline StatBars& Bars() { static thread_local StatBars b; return b; }
-// The bars on the screen (AkBoatStatEntity) that show something bought: from which step on they are green.
-struct Greens { std::mutex lock; std::map<uint32_t, int> from; };
-inline Greens& Green() { static auto* g = new Greens; return *g; }
-inline thread_local int g_tick = -1, g_green_from = 0, g_green_to = 0;  // the bar being drawn
+// The bars on the screen (AkBoatStatEntity) that may show more than the boat came with: what the difficulty gives is orange,
+// what was bought is green. `type`: the object it was, as its screen may be gone.
+struct Stat { uint32_t screen = 0, type = 0; std::string boat; int which = 0, factory = 0, raised = 0, level = 0, limit = 0; };
+struct Stats { std::mutex lock; std::map<uint32_t, Stat> all; };
+inline Stats& OnScreen() { static auto* s = new Stats; return *s; }
+inline thread_local int g_tick = -1;  // the bar being drawn
+inline thread_local Stat g_stat;
+inline thread_local int g_ticks = 0;
 inline bool& NoLevel() { static bool on = false; return on; }  // the list being made is the one of the garage: no race, no level
+inline int Raised(const balance::Raised& r, int which, int factory) { return r.any ? std::max(factory, r.bars[size_t(which)]) : factory; }
+// Another difficulty: the same boats, with the bars they have in it.
+inline void AgainBars(const PPCContext& ctx, uint8_t* base) {
+  const int level = NoLevel() ? -1 : Chosen(ctx, base);
+  std::lock_guard guard(OnScreen().lock);
+  for (auto& [bar, s] : OnScreen().all) {
+    if (REX_LOAD_U32(bar) != s.type) continue;
+    s.raised = s.which < 2 ? Raised(balance::Of(s.boat, level), s.which, s.factory) : s.factory;
+    REX_STORE_U32(bar + 204, uint32_t(upgrades::Bar(s.raised, s.level, s.limit)));
+  }
+}
 }
 // "Show the bars of this boat": (screen, choice). Every time another one comes to the screen.
 REX_EXTERN(rex_original_sub_82228F48);
 REX_HOOK_RAW(sub_82228F48) {
   const PPCContext local = ctx;
-  if (ht::mode::Reworked()) ht::reworked::Shown() = ht::reworked::Text(local, base, local.r4.u32, {ht::reworked::name::kBody});
+  const auto boat = ht::reworked::Text(local, base, local.r4.u32, {ht::reworked::name::kBody});
   auto& bars = ht::reworked::Bars();
   bars = {};
+  bars.screen = local.r3.u32;
   if (ht::mode::Reworked()) {
-    const auto& boat = ht::reworked::Shown();
+    ht::reworked::Shown() = boat;
     bars.levels = ht::reworked::Choices().Get(0, "Stock:" + boat) == "1" ? ht::upgrades::kStock : ht::upgrades::Bought(boat);
-    bars.on = bars.levels != ht::upgrades::kStock;
     bars.limits = ht::upgrades::LimitsOf(boat);
   }
+  bars.raised = ht::balance::Of(boat, ht::reworked::NoLevel() ? -1 : ht::reworked::Chosen(local, base));
+  bars.on = true;
+  {
+    std::lock_guard guard(ht::reworked::OnScreen().lock);
+    std::erase_if(ht::reworked::OnScreen().all, [&](const auto& s) { return s.second.screen == bars.screen; });
+  }
+  ht::reworked::g_stat.boat = boat;
   rex_original_sub_82228F48(ctx, base);
   bars.on = false;
 }
@@ -425,8 +448,8 @@ REX_HOOK_RAW(sub_82160058) {
   if (!bars.on || bars.name.empty()) return;
   static constexpr const char* kNames[] = {"TopSpeed", "Acceleration", "Handling", "AirControl"};  // in the order of upgrades::Attribute
   for (size_t i = 0; i < std::size(kNames); ++i) if (bars.name == kNames[i]) {
-    bars.factory = ctx.r3.s32;
-    ctx.r3.s64 = ht::upgrades::Bar(ctx.r3.s32, bars.levels[i], bars.limits[i]);
+    bars.which = int(i); bars.factory = ctx.r3.s32;
+    ctx.r3.s64 = ht::upgrades::Bar(ht::reworked::Raised(bars.raised, int(i), ctx.r3.s32), bars.levels[i], bars.limits[i]);
   }
   bars.name.clear();
 }
@@ -437,19 +460,24 @@ REX_HOOK_RAW(sub_822279E0) {
   rex_original_sub_822279E0(ctx, base);
   using namespace ht::reworked;
   auto& bars = Bars();
-  std::lock_guard guard(Green().lock);
-  if (bars.on && bars.factory >= 0 && int(REX_LOAD_U32(bar + 204)) > bars.factory) Green().from[bar] = bars.factory;
-  else Green().from.erase(bar);
-  bars.factory = -1;
+  std::lock_guard guard(OnScreen().lock);
+  if (bars.on && bars.which >= 0) {
+    const size_t i = size_t(bars.which);
+    OnScreen().all[bar] = {bars.screen, REX_LOAD_U32(bar), g_stat.boat, bars.which, bars.factory, Raised(bars.raised, bars.which, bars.factory), bars.levels[i], bars.limits[i]};
+  } else OnScreen().all.erase(bar);
+  bars.which = -1;
 }
 // Draws a bar: ten pictures, one after the other, by sub_821368E0(renderer, ., picture, color, place, part). The yellow
-// ones that were bought get a color that makes them green.
+// ones that the boat did not come with get a color that makes them orange or green.
 REX_EXTERN(rex_original_sub_822278A0);
 REX_HOOK_RAW(sub_822278A0) {
   using namespace ht::reworked;
-  if (ht::mode::Reworked()) {
-    std::lock_guard guard(Green().lock);
-    if (const auto at = Green().from.find(ctx.r3.u32); at != Green().from.end()) { g_tick = 0; g_green_from = at->second; g_green_to = int(REX_LOAD_U32(ctx.r3.u32 + 204)); }
+  {
+    std::lock_guard guard(OnScreen().lock);
+    if (const auto at = OnScreen().all.find(ctx.r3.u32); at != OnScreen().all.end() && at->second.type == REX_LOAD_U32(ctx.r3.u32)) {
+      const int ticks = int(REX_LOAD_U32(ctx.r3.u32 + 204));
+      if (ticks > at->second.factory) { g_tick = 0; g_ticks = ticks; g_stat.factory = at->second.factory; g_stat.raised = at->second.raised; }
+    }
   }
   rex_original_sub_822278A0(ctx, base);
   g_tick = -1;
@@ -458,7 +486,9 @@ REX_EXTERN(rex_original_sub_821368E0);
 REX_HOOK_RAW(sub_821368E0) {
   using namespace ht::reworked;
   if (g_tick >= 0) {
-    if (const int i = g_tick++; i >= g_green_from && i < g_green_to) { REX_STORE_U8(ctx.r6.u32 + 1, 110); REX_STORE_U8(ctx.r6.u32 + 3, 60); }
+    const int i = g_tick++;
+    if (i >= g_stat.raised && i < g_ticks) { REX_STORE_U8(ctx.r6.u32 + 1, 110); REX_STORE_U8(ctx.r6.u32 + 3, 60); }
+    else if (i >= g_stat.factory && i < g_ticks) { REX_STORE_U8(ctx.r6.u32 + 2, 130); REX_STORE_U8(ctx.r6.u32 + 3, 30); }
   }
   rex_original_sub_821368E0(ctx, base);
 }
@@ -491,6 +521,7 @@ REX_HOOK_RAW(sub_822748F0) {
   using namespace ht::reworked;
   if (Fixed(local, base) >= 0) return;
   if (const auto level = Text(local, base, name::kRoot, {name::kGameConfig, Guest(local, base).difficulty}); Rank(level) >= 0) Choices().Set(0, "Difficulty", level);
+  AgainBars(local, base);
 }
 // "What did this player choose here before?": (screen, name).
 REX_EXTERN(rex_original_sub_822291E8);

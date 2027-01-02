@@ -49,6 +49,7 @@ CONTENT = {
     "steam_art/ORIGEM.md": [], "steam_art/grid.png": [], "steam_art/icon.ico": [], "steam_art/icon.png": [],
     "steam_art/logo.png": [], "steam_art/monscriser/banner.png": [], "steam_art/monscriser/hero.png": [],
 }
+CONTENT |= {p.relative_to(REPO).as_posix(): ["NotoSansSC-OFL.txt"] for p in sorted(REPO.glob("ui/letters-*.ttf"))}  # the launcher in Chinese, Japanese and Korean
 CONTENT |= {p.relative_to(REPO).as_posix(): [] for f in ("translations/reworked-*.txt", "translations/game-*.txt", "translations/port-*.txt", "ui/launcher/fx-*.jpg", "ui/stickers/*.png") for p in sorted(REPO.glob(f))}
 RENAMED = {"assets/LEIA-ME.md": "LEIA-ME.md", "assets/gamecontrollerdb.txt": "gamecontrollerdb.txt",
            "assets/icon.ico": "ui/icon.ico", "app/config/hydrothunder.package.toml": "hydrothunder.toml"}

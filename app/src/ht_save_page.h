@@ -120,7 +120,7 @@ class SavePage {
   static const char* Level(const std::string& l){return l=="I"?TR("Insana","Insane","Demencial"):l=="A"?TR("Especialista","Expert","Experto"):l=="B"?TR("Profissional","Pro","Profesional"):TR("Novato","Novice","Novato");}
   static const char* Attribute(int a){
     static constexpr const char* kNames[upgrades::kAttributes][3]={{"Velocidade","Top speed","Velocidad"},{"Aceleração","Acceleration","Aceleración"},{"Dirigibilidade","Handling","Manejo"},{"Estabilidade","Stability","Estabilidad"},{"Nitro","Nitro","Nitro"}};
-    return kNames[a][g_ui_lang];
+    return ht::Say(kNames[a],g_ui_lang);
   }
   // Names, sizes and dates of files, to know whether they are still the ones that were read.
   static std::string Stamp(const std::filesystem::path& file){
@@ -143,11 +143,11 @@ class SavePage {
   void Load(bool whole){
     Settle();
     working_=true;worker_done_=false;whole_=whole;
-    worker_=std::thread([this,whole,library=library_,language=g_ui_lang]{
+    worker_=std::thread([this,whole,library=library_,language=g_ui_lang,locale=std::string(PortLocale(g_ui_id))]{
       try{
         std::lock_guard one(PackBusy());
         auto game=GameFiles(library),profile=ProfileFiles(library);  // as they were before: what changes meanwhile is read the next time
-        next_=desk::Load(library,language,whole);
+        next_=desk::Load(library,language,whole,locale);
         profile_seen_=std::move(profile);
         if(whole){game_seen_=std::move(game);mods_seen_=ModChoices();}  // the reading itself notes the mods it finds
       }catch(const std::exception& e){REXLOG_ERROR("[ht-edit] {}",e.what());next_={};}
@@ -352,7 +352,7 @@ class SavePage {
     for(int k=0;k<paint::kColours;++k){
       ImGui::PushID(k);
       bool own=design.colours[size_t(k)]>=0;
-      if(ImGui::Checkbox(kPaints[k][g_ui_lang],&own))design.colours[size_t(k)]=own?0x2090E0:-1;
+      if(ImGui::Checkbox(ht::Say(kPaints[k],g_ui_lang),&own))design.colours[size_t(k)]=own?0x2090E0:-1;
       if(own){
         const auto c=uint32_t(design.colours[size_t(k)]);float rgb[3]={float(c>>16&255)/255,float(c>>8&255)/255,float(c&255)/255};
         ImGui::SameLine(S(130));ImGui::SetNextItemWidth(-1);
@@ -463,7 +463,7 @@ class SavePage {
     for(int kind=0;kind<3;++kind){
       ImGui::PushID(kind);
       BeginCard("items",ImVec2(0,0));
-      CardTitle(kKinds[kind][g_ui_lang],nullptr);
+      CardTitle(ht::Say(kKinds[kind],g_ui_lang),nullptr);
       const auto label=[&](const auto& i){return i.name+(i.price?"  ("+N(i.price)+")":TR("  (grátis)","  (free)","  (gratis)"));};
       float widest=1;for(const auto& i:profile_.items)if(i.kind==kind)widest=std::max(widest,ImGui::CalcTextSize(label(i).c_str()).x);
       widest+=ImGui::GetFrameHeight()+ImGui::GetStyle().ItemInnerSpacing.x+2*ImGui::GetStyle().CellPadding.x;  // as many columns as show every name whole
@@ -496,14 +496,14 @@ class SavePage {
     if(key.starts_with("Points:*:"))return TR("Pontos grátis: ","Free points: ","Puntos gratis: ")+key.substr(9);
     if(key.starts_with("Points:"))if(const auto cut=key.rfind(':');cut>7)return boat(key.substr(7,cut-7))+": "+key.substr(cut+1)+TR(" pontos"," points"," puntos");
     if(key.starts_with("Skin:"))for(const auto& b:profile_.boats)for(size_t i=0;i<b.skins.size();++i)if(b.skins[i].id==key.substr(5))return b.name+", "+(b.skins[i].name.empty()?"Skin "+std::to_string(i+1):b.skins[i].name);
-    return key=="-"||key.starts_with("Trophy:")||key.starts_with("Gift:")?"":key;
+    return key=="-"||key.starts_with("Trophy:")||key.starts_with("Gift:")||key.starts_with("Day:")?"":key;
   }
   void Last(){
     const auto lines=wallet::Mine().Last(120);
     if(lines.empty()){Muted(TR("Nada aconteceu ainda neste perfil.","Nothing has happened in this profile yet.","Todavía no pasó nada en este perfil."));return;}
     if(ImGui::BeginTable("last",4,ImGuiTableFlags_BordersInnerH|ImGuiTableFlags_SizingStretchProp)){
       for(const auto& l:lines){
-        const char* what=l.kind=="earn"?TR("Prêmio de corrida","Race prize","Premio de carrera"):l.kind=="buy"?l.change?TR("Compra","Purchase","Compra"):TR("Ponto grátis","Free point","Punto gratis"):l.kind=="prize"&&l.item.starts_with("Gift:")?TR("Bônus de carreira","Career bonus","Bono de carrera"):l.kind=="prize"?TR("Prêmio de conquista","Achievement prize","Premio de logro"):l.kind=="edit"?TR("Editor: saldo","Editor: balance","Editor: saldo"):
+        const char* what=l.kind=="earn"?TR("Prêmio de corrida","Race prize","Premio de carrera"):l.kind=="buy"?l.change?TR("Compra","Purchase","Compra"):TR("Ponto grátis","Free point","Punto gratis"):l.kind=="prize"&&l.item.starts_with("Gift:")?TR("Bônus de carreira","Career bonus","Bono de carrera"):l.kind=="prize"&&l.item.starts_with("Day:")?TR("Desafio do dia","Challenge of the day","Reto del día"):l.kind=="prize"?TR("Prêmio de conquista","Achievement prize","Premio de logro"):l.kind=="edit"?TR("Editor: saldo","Editor: balance","Editor: saldo"):
           l.kind=="set"?TR("Editor: liberado","Editor: given","Editor: dado"):l.kind=="drop"?TR("Editor: retirado","Editor: taken","Editor: quitado"):l.kind=="points"?TR("Pontos de melhoria","Upgrade points","Puntos de mejora"):TR("Save lido","Save read","Partida leída");
         ImGui::TableNextRow();ImGui::TableSetColumnIndex(0);ImGui::TextUnformatted(l.when>1000000000?history::Day(l.when,g_ui_lang).c_str():"-");
         ImGui::TableSetColumnIndex(1);ImGui::TextUnformatted(what);

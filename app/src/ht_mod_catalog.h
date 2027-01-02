@@ -32,9 +32,11 @@ struct Offer {
   std::string id, version, name, author, hull, description, profile, accent, page, preview, video, viewer, download, sha;
   uint64_t bytes = 0;
   double rating = 0;
+  int downloads = 0;                         // how many times it was downloaded, by the site
   int votes = 0, jets = 0, triangles = 0;
   int category = kCategoryCount - 1;         // of kCategories
   double length = 0, width = 0, height = 0;  // metres, by the author
+  std::array<int, 5> bars{};                 // kSpecs, by the author; all zero: those of the original it is made on
   int skins = 0;                             // how many it has, when more than one
   bool paid = false;                         // all but the first are bought in the game
   std::vector<std::string> tiers;            // the rarity of each, when its author chose one
@@ -47,12 +49,12 @@ struct Offer {
   bool Whole() const { return !download.empty() && sha.size() == 64 && bytes; }
 };
 // The order of the list. With `best`, the ratings decide: few votes weigh little (as on the site), and a boat nobody has
-// rated is last. Without it, the original boats and then the newest of the community.
+// rated is last. Without it, the most downloaded, as on the site; equal ones stay in the order the site sent them.
 inline void Order(std::vector<Offer>& offers, bool best) {
   const auto rank = [](const Offer& o) { return o.votes ? (o.rating * o.votes + 15) / (o.votes + 5) : 0.0; };
   std::stable_sort(offers.begin(), offers.end(), [&](const Offer& a, const Offer& b) {
     if (best) return rank(a) != rank(b) ? rank(a) > rank(b) : a.votes > b.votes;
-    return a.community != b.community ? b.community : a.created > b.created;
+    return a.downloads > b.downloads;
   });
 }
 enum class Network { kNever, kAsking, kWhole, kPartial, kOffline };
@@ -104,8 +106,10 @@ inline std::optional<Listing> ReadListing(const std::string& text, const std::st
     o.jets = std::max(0, s["boostOutlets"].Index()); o.triangles = std::max(0, s["triangles"].Index());
     o.skins = int(std::min(s["skins"].list.size(), size_t(8))); o.paid = i["paidSkins"].Flag() && o.skins > 1;
     for (const auto& t : i["skinTiers"].list) if (o.tiers.size() < size_t(o.skins)) o.tiers.push_back(glb::Tier(t.Text()) ? t.Text() : std::string());
+    if (s["bars"]["speed"].Number() > 0) { for (size_t k = 0; k < kSpecs.size(); ++k) o.bars[k] = std::clamp(int(s["bars"][kSpecs[k]].Number(6)), 1, 10); o.bars = Fair(o.bars); }
     const auto& d = s["dimensionsMeters"]["normal"];
     o.length = d["length"].Number(); o.width = d["width"].Number(); o.height = d["height"].Number();
+    o.downloads = std::max(0, i["downloads"].Index());
     o.community = i["community"].Flag(); o.status = i["status"].Text(); o.created = i["created"].Number();
     o.needed = std::clamp(i["votesNeeded"].Index(), 0, 1000); o.ends = std::max(0.0, i["reviewEnds"].Number() / 1000);
     out.offers.push_back(std::move(o));

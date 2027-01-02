@@ -1,0 +1,1675 @@
+# Menus of the port: English<TAB>text. Made by tools/languages/make_game.py.
+# ’가각간갇갈감갑값강갖같개갱거걱건걸검것게겠겨격견결겼경계고곡곤곧골곳공과관광괜괴굉교구국군굴권귀균그극글금급기긴길깊까깐깔깜깝깨껏께껴꼴꽃꾸꾼꿀꿔끄끈끊끔끝끼끽낄낌나낚난날남납났낮내낼냈냥너넌널넓넘네넷녀념노놀높놓누눈눌뉘뉴느는늘능니닌닙닛다닥단달담답당대댕더덕던덤덩덮데도독돈돌동돼됐되된됩두둠둥둬뒤드득든들듯등디딧딩따딴땅때떤떨떻또뚝뛰뜨뜩뜰라란랄람랍랑래랙랩랭략량러런럴럽렇레려력련렬렵렸례로록론롤롬롭뢰료루뤄류륨르른를름릅리린릴림릿링마막만많말맘맙망맞맡매맨머먹먼멀멈멋메며면명몇모목몬몰몸못몽무문물뭐뭔뭘뮤뮬미믹민밀및바박반받발방배백밴밸버번벌범법벗벙베벡벤벨벽변별보복본볼봅봐부분불붐붙브블비빅빈빌빙빛빠빨빼뻑뽐뿌쁘사산살삼삽상새색생샤서선설섬성세센셈셔션셜소속손솜솟쇠쇼수숙순술숨쉬쉽슈스슨슬슴습슷승시식신실심십싱싶싸써썼썽쏜쓰쓱씨씩씬아악안않알암압았앞애액앨야약얏양얕어억언얻얼엄업없었엉에엔여역연열염영옆예오온올옵와완왔왜왠왼요욕용우욱운울움웁웃워원월웰위유으은을음의이익인일읽잃임입잇있잊자작잔잖잘잠잡장재잭잽저적전절젊점접정제져졌조족존좀좁종좋좌죠주죽준줄줍중줘줬쥐즈즐증지직진질집짓짜짝짧째쨌쪽찍차찬찮참찹창찾채책챔처천철첨첩첫청체쳐쳤초총최추축출충취츠치친칠침칩카칸커컨컬컷케켓켜켰코콘콜콤퀵크클큼키킨킹타탁탄탈탐태택터턱턴테텐템토톱통튜트특틀티틱팀팁팅파판패팩팽퍼펑페펜편펼평포폭표풀품풍퓨프플피픽필하학한할함합핫항해했행향허험헤혀현협형호홍화확환활황회획효후훈훨휘휴흐흠흥희히힌힘
+Cheats	치트
+Infinite boost	무한 부스트
+The boost tank never empties. Works at once, even during a race.	부스트 탱크가 비지 않습니다. 레이스 중에도 바로 적용됩니다.
+Your boost tank stays full.	부스트 탱크가 가득 찬 상태로 유지됩니다.
+Opens every skin of every boat.	모든 보트의 모든 스킨을 엽니다.
+Skins from feats can be bought with credits.	업적용 스킨을 크레딧으로 살 수 있습니다.
+Every credit prize pays twice.	모든 크레딧 상금이 두 배가 됩니다.
+Opens at the title, without the logos.	로고 없이 타이틀에서 시작합니다.
+Double credits	크레딧 두 배
+Every prize in credits pays twice. Works from the next race on.	모든 크레딧 상금이 두 배가 됩니다. 다음 레이스부터 적용됩니다.
+Skip the intro	인트로 건너뛰기
+The game opens straight at the title, without the logos of the companies.	회사 로고 없이 바로 타이틀 화면에서 시작합니다.
+Buy the special skins	특별 스킨 구매
+Skins that need a special feat can also be bought with credits. They cost more than the common ones.	특별한 달성이 필요한 스킨도 크레딧으로 살 수 있습니다. 일반 스킨보다 비쌉니다.
+All boat skins	모든 보트 스킨
+Every skin of every boat can be picked. Turn it on before opening the boat screen.	모든 보트의 모든 스킨을 고를 수 있습니다. 보트 화면을 열기 전에 켜세요.
+Diagnostics	진단
+Graphics	그래픽
+Audio	오디오
+Input	입력
+Game	게임
+Trophies	도전 과제
+Custom	사용자 지정
+restart	다시 시작
+Windows only	Windows 전용
+not included in this version	이 버전에는 없음
+needs Microsoft Visual C++ 2015-2022 (x64)	Microsoft Visual C++ 2015-2022 (x64) 필요
+Size of the picture and of the window. Applies the next time the game starts.	화면과 창의 크기입니다. 다음에 게임을 시작할 때 적용됩니다.
+Output resolution	출력 해상도
+Aspect ratio	화면 비율
+Automatic follows the screen. A wider picture shows more to the sides, a taller one more above and below. Applies the next time the game starts.	자동은 화면에 맞춥니다. 넓은 화면은 좌우를, 높은 화면은 위아래를 더 보여 줍니다. 다음에 게임을 시작할 때 적용됩니다.
+Display mode	화면 모드
+Windowed	창 모드
+Borderless	테두리 없음
+Fullscreen	전체 화면
+Borderless switches to other windows faster. Applies the next time the game starts.	테두리 없음은 다른 창으로 더 빨리 전환됩니다. 다음에 게임을 시작할 때 적용됩니다.
+FPS limit	FPS 제한
+Without a limit the game goes up to the Hz of the screen, or past them with V-Sync off. Race speed does not change. Applies the next time the game starts.	제한이 없으면 화면의 Hz까지, V-Sync를 끄면 그 이상 올라갑니다. 레이스 속도는 그대로입니다. 다음에 게임을 시작할 때 적용됩니다.
+Other value	다른 값
+Buttons on screen	화면의 버튼 표시
+Automatic follows the controller or the keyboard in use.	자동은 사용 중인 컨트롤러나 키보드에 맞춥니다.
+Automatic	자동
+Keyboard	키보드
+Keyboard keys	키보드 키
+Monitor	모니터
+0 lets the OS decide. 1 is the primary display.	0은 운영 체제가 정합니다. 1은 주 화면입니다.
+Profile	프로필
+Sets the resolution, the anti-aliasing and the filter at once. Applies the next time the game starts.	해상도, 안티앨리어싱, 필터를 한 번에 설정합니다. 다음에 게임을 시작할 때 적용됩니다.
+Maximum quality	최고 품질
+Balanced (default)	균형 (기본)
+Balanced	균형
+Performance (Deck, Ally, weak GPU)	성능 (Deck, Ally, 약한 GPU)
+Performance	성능
+Quality	품질
+Frame generation	프레임 생성
+Makes a new frame between each two of the game's. The game draws at most half of the screen's Hz: on 120 Hz, 60 drawn become 120.	게임의 두 프레임 사이에 새 프레임을 만듭니다. 게임은 화면 Hz의 절반까지만 그립니다. 120Hz에서는 60이 120이 됩니다.
+Same as the output	출력과 같음
+Internal resolution	내부 해상도
+Size the 3D scene is drawn at.	3D 장면을 그리는 크기입니다.
+Off	끔
+On	켬
+No	아니요
+Yes	예
+Open	열기
+Native	네이티브
+Anything but the native size draws the scene smaller.	네이티브가 아니면 장면을 더 작게 그립니다.
+Anti-aliasing	안티앨리어싱
+0 leaves the picture as drawn.	0은 그림을 그대로 둡니다.
+Shadows	그림자
+Light is the Xbox 360's size. High has sharper edges and uses more video memory.	가벼움은 Xbox 360의 크기입니다. 높음은 가장자리가 더 선명하고 비디오 메모리를 더 씁니다.
+Original	오리지널
+Intermediate	중간
+Maximum	최대
+Same as the internal resolution	내부 해상도와 같음
+Light	가벼움
+High	높음
+HD textures	HD 텍스처
+Anisotropic filtering	이방성 필터링
+Sharpens the track surface ahead of you. Nearly free, and the best value here.	앞쪽 코스 표면을 선명하게 합니다. 부담이 거의 없고 효과가 가장 큽니다.
+Game default (no override)	게임 기본값
+Hide idle cursor	쉬는 커서 숨기기
+Lets the game see the Guide button of the controller.	컨트롤러의 가이드 버튼을 게임에 전달합니다.
+Mouse & keyboard mode	마우스와 키보드 모드
+Keyboard and mouse as a controller. Steering is all-or-nothing, so harsh for driving.	키보드와 마우스를 컨트롤러로 씁니다. 조향이 끝까지 아니면 없음이라 거칩니다.
+Mouse sensitivity	마우스 감도
+Scales mouse movement into right-stick travel.	마우스 움직임을 오른쪽 스틱으로 바꾸는 정도입니다.
+Controller slot	컨트롤러 번호
+Which of the four pad slots the keyboard occupies.	네 자리 중 키보드가 쓰는 자리입니다.
+Achievement notices	도전 과제 알림
+Shown during play when the game unlocks one.	도전 과제를 달성하면 게임 중에 표시됩니다.
+Career bonus!	커리어 보너스!
+Career bonus	커리어 보너스
+Achievement prizes	도전 과제 상금
+Each achievement pays credits, the hardest also boat points. Those already done are paid when the game opens.	도전 과제마다 크레딧을, 가장 어려운 것은 보트 포인트도 줍니다. 이미 달성한 것은 게임을 열 때 지급됩니다.
+Each achievement pays credits; the hardest, upgrade points too.	도전 과제마다 크레딧을, 가장 어려운 것은 업그레이드 포인트도 줍니다.
+Achievement sound	도전 과제 소리
+A short chime with the notice.	알림과 함께 짧은 소리가 납니다.
+Language	언어
+60 FPS (original)	60 FPS (오리지널)
+30 FPS (maximum GPU savings)	30 FPS (GPU 최대 절약)
+40 FPS (Steam Deck / 40 Hz screen)	40 FPS (Steam Deck / 40Hz 화면)
+Unlimited (experimental)	무제한 (실험적)
+MSAA does not work together with frame generation. The game is using SMAA.	MSAA는 프레임 생성과 함께 쓸 수 없습니다. 게임이 SMAA를 씁니다.
+MSAA is on. The first time, the scenery may come in little by little for a few seconds.	MSAA가 켜져 있습니다. 처음에는 몇 초 동안 배경이 조금씩 나타날 수 있습니다.
+On. In use now.	켜짐. 지금 사용 중입니다.
+This screen has too few Hz for the FPS limit in use. Use the 30 FPS limit.	현재 FPS 제한에 비해 화면의 Hz가 부족합니다. 30 FPS 제한을 쓰세요.
+It could not start on this graphics card. The game goes on without it.	이 그래픽 카드에서는 시작할 수 없었습니다. 게임은 이 기능 없이 계속됩니다.
+needs an NVIDIA RTX card	NVIDIA RTX 카드 필요
+needs an NVIDIA RTX 40 card or newer	NVIDIA RTX 40 이상 필요
+Video and graphics	비디오와 그래픽
+Screen, resolution, frames per second, textures and graphics effects.	화면, 해상도, 초당 프레임, 텍스처, 그래픽 효과.
+Unlimited	무제한
+Whole pictures, at the pace of the screen. Off, the controls answer a little sooner, but the picture may tear. With frame generation it is always on.	화면 속도에 맞춰 온전한 그림을 보여 줍니다. 끄면 조작 반응이 조금 빨라지지만 그림이 찢어질 수 있습니다. 프레임 생성 중에는 항상 켜집니다.
+FPS counter	FPS 표시
+Shows the frames per second and the time of each frame in the corner.	구석에 초당 프레임과 프레임 시간을 표시합니다.
+Video	비디오
+Upscaling	업스케일링
+Combines several frames: smooth edges and, below the native size, more FPS. Its quality is picked in the line below.	여러 프레임을 합칩니다. 가장자리가 매끄럽고 네이티브보다 작으면 FPS가 오릅니다. 품질은 아래 줄에서 고릅니다.
+Upscaling quality	업스케일링 품질
+No upscaling	업스케일링 없음
+SMAA is nearly free. MSAA draws every edge with more samples. With FSR, DLSS or XeSS on, that one smooths the edges.	SMAA는 부담이 거의 없습니다. MSAA는 가장자리를 더 많은 샘플로 그립니다. FSR, DLSS, XeSS를 켜면 그것이 가장자리를 다듬습니다.
+By the upscaling	업스케일링이 처리
+Sharpness	선명도
+Draw distance	시야 거리
+From how far the scenery and its details appear. Intermediate and Maximum use the GPU more.	배경과 세부가 나타나는 거리입니다. 중간과 최대는 GPU를 더 씁니다.
+They are downloaded once, in the launcher.	런처에서 한 번만 내려받습니다.
+Graphics effects: image	그래픽 효과: 이미지
+Graphics effects: scene	그래픽 효과: 장면
+Graphics effects: camera	그래픽 효과: 카메라
+Effects, one by one	효과 하나씩
+What the groups above put together, apart.	위 그룹이 묶은 것을 따로 정합니다.
+Scene	장면
+Camera	카메라
+Preset for each track	코스별 프리셋
+A heavier track can have a preset of its own.	무거운 코스에는 전용 프리셋을 줄 수 있습니다.
+Tracks of the game	게임 코스
+Tracks of the DLC	DLC 코스
+Graphics effects: details	그래픽 효과: 세부
+Sound and languages	소리와 언어
+Language of the game, volumes, subtitles and units.	게임 언어, 음량, 자막, 단위.
+For the whole game: texts, subtitles, menus and launcher.	텍스트, 자막, 메뉴, 런처 등 게임 전체에 적용됩니다.
+Buttons on screen, keys, mouse and the commands of the game.	화면의 버튼, 키, 마우스, 게임 조작.
+Move the mouse to show it again.	마우스를 움직이면 다시 나타납니다.
+Guide button in game	게임 내 가이드 버튼
+Pick the keyboard key of each action.	동작마다 키를 고릅니다.
+Controller commands	컨트롤러 조작
+See what each button of the controller does.	컨트롤러 버튼마다 하는 일을 봅니다.
+Press accept and then the new key. Esc cancels. If another action used it, the two swap.	확인을 누른 뒤 새 키를 누르세요. Esc는 취소입니다. 다른 동작이 쓰던 키면 서로 바뀝니다.
+Driving	운전
+Buttons	버튼
+Game and cheats	게임과 치트
+Achievement notices, boost, skins, credits and intro.	도전 과제 알림, 부스트, 스킨, 크레딧, 인트로.
+First turn on FSR, DLSS or XeSS in Upscaling, in the line above.	먼저 윗줄의 업스케일링에서 FSR, DLSS 또는 XeSS를 켜세요.
+Press the key...	키를 누르세요...
+none	없음
+minimal	최소
+low	낮음
+medium	보통
+high	높음
+very high	매우 높음
+. Appears on the next track that opens.	. 다음에 여는 코스부터 나타납니다.
+Handheld	휴대용
+Low	낮음
+Medium	보통
+Cinematic	시네마틱
+Ultra	울트라
+The game's	게임 그대로
+Strong	강함
+Effects preset	효과 프리셋
+Sets all the effects at once. Original is the picture of the game, with no change at all.	모든 효과를 한 번에 설정합니다. 오리지널은 아무것도 바꾸지 않은 게임 화면입니다.
+Colours	색
+The game's keeps the original saturation with any preset. Livelier makes the colours stronger, also the same with all of them.	게임 그대로는 어떤 프리셋에서도 원래 채도를 유지합니다. 더 생생하게는 모든 프리셋에서 색을 강하게 합니다.
+Livelier	더 생생하게
+Lighting and materials	조명과 재질
+Medium: highlights and reflections by angle. High: also relief, wet rock, varnish on the boats and stronger lamps.	보통: 각도에 따른 광택과 반사. 높음: 요철, 젖은 바위, 보트 광택, 더 밝은 등까지.
+Shadow softness	그림자 부드러움
+Shadows of the sun with a soft edge, without steps.	햇빛 그림자의 가장자리를 계단 없이 부드럽게 합니다.
+Ambient occlusion	앰비언트 오클루전
+Darkens corners and where surfaces meet, in place of the game's own.	모서리와 면이 만나는 곳을 어둡게 합니다. 게임의 방식을 대신합니다.
+Water	물
+Ripples, glint of the sun, light through the waves, dancing reflections and wet shores.	잔물결, 햇빛 반짝임, 파도를 지나는 빛, 춤추는 반사, 젖은 물가.
+Fog and sun shafts	안개와 햇살
+Fog that follows height and the sun, and shafts of light when it is in view.	높이와 해를 따르는 안개와, 해가 보일 때의 빛줄기.
+Post-processing	후처리
+Light that spills from what is bright, film contrast and automatic exposure.	밝은 곳에서 번지는 빛, 필름 대비, 자동 노출.
+Motion blur	모션 블러
+Blurs what goes by fast. The boat stays sharp.	빠르게 지나가는 것을 흐립니다. 보트는 선명합니다.
+Vignette	비네트
+Darkens the corners of the picture a little.	화면 구석을 조금 어둡게 합니다.
+Film grain	필름 그레인
+A fine texture, as in a film.	영화 같은 고운 입자입니다.
+Chromatic aberration	색수차
+Splits the colours near the edges, as an old lens does.	오래된 렌즈처럼 가장자리 색을 나눕니다.
+Water surface	수면
+Fine ripples, glint and light through the waves. High: more waves, sky reflected by angle and foam with volume.	고운 잔물결, 반짝임, 파도를 지나는 빛. 높음: 더 많은 파도, 각도에 따른 하늘 반사, 입체적인 거품.
+Water light on rocks	바위에 비친 물빛
+The light of the waves dances on what is near the water.	물 가까이에 파도의 빛이 춤춥니다.
+Wet shore	젖은 물가
+Darker, shinier ground and rock beside the water.	물가의 땅과 바위가 더 어둡고 윤이 납니다.
+Fog	안개
+Fog that follows height and brightens towards the sun.	높이를 따르고 해 쪽으로 밝아지는 안개입니다.
+Sun shafts	햇살
+Shafts of light between the rocks when the sun is ahead.	해가 앞에 있으면 바위 사이로 빛줄기가 들어옵니다.
+Bloom	블룸
+Light spills from what is very bright.	아주 밝은 곳에서 빛이 번집니다.
+Film contrast	필름 대비
+Deeper darks and stronger lights, without changing the colours.	색은 그대로 두고 어둠은 깊게, 빛은 강하게 합니다.
+Automatic exposure	자동 노출
+Brightens dark places and holds back very bright ones, as the eye does.	눈처럼 어두운 곳은 밝히고 너무 밝은 곳은 누릅니다.
+A preset for this track alone. Used when it opens.	이 코스 전용 프리셋입니다. 코스를 열 때 쓰입니다.
+Same as the others	다른 코스와 같음
+Throttle	가속
+Brake	브레이크
+Boost / confirm	부스트 / 확인
+Jump	점프
+Steer left	왼쪽으로
+Steer right	오른쪽으로
+Up (menus)	위 (메뉴)
+Down (menus)	아래 (메뉴)
+Back	뒤로
+Y button	Y 버튼
+Start / pause	시작 / 일시 정지
+Applies the next time the game starts.	다음에 게임을 시작할 때 적용됩니다.
+Chosen: it applies when the game restarts.	선택됨: 게임을 다시 시작하면 적용됩니다.
+Needs a restart.	다시 시작해야 합니다.
+1 more option below	아래에 옵션 1개 더
+more options below	개의 옵션이 아래에 더 있음
+CREDITS	크레딧
+Price:	가격:
+credits.	크레딧.
+You need	부족:
+more.	더 필요합니다.
+Press ACCEPT to buy it.	확인을 누르면 구매합니다.
+(unsupported)	(지원 안 됨)
+Secret achievement	비밀 도전 과제
+Keep playing to find out.	계속 플레이하면 알 수 있습니다.
+Race with up to 4 players on this device, in split screen.	이 기기에서 최대 4명이 화면 분할로 경주합니다.
+Garage	차고
+GARAGE	차고
+Pick a boat	보트 선택
+See your boats, change their paint and upgrade each one.	보트를 보고, 도색을 바꾸고, 하나씩 강화합니다.
+Upgrades	업그레이드
+GAIN	효과
+COST	비용
+NOTICE	알림
+UPGRADE	강화
+All the options	모든 옵션
+Video, graphics, sound, controls, language, cheats and help.	비디오, 그래픽, 소리, 조작, 언어, 치트, 도움말.
+CHANGE THE KEY	키 바꾸기
+Restart needed	다시 시작 필요
+Restart the game	게임 다시 시작
+Waiting for a restart:	다시 시작 대기:
+No option is waiting for a restart.	다시 시작을 기다리는 옵션이 없습니다.
+DEFAULTS	기본값
+Could not save. Check that the settings folder can be written to.	저장하지 못했습니다. 설정 폴더에 쓸 수 있는지 확인하세요.
+Everything on this screen is back to the default.	이 화면의 모든 것이 기본값으로 돌아갔습니다.
+PRIZES	상금
+See the achievements still to do and those you have done.	남은 도전 과제와 달성한 과제를 봅니다.
+DLC installed	DLC 설치됨
+DLC not installed	DLC 설치 안 됨
+The Tempest Pack is active. It adds new tracks, boats, skins and achievements to the game. Everything is already in the races.	Tempest Pack이 켜져 있습니다. 새 코스, 보트, 스킨, 도전 과제를 더하며 이미 레이스에 들어 있습니다.
+We recommend installing the Tempest Pack DLC: it adds new tracks, boats, skins and achievements. Use the launcher, in Extra content (DLC).	Tempest Pack DLC를 권합니다. 새 코스, 보트, 스킨, 도전 과제가 생깁니다. 런처의 추가 콘텐츠(DLC)에서 설치하세요.
+Not enough credits	크레딧 부족
+. Your balance:	. 잔액:
+. You need	. 부족:
+more. Race on the tracks you own to earn more.	. 가진 코스에서 달려 더 버세요.
+Buy	구매:
+for	가격
+credits?	크레딧. 구매할까요?
+Balance:	잔액:
+. After buying:	. 구매 후:
+The boats and tracks already open stay open.	이미 열린 보트와 코스는 그대로 열려 있습니다.
+and others	외
+Restart the game now?	지금 게임을 다시 시작할까요?
+If not, it is already saved and applies the next time you open it.	아니어도 이미 저장되어 다음에 열 때 적용됩니다.
+The game closes and opens again with the new options. A race in progress is lost. Restart now?	게임을 닫고 새 옵션으로 다시 엽니다. 진행 중인 레이스는 사라집니다. 지금 다시 시작할까요?
+The old screen mode is back.	이전 화면 모드로 돌아왔습니다.
+Keep this screen mode? Without an answer the old one returns in	이 화면 모드를 유지할까요? 답이 없으면 이전 모드로 돌아갑니다. 남은 시간
+Saved	저장됨
+The options were saved.	옵션을 저장했습니다.
+Prizes off: the achievements pay nothing.	상금 꺼짐: 도전 과제가 아무것도 주지 않습니다.
+Prizes on.	상금 켜짐.
+Buy this boat to open its garage.	이 보트를 사면 차고를 열 수 있습니다.
+English	영어
+Japanese	일본어
+Korean	한국어
+Chinese (Traditional)	중국어 (번체)
+Russian	러시아어
+Chinese (Simplified)	중국어 (간체)
+Top speed	최고 속도
+Acceleration	가속
+Handling	조종성
+Stability	안정성
+Speed limit	속도 한계
+Engine thrust	엔진 추진력
+Turning speed	회전 속도
+Steadiness on waves and jumps	파도와 점프에서의 안정
+Boost strength	부스트 힘
+MAX	최대
+1 point	1포인트
+points	포인트
+Use the upgrades	업그레이드 사용
+Use it as factory	출고 상태로 사용
+The boat races as it left the factory. The upgrades are kept.	보트가 출고 상태로 달립니다. 업그레이드는 남아 있습니다.
+Races with the factory boat without losing what you bought.	산 것을 잃지 않고 출고 상태로 달립니다.
+Already at its best.	이미 최고입니다.
+This is the limit of this boat: it is not one of its strengths.	이 보트의 한계입니다. 강점이 아닌 부분입니다.
+Free points:	남은 포인트:
+Costs	비용:
+Statistics	통계
+Races, wins, distance and credits of this boat.	이 보트의 레이스, 승리, 거리, 크레딧.
+Use 1 free point? You have	1포인트를 쓸까요? 보유:
+Upgrade for	강화 비용:
+. After:	. 이후:
+more. Race to earn more.	. 레이스로 더 버세요.
+Bars	막대
+Lines	선
+This skin already has 2 paints of yours.\nPick one of them on the list of skins to change it, or give one its original look to make room.	이 스킨에는 이미 내 도색이 2개 있습니다.\n스킨 목록에서 하나를 골라 바꾸거나, 하나를 원래대로 돌리세요.
+My paint	내 도색
+It could not be saved.\nCheck the free space on the disk.	저장하지 못했습니다.\n디스크 여유 공간을 확인하세요.
+Main	주색
+Secondary	보조색
+Details	세부
+Effects	효과
+Tattoos	타투
+Symbols	기호
+Flags	깃발
+Letters	글자
+My pictures	내 그림
+None	없음
+Hull	선체
+Plain	단색
+Original keeps the drawing of the skin. Plain paints it all in the main colour, for stickers.	오리지널은 스킨의 무늬를 유지합니다. 단색은 전체를 주색으로 칠해 스티커에 좋습니다.
+Part	부분
+Which of the three colours of the paint changes.	도색의 세 색 중 바꿀 색입니다.
+Colour	색
+Ready colours. The original one is before white.	준비된 색입니다. 원래 색은 흰색 앞에 있습니다.
+Recent	최근
+The last colours you saved.	최근에 저장한 색입니다.
+Hue	색조
+Turns the colour around the rainbow.	무지개를 따라 색을 돌립니다.
+Saturation	채도
+From grey to vivid.	회색에서 선명하게.
+Brightness	밝기
+From dark to light.	어둡게에서 밝게.
+Sticker	스티커
+Picks which sticker of the hull you change.	바꿀 선체 스티커를 고릅니다.
+Kind	종류
+Your pictures: PNG with a clear background in the ADESIVOS folder, beside the game.	내 그림: 배경이 투명한 PNG를 게임 옆 ADESIVOS 폴더에 넣으세요.
+Picture	그림
+Changes the picture, shown on the boat at once.	그림을 바꾸며 보트에 바로 보입니다.
+Tints the picture. White ones take the whole colour.	그림에 색을 입힙니다. 흰 그림은 색을 그대로 받습니다.
+Size	크기
+Width of the sticker.	스티커의 너비입니다.
+Turn	회전
+Turns 5 degrees at a time.	5도씩 돌립니다.
+Opacity	불투명도
+Less opacity lets the paint show through.	낮추면 도색이 비쳐 보입니다.
+Mirror	좌우 반전
+Turns the picture the other way.	그림을 반대로 뒤집습니다.
+Layer	레이어
+To the right, the sticker goes over the others.	오른쪽으로 하면 다른 스티커 위에 놓입니다.
+Paint	도색
+On the boat	보트에 적용됨
+None kept yet. Use Save as.	아직 없습니다. 다른 이름으로 저장을 쓰세요.
+Pick one and see it on the boat. It only counts after SAVE.	하나를 골라 보트에서 보세요. 저장해야 적용됩니다.
+Your pictures	내 그림
+Go along	함께 보내기
+Name only	이름만
+When exporting: send along only pictures you may share.	내보낼 때: 공유해도 되는 그림만 함께 보내세요.
+Boat name	보트 이름
+Goes along	함께 보냄
+Left out	제외
+When exporting: the name you gave the boat may go or not.	내보낼 때 보트 이름을 넣을지 정합니다.
+SPACE	띄어쓰기
+DELETE	지우기
+Your boat	내 보트
+The colours of the boat, ready made or your own.	보트의 색. 준비된 색이나 직접 만든 색.
+Stickers	스티커
+Tattoos, effects, flags, letters and your own pictures.	타투, 효과, 깃발, 글자, 내 그림.
+Speed, acceleration, handling, stability and nitro.	속도, 가속, 조종성, 안정성, 니트로.
+The name shown in the lists, in the race and in the results.	목록, 레이스, 결과에 보이는 이름입니다.
+Paint name	도색 이름
+The name of your paint on the list of skins.	스킨 목록에 보이는 도색 이름입니다.
+Name on the hull	선체의 이름
+Writes the name on both sides. Then move it like any sticker.	양쪽에 이름을 씁니다. 그다음 스티커처럼 옮길 수 있습니다.
+See the boat	보트 보기
+Turn it, zoom in and see the turbo open.	돌리고 확대하고 터보가 열리는 모습을 봅니다.
+New sticker	새 스티커
+Puts a sticker on the side of the boat in view.	보이는 쪽에 스티커를 붙입니다.
+Write	글쓰기
+A sticker with any words you like.	원하는 글자의 스티커입니다.
+Move it	옮기기
+Drag it over the hull with the stick. LB and RB turn it, LT and RT change the size.	스틱으로 선체 위를 옮깁니다. LB와 RB는 회전, LT와 RT는 크기입니다.
+Picture and settings	그림과 설정
+Picture, colour, size, turn, opacity and layer.	그림, 색, 크기, 회전, 불투명도, 레이어.
+Duplicate	복제
+Another one like it, a little to the side.	같은 것을 조금 옆에 만듭니다.
+Copy to the other side	반대쪽에 복사
+The same sticker on the other side of the hull. Words can still be read.	선체 반대쪽에 같은 스티커를 붙입니다. 글자는 그대로 읽힙니다.
+Delete	삭제
+Takes this sticker off. Undo brings it back.	이 스티커를 뗍니다. 실행 취소로 되돌립니다.
+My paints	내 도색
+Keep several paints, switch between them, send and receive.	여러 도색을 보관하고 바꾸고 주고받습니다.
+Save as	다른 이름으로 저장
+Keeps the paint on the boat under a new name.	보트의 도색을 새 이름으로 보관합니다.
+Update this one	이것 업데이트
+Replaces the picked paint with the one the boat had.	고른 도색을 보트의 도색으로 바꿉니다.
+Replace the kept paint	보관한 도색
+with the one the boat had?	을(를) 보트의 도색으로 바꿀까요?
+Export paint	도색 내보내기
+Makes a ZIP in the PINTURAS folder, beside the game. Nothing is published.	게임 옆 PINTURAS 폴더에 ZIP을 만듭니다. 공개되지 않습니다.
+Import paint	도색 가져오기
+Takes in the paint ZIPs that are in the PINTURAS folder, beside the game.	게임 옆 PINTURAS 폴더의 도색 ZIP을 가져옵니다.
+Take off the list	목록에서 빼기
+Takes the picked paint off the list. The boat stays the same.	고른 도색을 목록에서 뺍니다. 보트는 그대로입니다.
+Take off the kept paint	보관한 도색 빼기:
+Pick a kept paint first.	먼저 보관한 도색을 고르세요.
+Undo	실행 취소
+Redo	다시 실행
+Goes one change back.	변경 하나를 되돌립니다.
+Does the undone change again.	되돌린 변경을 다시 적용합니다.
+Original look	원래 모습
+Takes the colours and stickers off this skin. The upgrades stay.	이 스킨의 색과 스티커를 없앱니다. 업그레이드는 남습니다.
+SAVE	저장
+UNDO	실행 취소
+Original skin back.	원래 스킨으로 돌아왔습니다.
+Saved on the list of skins:	스킨 목록에 저장됨:
+Pick or make a sticker first.	먼저 스티커를 고르거나 만드세요.
+The hull already has 24 stickers, the limit.	선체에 스티커가 이미 한도인 24개 있습니다.
+You changed the paint. Save it?	도색을 바꿨습니다. 저장할까요?
+Up to 20 letters.	최대 20자.
+Up to 20 letters. Empty goes back to the original name.	최대 20자. 비우면 원래 이름으로 돌아갑니다.
+MIRROR	좌우 반전
+NEXT PICTURE	다음 그림
+Grid	격자
+White	흰색
+Silver	은색
+Graphite	흑연색
+Black	검정
+Red	빨강
+Wine	와인색
+Orange	주황
+Amber	호박색
+Yellow	노랑
+Gold	금색
+Lime	라임
+Green	초록
+Dark green	진초록
+Turquoise	청록
+Light blue	하늘색
+Blue	파랑
+Navy	남색
+Purple	보라
+Pink	분홍
+Brown	갈색
+The name could not be saved.	이름을 저장하지 못했습니다.
+Paint kept:	도색 보관됨:
+Paint updated:	도색 업데이트됨:
+Paint taken off the list:	목록에서 뺀 도색:
+Could not write in the PINTURAS folder.	PINTURAS 폴더에 쓸 수 없습니다.
+Ready in PINTURAS:	PINTURAS에 준비됨:
+No paint in the PINTURAS folder, beside the game.	게임 옆 PINTURAS 폴더에 도색이 없습니다.
+Paints:	도색:
+This is a skin of the game, and its name stays.\nChange the colours or add stickers and save: your paint goes on the list of skins under the name you give it.	게임의 스킨이라 이름은 그대로입니다.\n색을 바꾸거나 스티커를 붙이고 저장하면 지은 이름으로 스킨 목록에 들어갑니다.
+Paint saved	도색 저장됨
+Field of view	시야각
+Fewer degrees bring it closer, more show more of the scene.	작으면 가까워지고 크면 장면이 더 보입니다.
+Exposure	노출
+Makes only the picture brighter or darker.	사진만 밝거나 어둡게 합니다.
+Blur	흐림
+Puts out of focus what is far from the chosen point.	고른 지점에서 먼 것을 흐립니다.
+Focus	초점
+The boat	보트
+The distance that stays sharp when the blur is on.	흐림을 켰을 때 선명하게 남는 거리입니다.
+Of the screen	화면 크기
+Photo mode	사진 모드
+Walk the camera around the paused race and keep pictures.	멈춘 레이스에서 카메라를 옮기며 사진을 남깁니다.
+Take the picture	사진 찍기
+Keeps a PNG in the FOTOS folder, beside the game.	게임 옆 FOTOS 폴더에 PNG로 저장합니다.
+Reset the camera	카메라 초기화
+Puts the camera back where the race stopped.	레이스가 멈춘 자리로 카메라를 되돌립니다.
+Open the folder	폴더 열기
+Shows the FOTOS folder on the computer.	컴퓨터의 FOTOS 폴더를 보여 줍니다.
+PHOTO	사진
+HIDE	숨기기
+Boat	보트
+of	/
+Left and right change the boat.	왼쪽과 오른쪽으로 보트를 바꿉니다.
+Get boats in Community boats or install a ZIP.	커뮤니티 보트에서 받거나 ZIP을 설치하세요.
+No boat in this list.	이 목록에 보트가 없습니다.
+Category	분류
+All	전체
+What inspired the boat. Only the ones with a boat are here.	보트에 영감을 준 것. 보트가 있는 분류만 있습니다.
+Best rated	평점 높은 순
+Yes: best rated first. No: newest first.	예: 평점 높은 순. 아니요: 최신순.
+File	파일
+Looking...	찾는 중...
+Put the ZIP in Downloads, on the desktop or beside the game.	ZIP을 다운로드, 바탕 화면 또는 게임 옆에 두세요.
+The newest come first.	최신 것이 먼저 나옵니다.
+The boats you take out of the selection stay in this list.	선택에서 뺀 보트는 이 목록에 남습니다.
+Model	모델
+This ZIP brings more than one model.	이 ZIP에는 모델이 둘 이상 있습니다.
+Name, paint, upgrades and points of this boat go to the new version.	이 보트의 이름, 도색, 업그레이드, 포인트가 새 버전으로 옮겨집니다.
+Front	앞쪽
+Length	길이
+Height on water	물 위 높이
+View	보기
+Stern	선미
+Bow	선수
+Side	옆
+Top	위
+The right stick turns it. RT comes closer and LT goes away.	오른쪽 스틱으로 돌립니다. RT는 가까이, LT는 멀리.
+Shows the water in the picture.	그림에 물을 보여 줍니다.
+1 m grid	1 m 격자
+Shows squares of 1 metre, to compare the size.	크기를 비교할 1m 칸을 보여 줍니다.
+Turbo opening	터보 열림
+Nozzle	노즐
+Pick one	선택
+Height	높이
+Tilt	기울기
+Ready, with your corrections	준비됨, 내 수정 포함
+Ready	준비됨
+It works, but check the thrusters in Set up	작동하지만 설정에서 추진기를 확인하세요
+Turned off	꺼짐
+Another version of this boat is in use	이 보트의 다른 버전을 사용 중
+It cannot be used	사용할 수 없음
+Version	버전
+There is a new version on the site:	사이트에 새 버전:
+From the site	사이트에서
+Looking for boats on the site...	사이트에서 보트를 찾는 중...
+No connection to the site. The installed boats keep working.	사이트에 연결할 수 없습니다. 설치한 보트는 계속 쓸 수 있습니다.
+The site sent only part of the list.	사이트가 목록의 일부만 보냈습니다.
+The changes apply after a restart of the game.	변경은 게임을 다시 시작하면 적용됩니다.
+Install, update and set up new boats, all with the pad.	새 보트의 설치, 업데이트, 설정을 모두 컨트롤러로 합니다.
+Installed boats	설치한 보트
+Turn on, update, set up or remove the boats you have.	가진 보트를 켜고, 업데이트하고, 설정하고, 제거합니다.
+Community boats	커뮤니티 보트
+See and install the boats published on the site.	사이트에 올라온 보트를 보고 설치합니다.
+Install a ZIP	ZIP 설치
+Boats and paints in ZIPs that are on your device.	기기에 있는 보트와 도색 ZIP.
+Removed	제거됨
+The list of the boats you took out of the selection.	선택에서 뺀 보트 목록입니다.
+Open the MODS folder	MODS 폴더 열기
+You can also copy a ZIP into it; the game notices by itself.	ZIP을 직접 넣어도 게임이 알아서 찾습니다.
+The boats changed: restart to race with them.	보트가 바뀌었습니다. 다시 시작하면 그 보트로 달릴 수 있습니다.
+Nothing waits for a restart now.	지금 다시 시작을 기다리는 것이 없습니다.
+The boats changed and come up after a restart of the game.	보트가 바뀌었고 게임을 다시 시작하면 나타납니다.
+The race in progress is lost.	진행 중인 레이스는 사라집니다.
+Restart now?	지금 다시 시작할까요?
+A download is under way. Cancel it and leave?	내려받는 중입니다. 취소하고 나갈까요?
+Your mod boats	내 모드 보트
+in use	사용 중
+with a problem	문제 있음
+with a new version on the site	사이트에 새 버전 있음
+boats on the site	척이 사이트에 있음
+OPTIONS	옵션
+No boat installed	설치한 보트 없음
+Get ready boats in Community boats or install a ZIP.	커뮤니티 보트에서 준비된 보트를 받거나 ZIP을 설치하세요.
+Update to	업데이트:
+Downloads the new version from the site. This one is kept.	사이트에서 새 버전을 받습니다. 지금 버전은 보관됩니다.
+Choose the model	모델 고르기
+Set up in 3D	3D로 설정
+Correct the front, the size, the height on the water and the thrusters.	앞쪽, 크기, 물 위 높이, 추진기를 고칩니다.
+Turn on	켜기
+Turn off	끄기
+Turned off, it stays in the folder but is not in the selection.	끄면 폴더에는 남지만 선택에는 나오지 않습니다.
+Go back a version	이전 버전으로
+Brings back the version from before the last change.	마지막 변경 전 버전을 되돌립니다.
+Remove	제거
+Takes the boat out of the selection or deletes all of it. You choose.	선택에서만 빼거나 전부 지웁니다. 직접 고르세요.
+Delete the file	파일 삭제
+Remove the boat	보트 제거
+Only from the selection	선택에서만
+Deletes the ZIP. Paint, upgrades and settings wait for its return.	ZIP을 지웁니다. 도색, 업그레이드, 설정은 돌아올 때까지 남습니다.
+Remove for good	완전히 제거
+Deletes all of the boat: ZIP, paint, upgrades, settings, statistics.	ZIP, 도색, 업그레이드, 설정, 통계까지 모두 지웁니다.
+Delete all of	모두 삭제:
+Paint, upgrades and statistics do not come back, nor the credits spent on it.	도색, 업그레이드, 통계, 쓴 크레딧은 돌아오지 않습니다.
+Use this model	이 모델 사용
+No boat in this list	이 목록에 보트 없음
+Not installed yet	아직 설치 안 됨
+Installed, with a new version	설치됨, 새 버전 있음
+Installed	설치됨
+Cancel the download	내려받기 취소
+Install	설치
+Update	업데이트
+Downloads and makes the boat ready. You can go on looking at the others.	내려받아 준비합니다. 그동안 다른 보트를 볼 수 있습니다.
+See in 3D	3D로 보기
+Turn the boat and see it with and without the turbo.	보트를 돌리며 터보를 켜고 끈 모습을 봅니다.
+VIEW	보기
+Search by name	이름으로 찾기
+Searching:	찾는 중:
+Search a boat	보트 찾기
+Open on the site	사이트에서 열기
+Opens the browser at the boat, with all there is about it.	브라우저에서 보트의 자세한 정보를 엽니다.
+No ZIP found	ZIP 없음
+Install this one	이것 설치
+Look again	다시 찾기
+Download again	다시 내려받기
+Thrusters	추진기
+Restore detection	감지 결과 복원
+Save	저장
+Add	추가
+You changed the boat. Save it?	보트를 바꿨습니다. 저장할까요?
+No flame	불꽃 없음
+Nothing to undo.	되돌릴 것이 없습니다.
+Nothing changed.	바뀐 것이 없습니다.
+No picture	그림 없음
+Loading...	불러오는 중...
+No boat	보트 없음
+Preparing the picture...	그림을 준비하는 중...
+Analysing...	분석 중...
+turbo nozzle	개의 터보 노즐
+turbo nozzles	개의 터보 노즐
+Player names, boost, skins, credits and intro.	플레이어 이름, 부스트, 스킨, 크레딧, 인트로.
+Player names	플레이어 이름
+Player	플레이어
+Press ACCEPT to type the name shown in split screen.	확인을 누르면 화면 분할에 보일 이름을 입력합니다.
+Name of player	이름: 플레이어
+Up to 15 letters. Empty goes back to the factory name.	최대 15자. 비우면 기본 이름으로 돌아갑니다.
+Your name	내 이름
+Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.	지금 플레이어 1의 이름을 정할까요? 나중에 Reworked의 게임과 치트에서 바꿀 수 있습니다.
+LAN play	LAN 플레이
+This is not an IPv4 address, like 192.168.1.20.	192.168.1.20 같은 IPv4 주소가 아닙니다.
+See the open matches on the local network.	로컬 네트워크에 열린 경기를 봅니다.
+Create a match for the players on the local network.	로컬 네트워크 플레이어를 위한 경기를 만듭니다.
+Player name	플레이어 이름
+The name the others see:	다른 사람에게 보이는 이름:
+Different version	다른 버전
+plays version	의 버전:
+. To race together, everyone needs the same version.	. 함께 달리려면 모두 같은 버전이어야 합니다.
+Multiplayer also opens the matches of the local network or a VPN. Off, it goes straight to split screen.	멀티플레이어에서 로컬 네트워크나 VPN 경기도 엽니다. 끄면 바로 화면 분할로 갑니다.
+Race over the local network or a VPN, or in split screen on this device.	로컬 네트워크나 VPN, 또는 이 기기의 화면 분할로 경주합니다.
+Join a match without a code on the local network. If there is none, one is created.	로컬 네트워크의 코드 없는 경기에 참가합니다. 없으면 새로 만듭니다.
+Create a match. To join, players need the code	경기를 만듭니다. 참가에 필요한 코드:
+Join by address	주소로 참가
+Type the address of the match's host. For a VPN such as Radmin, or if the search does not find it.	호스트의 주소를 입력하세요. Radmin 같은 VPN이나 검색으로 못 찾을 때 씁니다.
+The address of the match's host, like 192.168.1.20. On a VPN, the one it shows.	192.168.1.20 같은 호스트 주소. VPN에서는 VPN이 보여 주는 주소입니다.
+Lobby code:	로비 코드:
+Lobby code	로비 코드
+(code)	(코드)
+Local network	로컬 네트워크
+For the matches you create: keeps out players who were not invited. It is no strong password, as nothing is encrypted.	내가 만든 경기에 초대하지 않은 사람을 막습니다. 암호화되지 않으므로 강한 비밀번호는 아닙니다.
+This lobby asks for a code of 6 letters and numbers. Its host knows it.	이 로비는 글자와 숫자 6자리 코드가 필요합니다. 호스트가 알고 있습니다.
+A code has 6 letters and numbers, without 0, 1, I, L and O.	코드는 글자와 숫자 6자리이며 0, 1, I, L, O는 쓰지 않습니다.
+Asking...	묻는 중...
+That is not the code of this lobby. Try again.	이 로비의 코드가 아닙니다. 다시 해 보세요.
+Too many wrong codes. Wait a little and try again.	틀린 코드가 너무 많습니다. 잠시 후 다시 해 보세요.
+The match is full.	경기가 가득 찼습니다.
+The match does not answer. It may be over.	경기가 응답하지 않습니다. 끝났을 수 있습니다.
+The match there is of another version of the game.	그 경기는 게임 버전이 다릅니다.
+No match answers there. Is it open? Does the firewall there let the game through?	응답하는 경기가 없습니다. 열려 있나요? 그쪽 방화벽이 게임을 허용하나요?
+You are the host now. The code stays the same.	이제 당신이 호스트입니다. 코드는 그대로입니다.
+Give it to the players you want in the match.	함께할 사람에게 알려 주세요.
+Could not join	참가하지 못했습니다
+Most downloaded	내려받기 많은 순
+downloads	회 내려받음
+download	회 내려받음
+Up and down: another boat.  Sides: category.  LB and RB: a page.	위아래: 다른 보트.  좌우: 분류.  LB와 RB: 페이지.
+Up and down: another boat.  LB and RB: a page.	위아래: 다른 보트.  LB와 RB: 페이지.
+Speed	속도
+Air	공중
+Nitro	니트로
+In use	사용 중
+To review	확인 필요
+Other version	다른 버전
+New version	새 버전
+Can come back	되돌릴 수 있음
+With a problem	문제 있음
+ORDER	정렬
+SEARCH	찾기
+INSTALL	설치
+LOOK AGAIN	다시 찾기
+DOWNLOAD AGAIN	다시 받기
+DELETE ALL	모두 삭제
+USE THIS	이것 사용
+new	개 추가
+for another boat	개는 다른 보트용
+for other boats	개는 다른 보트용
+of a boat to be installed	개는 미설치 보트용
+of boats to be installed	개는 미설치 보트용
+was already here	개는 이미 있음
+were already here	개는 이미 있음
+refused	개는 거부됨
+The model of this boat could not be opened to write on it.	글자를 쓸 보트 모델을 열 수 없었습니다.
+is already on the hull.\nTo move or resize it: Stickers, Move it.	은(는) 이미 선체에 있습니다.\n옮기거나 크기를 바꾸려면: 스티커, 옮기기.
+No flat side was found on this hull for the name.\nUse Stickers, Write to put the words where you like.	이름을 쓸 평평한 면이 없습니다.\n스티커의 글쓰기로 원하는 곳에 놓으세요.
+written on both sides of the hull and saved.	을(를) 선체 양쪽에 쓰고 저장했습니다.
+written on one side of the hull and saved.	을(를) 선체 한쪽에 쓰고 저장했습니다.
+To move it: Stickers, Move it.	옮기려면: 스티커, 옮기기.
+Turns the boat 90 degrees at a time, if the bow is wrong.	선수 방향이 틀리면 90도씩 돌립니다.
+The size of the whole boat. The boats of the game have about 7 metres.	보트 전체의 크기입니다. 게임의 보트는 약 7m입니다.
+Raises or lowers the hull. The blue sheet is the water.	선체를 올리거나 내립니다. 파란 면이 물입니다.
+Changes collisions and how it cuts the water. Strength and points stay.	충돌과 물을 가르는 방식이 바뀝니다. 힘과 포인트는 그대로입니다.
+Opens the parts of the turbo little by little, to check the nozzles.	터보 부품을 조금씩 열어 노즐을 확인합니다.
+Confirmed: no flame. The boost keeps working.	확인됨: 불꽃 없음. 부스트는 계속 작동합니다.
+The picked nozzle is yellow in the picture.	고른 노즐은 그림에서 노란색입니다.
+Sideways	좌우
+Moves the nozzle to the left or the right of the boat.	노즐을 보트의 왼쪽이나 오른쪽으로 옮깁니다.
+Forward	앞뒤
+Moves the nozzle towards the bow or the stern.	노즐을 선수나 선미 쪽으로 옮깁니다.
+Raises or lowers the nozzle.	노즐을 올리거나 내립니다.
+Points the flame to a side.	불꽃을 옆으로 향하게 합니다.
+Points the flame up or down.	불꽃을 위나 아래로 향하게 합니다.
+The width of the flame.	불꽃의 너비입니다.
+The part that carries the nozzle as it moves. The hull does not move.	노즐과 함께 움직이는 부품입니다. 선체는 움직이지 않습니다.
+-  official	-  공식
+Rated	평점
+of 5	/ 5
+vote	표
+votes	표
+The ZIP brings more than one model: see each one and choose.	ZIP에 모델이 여럿 있습니다. 보고 고르세요.
+Make it a boat apart	별도 보트로 만들기
+It stops being a version of another boat and has its own garage again.	다른 보트의 버전이 아니게 되고 자기 차고를 다시 갖습니다.
+New version of...	다른 보트의 새 버전...
+Says which boat this model replaces, to keep its garage.	이 모델이 대신할 보트를 골라 차고를 이어받습니다.
+Use as a new version	새 버전으로 사용
+Use this version	이 버전 사용
+This boat has more than one file in the folder; this one is used.	이 보트는 폴더에 파일이 여럿이며 이 파일을 씁니다.
+Makes the boat with the model in the picture.	그림의 모델로 보트를 만듭니다.
+Sticks: turn.  RT and LT: closer and away.	스틱: 회전.  RT와 LT: 가까이와 멀리.
+Name, author or hull. Empty shows them all.	이름, 제작자 또는 선체. 비우면 모두 보여 줍니다.
+The game looks in Downloads, on the desktop and beside the game.	다운로드, 바탕 화면, 게임 옆을 찾습니다.
+It is in:	위치:
+The file stays where it is. It is checked before it goes in the game.	파일은 그 자리에 남고, 게임에 넣기 전에 검사합니다.
+Checks the whole file and makes the boat or the paint ready.	파일 전체를 검사하고 보트나 도색을 준비합니다.
+Use it after you download or copy a file.	파일을 받거나 복사한 뒤에 쓰세요.
+No boat removed	제거한 보트 없음
+It can be downloaded again.	다시 내려받을 수 있습니다.
+Looking on the site...	사이트에서 찾는 중...
+Not on the site now. To bring it back, install its ZIP.	지금 사이트에 없습니다. 되돌리려면 ZIP을 설치하세요.
+The boat comes back with the paint and the upgrades it had.	예전 도색과 업그레이드 그대로 돌아옵니다.
+Paint received	받은 도색
+Boat:	보트:
+picture did not come along and stays empty.	개의 그림이 오지 않아 비어 있습니다.
+You do not have this boat yet. The paint is kept and shows up once it is installed.	아직 이 보트가 없습니다. 도색은 보관되며 보트를 설치하면 나타납니다.
+Keep as a new one	새 도색으로 보관
+It goes to My paints, in the garage of the boat.	보트 차고의 내 도색에 들어갑니다.
+Replace mine	내 것 바꾸기
+You already have a paint with this name on this boat.	이 보트에 같은 이름의 도색이 이미 있습니다.
+Replace your paint	내 도색
+with this one?	을(를) 이것으로 바꿀까요?
+See the boat on the site	사이트에서 보트 보기
+Keeps the paint and shows its boat to install.	도색을 보관하고 설치할 보트를 보여 줍니다.
+Opening the boat...	보트를 여는 중...
+Left stick: aim. A: puts the nozzle. B: gives up.	왼쪽 스틱: 조준. A: 노즐 놓기. B: 그만두기.
+Right stick: turn. RT and LT: closer and away. X: turbo.	오른쪽 스틱: 회전. RT와 LT: 가까이와 멀리. X: 터보.
+Where the flame of the turbo comes out: move, add, mirror and delete.	터보 불꽃이 나오는 곳: 옮기기, 추가, 반전, 삭제.
+Everything goes back to what the game detected. Undo brings it back.	모두 게임이 감지한 상태로 돌아갑니다. 실행 취소로 되돌립니다.
+Keeps the corrections and makes the boat again.	수정을 저장하고 보트를 다시 만듭니다.
+Aim at the nozzle with the left stick and press A.	왼쪽 스틱으로 노즐을 조준하고 A를 누르세요.
+Makes one like it on the other side of the boat.	보트 반대쪽에 같은 것을 만듭니다.
+Takes the picked nozzle off. Undo brings it back.	고른 노즐을 뺍니다. 실행 취소로 되돌립니다.
+Takes them all off. The boost keeps working.	모두 뺍니다. 부스트는 계속 작동합니다.
+This boat has no such page.	이 보트에는 그런 페이지가 없습니다.
+The browser could not be opened. The address is:	브라우저를 열 수 없었습니다. 주소:
+Desktop	바탕 화면
+Folder of the game	게임 폴더
+Wait for this to end:	끝날 때까지 기다리세요:
+The address of the site is turned off in the options.	사이트 주소가 옵션에서 꺼져 있습니다.
+There is no other mod boat, installed or removed.	설치했거나 제거한 다른 모드 보트가 없습니다.
+This boat is not on the site now. If you have its ZIP, use Install a ZIP.	이 보트는 지금 사이트에 없습니다. ZIP이 있으면 ZIP 설치를 쓰세요.
+No connection to the site now. Leave Mods and come in again to retry.	지금 사이트에 연결할 수 없습니다. 모드에서 나갔다가 다시 들어오세요.
+was kept. Use it in the garage of the boat, in My paints.	을(를) 보관했습니다. 보트 차고의 내 도색에서 쓰세요.
+The limit is 8 nozzles.	노즐은 8개까지입니다.
+Pick a nozzle in the first line.	첫 줄에서 노즐을 고르세요.
+The boat could not be opened.	보트를 열 수 없었습니다.
+The aim was not over the boat.	조준이 보트 위에 있지 않았습니다.
+V-Sync	V-Sync
+Achievement options	도전 과제 옵션
+Notices, sound and prizes of the achievements.	도전 과제의 알림, 소리, 상금.
+Notices and sound of the achievements.	도전 과제의 알림과 소리.
+Does not fit the free memory of this GPU. The most now is	이 GPU의 여유 메모리에 맞지 않습니다. 현재 최대:
+Those larger than the screen are drawn again at that size, not stretched.	화면보다 크면 늘리지 않고 그 크기로 다시 그립니다.
+Left stick or WASD: move	왼쪽 스틱 또는 WASD: 이동
+Right stick or mouse drag: look	오른쪽 스틱 또는 마우스 끌기: 시점
+RT and LT, or E and Q: up and down	RT와 LT, 또는 E와 Q: 위아래
+RB and LB, or C and Z: tilt. Shift: faster	RB와 LB, 또는 C와 Z: 기울기. Shift: 빠르게
+The last picture is still being kept.	마지막 사진을 아직 저장하고 있습니다.
+Pictures need the native Vulkan renderer.	사진은 네이티브 Vulkan 렌더러가 필요합니다.
+Not enough free memory for that size. Changed to:	그 크기에는 여유 메모리가 부족합니다. 변경됨:
+The picture could not be taken. Try again.	사진을 찍지 못했습니다. 다시 해 보세요.
+Kept in FOTOS:	FOTOS에 저장됨:
+It could not be written. Check the free space on the disk.	쓸 수 없었습니다. 디스크 여유 공간을 확인하세요.
+Futuristic	미래
+Anime	애니메이션
+Pirate	해적
+Racing	레이싱
+Military	군사
+Classic	클래식
+Animals	동물
+Horror	공포
+Movies and games	영화와 게임
+Other	기타
+Deep V	딥 V
+Catamaran	카타마란
+Flat bottom	평저
+Common	일반
+Epic	에픽
+Legendary	전설
+skins	개 스킨
+, free	, 무료
+to	~
+credits each	크레딧씩
+Downloading	내려받는 중
+Checking	검사 중
+is ready. Restart the game to race with it.	준비됨. 게임을 다시 시작하면 탈 수 있습니다.
+Preparing	준비 중
+Checking the boats...	보트를 확인하는 중...
+The hull changed since this paint:	이 도색 이후 선체가 바뀌었습니다:
+stickers moved,	개 스티커 이동,
+without a place.	개는 자리 없음.
+Pictures that did not come:	오지 않은 그림:
+Made on another skin.	다른 스킨에서 만들었습니다.
+Space	스페이스
+Enter	Enter
+Backspace	백스페이스
+Left arrow	왼쪽 화살표
+Right arrow	오른쪽 화살표
+Up arrow	위쪽 화살표
+Down arrow	아래쪽 화살표
+The ZIP is damaged or incomplete. Download or copy it again.	ZIP이 손상되었거나 불완전합니다. 다시 받거나 복사하세요.
+The ZIP is too large (at most 256 MB and 512 files).	ZIP이 너무 큽니다 (최대 256MB, 파일 512개).
+The ZIP has paths that leave its own folder. Refused for safety.	ZIP에 폴더 밖을 가리키는 경로가 있습니다. 안전을 위해 거부했습니다.
+The ZIP has links instead of files. Refused for safety.	ZIP에 파일 대신 링크가 있습니다. 안전을 위해 거부했습니다.
+The ZIP has the same file twice.	ZIP에 같은 파일이 두 번 들어 있습니다.
+The ZIP has programs or scripts. Boat mods carry only a model and pictures.	ZIP에 프로그램이나 스크립트가 있습니다. 보트 모드에는 모델과 그림만 넣습니다.
+The paint file is too large or could not be read.	도색 파일이 너무 크거나 읽을 수 없습니다.
+The paint file is damaged or has something that does not belong in a paint. Nothing was changed.	도색 파일이 손상되었거나 도색이 아닌 것이 들어 있습니다. 바뀐 것은 없습니다.
+Paints only work in Reworked mode. Change the mode in the launcher and drop the file again.	도색은 Reworked 모드에서만 됩니다. 런처에서 모드를 바꾸고 파일을 다시 놓으세요.
+You already have this paint.	이 도색은 이미 있습니다.
+There is no .glb model in the ZIP.	ZIP에 .glb 모델이 없습니다.
+The ZIP only has a .blend file. In Blender, export it as binary glTF (.glb) and put it in the ZIP.	ZIP에 .blend 파일만 있습니다. Blender에서 바이너리 glTF(.glb)로 내보내 ZIP에 넣으세요.
+The ZIP has more than one model. Choose which one to use.	ZIP에 모델이 둘 이상입니다. 쓸 것을 고르세요.
+The ZIP has more than one mod.json. Each ZIP carries one boat.	mod.json이 둘 이상입니다. ZIP 하나에 보트 하나입니다.
+mod.json could not be read.	mod.json을 읽을 수 없습니다.
+This mod was made for a newer version of the game.	이 모드는 더 새로운 게임 버전용입니다.
+The model named in mod.json is not in the ZIP.	mod.json에 적힌 모델이 ZIP에 없습니다.
+The boat's id in mod.json is not valid.	mod.json의 보트 ID가 올바르지 않습니다.
+mod.json gives a direction the game does not know.	mod.json의 방향을 게임이 알 수 없습니다.
+The boat is too small or too large. Its length has to be between 2.5 and 20 metres.	보트가 너무 작거나 큽니다. 길이는 2.5~20m여야 합니다.
+The model has no volume.	모델에 부피가 없습니다.
+The ZIP is of another boat or another version. Nothing was replaced.	다른 보트나 다른 버전의 ZIP입니다. 바꾼 것은 없습니다.
+The model asked for too much memory and could not be analysed.	모델이 메모리를 너무 많이 써서 분석할 수 없었습니다.
+The model has too many moving parts (at most 55).	움직이는 부품이 너무 많습니다 (최대 55개).
+The hull for collisions and water could not be made.	충돌과 물에 쓸 선체를 만들 수 없었습니다.
+The model has too many parts for the paint sheet.	부품이 너무 많아 도색 시트에 담을 수 없습니다.
+The model has too much detail and could not be reduced.	모델이 너무 세밀해 줄일 수 없었습니다.
+The game files could not be read.	게임 파일을 읽을 수 없었습니다.
+Prepare the game first, in Settings > Game and DLC.	먼저 설정 > 게임과 DLC에서 게임을 준비하세요.
+Another mod already uses this boat's id.	다른 모드가 이미 이 보트 ID를 씁니다.
+The MODS folder beside the game could not be created.	게임 옆에 MODS 폴더를 만들 수 없었습니다.
+The MODS folder or the settings folder cannot be written. Move the game to a folder of yours, such as Documents.	MODS 폴더나 설정 폴더에 쓸 수 없습니다. 문서처럼 내 폴더로 게임을 옮기세요.
+There is not enough free disk space for this boat.	이 보트에 필요한 디스크 공간이 부족합니다.
+The download did not finish. Check the connection and try again.	내려받기가 끝나지 않았습니다. 연결을 확인하고 다시 해 보세요.
+The downloaded file is not the size the site says. Nothing was installed.	받은 파일의 크기가 사이트와 다릅니다. 설치한 것은 없습니다.
+The downloaded file is not the one published on the site. Nothing was installed.	받은 파일이 사이트에 올라온 것과 다릅니다. 설치한 것은 없습니다.
+The site did not give all that is needed to install this boat safely.	안전하게 설치하는 데 필요한 정보를 사이트가 모두 주지 않았습니다.
+The .glb model is damaged.	.glb 모델이 손상되었습니다.
+The .glb model is empty.	.glb 모델이 비어 있습니다.
+The model is too heavy.	모델이 너무 무겁습니다.
+The model needs files from outside. Export everything inside a single .glb.	모델에 외부 파일이 필요합니다. 모두 하나의 .glb로 내보내세요.
+The model uses compression (Draco or Meshopt). Export it without compression.	모델이 압축되어 있습니다 (Draco 또는 Meshopt). 압축 없이 내보내세요.
+A texture of the model could not be read. Use PNG or JPEG.	모델의 텍스처를 읽을 수 없습니다. PNG나 JPEG를 쓰세요.
+The model uses a deforming skeleton. Animate the parts as separate objects.	모델이 변형 골격을 씁니다. 부품을 별도 물체로 움직이게 하세요.
+The model uses a kind of mesh the game does not read. Export it as triangles.	게임이 읽지 못하는 메시입니다. 삼각형으로 내보내세요.
+The model's animation is damaged.	모델의 애니메이션이 손상되었습니다.
+No turbo nozzle found. The boost works, but without the flame at the nozzle.	터보 노즐이 없습니다. 부스트는 되지만 불꽃은 나오지 않습니다.
+The nozzles were guessed from the shape of the boat. Check that they are right.	노즐은 보트 모양으로 추정했습니다. 맞는지 확인하세요.
+The package names a nozzle the model does not have	모델에 없는 노즐이 지정되어 있습니다
+Nozzle with something in front of it, turned off	앞이 막힌 노즐, 꺼짐
+Nozzle mark away from the metal, turned off	금속에서 떨어진 노즐 표시, 꺼짐
+The mark of the wake is not a nozzle, turned off	항적 표시는 노즐이 아니어서 꺼짐
+A nozzle mark of the package was wrong. The place was corrected from the shape of the boat.	노즐 표시 하나가 틀려서 보트 모양으로 위치를 고쳤습니다.
+Nozzle that does not point astern, turned off	뒤를 향하지 않는 노즐, 꺼짐
+The pieces of each skin could not be told apart. Whoever made the mod has to correct the model.	스킨별 부품을 구분할 수 없습니다. 모드 제작자가 모델을 고쳐야 합니다.
+The skins of this boat were made for a newer version of the game. Only the first is shown.	이 보트의 스킨은 더 새로운 게임 버전용입니다. 첫 번째만 보입니다.
+The list of skins of the model does not match its paints. Only the first is shown.	스킨 목록이 도색과 맞지 않습니다. 첫 번째만 보입니다.
+Two skins of the model have the same code, or one is missing. Only the first is shown.	두 스킨의 코드가 같거나 하나가 없습니다. 첫 번째만 보입니다.
+A skin of the model has an unknown rarity. Only the first is shown.	희귀도를 알 수 없는 스킨이 있습니다. 첫 번째만 보입니다.
+A turbo animation of a skin is missing, or two have the same name. Only the first is shown.	터보 애니메이션이 없거나 이름이 겹칩니다. 첫 번째 스킨만 보입니다.
+The size was guessed. Check that it is right.	크기는 추정한 값입니다. 맞는지 확인하세요.
+The parts that take paint were chosen by the area of each material.	칠할 부분은 재질의 면적으로 골랐습니다.
+Open as it is	그대로 열기
+Use safe video	안전 비디오 사용
+The game could not open the last few times. Safe video uses 720p in a window, without effects. Saves and other options stay the same.	최근 몇 번 게임이 열리지 않았습니다. 안전 비디오는 720p 창 모드에 효과가 없습니다. 저장과 다른 옵션은 그대로입니다.
+no save yet	아직 저장 없음
+Autopilot	자동 조종
+On: it races the tracks left. L3 + R3 turns it off.	켜짐: 남은 코스를 달립니다. L3 + R3로 끕니다.
+On: it drives, you choose the tracks. L3 + R3 turns it off.	켜짐: 운전은 자동, 코스는 직접 고릅니다. L3 + R3로 끕니다.
+Off.	꺼짐.
+Done: the end of the list.	완료: 목록의 끝입니다.
+Enter a list of tracks or a race and press L3 + R3.	코스 목록이나 레이스에서 L3 + R3를 누르세요.
+%d on screen (%d generated)	화면 %d (생성 %d)
+Frame generation is not running	프레임 생성이 작동하지 않음
+worst frame %.1f ms	최악 프레임 %.1f ms
+Footer	하단
+Flames	불꽃
+Blue flames	파란 불꽃
+Green flames	초록 불꽃
+Purple flames	보라 불꽃
+Long flames	긴 불꽃
+Blue lightning	파란 번개
+Purple lightning	보라 번개
+Golden lightning	금빛 번개
+Water splash	물보라
+Lava splash	용암 튐
+Ink	잉크
+Smoke	연기
+Claws	발톱
+Shark mouth	상어 입
+Beast eye	짐승 눈
+Tribal blade	트라이벌 칼날
+Twin tribal	쌍둥이 트라이벌
+Tribal wave	트라이벌 물결
+Maori sun	마오리 태양
+Wing	날개
+Waves	물결
+Scales	비늘
+Skull	해골
+Compass rose	나침반
+Anchor	닻
+Trident	삼지창
+Shark	상어
+Star	별
+Bolt	번개
+Stripes	줄무늬
+Checkers	체크무늬
+Chevrons	갈매기 무늬
+Crown	왕관
+Brazil	브라질
+Portugal	포르투갈
+Argentina	아르헨티나
+Uruguay	우루과이
+Paraguay	파라과이
+Chile	칠레
+Colombia	콜롬비아
+Peru	페루
+United States	미국
+Canada	캐나다
+Jamaica	자메이카
+United Kingdom	영국
+Ireland	아일랜드
+France	프랑스
+Spain	스페인
+Italy	이탈리아
+Germany	독일
+Netherlands	네덜란드
+Belgium	벨기에
+Switzerland	스위스
+Austria	오스트리아
+Sweden	스웨덴
+Norway	노르웨이
+Denmark	덴마크
+Finland	핀란드
+Poland	폴란드
+Czechia	체코
+Ukraine	우크라이나
+Greece	그리스
+Turkey	튀르키예
+Japan	일본
+South Korea	대한민국
+China	중국
+India	인도
+Australia	호주
+South Africa	남아프리카 공화국
+Nigeria	나이지리아
+Cape Verde	카보베르데
+Israel	이스라엘
+Russia	러시아
+Action	동작
+Key	키
+Alternative	보조 키
+Press a key...	키를 누르세요...
+Restore defaults	기본값 복원
+Blue keys have an action. Click one to change it.	파란 키에는 동작이 있습니다. 눌러서 바꾸세요.
+press the new key or pick it on the drawing. Esc cancels.	새 키를 누르거나 그림에서 고르세요. Esc는 취소입니다.
+Correct the boat	보트 고치기
+error	오류
+check	확인
+Install ZIP...	ZIP 설치...
+Get ready boats in the Discover tab or drag a ZIP onto this window.	둘러보기 탭에서 준비된 보트를 받거나 ZIP을 이 창에 끌어다 놓으세요.
+See the boats of the site	사이트의 보트 보기
+Open MODS folder	MODS 폴더 열기
+Send a boat	보트 보내기
+You can also drag the ZIP of a boat or a paint onto this window or copy it to the MODS folder.	보트나 도색 ZIP을 이 창에 끌어다 놓거나 MODS 폴더에 복사해도 됩니다.
+Paint, upgrades and settings are still kept. The ZIP was deleted.	도색, 업그레이드, 설정은 남아 있습니다. ZIP은 삭제되었습니다.
+Delete all...	모두 삭제...
+Delete all	모두 삭제
+Paint, upgrades, settings and statistics do not come back, nor the credits spent on it.	도색, 업그레이드, 설정, 통계, 쓴 크레딧은 돌아오지 않습니다.
+Keep	유지
+No connection to the site. This is the last whole list; to install, try again online.	사이트에 연결할 수 없습니다. 마지막 전체 목록이며, 설치하려면 온라인에서 다시 해 보세요.
+The site sent only part of the list. The missing boats can be seen but not installed now.	사이트가 목록의 일부만 보냈습니다. 빠진 보트는 볼 수 있지만 지금 설치할 수 없습니다.
+The best rated come first. Each boat has 60 days to get 10 ratings and stay on the site.	평점이 높은 순입니다. 보트는 60일 안에 평가 10개를 받아야 사이트에 남습니다.
+The most downloaded come first. Each boat has 60 days to get 10 ratings and stay on the site.	내려받기 많은 순입니다. 보트는 60일 안에 평가 10개를 받아야 사이트에 남습니다.
+No boat with this filter.	이 필터에 맞는 보트가 없습니다.
+Drag to turn, use the wheel to come closer. Correct only what is wrong.	끌어서 돌리고 휠로 확대하세요. 틀린 것만 고치면 됩니다.
+Leave without saving	저장하지 않고 나가기
+Unlink account	계정 연결 해제
+Link account to rate	평가하려면 계정 연결
+Search by name, author or hull	이름, 제작자, 선체로 찾기
+All categories	모든 분류
+Best rated first	평점 높은 순
+Account of the site:	사이트 계정:
+Cancel	취소
+is ready. It is in the boat selection of the game.	준비됨. 게임의 보트 선택에 있습니다.
+Review the thrusters. The boat works; check the nozzles in Set up.	추진기를 확인하세요. 보트는 작동하며 노즐은 설정에서 확인하세요.
+Choose the model...	모델 고르기...
+It is a new version of...	다른 보트의 새 버전...
+Set up	설정
+Previous version	이전 버전
+Remove...	제거...
+rated	평점
+Low rating: it leaves the site unless it improves,	낮은 평점: 나아지지 않으면 사이트에서 내려감,
+Approved so far,	지금은 통과,
+Being rated:	평가 중:
+ratings,	개 평가,
+last day	마지막 날
+days left	일 남음
+This boat is yours. The stars come from the other players.	내 보트입니다. 별점은 다른 플레이어가 줍니다.
+star	점
+stars	점
+Remove rating	평가 취소
+Give your rating	평가하기
+The code expired. Ask for another one.	코드가 만료되었습니다. 새 코드를 요청하세요.
+The site did not take that rating. You cannot rate your own boat, and the boat has to be online.	사이트가 평가를 받지 않았습니다. 내 보트는 평가할 수 없고, 보트가 공개 중이어야 합니다.
+The link to the account of the site ended. Link it again to rate.	계정 연결이 끝났습니다. 평가하려면 다시 연결하세요.
+No connection to the site. The rating was not sent.	사이트에 연결할 수 없습니다. 평가를 보내지 못했습니다.
+Your boat left the site:	내 보트가 사이트에서 내려갔습니다:
+rating	개 평가
+ratings	개 평가
+The rating was too low: average	평점이 너무 낮았습니다: 평균
+of 5 in	/ 5,
+It got	받은 평가:
+in 60 days and needed 10. You can publish it again.	(60일 동안). 10개가 필요했습니다. 다시 올릴 수 있습니다.
+Got it	확인
+Link to the account of the site	사이트 계정 연결
+So that each player votes only once, the stars are kept in your account of the site. You do this only once.	한 사람이 한 번만 투표하도록 별점은 사이트 계정에 저장됩니다. 한 번만 하면 됩니다.
+Click Open the site and confirm this code. To use your phone, open	사이트 열기를 눌러 이 코드를 확인하세요. 휴대폰에서는 여기를 여세요:
+and tap Ligar o launcher.	그리고 런처 연결을 누르세요.
+Waiting for the confirmation... This window closes by itself.	확인을 기다리는 중... 이 창은 저절로 닫힙니다.
+Open the site	사이트 열기
+No connection to the site.	사이트에 연결할 수 없습니다.
+Try again	다시 시도
+Asking the site for a code...	사이트에 코드를 요청하는 중...
+Remove boat	보트 제거
+will be deleted from the MODS folder.	이(가) MODS 폴더에서 삭제됩니다.
+Deletes the ZIP. Paint, upgrades, settings and statistics are kept for when it comes back.	ZIP을 삭제합니다. 도색, 업그레이드, 설정, 통계는 돌아올 때를 위해 남습니다.
+Deletes all of the boat, with no way back: ZIP, paint, upgrades, settings and statistics. The credits spent on it do not come back.	ZIP, 도색, 업그레이드, 설정, 통계를 되돌릴 수 없게 모두 지웁니다. 쓴 크레딧은 돌아오지 않습니다.
+Use this one	이것 사용
+Close	닫기
+A new version of which boat?	어느 보트의 새 버전인가요?
+This model brings no identification. Choose the boat it replaces: name, paint, upgrades and points go to it.	이 모델에는 식별 정보가 없습니다. 대신할 보트를 고르면 이름, 도색, 업그레이드, 포인트가 옮겨집니다.
+(removed)	(제거됨)
+picture of the author did not come along; that sticker stays empty.	개의 제작자 그림이 오지 않아 그 스티커는 비어 있습니다.
+You do not have this boat yet. The paint is kept and shows up once it is installed; it does not unlock the boat.	아직 이 보트가 없습니다. 도색은 보관되며 설치하면 나타납니다. 보트를 열어 주지는 않습니다.
+Yes, replace	예, 바꾸기
+Stop turbo	터보 멈추기
+Try the turbo	터보 시험
+Turbo opening: %.0f%%	터보 열림: %.0f%%
+Detected:	감지됨:
+triangles	개 삼각형
+Turn 90°	90° 돌리기
+The hull changes collisions and how it cuts the water. The blue sheet is the surface. Strength, price and points do not change here.	선체에 따라 충돌과 물을 가르는 방식이 바뀝니다. 파란 면이 수면입니다. 힘, 가격, 포인트는 여기서 바뀌지 않습니다.
+Confirmed: no flame at a nozzle. The boost keeps working.	확인됨: 노즐에 불꽃 없음. 부스트는 계속 작동합니다.
+Nozzles corrected by you.	노즐을 직접 고쳤습니다.
+Nozzles found. Choose one to correct.	노즐을 찾았습니다. 고칠 것을 고르세요.
+Click the nozzle...	노즐을 클릭하세요...
+Confirm no flame	불꽃 없음 확인
+Click the centre of the nozzle in the picture. The flame goes astern and follows the part.	그림에서 노즐의 중심을 클릭하세요. 불꽃은 뒤로 나가며 부품을 따라갑니다.
+Hull (does not move)	선체 (움직이지 않음)
+Controls	조작
+Opening the profile...	프로필을 여는 중...
+The boats of the game could not be read.	게임의 보트를 읽을 수 없었습니다.
+Boats	보트
+Maps and boats	맵과 보트
+History	기록
+Players	플레이어
+Save changes	변경 저장
+Discard	버리기
+Undo edit	편집 취소
+The last edit was undone.	마지막 편집을 되돌렸습니다.
+It could not be undone. Nothing changed.	되돌릴 수 없었습니다. 바뀐 것은 없습니다.
+Puts the profile back as it was before the last saved edit. Until the next race.	마지막으로 저장한 편집 전으로 되돌립니다. 다음 레이스 전까지 가능합니다.
+Insane	광란
+Expert	전문가
+Pro	프로
+Novice	초보
+The game is open: this is view only. Close the game to change something.	게임이 열려 있어 보기만 됩니다. 바꾸려면 게임을 닫으세요.
+The balance and the upgrades show up here once the game has been opened in Reworked.	Reworked로 게임을 한 번 열면 잔액과 업그레이드가 여기에 나타납니다.
+Credits	크레딧
+Last difficulty	마지막 난이도
+missing	없음
+This boat is not installed. Paint, upgrades and history are still kept.	이 보트는 설치되어 있지 않습니다. 도색, 업그레이드, 기록은 남아 있습니다.
+Painting...	칠하는 중...
+< Turn	< 회전
+Turn >	회전 >
+It is the boat of the last race.	마지막 레이스의 보트입니다.
+Look	외관
+Blue: what the boat has. Green: what you are adding. Orange: what you are taking.	파랑: 보트가 가진 것. 초록: 더하는 것. 주황: 빼는 것.
+Free points (all boats)	남은 포인트 (모든 보트)
+All to the top	모두 최대로
+Factory	출고 상태
+As in the save	저장된 대로
+This neither spends nor gives back credits. It is noted as an adjustment of the editor.	크레딧을 쓰거나 돌려주지 않습니다. 편집기 조정으로 기록됩니다.
+Install the boat to change its look.	외관을 바꾸려면 보트를 설치하세요.
+Name of the boat	보트 이름
+Unlock this skin	이 스킨 열기
+Unchecked, it costs %d credits in the game.	체크하지 않으면 게임에서 %d 크레딧이 듭니다.
+Unchecked, it depends on the challenge of the game.	체크하지 않으면 게임의 도전에 달려 있습니다.
+Use in the next race	다음 레이스에 사용
+Colours and stickers	색과 스티커
+Detail	세부
+Plain hull, without the drawings of the skin	스킨 무늬 없는 단색 선체
+Stickers:	스티커:
+visible %d%%	보임 %d%%
+Factory paint	출고 도색
+This skin already has 2 paints of yours. Pick one of them to change it.	이 스킨에는 이미 내 도색이 2개 있습니다. 하나를 골라 바꾸세요.
+Name on the list of skins	스킨 목록의 이름
+New stickers are placed in the garage of the game.	새 스티커는 게임의 차고에서 붙입니다.
+None kept	보관한 것 없음
+Pick a kept one...	보관한 것 고르기...
+Save as...	다른 이름으로 저장...
+Export...	내보내기...
+Keep the paint	도색 보관
+Name of the paint	도색 이름
+The paint could not be kept.	도색을 보관할 수 없었습니다.
+Send my pictures along (only if I may share them)	내 그림도 보내기 (공유해도 될 때만)
+Send the name I gave the boat	내가 지은 보트 이름도 보내기
+Make the ZIP	ZIP 만들기
+Maps and events	맵과 이벤트
+Championships	챔피언십
+(free)	(무료)
+Checking or unchecking here neither buys nor gives credits back. Free items stay open, so there is always a boat and a map to play.	여기서 체크해도 구매나 환불이 되지 않습니다. 무료 항목은 열려 있어 항상 탈 보트와 맵이 있습니다.
+Nothing has happened in this profile yet.	이 프로필에는 아직 아무 일도 없습니다.
+Race prize	레이스 상금
+Purchase	구매
+Free point	포인트
+Achievement prize	도전 과제 상금
+Editor: balance	편집기: 잔액
+Editor: given	편집기: 줌
+Editor: taken	편집기: 뺌
+Upgrade points	업그레이드 포인트
+Save read	저장을 읽었습니다
+Credits:	크레딧:
+given	줌
+locked	잠김
+Difficulty:	난이도:
+Next race:	다음 레이스:
+: name or paint	: 이름 또는 도색
+and	외
+more	개
+Changes the progress	진행 상황이 바뀝니다
+Changes only looks and choices	외관과 선택만 바뀝니다
+A copy of everything is kept first. It can be undone until the next race.	먼저 모든 것의 사본을 보관합니다. 다음 레이스 전까지 되돌릴 수 있습니다.
+Changes saved. The state before was kept.	변경을 저장했습니다. 이전 상태는 보관했습니다.
+The profile changed while you were editing. It was read again; nothing was written.	편집하는 동안 프로필이 바뀌었습니다. 다시 읽었고 아무것도 쓰지 않았습니다.
+The backup could not be made. Nothing changed.	백업을 만들 수 없었습니다. 바뀐 것은 없습니다.
+It could not be written. The profile is back as it was.	쓸 수 없었습니다. 프로필은 원래대로입니다.
+The update did not work. The previous version is back and nothing was lost.	업데이트에 실패했습니다. 이전 버전으로 돌아왔고 잃은 것은 없습니다.
+First time in Reworked	Reworked 첫 시작
+Reworked has a save of its own and starts from zero: boats, tracks and upgrades are bought with the credits won in it.	Reworked는 전용 저장으로 처음부터 시작합니다. 보트, 코스, 업그레이드는 그 안에서 번 크레딧으로 삽니다.
+The save of Original does not change. You can switch modes whenever you like.	Original의 저장은 그대로입니다. 모드는 언제든 바꿀 수 있습니다.
+Start	시작
+Reworked is ready, starting from zero.	Reworked가 준비되었습니다. 처음부터 시작합니다.
+credits	크레딧
+· no progress yet	· 아직 진행 없음
+Select a folder with the game and update already prepared. For original packages, use the Game/DLC/Update steps.	게임과 업데이트가 준비된 폴더를 고르세요. 원본 패키지는 게임/DLC/업데이트 단계를 쓰세요.
+Game folder registered, no files copied:	게임 폴더 등록됨, 복사한 파일 없음:
+Diagnostics saved to:	진단 저장 위치:
+Saves backup created in:	저장 백업 위치:
+Saves imported. The previous saves were kept in save_backups.	저장을 가져왔습니다. 이전 저장은 save_backups에 있습니다.
+Progress brought from the other mode. What you had here was copied to the backup folder first.	다른 모드의 진행을 가져왔습니다. 여기 있던 것은 먼저 백업 폴더에 복사했습니다.
+Shortcut created. Open Steam: the game starts directly, skipping the launcher.	바로 가기를 만들었습니다. Steam을 열면 런처 없이 바로 시작합니다.
+Shader cache cleared:	셰이더 캐시 비움:
+files. It will be rebuilt in the next race; saves kept.	개 파일. 다음 레이스에서 다시 만들어지며 저장은 남습니다.
+Xenia save imported. The previous save was kept in save_backups.	Xenia 저장을 가져왔습니다. 이전 저장은 save_backups에 있습니다.
+DLC installed. It shows up in the game the next time it starts.	DLC를 설치했습니다. 다음에 게임을 시작하면 나타납니다.
+The data is already in that folder.	데이터가 이미 그 폴더에 있습니다.
+Copying the data folder... please wait.	데이터 폴더를 복사하는 중... 기다려 주세요.
+Folder changed. The data already there will be used; the previous folder was not changed.	폴더를 바꿨습니다. 그곳의 데이터를 쓰며 이전 폴더는 그대로입니다.
+Folder changed:	폴더 바뀜:
+files copied. The previous folder was kept as a backup.	개 파일을 복사했습니다. 이전 폴더는 백업으로 남습니다.
+What was at the destination became user_data-anterior.	대상에 있던 것은 user_data-anterior가 되었습니다.
+Remove the DLC?	DLC를 제거할까요?
+The extra tracks and boats leave the game (%d MB). Your saves stay the same. The files go to the dlc_removida folder, inside user_data, and you can restore them later.	추가 코스와 보트가 게임에서 빠집니다 (%d MB). 저장은 그대로입니다. 파일은 user_data 안의 dlc_removida로 가며 나중에 복원할 수 있습니다.
+DLC removed. To bring it back, use Restore removed DLC.	DLC를 제거했습니다. 되돌리려면 제거한 DLC 복원을 쓰세요.
+The chosen folder already has data	고른 폴더에 이미 데이터가 있음
+There is already a user_data folder with files there. What do you want to do? Nothing will be deleted.	그곳에 파일이 든 user_data 폴더가 이미 있습니다. 어떻게 할까요? 아무것도 지우지 않습니다.
+Bring my current data	현재 데이터 가져가기
+Use the data there	그곳 데이터 사용
+Bring: what is there becomes a copy (user_data-anterior-...). Use: your current data stays where it is.	가져가기: 그곳의 것은 사본이 됩니다 (user_data-anterior-...). 사용: 현재 데이터는 그 자리에 남습니다.
+Safe video in use: 720p in a window, without effects. Change it in Graphics whenever you like.	안전 비디오 사용 중: 720p 창, 효과 없음. 그래픽에서 언제든 바꾸세요.
+The video options from the last time the game worked are back.	마지막으로 잘 작동했던 비디오 옵션으로 돌아왔습니다.
+Updated to version	업데이트된 버전:
+Not now	나중에
+Version %s is available (%.0f MB). You have %s.	버전 %s이(가) 있습니다 (%.0f MB). 현재 %s.
+Saves, game, textures and options stay the same. If the new version does not open, the current one comes back by itself.	저장, 게임, 텍스처, 옵션은 그대로입니다. 새 버전이 열리지 않으면 현재 버전으로 저절로 돌아갑니다.
+Downloading...	내려받는 중...
+Checking the files...	파일을 검사하는 중...
+Ready. The launcher will close and open in the new version.	준비됨. 런처가 닫혔다가 새 버전으로 열립니다.
+Nothing was changed.	바뀐 것은 없습니다.
+You already have the latest version.	이미 최신 버전입니다.
+Updates	업데이트
+Installed version:	설치된 버전:
+Look when the launcher opens	런처를 열 때 확인
+Look for an update	업데이트 확인
+Go back to version	되돌릴 버전:
+Open the versions page	버전 페이지 열기
+Could not open the browser.	브라우저를 열 수 없었습니다.
+This copy does not update itself.	이 사본은 스스로 업데이트하지 않습니다.
+Back to the video that worked	잘 되던 비디오로 돌아가기
+The game did not close properly	게임이 제대로 닫히지 않았습니다
+Last time it did not get to open. If the video was the cause, choose an option below.	지난번에는 열리지 못했습니다. 비디오가 원인이면 아래에서 고르세요.
+Last time it stopped midway. If the screen went black or froze, choose an option below.	지난번에는 도중에 멈췄습니다. 화면이 검거나 멈췄다면 아래에서 고르세요.
+Saves and other options stay the same.	저장과 다른 옵션은 그대로입니다.
+Continue without changes	바꾸지 않고 계속
+Home	홈
+Save editor	저장 편집기
+Achievements	도전 과제
+Settings	설정
+PLAY	플레이
+What's new	새 소식
+Display and image	화면과 이미지
+Frames and profile	프레임과 프로필
+to update	업데이트 필요
+Discover	둘러보기
+General	일반
+Saves and data	저장과 데이터
+Game and DLC	게임과 DLC
+Prepare the game	게임 준비
+The game is running. Close it before continuing.	게임이 실행 중입니다. 계속하려면 닫으세요.
+detecting the GPU...	GPU 감지 중...
+READY TO PLAY	플레이 준비됨
+Back to Home	홈으로
+Prepare the game files to enable Play.	플레이하려면 게임 파일을 준비하세요.
+Game and title update	게임과 타이틀 업데이트
+Ready to play (title update 0.0.2.1)	플레이 준비됨 (업데이트 0.0.2.1)
+Change game folder...	게임 폴더 바꾸기...
+Manage installation	설치 관리
+Additional content (DLC)	추가 콘텐츠 (DLC)
+Installed: extra tracks and boats active.	설치됨: 추가 코스와 보트 사용 중.
+Remove DLC...	DLC 제거...
+Optional: LIVE/CON/PIRS package or a folder with Pack01.apf. The chosen files are only read.	선택 사항: LIVE/CON/PIRS 패키지나 Pack01.apf가 있는 폴더. 파일은 읽기만 합니다.
+Install DLC (file)...	DLC 설치 (파일)...
+Folder...	폴더...
+Restore removed DLC	제거한 DLC 복원
+DLC restored. It shows up in the game the next time it starts.	DLC를 복원했습니다. 다음에 게임을 시작하면 나타납니다.
+Checking...	확인 중...
+Can be used.	쓸 수 있습니다.
+Replace the file marked in orange.	주황색으로 표시된 파일을 바꾸세요.
+The game is still missing.	게임이 아직 없습니다.
+The title update is still missing.	타이틀 업데이트가 아직 없습니다.
+Choose above what to install or replace.	위에서 설치하거나 바꿀 것을 고르세요.
+Prepare the files	파일 준비
+Use your copy of the game. The chosen files are only read; the prepared version goes to a separate folder.	가지고 있는 게임을 쓰세요. 파일은 읽기만 하며 준비된 버전은 별도 폴더에 만듭니다.
+Use an already prepared game folder...	준비된 게임 폴더 사용...
+Use the game found nearby	근처에서 찾은 게임 사용
+The previous preparation did not finish. The files you had chosen are below: check them and click Prepare files.	이전 준비가 끝나지 않았습니다. 고른 파일이 아래에 있으니 확인하고 파일 준비를 누르세요.
+You can skip this for now: the other tabs already work without the game.	지금은 건너뛰어도 됩니다. 다른 탭은 게임 없이도 됩니다.
+1. Game	1. 게임
+3. Title update	3. 타이틀 업데이트
+Folder with default.xex and Base.apf, Xbox 360 ISO or original package.	default.xex와 Base.apf가 있는 폴더, Xbox 360 ISO 또는 원본 패키지.
+LIVE/CON/PIRS package, even without an extension, or a folder with Pack01.apf. Optional.	확장자가 없어도 되는 LIVE/CON/PIRS 패키지나 Pack01.apf가 있는 폴더. 선택 사항.
+UPDATE file, default.xexp or extracted folder. This build uses title update 0.0.2.1.	UPDATE 파일, default.xexp 또는 압축을 푼 폴더. 업데이트 0.0.2.1을 씁니다.
+installed	설치됨
+optional	선택
+required	필수
+Folder	폴더
+Prepare files	파일 준비
+Game folder registered. Saves stay next to the game (you can change it in Saves and logs).	게임 폴더를 등록했습니다. 저장은 게임 옆에 남습니다 (저장과 데이터에서 바꿀 수 있습니다).
+The scene is drawn at %dx%d, same as the output.	장면을 %dx%d로 그립니다. 출력과 같습니다.
+The scene is drawn at %dx%d and enlarged to the output.	장면을 %dx%d로 그린 뒤 출력에 맞게 키웁니다.
+The scene is drawn at %dx%d and reduced to the output.	장면을 %dx%d로 그린 뒤 출력에 맞게 줄입니다.
+Display	화면
+Applied the next time the game starts.	다음에 게임을 시작할 때 적용됩니다.
+Borderless fills the screen and lets you switch programs at once. Fullscreen keeps the screen for the game alone.	테두리 없음은 화면을 채우면서 프로그램을 바로 바꿀 수 있습니다. 전체 화면은 게임만 화면을 씁니다.
+Automatic (your screen's)	자동 (화면에 맞춤)
+A wider picture shows more to the sides; a taller one, more above and below. Nothing is stretched.	넓은 화면은 옆을, 높은 화면은 위아래를 더 보여 줍니다. 늘리지 않습니다.
+Size of the picture sent to the screen. Your screen's own size is best.	화면으로 보내는 이미지 크기. 화면 고유의 크기가 가장 좋습니다.
+Image	이미지
+Same as the output (%dp)	출력과 같음 (%dp)
+Size the game draws the 3D scene at.\nSame as the output: every pixel of the screen is really drawn.\nLarger than the output: even smoother edges, much heavier GPU load.\nSmaller: lighter and less sharp.	게임이 3D 장면을 그리는 크기.\n출력과 같음: 화면의 모든 픽셀을 실제로 그립니다.\n더 큼: 가장자리가 더 매끄럽고 GPU 부하가 훨씬 큽니다.\n더 작음: 가볍지만 덜 선명합니다.
+Combines several frames to smooth the edges and can draw the scene smaller, with more FPS.\nDLSS needs an NVIDIA RTX card. When one is not available, the reason is beside it.	여러 프레임을 합쳐 가장자리를 다듬고, 장면을 작게 그려 FPS를 높일 수 있습니다.\nDLSS는 NVIDIA RTX가 필요합니다. 쓸 수 없으면 이유가 옆에 나옵니다.
+. The game will use SMAA.	. 게임은 SMAA를 씁니다.
+Verified	확인됨
+NVIDIA DLSS ready	NVIDIA DLSS 준비됨
+Cancel DLSS download	DLSS 내려받기 취소
+NVIDIA DLSS installed (nvngx_dlss.dll and nvngx_dlssg.dll).	NVIDIA DLSS 설치됨 (nvngx_dlss.dll, nvngx_dlssg.dll).
+Remove DLSS	DLSS 제거
+I accept the NVIDIA RTX SDK license to download DLSS	NVIDIA RTX SDK 라이선스에 동의하고 DLSS를 내려받습니다
+Download NVIDIA DLSS (63 MB)	NVIDIA DLSS 내려받기 (63 MB)
+Connecting to NVIDIA...	NVIDIA에 연결하는 중...
+View license	라이선스 보기
+Native size	고유 크기
+Ultra performance	최고 성능
+Native size is the maximum quality. The others draw the scene smaller and enlarge it: lighter at each step.	고유 크기가 최고 품질입니다. 나머지는 작게 그려 키우며 단계마다 가벼워집니다.
+Enhances the detail of the finished picture. 0 = no extra sharpening (the picture as drawn).	완성된 이미지의 세부를 강조합니다. 0 = 추가 선명도 없음.
+Textures remade in high resolution, from the hd_textures folder. Uses more video memory; turn off to see the originals.	hd_textures 폴더의 고해상도 텍스처. 비디오 메모리를 더 씁니다. 끄면 원본이 보입니다.
+HD textures: %d%%	HD 텍스처: %d%%
+HD textures: see the error	HD 텍스처: 오류 확인
+Go on with HD textures	HD 텍스처 이어받기
+Update HD textures	HD 텍스처 업데이트
+Download HD textures	HD 텍스처 내려받기
+HD textures on	HD 텍스처 켜짐
+HD textures off	HD 텍스처 꺼짐
+Downloads about 3.4 GB and takes 4.5 GB. Needs 6 GB free while installing.	약 3.4GB를 내려받고 4.5GB를 차지합니다. 설치 중 6GB의 여유가 필요합니다.
+There is a new version of the pack. The current one stays until the new one is ready.	팩의 새 버전이 있습니다. 준비될 때까지 현재 것이 남습니다.
+Installed. Turn it on or off whenever you want.	설치됨. 언제든 켜고 끌 수 있습니다.
+There is a pack you installed in the hd_textures folder. Turn it on or off whenever you want.	hd_textures 폴더에 직접 설치한 팩이 있습니다. 언제든 켜고 끌 수 있습니다.
+The download stopped midway. It goes on from where it stopped.	내려받기가 도중에 멈췄습니다. 멈춘 곳부터 이어집니다.
+Use the HD textures	HD 텍스처 사용
+Downloading part %d of %d: %.0f of %.0f MB	%d/%d 내려받는 중: %.0f / %.0f MB
+Unpacking part %d of %d: %d of %d files	%d/%d 압축 푸는 중: 파일 %d / %d
+Removing...	제거하는 중...
+Finishing...	마무리하는 중...
+Connecting...	연결하는 중...
+If you close the launcher or open the game, the download stops and later goes on from there.	런처를 닫거나 게임을 열면 내려받기가 멈추고 나중에 이어집니다.
+Cancelling...	취소하는 중...
+Go on with the download	이어서 내려받기
+Discard what was downloaded	받은 것 버리기
+Remove HD textures	HD 텍스처 제거
+The game goes back to the original textures and 4.5 GB are freed. To use them again you will have to download them again.	원본 텍스처로 돌아가고 4.5GB가 비워집니다. 다시 쓰려면 다시 내려받아야 합니다.
+With FSR, DLSS or XeSS on, that one smooths the edges. To pick another, turn Upscaling off in Display and image.	FSR, DLSS, XeSS가 켜져 있으면 그것이 가장자리를 다듬습니다. 다른 것을 고르려면 화면과 이미지에서 업스케일링을 끄세요.
+SMAA: smooth outlines at a very low cost.\nMSAA 2x and 4x: every edge is drawn with more samples; more GPU.	SMAA: 아주 적은 비용으로 윤곽을 다듬습니다.\nMSAA 2x와 4x: 가장자리를 더 많은 샘플로 그리며 GPU를 더 씁니다.
+How sharp the edges of the shadows are.\nLight: as on the Xbox 360, easier on the GPU. High: sharper edges and more video memory.\nAt 4K, "High" is already what the internal resolution uses.	그림자 가장자리의 선명도.\n가벼움: Xbox 360과 같고 GPU 부담이 적습니다. 높음: 더 선명하고 비디오 메모리를 더 씁니다.\n4K에서는 내부 해상도가 이미 "높음"을 씁니다.
+From how far the scenery and its details appear.\nOriginal: as on the Xbox 360. Intermediate and Maximum: fewer things popping up and more GPU use.	풍경과 세부가 보이기 시작하는 거리.\nOriginal: Xbox 360과 같음. 중간과 최대: 갑자기 나타나는 것이 줄고 GPU를 더 씁니다.
+Game default	게임 기본값
+Keeps the track and textures seen at an angle sharp in the distance.\n16x is the maximum; very low GPU cost. "Game default" uses the original filtering.	비스듬히 보이는 코스와 텍스처를 멀리까지 선명하게 합니다.\n16x가 최대이며 GPU 비용이 아주 적습니다. "게임 기본값"은 원래 필터를 씁니다.
+Graphics effects	그래픽 효과
+With everything on "The game's", the picture is exactly the original one. The first time, each track takes a few seconds more to open.	모두 게임 설정이면 이미지는 원본 그대로입니다. 처음에는 코스마다 몇 초 더 걸립니다.
+Hide advanced settings	고급 설정 숨기기
+Advanced settings	고급 설정
+One by one	하나씩
+Frame rate	프레임 속도
+FPS counter (F6)	FPS 카운터 (F6)
+Shows the frames per second in the corner of the screen. F6 turns it on and off during the game.	화면 구석에 초당 프레임을 보여 줍니다. 게임 중 F6으로 켜고 끕니다.
+Graphics profile	그래픽 프로필
+Sets the internal resolution, anti-aliasing and texture filtering at once. Maximum uses MSAA 4x; Balanced, SMAA; Performance draws the scene smaller, with FXAA.	내부 해상도, 안티앨리어싱, 필터를 한 번에 정합니다. 최대는 MSAA 4x, 균형은 SMAA, 성능은 작게 그리고 FXAA를 씁니다.
+On Automatic, the buttons of the connected controller are shown; with no controller, the keys. Xbox keeps the game's original icons.	자동은 연결된 컨트롤러의 버튼을, 없으면 키를 보여 줍니다. Xbox는 게임 원래 아이콘입니다.
+confirms	확인
+goes back	뒤로
+switch pages	페이지 전환
+Xbox, PlayStation and Nintendo controllers work without setup. Controller buttons cannot be remapped in this version.	Xbox, PlayStation, Nintendo 컨트롤러는 설정 없이 됩니다. 이 버전에서는 버튼을 바꿀 수 없습니다.
+Controller detected.	컨트롤러 감지됨.
+No controller detected right now.	지금 감지된 컨트롤러가 없습니다.
+Mouse and controller	마우스와 컨트롤러
+Click a key, on the drawing or in the table, and press the new one. Each action takes two keys; if the key is already used by another action, the two swap. Esc cancels.	그림이나 표에서 키를 누르고 새 키를 누르세요. 동작마다 키가 두 개이며, 이미 쓰는 키면 서로 바뀝니다. Esc는 취소입니다.
+Achievements appear here once the game is set up.	게임이 준비되면 도전 과제가 여기에 나타납니다.
+Achievements are saved next to your saves, in this folder:	도전 과제는 저장 옆의 이 폴더에 보관됩니다:
+Open folder	폴더 열기
+Language and startup	언어와 시작
+Game language	게임 언어
+It also changes inside the game, at once, in Sound and languages. The launcher language is at the top right.	게임 안의 소리와 언어에서도 바로 바꿀 수 있습니다. 런처 언어는 오른쪽 위에 있습니다.
+Open the launcher on start	시작할 때 런처 열기
+When off, HydroThunder.exe opens the game directly. Launcher-Config.exe always opens this window.	끄면 HydroThunder.exe가 게임을 바로 엽니다. Launcher-Config.exe는 항상 이 창을 엽니다.
+Animated	움직임
+Still	정지
+Light (no picture)	가벼움 (그림 없음)
+Launcher background	런처 배경
+The animation stops by itself when the window is minimized or unfocused and when the game starts.	창이 최소화되거나 비활성일 때, 게임이 시작될 때 저절로 멈춥니다.
+On Linux the launcher always opens first. The Steam shortcut starts the game directly.	Linux에서는 항상 런처가 먼저 열립니다. Steam 바로 가기는 게임을 바로 시작합니다.
+Creates a Steam shortcut that opens the game directly, skipping the launcher.	런처 없이 게임을 바로 여는 Steam 바로 가기를 만듭니다.
+Add to Steam	Steam에 추가
+This computer	이 컴퓨터
+What the game will use the next time it starts.	다음에 게임을 시작할 때 쓸 내용입니다.
+Graphics backend	그래픽 백엔드
+not detected (Vulkan unavailable?)	감지 안 됨 (Vulkan 사용 불가?)
+Processor	프로세서
+Game folder	게임 폴더
+Data folder	데이터 폴더
+Preferences	환경 설정
+The game was made for 6 threads. With fewer it opens, but may stutter.	게임은 스레드 6개용입니다. 적어도 열리지만 끊길 수 있습니다.
+Black screen?	화면이 검게 나오나요?
+Changes the video options only. Saves and everything else stay as they are.	비디오 옵션만 바꿉니다. 저장과 나머지는 그대로입니다.
+Performance analyzer	성능 분석기
+Measures the races and makes a page with charts, drops and the likely cause of each.	레이스를 측정해 그래프, 저하, 추정 원인을 담은 페이지를 만듭니다.
+Always on in this measuring build	이 측정용 빌드에서는 항상 켜짐
+Light: can stay on	가벼움: 켜 두어도 됨
+Detailed: to investigate	자세함: 조사용
+Open analyses	분석 열기
+The ZIP of each session is ready after a race and when the game closes, without your name or folders.	세션별 ZIP은 레이스 뒤와 게임 종료 때 준비되며 이름이나 폴더는 넣지 않습니다.
+Logs	로그
+To investigate a problem.	문제를 조사할 때 씁니다.
+Write log files	로그 파일 쓰기
+Logs help investigate problems. When off, the game writes no log files (applies the next time it starts).	로그는 문제 조사에 도움이 됩니다. 끄면 로그를 쓰지 않습니다 (다음 시작부터).
+Open logs	로그 열기
+Export diagnostics (ZIP)...	진단 내보내기 (ZIP)...
+Report a problem (GitHub)	문제 신고 (GitHub)
+The ZIP holds only the version, system, graphics options and the last error. Nothing is sent: attaching it is up to you.	ZIP에는 버전, 시스템, 그래픽 옵션, 마지막 오류만 들어 있습니다. 아무것도 전송되지 않으며 첨부는 직접 합니다.
+Data folder (user_data)	데이터 폴더 (user_data)
+Holds the saves, the installed DLC and the achievements. Default: next to the game. You can pick any other folder; when you change it the data is copied and the old folder stays as a backup.	저장, 설치한 DLC, 도전 과제가 들어 있습니다. 기본은 게임 옆입니다. 폴더를 바꾸면 데이터를 복사하고 이전 폴더는 백업으로 남습니다.
+Folder chosen by you	직접 고른 폴더
+Default: next to the game	기본: 게임 옆
+Choose another folder...	다른 폴더 고르기...
+Back to default	기본으로
+Saves backup	저장 백업
+Exports just the saves to a folder, or brings a backup back.	저장만 폴더로 내보내거나 백업을 되돌립니다.
+Import...	가져오기...
+Import from Xenia...	Xenia에서 가져오기...
+Pick the Xenia folder (or its content folder). The ht2save.dat is found automatically;\nthe current save goes to save_backups first.	Xenia 폴더(또는 content 폴더)를 고르세요. ht2save.dat는 자동으로 찾습니다.\n현재 저장은 먼저 save_backups로 갑니다.
+Bring the progress of Reworked...	Reworked 진행 가져오기...
+Bring the progress?	진행을 가져올까요?
+The save of Reworked takes the place of the one of Original. What you have in Original is copied to the backup folder first.	Reworked의 저장이 Original의 저장을 대신합니다. Original의 것은 먼저 백업 폴더에 복사합니다.
+Bring	가져오기
+The save file is the same in the FINAL BUILD, in Original and in Reworked: a copy made in any of them can be imported in the others.	저장 파일은 FINAL BUILD, Original, Reworked에서 같습니다. 한쪽의 사본을 다른 쪽에 가져올 수 있습니다.
+Automatic copy when the game starts	게임 시작 때 자동 사본
+Only when the save changed. The last 10 are kept in save_backups/automatic; your own copies are never deleted.	저장이 바뀌었을 때만 합니다. 최근 10개는 save_backups/automatic에 있으며 직접 만든 사본은 지우지 않습니다.
+Restore this copy	이 사본 복원
+Shaders	셰이더
+The game keeps the shaders already prepared for your card. Clear them only if the picture is wrong after a driver change.	게임은 그래픽 카드용으로 준비한 셰이더를 보관합니다. 드라이버를 바꾼 뒤 이미지가 이상할 때만 비우세요.
+Clear shaders	셰이더 비우기
+Preferences file	설정 파일
+Every launcher option is saved here as soon as you change it.	런처의 모든 옵션은 바꾸는 즉시 여기에 저장됩니다.
+The balance shows up here once the game has been opened in Reworked.	Reworked로 게임을 한 번 열면 잔액이 여기에 나타납니다.
+Balance now:	현재 잔액:
+Earned since the start:	처음부터 번 것:
+· spent:	· 쓴 것:
+Save balance	잔액 저장
+What you already bought does not change. Every change is noted apart from races and purchases.	이미 산 것은 바뀌지 않습니다. 모든 변경은 레이스나 구매와 따로 기록됩니다.
+Balance saved:	잔액 저장됨:
+The balance could not be changed. Nothing changed.	잔액을 바꿀 수 없었습니다. 바뀐 것은 없습니다.
+Player names (split screen) and the save's credits. Close the game before changing credits.	플레이어 이름(화면 분할)과 저장의 크레딧. 크레딧을 바꾸기 전에 게임을 닫으세요.
+Player %d	플레이어 %d
+Up to 15 letters, no accents (the game font lacks them). Applied the next time the game starts.	최대 15자, 악센트 없이 (게임 글꼴에 없음). 다음 시작 때 적용됩니다.
+No save found. Play one race so the game creates the save, then come back here.	저장이 없습니다. 레이스를 한 번 해서 저장을 만든 뒤 다시 오세요.
+Player save	플레이어 저장
+In the save now: %d credits	현재 저장: %d 크레딧
+Save credits	크레딧 저장
+Credits saved:	크레딧 저장됨:
+. The previous save was kept in save_backups.	. 이전 저장은 save_backups에 있습니다.
+Could not change the credits:	크레딧을 바꿀 수 없었습니다:
+Credits unlock new tracks and boats. Before saving, a copy goes to save_backups beside default.xex or the ISO.	크레딧으로 새 코스와 보트를 엽니다. 저장하기 전에 default.xex나 ISO 옆의 save_backups에 사본을 둡니다.
+Player %d's save could not be read (%s); it will not be changed.	플레이어 %d의 저장을 읽을 수 없습니다 (%s). 바꾸지 않습니다.
+Confirm shader cache cleanup	셰이더 캐시 비우기 확인
+Close other game windows before continuing.\nShaders will be rebuilt and may cause some stutter at first.\nSaves, game, DLC and update are kept.	계속하기 전에 다른 게임 창을 닫으세요.\n셰이더를 다시 만들며 처음에는 조금 끊길 수 있습니다.\n저장, 게임, DLC, 업데이트는 남습니다.
+Clear now	지금 비우기
+Makes a new frame between each two of the game's: 30 become 60, 60 become 120.	게임의 두 프레임 사이에 새 프레임을 만듭니다. 30은 60, 60은 120이 됩니다.
+Controls keep the pace of the game's own frames. The counter (F6) shows both numbers.	조작은 게임 자체 프레임의 속도를 따릅니다. 카운터(F6)는 두 수치를 모두 보여 줍니다.
+The game draws at most half of your screen's Hz, even with a higher FPS limit: on 120 Hz, 60 drawn become 120. On a 60 Hz screen it only works with the limit at 30 FPS.	FPS 제한이 더 높아도 게임은 화면 Hz의 절반까지만 그립니다. 120Hz에서는 60이 120이 됩니다. 60Hz 화면에서는 제한이 30 FPS일 때만 됩니다.
+With generation on, MSAA becomes SMAA.	프레임 생성을 켜면 MSAA가 SMAA로 바뀝니다.
+They work while they are on. Also in the options of the game.	켜져 있는 동안 작동합니다. 게임 옵션에도 있습니다.
+Could not save the options. Check that the preferences folder can be written to.	옵션을 저장할 수 없었습니다. 설정 폴더에 쓸 수 있는지 확인하세요.
+Close Steam before adding. Pick the account:	추가하기 전에 Steam을 닫으세요. 계정 고르기:
+Account	계정
+Preparing shaders	셰이더 준비 중
+Reading the shader cache...	셰이더 캐시를 읽는 중...
+%u of %u  (only slow the first time)	%u / %u  (처음만 느립니다)
+Preparing graphics effects: %u of %u	그래픽 효과 준비 중: %u / %u
+Only the first time. Worth waiting about 2 minutes.	처음 한 번만입니다. 2분쯤 기다리는 것이 좋습니다.
+Races started	시작한 레이스
+Wins	승리
+Podiums	시상대
+Win rate	승률
+Abandoned and restarted	포기와 다시 시작
+Distance	거리
+Time in use	사용 시간
+Credits: boat and upgrades	크레딧: 보트와 업그레이드
+Counting since	집계 시작
+Counting starts with the next race.	다음 레이스부터 집계합니다.
+Win 10 races in split screen.	화면 분할로 레이스에서 10번 이기세요.
+Unlocked	달성
+Locked	미달성
+Filter	필터
+Unlocked on	달성일
+No results	결과 없음
+Import cancelled. You can continue later.	가져오기를 취소했습니다. 나중에 계속할 수 있습니다.
+The files could not be copied. Check the free disk space and that the folder can be written to.	파일을 복사할 수 없었습니다. 여유 공간과 쓰기 권한을 확인하세요.
+There is not enough free disk space to copy the game.	게임을 복사할 디스크 공간이 부족합니다.
+That folder has no default.xex. Choose the extracted game folder.	그 폴더에 default.xex가 없습니다. 압축을 푼 게임 폴더를 고르세요.
+The game folder is incomplete: Base.apf is missing.	게임 폴더가 불완전합니다: Base.apf가 없습니다.
+default.xex is damaged. Copy the game again.	default.xex가 손상되었습니다. 게임을 다시 복사하세요.
+File or folder not found.	파일이나 폴더를 찾을 수 없습니다.
+The ISO is invalid, incomplete or not from this game.	ISO가 올바르지 않거나 불완전하거나 이 게임의 것이 아닙니다.
+That folder does not have the DLC: Pack01.apf is missing.	그 폴더에 DLC가 없습니다: Pack01.apf 없음.
+That folder does not have the update: default.xexp is missing.	그 폴더에 업데이트가 없습니다: default.xexp 없음.
+The update is damaged or is not version 0.0.2.1.	업데이트가 손상되었거나 버전 0.0.2.1이 아닙니다.
+That file is not an Xbox 360 package.	그 파일은 Xbox 360 패키지가 아닙니다.
+That package is from another game.	그 패키지는 다른 게임의 것입니다.
+The package is damaged and could not be read.	패키지가 손상되어 읽을 수 없습니다.
+The DLC is not installed.	DLC가 설치되어 있지 않습니다.
+There is no removed DLC to restore.	복원할 DLC가 없습니다.
+The chosen folder does not exist.	고른 폴더가 없습니다.
+Choose the original game folder, outside the destination folder.	대상 폴더 밖에 있는 원래 게임 폴더를 고르세요.
+The destination cannot be inside the original folder.	대상은 원래 폴더 안에 있을 수 없습니다.
+That folder has links instead of files. Use a copy with the real files.	그 폴더에는 파일 대신 링크가 있습니다. 실제 파일이 있는 사본을 쓰세요.
+Choose an extracted folder or a valid Xbox 360 package.	압축을 푼 폴더나 올바른 Xbox 360 패키지를 고르세요.
+That package is not from Hydro Thunder Hurricane.	그 패키지는 Hydro Thunder Hurricane의 것이 아닙니다.
+The package could not be extracted. Check that the file is complete and that the disk has free space.	패키지를 풀 수 없었습니다. 파일이 완전한지, 여유 공간이 있는지 확인하세요.
+The temporary folder could not be created. Check the free disk space.	임시 폴더를 만들 수 없었습니다. 여유 공간을 확인하세요.
+The ISO could not be read. It must contain default.xex and Base.apf.	ISO를 읽을 수 없습니다. default.xex와 Base.apf가 있어야 합니다.
+default.xex is missing from the game folder.	게임 폴더에 default.xex가 없습니다.
+That package is not the game's DLC: Pack01.apf is missing.	그 패키지는 게임의 DLC가 아닙니다: Pack01.apf 없음.
+That package is not the game's update: default.xexp is missing.	그 패키지는 게임의 업데이트가 아닙니다: default.xexp 없음.
+Choose the original game first.	먼저 원본 게임을 고르세요.
+The game update is missing. Version 0.0.2.1 is required.	게임 업데이트가 없습니다. 버전 0.0.2.1이 필요합니다.
+The preparation tool could not be located.	준비 도구를 찾을 수 없습니다.
+The xextool-re tool is missing. Keep all the files of the package together.	xextool-re 도구가 없습니다. 패키지의 모든 파일을 함께 두세요.
+The update does not match the chosen game.	업데이트가 고른 게임과 맞지 않습니다.
+The game program could not be prepared.	게임 프로그램을 준비할 수 없었습니다.
+The game files could not be prepared.	게임 파일을 준비할 수 없었습니다.
+That update is not version 0.0.2.1.	그 업데이트는 버전 0.0.2.1이 아닙니다.
+The game or its matching update is still missing.	게임이나 맞는 업데이트가 아직 없습니다.
+1/3 - Copying the game files...	1/3 - 게임 파일 복사 중...
+2/3 - Copying the DLC...	2/3 - DLC 복사 중...
+3/3 - Copying the update...	3/3 - 업데이트 복사 중...
+Preparing the game with the update...	업데이트로 게임 준비 중...
+Files ready. The game can now be started.	파일이 준비되었습니다. 이제 게임을 시작할 수 있습니다.
+The settings folder could not be found.	설정 폴더를 찾을 수 없습니다.
+The data folder choice could not be saved.	데이터 폴더 선택을 저장할 수 없었습니다.
+The game folder does not exist.	게임 폴더가 없습니다.
+The game folder could not be saved.	게임 폴더를 저장할 수 없었습니다.
+The game's source could not be saved.	게임 원본 위치를 저장할 수 없었습니다.
+The save_backups folder could not be created. Check that the game folder can be written to.	save_backups 폴더를 만들 수 없었습니다. 게임 폴더에 쓸 수 있는지 확인하세요.
+The game could not be started.	게임을 시작할 수 없었습니다.
+Choose a folder that is not inside the current data folder and does not contain it.	현재 데이터 폴더 안에 있거나 그것을 포함하지 않는 폴더를 고르세요.
+The chosen path is too long. Choose a folder closer to the root of the disk (e.g. D:\\Games).	경로가 너무 깁니다. 디스크 루트에 가까운 폴더를 고르세요 (예: D:\\Games).
+That folder cannot be written to. Choose another one.	그 폴더에 쓸 수 없습니다. 다른 폴더를 고르세요.
+The settings are in use by another program. Try again.	다른 프로그램이 설정을 쓰고 있습니다. 다시 해 보세요.
+The settings could not be read.	설정을 읽을 수 없었습니다.
+The settings could not be saved.	설정을 저장할 수 없었습니다.
+The diagnostic file could not be created.	진단 파일을 만들 수 없었습니다.
+The diagnostic file is incomplete. Check the free disk space.	진단 파일이 불완전합니다. 여유 공간을 확인하세요.
+That folder cannot be used. Choose another one.	그 폴더는 쓸 수 없습니다. 다른 폴더를 고르세요.
+The chosen folder could not be saved.	고른 폴더를 저장할 수 없었습니다.
+The save in this copy is damaged. Nothing was changed.	이 사본의 저장이 손상되었습니다. 바뀐 것은 없습니다.
+The backup has an invalid path and was not used.	백업에 잘못된 경로가 있어 쓰지 않았습니다.
+The save folder has a link or an invalid path. Nothing was changed.	저장 폴더에 링크나 잘못된 경로가 있습니다. 바뀐 것은 없습니다.
+Choose a folder outside user_data for the backup.	백업은 user_data 밖의 폴더를 고르세요.
+The backup could not be created. Check that the folder can be written to.	백업을 만들 수 없었습니다. 폴더에 쓸 수 있는지 확인하세요.
+No saves found. Play once before exporting.	저장이 없습니다. 내보내기 전에 한 번 플레이하세요.
+The achievements file has an invalid path.	도전 과제 파일의 경로가 잘못되었습니다.
+The achievements file could not be read.	도전 과제 파일을 읽을 수 없었습니다.
+The achievements could not be copied.	도전 과제를 복사할 수 없었습니다.
+The backup could not be finished.	백업을 끝낼 수 없었습니다.
+Choose the Xenia folder, not this game's save folder.	이 게임의 저장 폴더가 아니라 Xenia 폴더를 고르세요.
+No save of this game (ht2save.dat) was found. Choose the Xenia folder or its content folder.	이 게임의 저장(ht2save.dat)이 없습니다. Xenia 폴더나 content 폴더를 고르세요.
+Start the game once and let it save. Then import the Xenia save.	게임을 한 번 시작해 저장하게 한 뒤 Xenia 저장을 가져오세요.
+Choose the Hydro-Thunder-saves folder created by the export.	내보내기로 만든 Hydro-Thunder-saves 폴더를 고르세요.
+That backup has no saves of this game.	그 백업에 이 게임의 저장이 없습니다.
+incomplete file	불완전한 파일
+unknown format	알 수 없는 형식
+not a Hydro Thunder save	Hydro Thunder 저장이 아님
+unknown save version	알 수 없는 저장 버전
+the file could not be opened	파일을 열 수 없었음
+file too large	파일이 너무 큼
+value out of range	값이 범위를 벗어남
+invalid profile path	잘못된 프로필 경로
+invalid save path	잘못된 저장 경로
+the save is damaged	저장이 손상됨
+invalid player	잘못된 플레이어
+the save has no credits entry	저장에 크레딧 항목이 없음
+the final check failed and nothing was changed	마지막 검사에 실패해 바뀐 것이 없음
+the save could not be written	저장을 쓸 수 없었음
+The shader folder was not recognised. Nothing was removed.	셰이더 폴더를 알아볼 수 없습니다. 지운 것은 없습니다.
+The shader folder is a link and cannot be cleared here.	셰이더 폴더가 링크라 여기서 비울 수 없습니다.
+Steam's shortcuts file is too large. Nothing was changed.	Steam 바로 가기 파일이 너무 큽니다. 바뀐 것은 없습니다.
+Steam's shortcuts file is incomplete. Nothing was changed.	Steam 바로 가기 파일이 불완전합니다. 바뀐 것은 없습니다.
+Steam's shortcuts file is invalid. Nothing was changed.	Steam 바로 가기 파일이 올바르지 않습니다. 바뀐 것은 없습니다.
+Unknown Steam shortcuts format. Nothing was changed.	알 수 없는 Steam 바로 가기 형식입니다. 바뀐 것은 없습니다.
+Close Steam completely and click again. While open, it may erase the shortcut.	Steam을 완전히 닫고 다시 누르세요. 열려 있으면 바로 가기를 지울 수 있습니다.
+Choose your account's config folder, inside Steam/userdata.	Steam/userdata 안에서 내 계정의 config 폴더를 고르세요.
+Steam's shortcuts file is a link. Nothing was changed.	Steam 바로 가기 파일이 링크입니다. 바뀐 것은 없습니다.
+Steam's shortcuts file has unknown data. Nothing was changed.	Steam 바로 가기 파일에 알 수 없는 데이터가 있습니다. 바뀐 것은 없습니다.
+That Steam file has no shortcuts. Nothing was changed.	그 Steam 파일에 바로 가기가 없습니다. 바뀐 것은 없습니다.
+The game program was not found.	게임 프로그램을 찾을 수 없습니다.
+The shortcut could not be saved.	바로 가기를 저장할 수 없었습니다.
+Steam's shortcuts could not be updated.	Steam 바로 가기를 업데이트할 수 없었습니다.
+The update server could not be reached. Check the connection and try again.	업데이트 서버에 연결할 수 없습니다. 연결을 확인하고 다시 해 보세요.
+This system lacks the libcurl library. Download the new version from the project's page.	이 시스템에 libcurl 라이브러리가 없습니다. 프로젝트 페이지에서 새 버전을 받으세요.
+The list of versions failed the security check.	버전 목록이 보안 검사를 통과하지 못했습니다.
+The downloaded file is damaged. Try again.	받은 파일이 손상되었습니다. 다시 해 보세요.
+The new version's package is not valid.	새 버전의 패키지가 올바르지 않습니다.
+There is not enough disk space for the update.	업데이트할 디스크 공간이 부족합니다.
+The game's folder cannot be written. Move it elsewhere or check its permissions.	게임 폴더에 쓸 수 없습니다. 다른 곳으로 옮기거나 권한을 확인하세요.
+There is not enough disk space. Free about 6 GB and go on from where it stopped.	디스크 공간이 부족합니다. 약 6GB를 비우고 멈춘 곳부터 이어 가세요.
+The HD textures are already being downloaded in another launcher window.	HD 텍스처를 다른 런처 창에서 이미 내려받고 있습니다.
+The HD textures are in use. Close the game and try again.	HD 텍스처가 사용 중입니다. 게임을 닫고 다시 해 보세요.
+The hd_textures folder is a link. Install the pack by hand.	hd_textures 폴더가 링크입니다. 팩을 직접 설치하세요.
+This installation uses links and cannot update itself.	이 설치는 링크를 써서 스스로 업데이트할 수 없습니다.
+Another update is under way.	다른 업데이트가 진행 중입니다.
+The update could not be started.	업데이트를 시작할 수 없었습니다.
+Something went wrong. Detail:	문제가 생겼습니다. 자세한 내용:
+Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.	보트 균형: 프로, 전문가, 광란에서 약한 보트(원본과 모드)가 속도와 가속을 얻어 제대로 겨룰 수 있습니다. 초보는 그대로입니다. Original과 Reworked 모두 해당합니다.
+When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.	보트를 고를 때 막대의 주황색은 난이도가 더한 것입니다. 차고에서 산 것은 초록색으로 그 위에 더해집니다.
+Mods in the game: the list now goes down, ten boats at a time, with the bars of each one.	게임 안 모드: 목록이 아래로 내려가며 한 번에 열 척씩, 각 보트의 막대도 보입니다.
+The most downloaded boats come first, in the launcher and in the game, with the number of downloads.	많이 내려받은 보트가 런처와 게임에서 먼저 나오고 횟수도 보입니다.
+stickers	스티커
+handling	조종성
+nozzle	노즐
+vent	통풍구
+colour	색
+tint	색조
+Boat requests	보트 요청
+Opens the requests on the site: ask for a boat or make one somebody asked for.	사이트의 요청을 엽니다. 보트를 부탁하거나 누가 부탁한 보트를 만드세요.
+Launcher in the 13 languages of the game, by the language of the system. It can still be changed by hand, and the menus of the game no longer mix English.	런처가 게임의 13개 언어를 지원하며 시스템 언어로 열립니다. 직접 바꿀 수도 있고 게임 메뉴에 영어가 섞이지 않습니다.
+Boat requests button in the Mods tab of the game: it opens the requests of the site.	게임의 모드 탭에 보트 요청 버튼이 생겼습니다. 사이트의 요청을 엽니다.
+Splish Splash	Splish Splash
+Earn a bronze or better in any Single Player event.	Earn a bronze or better in any Single Player event.
+It's a Start	It's a Start
+Earn a bronze trophy or better on every track in Single Player Race Mode.	Earn a bronze trophy or better on every track in Single Player Race Mode.
+Medal Master	Medal Master
+Earn a bronze trophy or better in every event in the Single Player game.	Earn a bronze trophy or better in every event in the Single Player game.
+Special Delivery	Special Delivery
+Collect 80 hidden packages.	Collect 80 hidden packages.
+Golden Delicious	Golden Delicious
+Earn a gold trophy in every event in the Single Player game.	Earn a gold trophy in every event in the Single Player game.
+Taste My Wake	Taste My Wake
+People Person	People Person
+Earn 10,000 credits playing online or local Multiplayer events.	Earn 10,000 credits playing online or local Multiplayer events.
+Humans Gooood	Humans Gooood
+Play a 4 way local Multiplayer race in which all the humans beat all the AI.	Play a 4 way local Multiplayer race in which all the humans beat all the AI.
+Ding Dong	Ding Dong
+Hit one buoy at every checkpoint while racing Lake Powell and still take first.	Hit one buoy at every checkpoint while racing Lake Powell and still take first.
+Spare Change	Spare Change
+Earn 1,000 credits.	Earn 1,000 credits.
+Cha Ching!	Cha Ching!
+Earn 5,000 credits.	Earn 5,000 credits.
+Loco For Thunder Pops	Loco For Thunder Pops
+Earn 100,000 credits.	Earn 100,000 credits.
+You already have 100 boats, the most at once. Remove one to install another.	보트는 동시에 100척까지입니다. 새로 설치하려면 하나를 삭제하세요.
+Up to 100 boats installed at once, and the game uses much less memory with many of them. It also no longer closes at the start with many boats.	보트를 동시에 100척까지. 많아도 메모리를 훨씬 적게 쓰고, 시작할 때 꺼지지 않습니다.
+Daily challenge	오늘의 도전
+Daily challenge done!	오늘의 도전 완료!
+Another one tomorrow.	내일 새 도전이 나옵니다.
+Done!	완료!
+Prize:	보상:
+Finish on the podium at {t}.	{t}에서 시상대에 오르세요.
+Finish on the podium {n} times at {t}.	{t}에서 {n}번 시상대에 오르세요.
+Win a race at {t}.	{t}에서 레이스를 우승하세요.
+Win {n} times at {t}.	{t}에서 {n}번 우승하세요.
+Finish on the podium in Ring Master at {t}.	{t} 링 마스터에서 시상대에 오르세요.
+Finish on the podium {n} times in Ring Master at {t}.	{t} 링 마스터에서 {n}번 시상대에 오르세요.
+Win in Ring Master at {t}.	{t} 링 마스터에서 우승하세요.
+Win {n} times in Ring Master at {t}.	{t} 링 마스터에서 {n}번 우승하세요.
+Finish on the podium in Gauntlet at {t}.	{t} 타임 어택에서 시상대에 오르세요.
+Finish on the podium {n} times in Gauntlet at {t}.	{t} 타임 어택에서 {n}번 시상대에 오르세요.
+Win in Gauntlet at {t}.	{t} 타임 어택에서 우승하세요.
+Win {n} times in Gauntlet at {t}.	{t} 타임 어택에서 {n}번 우승하세요.
+Go over {n} mph at {t}.	{t}에서 {n} mph를 넘기세요.
+Finish the race at {t} within {n}.	{t} 레이스를 {n} 안에 완주하세요.
+Finish on the podium {n} times today.	오늘 {n}번 시상대에 오르세요.
+Win {n} events today.	오늘 {n}번 우승하세요.
+Race {n} km today.	오늘 레이스로 {n} km를 달리세요.
+Finish on the podium on {n} different tracks today.	오늘 서로 다른 트랙 {n}곳에서 시상대에 오르세요.
+Win on {n} different tracks today.	오늘 서로 다른 트랙 {n}곳에서 우승하세요.
+Win {n} events in a row.	{n}번 연속 우승하세요.
+Level Pro or higher.	난이도: 프로 이상.
+Level Expert or Insane.	난이도: 베테랑 또는 광란.
+Shows a challenge a day in the main menu, with a prize in credits.	메인 메뉴에 크레딧 보상이 있는 도전을 하루 하나씩 표시합니다.
+New boat notice	새 보트 알림
+Puts a gold mark on the Reworked button when the site gets a new boat.	사이트에 새 보트가 올라오면 Reworked 버튼에 금색 표시를 붙입니다.
+Notices	알림
+New	신규
+Rate	평가하기
+Give 1 to 5 stars. No account is needed.	별 1~5개를 주세요. 계정은 필요 없습니다.
+Your rating:	내 평가:
+Rating sent. Thank you!	평가를 보냈습니다. 감사합니다!
+Rating removed.	평가를 취소했습니다.
+Takes back the rating you gave this boat.	이 보트에 준 평가를 취소합니다.
+Link account of the site	사이트 계정 연결
+The link to the account of the site ended. Link it again if you want.	사이트 계정 연결이 끝났습니다. 원하면 다시 연결하세요.
+The link to the account of the site ended. Rate again to send the rating without an account.	사이트 계정 연결이 끝났습니다. 다시 평가하면 계정 없이 보냅니다.
+The site did not take that rating. A boat gets one rating from each connection, and nobody rates their own boat.	사이트가 이 평가를 받지 않았습니다. 보트마다 연결당 한 번만 평가할 수 있고 자기 보트는 평가할 수 없습니다.
+You do not need an account to rate. With one, your ratings are kept on the site and you get the notices of your boats.	평가에는 계정이 필요 없습니다. 계정이 있으면 평가가 사이트에 저장되고 내 보트 알림을 받습니다.
+boat point	업그레이드 포인트
+boat points	업그레이드 포인트
+Daily challenge in Reworked: one each day, 365 different ones, with credits or upgrade points. Seven make a round, each harder than the last. It can be turned off in Game and cheats.	Reworked의 오늘의 도전: 매일 하나씩 365가지, 크레딧이나 업그레이드 포인트를 줍니다. 7개가 한 바퀴이며 갈수록 어려워집니다. 게임 및 치트에서 끌 수 있습니다.
+Rate the boats of the site without an account, in the launcher and now also inside the game.	계정 없이 사이트의 보트를 평가할 수 있습니다. 런처와 게임 안에서 모두 됩니다.
+A gold mark on the Reworked button tells when the site has a new boat, until you see it. It can be turned off.	사이트에 새 보트가 있으면 볼 때까지 Reworked 버튼에 금색 표시가 나타납니다. 끌 수 있습니다.
+Mods	모드
+Letters of the launcher	-

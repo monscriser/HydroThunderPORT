@@ -165,8 +165,9 @@ REX_HOOK_RAW(sub_821271D8) {
   static std::map<std::string, uint32_t> kept;
   std::lock_guard guard(lock);
   const std::string now = ht::language::Locale(ht::language::Now());
-  const int adding = !*ht::AddedLocale(ht::language::Now()) ? 0 : now == "zh-chs" ? 2 : 1;
-  const std::string locale = !adding && (list || ht::language::Asian()) ? now : "en-us";
+  const bool own = !*ht::AddedLocale(ht::language::Now());  // the game has it: its own letters, and those the menus of the port add
+  const int adding = now == "zh-chs" ? 2 : now == "ja-jp" ? 3 : now == "ko-kr" ? 4 : now == "zh-cht" ? 5 : own ? 0 : 1;
+  const std::string locale = own && (list || ht::language::Asian()) ? now : "en-us";
   auto& file = kept[name + locale + std::to_string(list ? 0 : adding)];
   if (!file) {
     const uint32_t field = ctx.r3.u32 + 8, text = REX_LOAD_U32(field + 20) < 16 ? field : REX_LOAD_U32(field), size = REX_LOAD_U32(field + 16);

@@ -5,6 +5,7 @@
 #include <numeric>
 #include <set>
 
+#include "ht_balance.h"
 #include "ht_glb.h"
 #include "ht_mod_mesh.h"
 #include "ht_mod_shapes.h"
@@ -18,7 +19,7 @@ inline constexpr float kBlowFaster = 2.5f;  // the loop of a turbo turns this mu
 inline constexpr int kBuilder = 16;  // a new number builds every mod again
 
 // What the owner of a boat chooses for it, as the bars of the game: 1 to 10 each, kSpecBudget for the five together. An
-// original has 21 to 30 in the first four. Who asks for more gets less of what is highest, whatever wrote the file.
+// original has 19 to 33 in the first four. Who asks for more gets less of what is highest, whatever wrote the file.
 inline constexpr std::array<const char*, 5> kSpecs{"speed", "acceleration", "handling", "air", "nitro"};
 inline constexpr int kSpecBudget = 30;
 inline std::array<int, 5> Fair(std::array<int, 5> v) {
@@ -26,6 +27,12 @@ inline std::array<int, 5> Fair(std::array<int, 5> v) {
   for (int& x : v) x = std::clamp(x, 1, 10);
   while (std::accumulate(v.begin(), v.end(), 0) > kSpecBudget) --*std::max_element(v.begin(), v.end());
   return v;
+}
+// The bars of a boat as the player sees them. Without a choice of its owner they are those of the original it is made on, by its hull.
+inline std::array<int, 5> Strength(const std::array<int, 5>& specs, std::string_view hull) {
+  if (specs[0]) return Fair(specs);
+  const auto has = [&](std::string_view t) { return hull.find(t) != hull.npos; };
+  return has("atamar") ? std::array<int, 5>{5, 6, 9, 4, 5} : has("lat") || has("chato") || has("plano") ? std::array<int, 5>{7, 7, 3, 7, 5} : std::array<int, 5>{6, 8, 5, 6, 5};
 }
 struct Nozzle { std::string node; Vec at, way{0, -1, 0}; float size = 0.2f; };  // in the space of the boat at rest, x right, y bow, z up; node: what carries it
 struct Plan {  // what the package says and what the player corrected
@@ -1029,11 +1036,10 @@ inline std::optional<Built> Build(const glb::Scene& s, const Plan& plan, pack::G
     const auto number = [](const Value* v) { return !v ? 0.0f : v->kind == Value::kFloat ? std::bit_cast<float>(uint32_t(v->bits)) : float(int32_t(v->bits)); };
     const auto set = [&](Value* v, float x) { if (v) *v = v->kind == Value::kInt ? Value::Int(int32_t(std::lround(x))) : Value::Float(x); };
     const auto times = [&](Value* v, float k) { set(v, number(v) * k); };
-    static constexpr float kMph[] = {131, 134, 137, 140, 144, 146, 148, 152, 156, 160}, kPush[] = {24, 25.7f, 27.4f, 29, 30.7f, 32.4f, 35, 37.5f, 40, 42.5f};
     auto* stats = body.Find("Stats");
     const auto was = [&](const char* name) { const auto* v = stats ? stats->Find(name) : nullptr; return v ? number(v) : 6.0f; };
-    set(body.At({"Engine", "Max Forward Speed"}), kMph[specs[0] - 1]);
-    set(body.At({"Engine", "Max Thrust"}), kPush[specs[1] - 1] * number(body.Find("Mass")));
+    set(body.At({"Engine", "Max Forward Speed"}), balance::kMph[specs[0] - 1]);
+    set(body.At({"Engine", "Max Thrust"}), balance::kPush[specs[1] - 1] * number(body.Find("Mass")));
     const float handling = 1 + 0.04f * (float(specs[2]) - was("Handling")), air = 1 + 0.08f * (float(specs[3]) - was("AirControl")), nitro = 1 + 0.08f * float(specs[4] - 5);
     for (const char* key : {"Slow Steering Speed", "Slow Steering Accel", "Fast Steering Speed", "Fast Steering Accel"}) times(body.At({"Hull", key}), handling);
     for (const char* key : {"Air Control Accel", "Air Control Speed"}) if (auto* v = body.At({"Hull", key}); v && v->kind == Value::kMap) for (auto& [axis, x] : v->map) times(&x, air);

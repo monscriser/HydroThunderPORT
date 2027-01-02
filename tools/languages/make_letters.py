@@ -1,9 +1,9 @@
-"""make_letters.py <Roboto-Medium.ttf> <Roboto-Bold.ttf> <NotoSansSC variable.ttf>: writes ui/letters.bin, the letters the
-fonts of the game do not have (Cyrillic, simplified Chinese), as maps of distance like its own: 4 pixels of margin, 32 per pixel,
+"""make_letters.py <Roboto-Medium.ttf> <Roboto-Bold.ttf> <folder with NotoSans{SC,JP,KR,TC}-VariableFont_wght.ttf>: writes ui/letters.bin, the letters the
+fonts of the game do not have (Cyrillic, and what the menus need in Chinese, Japanese and Korean), as maps of distance like its own: 4 pixels of margin, 32 per pixel,
 128 at the edge. ht_letters.h joins them to the font of the game in memory.
-File: "HTL1", then for each letter: u8 font (0 Title, 1 UI, 2 UIBold), u8 group (0 Cyrillic, 1 Chinese), u8 width, u8 height,
+File: "HTL1", then for each letter: u8 font (0 Title, 1 UI, 2 UIBold), u8 group (0 Cyrillic and Latin with marks, 1 simplified Chinese, 2 Japanese, 3 Korean, 4 traditional Chinese), u8 width, u8 height,
 u32 code, 5 floats (left, right, top, bottom, advance, in ems) and width*height bytes."""
-import pathlib,struct,sys
+import multiprocessing,pathlib,struct,sys
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from scipy.ndimage import distance_transform_edt as edt
@@ -11,9 +11,12 @@ here=pathlib.Path(__file__).parent; root=here.parent.parent
 medium,bold,chinese=sys.argv[1:4]
 UP=8; PAD=4
 CYR=''.join(map(chr,range(0x410,0x450)))+'ЁёІіЇїЄєҐґЎў«»–—№…'
-texts=''.join((root/'translations'/n).read_text(encoding='utf-8') for n in ('game-zh-chs.txt','reworked-zh-chs.txt','port-zh-chs.txt') if (root/'translations'/n).exists())
-texts+=(here/'chinese-extra.txt').read_text(encoding='utf-8') if (here/'chinese-extra.txt').exists() else ''
-HAN=''.join(sorted({c for c in texts if ord(c)>=0x2000 and c!='\ufeff'}))
+# the letters with marks of the other languages: the fonts of the East do not have them, and the name of a boat may
+CYR+=''.join(c for c in map(chr,range(0xC0,0x100)) if c not in '×÷')+'ĄąĆćĘęŁłŃńŚśŹźŻżĞğİıŞşŒœ¡¿'
+def letters(locale):
+    texts=''.join(p.read_text(encoding='utf-8') for n in ('game','reworked','port') if (p:=root/'translations'/f'{n}-{locale}.txt').exists())
+    return ''.join(sorted({c for c in texts if ord(c)>=0x2000 and c!='\ufeff'}))
+GROUPS=((1,'SC','zh-chs'),(2,'JP','ja-jp'),(3,'KR','ko-kr'),(4,'TC','zh-cht'))
 # font of the game: pixels of an em, height of a capital, width and stem of its I (in ems)
 FONTS=((58.06,.620,.90,8.0),(64.25,.565,.80,5.1),(59.13,.580,.82,7.9))
 def glyph(font,ch,px,squeeze,grow,shift=0.):
@@ -34,19 +37,21 @@ def glyph(font,ch,px,squeeze,grow,shift=0.):
     v=np.clip(np.round(128+32*d),0,255).astype(np.uint8)
     ys,xs=np.nonzero(v); a,b,c,e=xs.min(),xs.max()+1,ys.min(),ys.max()+1; v=v[c:e,a:b]
     return v,((L+a)/px+grow/px,(L+b)/px+grow/px,(T+c)/px-shift,(T+e)/px-shift,adv)
-out=bytearray(b'HTL1'); count=0
-def put(k,group,ch,g):
-    global count
-    if not g: return
-    v,box=g; h,w=v.shape; assert w<256 and h<256
-    out.extend(struct.pack('<4BI5f',k,group,w,h,ord(ch),*box)); out.extend(v.tobytes()); count+=1
-for k,(px,cap,squeeze,stem) in enumerate(FONTS):
-    face=medium if k==1 else bold
-    size=px*UP*cap/.711
-    f=ImageFont.truetype(face,round(size))
-    x0,_,x1,_=f.getmask('I',mode='1').getbbox(); own=(x1-x0)*squeeze/UP
-    grow=(stem-own)/2; print('font',k,'stem',round(own,2),'->',stem)
-    for ch in CYR: put(k,0,ch,glyph(f,ch,px,squeeze,grow))
-    hp=46.; f=ImageFont.truetype(chinese,round(hp*UP*.87)); f.set_variation_by_axes([500 if k==1 else 800])
-    for ch in HAN: put(k,1,ch,glyph(f,ch,hp,1.,0.))
-(root/'ui'/'letters.bin').write_bytes(out); print(count,'letters,',len(HAN),'Chinese,',len(out)>>10,'KB')
+def part(job):  # one font of the game with one group of letters
+    k,group,name,locale=job; px,cap,squeeze,stem=FONTS[k]
+    def put(ch,g):
+        if not g: return b''
+        v,box=g; h,w=v.shape; assert w<256 and h<256
+        return struct.pack('<4BI5f',k,group,w,h,ord(ch),*box)+v.tobytes()
+    if group==0:
+        f=ImageFont.truetype(medium if k==1 else bold,round(px*UP*cap/.711))
+        x0,_,x1,_=f.getmask('I',mode='1').getbbox(); own=(x1-x0)*squeeze/UP
+        made=[put(ch,glyph(f,ch,px,squeeze,(stem-own)/2)) for ch in CYR]
+    else:
+        hp=46.
+        f=ImageFont.truetype(f'{chinese}/NotoSans{name}-VariableFont_wght.ttf',round(hp*UP*.87)); f.set_variation_by_axes([500 if k==1 else 800])
+        made=[put(ch,glyph(f,ch,hp,1.,0.)) for ch in letters(locale)]
+    return b''.join(made),sum(map(bool,made))
+if __name__=='__main__':
+    with multiprocessing.Pool(6) as pool: parts=pool.map(part,[(k,*g) for k in range(len(FONTS)) for g in ((0,'',''),)+GROUPS],1)
+    out=b'HTL1'+b''.join(p for p,_ in parts); (root/'ui'/'letters.bin').write_bytes(out); print(sum(n for _,n in parts),'letters,',len(out)>>10,'KB')

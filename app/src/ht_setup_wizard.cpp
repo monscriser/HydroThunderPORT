@@ -89,7 +89,7 @@ REXCVAR_DEFINE_BOOL(ht_compat_page_state, false, "Hydro Thunder",
 REXCVAR_DEFINE_STRING(ht_graphics_profile, "quality", "Hydro Thunder",
                       "quality or performance (lighter GPU settings for Steam Deck/ROG Ally/iGPUs)");
 REXCVAR_DEFINE_STRING(ht_ui_language, "", "Hydro Thunder",
-                      "Launcher language: pt, en or es (empty = follow the game language)");
+                      "Launcher language: pt, en, es, fr, it, de, pl, tr, ru, ja, ko, zh-hans or zh-hant (empty = follow the game language)");
 REXCVAR_DEFINE_INT32(ht_internal_resolution, 0, "Hydro Thunder",
                      "Lines the 3D scene is drawn at: 0 the output's, 1 540, 2 720, 3 900, 4 1080, 5 1440, 6 2160");
 REXCVAR_DEFINE_INT32(ht_antialiasing, 2, "Hydro Thunder",
@@ -133,12 +133,14 @@ namespace ht {
 namespace {
 constexpr int kOutputWidths[]={960,1280,1600,1920,2560,3840},kOutputHeights[]={540,720,900,1080,1440,2160};
 constexpr int kOutputCount=6,kOutputDefault=1;
-// Launcher text language: 0 = Portuguese, 1 = English, 2 = Spanish. Strings stay
-// ASCII-only, like the rest of the launcher, so every font range renders them.
-int g_ui_lang=0;
+// The language of the texts: 0 Portuguese, 1 English, 2 Spanish; any other is the English with the lines of its translations/port-
+// file (ht_say.h), and g_ui_id says which: the number of the console.
+int g_ui_lang=0,g_ui_id=9;
 inline const char* TR(const char* pt,const char* en,const char* es){
-  return g_ui_lang==1 ? en : g_ui_lang==2 ? es : pt;
+  return Say(pt,en,es,g_ui_lang);
 }
+// A text of the panel in the language of the launcher; options::Panel answers in that of the game.
+inline std::string PanelText(const char* en){return PanelWordsBy([](const char* pt,const char* e,const char* es){return TR(pt,e,es);},en);}
 // What the player reads for an error caught here; the log keeps the original.
 std::string Failure(const std::exception& error){
   REXLOG_WARN("[ht-launcher] {}",error.what());
@@ -152,7 +154,11 @@ const char* UnavailableText(image::Reason reason){
   return reason==image::kWindowsOnly ? TR("só no Windows","Windows only","solo en Windows")
                                      : TR("não vem nesta versão","not included in this version","no incluido en esta versión");
 }
-constexpr const char* kUiLanguageCodes[]={"pt","en","es"};
+// The launcher in a language of the game. UpdateScale brings its letters in the next frame.
+void UseLanguage(int id){
+  g_ui_id=id;g_ui_lang=id==9?0:id==5?2:1;
+  g_added=*PortLocale(id)?+[](const char* en){return Added(en,PortLocale(g_ui_id));}:nullptr;
+}
 // The languages of the game and their number on the console.
 constexpr struct {int id;const char* name;} kGameLanguages[]={{1,"English"},{9,"Português (Brasil)"},{5,"Español"},{4,"Français"},{6,"Italiano"},{3,"Deutsch"},{2,"Japanese"},{7,"Korean"},{8,"Chinese (Traditional)"},{17,"Chinese (Simplified)"},{12,"Russian"},{11,"Polski"},{14,"Türkçe"}};
 // The renderer of 2.0 keeps its shaders beside the older cache, as Main::OnConfigurePaths does.
@@ -240,11 +246,33 @@ using theme::PushSize;  // px at scale 1; FontScaleMain scales it
 void CheckMark(ImDrawList* draw,ImVec2 c,float r,ImU32 color,float thickness){ImVec2 pts[3]={ImVec2(c.x-r*.45f,c.y+r*.02f),ImVec2(c.x-r*.12f,c.y+r*.36f),ImVec2(c.x+r*.48f,c.y-r*.34f)};draw->AddPolyline(pts,3,color,ImDrawFlags_None,thickness);}
 void FilledCheck(ImDrawList* draw,ImVec2 c,float r){draw->AddCircleFilled(c,r,Col(.122f,.620f,.404f),32);CheckMark(draw,c,r,Col(1,1,1),r*.22f);}
 void Warning(ImDrawList* draw,ImVec2 c,float r){draw->AddCircleFilled(c,r,Col(.92f,.55f,.12f),32);draw->AddLine(ImVec2(c.x,c.y-r*.5f),ImVec2(c.x,c.y+r*.15f),Col(.08f,.05f,.02f),r*.22f);draw->AddCircleFilled(ImVec2(c.x,c.y+r*.45f),r*.13f,Col(.08f,.05f,.02f));}
-void Flag(ImDrawList* draw,ImVec2 p,int language){
-  const float w=S(24),h=S(16);ImVec2 q(p.x+w,p.y+h);const float rr=S(2);
-  if(language==0){draw->AddRectFilled(p,q,IM_COL32(0,151,57,255),rr);ImVec2 c(p.x+w/2,p.y+h/2);draw->AddQuadFilled(ImVec2(c.x,p.y+h*.1f),ImVec2(q.x-w*.1f,c.y),ImVec2(c.x,q.y-h*.1f),ImVec2(p.x+w*.1f,c.y),IM_COL32(254,221,0,255));draw->AddCircleFilled(c,h*.27f,IM_COL32(1,33,105,255),20);}
-  else if(language==1){draw->AddRectFilled(p,q,IM_COL32(255,255,255,255),rr);for(int i=0;i<7;i+=2)draw->AddRectFilled(ImVec2(p.x,p.y+i*h/7),ImVec2(q.x,p.y+(i+1)*h/7),IM_COL32(178,34,52,255));draw->AddRectFilled(p,ImVec2(p.x+w*.45f,p.y+h*4/7),IM_COL32(60,59,110,255));}
-  else{draw->AddRectFilled(p,q,IM_COL32(170,21,27,255),rr);draw->AddRectFilled(ImVec2(p.x,p.y+h/4),ImVec2(q.x,p.y+h*3/4),IM_COL32(241,191,0,255));}
+void Flag(ImDrawList* draw,ImVec2 p,int language){  // the number of the console
+  const float w=S(24),h=S(16);const ImVec2 q(p.x+w,p.y+h),c(p.x+w/2,p.y+h/2);const float rr=S(2);
+  const ImU32 white=IM_COL32(255,255,255,255);
+  const auto box=[&](float x0,float y0,float x1,float y1,ImU32 color){draw->AddRectFilled(ImVec2(p.x+w*x0,p.y+h*y0),ImVec2(p.x+w*x1,p.y+h*y1),color);};
+  const auto three=[&](bool across,ImU32 a,ImU32 b,ImU32 d){const ImU32 k[]={a,b,d};for(int i=0;i<3;++i)across?box(0,i/3.f,1,(i+1)/3.f,k[i]):box(i/3.f,0,(i+1)/3.f,1,k[i]);};
+  const auto star=[&](float x,float y,float r,ImU32 color){
+    const ImVec2 o(p.x+w*x,p.y+h*y);ImVec2 points[10];
+    for(int i=0;i<10;++i){const float a=-1.5708f+i*.62832f,d=h*r*(i%2?.4f:1);points[i]=ImVec2(o.x+std::cos(a)*d,o.y+std::sin(a)*d);}
+    for(int i=0;i<10;i+=2)draw->AddTriangleFilled(points[(i+9)%10],points[i],points[i+1],color);
+    draw->AddConvexPolyFilled(std::array<ImVec2,5>{points[1],points[3],points[5],points[7],points[9]}.data(),5,color);
+  };
+  switch(language){
+    case 9:box(0,0,1,1,IM_COL32(0,151,57,255));draw->AddQuadFilled(ImVec2(c.x,p.y+h*.1f),ImVec2(q.x-w*.1f,c.y),ImVec2(c.x,q.y-h*.1f),ImVec2(p.x+w*.1f,c.y),IM_COL32(254,221,0,255));draw->AddCircleFilled(c,h*.27f,IM_COL32(1,33,105,255),20);break;
+    case 5:box(0,0,1,1,IM_COL32(170,21,27,255));box(0,.25f,1,.75f,IM_COL32(241,191,0,255));break;
+    case 4:three(false,IM_COL32(0,38,84,255),white,IM_COL32(206,17,38,255));break;
+    case 6:three(false,IM_COL32(0,146,70,255),white,IM_COL32(206,43,55,255));break;
+    case 3:three(true,IM_COL32(0,0,0,255),IM_COL32(221,0,0,255),IM_COL32(255,206,0,255));break;
+    case 12:three(true,white,IM_COL32(0,57,166,255),IM_COL32(213,43,30,255));break;
+    case 11:box(0,0,1,.5f,white);box(0,.5f,1,1,IM_COL32(220,20,60,255));break;
+    case 14:box(0,0,1,1,IM_COL32(227,10,23,255));draw->AddCircleFilled(ImVec2(p.x+w*.38f,c.y),h*.27f,white,20);draw->AddCircleFilled(ImVec2(p.x+w*.43f,c.y),h*.21f,IM_COL32(227,10,23,255),20);star(.62f,.5f,.15f,white);break;
+    case 2:box(0,0,1,1,white);draw->AddCircleFilled(c,h*.3f,IM_COL32(188,0,45,255),20);break;
+    case 7:box(0,0,1,1,white);draw->PathArcTo(c,h*.28f,3.6652f,6.8068f,12);draw->PathFillConvex(IM_COL32(205,46,58,255));draw->PathArcTo(c,h*.28f,.5236f,3.6652f,12);draw->PathFillConvex(IM_COL32(0,71,160,255));
+      for(const float x:{.14f,.86f})for(const float y:{.22f,.78f})box(x-.06f,y-.08f,x+.06f,y+.08f,IM_COL32(0,0,0,255));break;
+    case 17:box(0,0,1,1,IM_COL32(222,41,16,255));star(.22f,.35f,.24f,IM_COL32(255,222,0,255));for(const float y:{.15f,.32f,.5f,.66f})star(y==.15f||y==.66f?.42f:.5f,y,.07f,IM_COL32(255,222,0,255));break;
+    case 8:box(0,0,1,1,IM_COL32(254,0,0,255));box(0,0,.5f,.5f,IM_COL32(0,0,149,255));draw->AddCircleFilled(ImVec2(p.x+w*.25f,p.y+h*.25f),h*.15f,white,16);break;
+    default:box(0,0,1,1,white);for(int i=0;i<7;i+=2)box(0,i/7.f,1,(i+1)/7.f,IM_COL32(178,34,52,255));box(0,0,.45f,4/7.f,IM_COL32(60,59,110,255));
+  }
   draw->AddRect(p,q,IM_COL32(0,0,0,90),rr);
 }
 bool StyledButton(const char* label,ImVec2 size,bool primary){return theme::Button(label,size,primary);}
@@ -441,7 +469,9 @@ void OpenFolder(const std::filesystem::path& folder){
 }
 std::string U8(const std::filesystem::path& p){return rex::path_to_utf8(p);}
 const char* NT(const news::Text& t){return TR(t.pt,t.en,t.es);}
-const char* kLanguageNames[]={"Português (Brasil)","English","Español"};
+struct LauncherLanguage{int id;const char* name;};
+// As in the options of the game: in letters the launcher has in every language.
+constexpr LauncherLanguage kLauncherLanguages[]={{9,"Português (Brasil)"},{1,"English"},{5,"Español"},{4,"Français"},{6,"Italiano"},{3,"Deutsch"},{11,"Polski"},{14,"Türkçe"},{12,"Russian"},{2,"Japanese"},{7,"Korean"},{17,"Chinese (Simplified)"},{8,"Chinese (Traditional)"}};
 
 #include "ht_mods_page.h"
 #include "ht_save_page.h"
@@ -572,6 +602,7 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
     const double now=ImGui::GetTime();
     if(io.DisplaySize.x!=last_display_.x||io.DisplaySize.y!=last_display_.y){last_display_=io.DisplaySize;display_changed_at_=now;}
     // Bake on the first frame, then once a resize has settled (not on every step of a drag).
+    if(theme::Letters()!=PortLocale(g_ui_id)){theme::LoadFonts(io.Fonts,rex::filesystem::GetExecutableFolder()/"ui",PortLocale(g_ui_id));fonts_baked_=false;}
     if(!fonts_baked_||(baked_scale_!=g_scale&&now-display_changed_at_>.25)){
       fonts_.Ensure(imgui_drawer(),theme::FontSizes(g_scale),lv::WindowDensity());
       baked_scale_=g_scale;fonts_baked_=true;
@@ -679,9 +710,8 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
     tried_=rex::cvar::GetFlagByName("ht_reworked_tried")=="true"||mode::Reworked()||reworked_profile::Exists(root_);
     background_=rex::cvar::GetFlagByName("ht_launcher_light")=="true"?kLight:rex::cvar::GetFlagByName("ht_launcher_animated")=="false"?kStill:kAnimated;
     {const auto ui=rex::cvar::GetFlagByName("ht_ui_language");
-     ui_lang_=ui=="en" ? 1 : ui=="es" ? 2 : ui=="pt" ? 0 :
-              kGameLanguages[language_].id==9 ? 0 : kGameLanguages[language_].id==5 ? 2 : 1;  // follow the game language
-     g_ui_lang=ui_lang_;}
+     ui_lang_=UiLanguageOf(ui,kGameLanguages[language_].id);  // without a choice, the language of the game
+     UseLanguage(ui_lang_);}
     binds_=keys::Load();
     auto_update_=rex::cvar::GetFlagByName("ht_update_check")!="false";
     auto_backup_=rex::cvar::GetFlagByName("ht_save_auto_backup")!="false";
@@ -987,12 +1017,12 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
     ImGui::SetNextWindowPos(right,ImGuiCond_Always,ImVec2(1,0));
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding,S2(10,8));
     if(ImGui::BeginPopup("##languages")){
-      for(int i=0;i<3;++i){
-        ImGui::PushID(i);const ImVec2 q=ImGui::GetCursorScreenPos();const float h=S(32);
-        if(ImGui::Selectable("##item",ui_lang_==i,0,ImVec2(S(200),h))){ui_lang_=i;g_ui_lang=i;profile_next_=0;help_title_.clear();if(!state_->busy)SetStatus({});}
+      for(const auto& l:kLauncherLanguages){
+        const int i=l.id;ImGui::PushID(i);const ImVec2 q=ImGui::GetCursorScreenPos();const float h=S(32);
+        if(ImGui::Selectable("##item",ui_lang_==i,0,ImVec2(S(200),h))){ui_lang_=i;UseLanguage(i);profile_next_=0;help_title_.clear();if(!state_->busy)SetStatus({});}
         if(ui_lang_==i&&ImGui::IsWindowAppearing())ImGui::SetItemDefaultFocus();
         auto* popup=ImGui::GetWindowDrawList();Flag(popup,ImVec2(q.x+S(6),q.y+(h-S(16))/2),i);
-        popup->AddText(ImVec2(q.x+S(42),q.y+(h-ImGui::GetFontSize())/2),ImGui::GetColorU32(ImGuiCol_Text),kLanguageNames[i]);ImGui::PopID();
+        popup->AddText(ImVec2(q.x+S(42),q.y+(h-ImGui::GetFontSize())/2),ImGui::GetColorU32(ImGuiCol_Text),l.name);ImGui::PopID();
       }
       ImGui::EndPopup();
     }
@@ -1095,8 +1125,8 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
     StatusStrip(io,o);
     const lv::MenuItem items[kTabCount]={
       {TR("Início","Home","Inicio"),lv::Icon::Home},{TR("Gráficos","Graphics","Gráficos"),lv::Icon::Graphics},
-      {TR("Save editor","Save editor","Editor de partida"),lv::Icon::Edit},{TR("Controles","Controls","Controles"),lv::Icon::Controls},
-      {TR("Conquistas","Achievements","Logros"),lv::Icon::Trophy},{"Mods",lv::Icon::Mods},
+      {TR("Editor de save","Save editor","Editor de partida"),lv::Icon::Edit},{TR("Controles","Controls","Controles"),lv::Icon::Controls},
+      {TR("Conquistas","Achievements","Logros"),lv::Icon::Trophy},{TR("Mods","Mods","Mods"),lv::Icon::Mods},
       {TR("Configurações","Settings","Configuración"),lv::Icon::Settings},{TR("Diagnóstico","Diagnostics","Diagnóstico"),lv::Icon::Diagnostics}};
     // Switch in this frame so a click never waits for another input event to show the new page.
     const float side=S(16),h=S(kMenuH),top=o.y+H-S(14)-h,play_w=S(g_narrow?136:150);
@@ -1132,9 +1162,10 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
       const bool pressed=lv::SlantButton(label,ImVec2(w,h),g_scale,look);
       x-=gap;return pressed;
     };
-    static constexpr const char* kCodes[]={"PT###language","EN###language","ES###language"};
+    std::string code=UiCode(ui_lang_);for(char& c:code)c=char(std::toupper(static_cast<unsigned char>(c)));
+    code=code.substr(0,2)+"###language";
     lv::SlantLook flag;flag.lead=33;flag.value=ui_lang_;flag.draw=[](ImDrawList* d,ImVec2 c,float,int language){Flag(d,ImVec2(c.x-S(12),c.y-S(8)),language);};
-    if(place(kCodes[std::clamp(ui_lang_,0,2)],flag))ImGui::OpenPopup("##languages");
+    if(place(code.c_str(),flag))ImGui::OpenPopup("##languages");
     LanguageList(ImVec2(o.x+W-S(22),y+h+S(6)));
     if(home){
       lv::SlantLook star;star.lead=26;star.draw=[](ImDrawList* d,ImVec2 c,float,int){lv::DrawIcon(d,lv::Icon::News,c,S(8),IM_COL32(76,195,247,255));};
@@ -1174,7 +1205,7 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
       const char* subs[]={TR("Geral","General","General"),TR("Saves e dados","Saves and data","Partidas y datos"),TR("Jogo e DLC","Game and DLC","Juego y DLC")};
       sub_[kSettings]=pick("settings_sub",subs,3,std::min(sub_[kSettings],2));
     }else title=tab_==kHome?news_open_?TR("Novidades","What's new","Novedades"):TR("Preparar o jogo","Prepare the game","Preparar el juego"):tab_==kControls?TR("Controles","Controls","Controles"):
-        tab_==kTrophies?TR("Conquistas","Achievements","Logros"):tab_==kDiagnostics?TR("Diagnóstico","Diagnostics","Diagnóstico"):tab_==kMods?mods_.Title():TR("Save editor","Save editor","Editor de partida");
+        tab_==kTrophies?TR("Conquistas","Achievements","Logros"):tab_==kDiagnostics?TR("Diagnóstico","Diagnostics","Diagnóstico"):tab_==kMods?mods_.Title():TR("Editor de save","Save editor","Editor de partida");
     if(title){PushName();const float fs=ImGui::GetFontSize();draw->AddText(ImVec2(tabs.x+S(6),y+(h-fs)/2),IM_COL32(240,248,255,255),title);ImGui::PopFont();}
   }
   // Two games would write the same save, and a running game writes over a save changed here.
@@ -1542,7 +1573,7 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
         "Tamaño en que el juego dibuja la escena 3D.\nIgual a la salida: cada punto de la pantalla se dibuja de verdad.\nMayor que la salida: bordes aún más suaves, GPU mucho más cargada.\nMenor: más ligero y menos nítido."));}
     {// First which one, then its quality; the same setting as the anti-aliasing, whose work they do too.
      const char* labels[]={TR("Desligado","Off","Desactivado"),"AMD FSR 3.1","NVIDIA DLSS","Intel XeSS"};
-     const char* label="Upscaling";
+     const char* label=TR("Upscaling","Upscaling","Upscaling");
      const auto why=[](int i)->const char*{const auto missing=i?image::Unavailable(image::kFsr+i-1):image::kUsable;return missing?UnavailableText(missing):nullptr;};
      const int before=image::Temporal(antialiasing_)?antialiasing_-image::kFsr+1:0;int now=before;
      Lit(Choice("upscaler",label,&now,labels,4,why),label,TR(
@@ -1742,7 +1773,7 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
   // Enhanced Graphics (ht_fx_options.h): the groups, and each effect by itself for who opens the rest.
   void EffectsPage(){
     // Said in the language and for the resolution of now.
-    const std::string key=std::to_string(g_ui_lang)+"|"+std::to_string(internal_)+"|"+std::to_string(resolution_);
+    const std::string key=std::to_string(g_ui_id)+"|"+std::to_string(internal_)+"|"+std::to_string(resolution_);
     if(fx_key_!=key){
       fx_key_=key;
       fx_rows_=fx::MakeRows(TR,image::Lines(internal_,kOutputHeights[resolution_]));
@@ -1782,9 +1813,13 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
   std::vector<options::Section> menu_sections_;
   int menu_language_=-1;
   const std::vector<options::Section>& MenuSections(){
-    if(menu_language_!=g_ui_lang){
+    if(menu_language_!=g_ui_id){
+      // The menu is written in the language of the game: here it is read in that of the launcher.
+      const std::string game=rex::cvar::GetFlagByName("user_language");
+      rex::cvar::SetFlagByName("user_language",std::to_string(g_ui_id));
       menu_sections_=options::Build();
-      menu_language_=g_ui_lang;
+      rex::cvar::SetFlagByName("user_language",game);
+      menu_language_=g_ui_id;
     }
     return menu_sections_;
   }
@@ -1910,12 +1945,12 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
   }
   void TrophiesPage(){
     // Looked at when the page opens, and read again only when a race just played gave one.
-    std::string key=U8(root_)+"|"+U8(user_data_)+"|"+std::to_string(g_ui_lang)+(state_->succeeded?"":"|");
+    std::string key=U8(root_)+"|"+U8(user_data_)+"|"+std::to_string(g_ui_id)+(state_->succeeded?"":"|");
     BeginColumn("total",ImVec2(S(g_narrow?270:320)+S(16),0));
     if(ImGui::IsWindowAppearing()){std::error_code ec;trophies_seen_=std::to_string((long long)(std::filesystem::last_write_time(user_data_/"achievements"/"5841096A.toml",ec).time_since_epoch().count()));}
     key+="|"+trophies_seen_;
     if(trophies_key_!=key){
-      trophies_key_=key;trophies_view_.Set(trophies::Load(GameDirectory(root_)/"default.xex",user_data_,g_ui_lang));
+      trophies_key_=key;trophies_view_.Set(trophies::Load(GameDirectory(root_)/"default.xex",user_data_,g_ui_lang,g_ui_id));
     }
     if(trophies_view_.empty())
       Colored(kWarn,TR("As conquistas aparecem aqui depois que o jogo for preparado.","Achievements appear here once the game is set up.",
@@ -1923,8 +1958,8 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
     else trophies_view_.DrawTotal(g_ui_lang,g_scale);
     ImGui::Dummy(ImVec2(1,S(8)));
     if(mode::Reworked()){
-      ImGui::Checkbox((options::Panel("Achievement prizes")+"###prizes").c_str(),&prizes_);
-      Muted(options::Panel("Each achievement pays credits, the hardest also boat points. Those already done are paid when the game opens.").c_str());
+      ImGui::Checkbox((PanelText("Achievement prizes")+"###prizes").c_str(),&prizes_);
+      Muted(PanelText("Each achievement pays credits, the hardest also boat points. Those already done are paid when the game opens.").c_str());
       ImGui::Dummy(ImVec2(1,S(8)));
     }
     MenuCheck("ht_achievement_notice");
@@ -1964,6 +1999,8 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
              "On Linux the launcher always opens first. The Steam shortcut starts the game directly.",
              "En Linux el configurador siempre abre primero. El acceso directo de Steam abre el juego directamente."));
 #endif
+    if(mode::Reworked())MenuCheck("ht_daily_challenge");
+    MenuCheck("ht_new_boat_notice");
     ImGui::Dummy(ImVec2(1,S(8)));
     UpdateCard();
     BeginCard("SteamCard",ImVec2(0,0));
@@ -1985,7 +2022,7 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
     CardTitle(TR("Este computador","This computer","Este equipo"),TR("O que o jogo vai usar na próxima abertura.","What the game will use the next time it starts.","Lo que usará el juego al abrirse la próxima vez."));
     const std::string gpu=gpu_.Name();
     const std::string rows[][2]={
-      {"Build",std::string(HT_BUILD_STAMP)},
+      {TR("Versão","Version","Versión"),std::string(HT_BUILD_STAMP)},
       {TR("Backend gráfico","Graphics backend","Backend gráfico"),"Vulkan Native"},
       {"GPU",gpu.empty()?std::string(TR("não detectada (Vulkan indisponível?)","not detected (Vulkan unavailable?)","no detectada (¿Vulkan no disponible?)")):gpu},
       {TR("Processador","Processor","Procesador"),cpu_name+" ("+std::to_string(threads)+" threads)"},
@@ -2305,9 +2342,9 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
     BeginCard("CheatsCard",ImVec2(0,0));
     CardTitle(TR("Trapaças","Cheats","Trucos"),TR("Valem enquanto estiverem ligadas. Também ficam nas opções do jogo.","They work while they are on. Also in the options of the game.","Funcionan mientras están activados. También están en las opciones del juego."));
     const auto cheat=[](const char* name,const char* what,bool& on){  // what it does is always seen under the name
-      const std::string label=options::Panel(name)+"###"+name;ImGui::Checkbox(label.c_str(),&on);
+      const std::string label=PanelText(name)+"###"+name;ImGui::Checkbox(label.c_str(),&on);
       const float side=ImGui::GetFrameHeight()+ImGui::GetStyle().ItemInnerSpacing.x;
-      ImGui::Indent(side);Muted(options::Panel(what).c_str());ImGui::Unindent(side);ImGui::Spacing();
+      ImGui::Indent(side);Muted(PanelText(what).c_str());ImGui::Unindent(side);ImGui::Spacing();
     };
     cheat("Infinite boost","The boost tank never empties. Works at once, even during a race.",cheat_boost_);
     cheat("All boat skins","Every skin of every boat can be picked. Turn it on before opening the boat screen.",cheat_skins_);
@@ -2320,6 +2357,9 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
   void News(){
     for(size_t e=0;e<std::size(news::kNews);++e){
       const news::Entry& entry=news::kNews[e];
+      // Older news exist only in the first three languages: beside another one they stay out.
+      const bool other=*PortLocale(g_ui_id)!=0;
+      if(other&&std::any_of(entry.items,entry.items+entry.count,[](const news::Text& t){return !std::strcmp(NT(t),t.en);}))continue;
       ImGui::PushID(int(e));
       BeginCard("NewsCard",ImVec2(0,0),0,e==0?ImVec4(kAccent.x,kAccent.y,kAccent.z,.85f):kCardBorder);
       PushSize(kFontTitle);ImGui::TextUnformatted(NT(entry.title));ImGui::PopFont();
@@ -2403,7 +2443,7 @@ class SetupWizard final : public rex::ui::ImGuiDialog {
     for(int i=0;i<players::kCount;++i)SaveValue(players::Cvar(i),"\""+players::Effective(i,player_names_[i])+"\"");
     SaveValue("texture_cache_memory_limit_soft",performance ? "256" : "384");
     SaveValue("texture_cache_memory_limit_hard",performance ? "512" : "768");
-    SaveValue("ht_ui_language",std::string("\"")+kUiLanguageCodes[std::clamp(ui_lang_,0,2)]+"\"");
+    SaveValue("ht_ui_language",std::string("\"")+(ui_lang_==1&&*PortLocale(kGameLanguages[language_].id)?"en-us":UiCode(ui_lang_))+"\"");
     // Default for a new profile. Keep an explicit choice from either menu.
     SaveBool("mnk_mode",true);
     for(int i=0;i<keys::kActionCount;++i)SaveValue(keys::kActions[i].cvar,keys::Value(binds_,i));

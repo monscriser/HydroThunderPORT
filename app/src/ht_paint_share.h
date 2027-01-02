@@ -6,6 +6,7 @@
 
 #include "ht_boat_sheet.h"
 #include "ht_hull.h"
+#include "ht_say.h"
 #include "ht_player_folder.h"
 #include "ht_png.h"
 #include "ht_update_package.h"
@@ -267,7 +268,7 @@ inline Fixed Fit(const model::Model& m, Design& d) {
 // The paint as this boat can wear it, and what the player has to know about it: "" when it is all there.
 inline std::string Suit(const Paint& p, const std::string& skin, Design& out, int lang) {
   out = p.design;
-  const auto say = [&](const char* pt, const char* en, const char* es) { return std::string(lang == 1 ? en : lang == 2 ? es : pt); };
+  const auto say = [&](const char* pt, const char* en, const char* es) { return std::string(ht::Say(pt, en, es, lang)); };
   std::string note;
   if (const auto b = paint::Open(p.boat); b && p.shape && Shape(b->model) != p.shape) {
     const auto f = Fit(b->model, out);

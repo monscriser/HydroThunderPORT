@@ -290,7 +290,7 @@ Russian	Русский
 Chinese (Simplified)	Китайский (упрощ.)
 Top speed	Скорость
 Acceleration	Ускорение
-Handling	Управляемость
+Handling	Манёвр
 Stability	Устойчивость
 Speed limit	Предел скорости
 Engine thrust	Тяга двигателя
@@ -655,3 +655,1020 @@ No match answers there. Is it open? Does the firewall there let the game through
 You are the host now. The code stays the same.	Теперь гонку ведёте вы. Код остаётся прежним.
 Give it to the players you want in the match.	Сообщите его тем, кого хотите видеть в гонке.
 Could not join	Не удалось войти
+Most downloaded	По загрузкам
+downloads	загр.
+download	загр.
+Up and down: another boat.  Sides: category.  LB and RB: a page.	Вверх и вниз: лодка.  Вбок: категория.  LB и RB: страница.
+Up and down: another boat.  LB and RB: a page.	Вверх и вниз: лодка.  LB и RB: страница.
+Speed	Скорость
+Air	Полёт
+Nitro	Нитро
+In use	Используется
+To review	Проверить
+Other version	Другая версия
+New version	Новая версия
+Can come back	Можно вернуть
+With a problem	С ошибкой
+ORDER	ПОРЯДОК
+SEARCH	ПОИСК
+INSTALL	УСТАНОВИТЬ
+LOOK AGAIN	ОБНОВИТЬ
+DOWNLOAD AGAIN	СКАЧАТЬ СНОВА
+DELETE ALL	УДАЛИТЬ ВСЕ
+USE THIS	ВЫБРАТЬ
+new	новых
+for another boat	для другой лодки
+for other boats	для других лодок
+of a boat to be installed	для неустановленной лодки
+of boats to be installed	для неустановленных лодок
+was already here	уже есть
+were already here	уже есть
+refused	отклонено
+The model of this boat could not be opened to write on it.	Не удалось открыть модель лодки, чтобы нанести надпись.
+is already on the hull.\nTo move or resize it: Stickers, Move it.	уже на корпусе.\nПереместить или изменить размер: Наклейки, Переместить.
+No flat side was found on this hull for the name.\nUse Stickers, Write to put the words where you like.	На этом корпусе нет ровного борта для имени.\nОткройте Наклейки, Надпись и поместите текст где угодно.
+written on both sides of the hull and saved.	нанесено на оба борта и сохранено.
+written on one side of the hull and saved.	нанесено на один борт и сохранено.
+To move it: Stickers, Move it.	Переместить: Наклейки, Переместить.
+Turns the boat 90 degrees at a time, if the bow is wrong.	Поворачивает лодку на 90 градусов, если нос не там.
+The size of the whole boat. The boats of the game have about 7 metres.	Размер всей лодки. Лодки игры длиной около 7 метров.
+Raises or lowers the hull. The blue sheet is the water.	Поднимает или опускает корпус. Синяя плоскость - вода.
+Changes collisions and how it cuts the water. Strength and points stay.	Меняет столкновения и ход по воде. Сила и очки остаются.
+Opens the parts of the turbo little by little, to check the nozzles.	Понемногу открывает части турбо, чтобы проверить сопла.
+Confirmed: no flame. The boost keeps working.	Подтверждено: без пламени. Турбо работает.
+The picked nozzle is yellow in the picture.	Выбранное сопло выделено жёлтым.
+Sideways	Вбок
+Moves the nozzle to the left or the right of the boat.	Сдвигает сопло влево или вправо.
+Forward	Вперёд
+Moves the nozzle towards the bow or the stern.	Сдвигает сопло к носу или корме.
+Raises or lowers the nozzle.	Поднимает или опускает сопло.
+Points the flame to a side.	Направляет пламя вбок.
+Points the flame up or down.	Направляет пламя вверх или вниз.
+The width of the flame.	Ширина пламени.
+The part that carries the nozzle as it moves. The hull does not move.	Деталь, с которой движется сопло. Корпус неподвижен.
+-  official	-  официальная
+Rated	Оценка
+of 5	из 5
+vote	оценка
+votes	оценок
+The ZIP brings more than one model: see each one and choose.	В ZIP несколько моделей: посмотрите и выберите.
+Make it a boat apart	Сделать отдельной лодкой
+It stops being a version of another boat and has its own garage again.	Больше не версия другой лодки, снова свой гараж.
+New version of...	Новая версия лодки...
+Says which boat this model replaces, to keep its garage.	Какую лодку заменяет модель, чтобы сохранить её гараж.
+Use as a new version	Использовать как новую версию
+Use this version	Выбрать эту версию
+This boat has more than one file in the folder; this one is used.	В папке несколько файлов этой лодки; используется этот.
+Makes the boat with the model in the picture.	Создаёт лодку из модели на картинке.
+Sticks: turn.  RT and LT: closer and away.	Стики: поворот.  RT и LT: ближе и дальше.
+Name, author or hull. Empty shows them all.	Имя, автор или корпус. Пусто - показать все.
+The game looks in Downloads, on the desktop and beside the game.	Игра ищет в Загрузках, на рабочем столе и в папке игры.
+It is in:	Находится в:
+The file stays where it is. It is checked before it goes in the game.	Файл остаётся на месте. Перед установкой он проверяется.
+Checks the whole file and makes the boat or the paint ready.	Проверяет файл и готовит лодку или раскраску.
+Use it after you download or copy a file.	Нажмите после загрузки или копирования файла.
+No boat removed	Удалённых лодок нет
+It can be downloaded again.	Можно скачать снова.
+Looking on the site...	Поиск на сайте...
+Not on the site now. To bring it back, install its ZIP.	Сейчас нет на сайте. Чтобы вернуть, установите её ZIP.
+The boat comes back with the paint and the upgrades it had.	Лодка вернётся с прежней раскраской и улучшениями.
+Paint received	Получена раскраска
+Boat:	Лодка:
+picture did not come along and stays empty.	изображение не пришло, место пустое.
+You do not have this boat yet. The paint is kept and shows up once it is installed.	У вас ещё нет этой лодки. Раскраска сохранится и появится после её установки.
+Keep as a new one	Сохранить как новую
+It goes to My paints, in the garage of the boat.	Попадёт в Мои раскраски, в гараже лодки.
+Replace mine	Заменить мою
+You already have a paint with this name on this boat.	У этой лодки уже есть раскраска с таким именем.
+Replace your paint	Заменить вашу раскраску
+with this one?	этой?
+See the boat on the site	Посмотреть лодку на сайте
+Keeps the paint and shows its boat to install.	Сохраняет раскраску и показывает её лодку для установки.
+Opening the boat...	Лодка открывается...
+Left stick: aim. A: puts the nozzle. B: gives up.	Левый стик: прицел. A: поставить сопло. B: отмена.
+Right stick: turn. RT and LT: closer and away. X: turbo.	Правый стик: поворот. RT и LT: ближе и дальше. X: турбо.
+Where the flame of the turbo comes out: move, add, mirror and delete.	Откуда выходит пламя турбо: двигать, добавлять, отражать, удалять.
+Everything goes back to what the game detected. Undo brings it back.	Всё станет как определила игра. Отмена вернёт правки.
+Keeps the corrections and makes the boat again.	Сохраняет правки и пересобирает лодку.
+Aim at the nozzle with the left stick and press A.	Наведите левый стик на сопло и нажмите A.
+Makes one like it on the other side of the boat.	Создаёт такое же на другой стороне лодки.
+Takes the picked nozzle off. Undo brings it back.	Убирает выбранное сопло. Отмена вернёт его.
+Takes them all off. The boost keeps working.	Убирает все. Турбо продолжит работать.
+This boat has no such page.	У этой лодки нет такой страницы.
+The browser could not be opened. The address is:	Не удалось открыть браузер. Адрес:
+Desktop	Рабочий стол
+Folder of the game	Папка игры
+Wait for this to end:	Дождитесь окончания:
+The address of the site is turned off in the options.	Адрес сайта отключён в настройках.
+There is no other mod boat, installed or removed.	Других мод-лодок нет, ни установленных, ни удалённых.
+This boat is not on the site now. If you have its ZIP, use Install a ZIP.	Этой лодки сейчас нет на сайте. Если есть её ZIP, выберите Установить ZIP.
+No connection to the site now. Leave Mods and come in again to retry.	Нет связи с сайтом. Выйдите из Mods и войдите снова.
+was kept. Use it in the garage of the boat, in My paints.	сохранена. Она в гараже лодки, в Моих раскрасках.
+The limit is 8 nozzles.	Не больше 8 сопел.
+Pick a nozzle in the first line.	Выберите сопло в первой строке.
+The boat could not be opened.	Не удалось открыть лодку.
+The aim was not over the boat.	Прицел был не на лодке.
+V-Sync	Вертикальная синхронизация
+Achievement options	Настройки достижений
+Notices, sound and prizes of the achievements.	Уведомления, звук и призы за достижения.
+Notices and sound of the achievements.	Уведомления и звук достижений.
+Does not fit the free memory of this GPU. The most now is	Не хватает свободной видеопамяти. Сейчас максимум
+Those larger than the screen are drawn again at that size, not stretched.	Размеры больше экрана рисуются заново, а не растягиваются.
+Left stick or WASD: move	Левый стик или WASD: движение
+Right stick or mouse drag: look	Правый стик или мышь: обзор
+RT and LT, or E and Q: up and down	RT и LT или E и Q: вверх и вниз
+RB and LB, or C and Z: tilt. Shift: faster	RB и LB или C и Z: наклон. Shift: быстрее
+The last picture is still being kept.	Предыдущий снимок ещё сохраняется.
+Pictures need the native Vulkan renderer.	Для снимков нужен нативный рендер Vulkan.
+Not enough free memory for that size. Changed to:	Не хватает памяти для этого размера. Изменено на:
+The picture could not be taken. Try again.	Не удалось сделать снимок. Попробуйте ещё раз.
+Kept in FOTOS:	Сохранено в FOTOS:
+It could not be written. Check the free space on the disk.	Не удалось записать. Проверьте место на диске.
+Futuristic	Футуризм
+Anime	Аниме
+Pirate	Пираты
+Racing	Гонки
+Military	Военные
+Classic	Классика
+Animals	Животные
+Horror	Ужасы
+Movies and games	Фильмы и игры
+Other	Другое
+Deep V	Глубокое V
+Catamaran	Катамаран
+Flat bottom	Плоскодонка
+Common	Обычная
+Epic	Эпическая
+Legendary	Легендарная
+skins	раскр.
+, free	, бесплатно
+to	-
+credits each	кредитов каждая
+Downloading	Загрузка:
+Checking	Проверка:
+is ready. Restart the game to race with it.	готова. Перезапустите игру, чтобы гоняться на ней.
+Preparing	Подготовка:
+Checking the boats...	Проверка лодок...
+The hull changed since this paint:	Корпус изменился после этой раскраски:
+stickers moved,	наклеек перемещено,
+without a place.	без места.
+Pictures that did not come:	Не пришло изображений:
+Made on another skin.	Сделано на другой раскраске.
+Space	Пробел
+Enter	Enter
+Backspace	Backspace
+Left arrow	Стрелка влево
+Right arrow	Стрелка вправо
+Up arrow	Стрелка вверх
+Down arrow	Стрелка вниз
+The ZIP is damaged or incomplete. Download or copy it again.	ZIP повреждён или неполный. Скачайте или скопируйте снова.
+The ZIP is too large (at most 256 MB and 512 files).	ZIP слишком большой (не более 256 МБ и 512 файлов).
+The ZIP has paths that leave its own folder. Refused for safety.	Пути в ZIP выходят за его папку. Отклонён ради безопасности.
+The ZIP has links instead of files. Refused for safety.	В ZIP ссылки вместо файлов. Отклонён ради безопасности.
+The ZIP has the same file twice.	В ZIP один файл повторяется дважды.
+The ZIP has programs or scripts. Boat mods carry only a model and pictures.	В ZIP есть программы или скрипты. Мод лодки содержит только модель и картинки.
+The paint file is too large or could not be read.	Файл раскраски слишком большой или не читается.
+The paint file is damaged or has something that does not belong in a paint. Nothing was changed.	Файл раскраски повреждён или содержит лишнее. Ничего не изменено.
+Paints only work in Reworked mode. Change the mode in the launcher and drop the file again.	Раскраски работают только в режиме Reworked. Смените режим в лаунчере и перетащите файл снова.
+You already have this paint.	Эта раскраска у вас уже есть.
+There is no .glb model in the ZIP.	В ZIP нет модели .glb.
+The ZIP only has a .blend file. In Blender, export it as binary glTF (.glb) and put it in the ZIP.	В ZIP только файл .blend. Экспортируйте его в Blender как двоичный glTF (.glb) и положите в ZIP.
+The ZIP has more than one model. Choose which one to use.	В ZIP несколько моделей. Выберите нужную.
+The ZIP has more than one mod.json. Each ZIP carries one boat.	В ZIP несколько mod.json. Один ZIP - одна лодка.
+mod.json could not be read.	Не удалось прочитать mod.json.
+This mod was made for a newer version of the game.	Мод сделан для более новой версии игры.
+The model named in mod.json is not in the ZIP.	Модели, указанной в mod.json, нет в ZIP.
+The boat's id in mod.json is not valid.	Код лодки в mod.json недействителен.
+mod.json gives a direction the game does not know.	В mod.json указано неизвестное игре направление.
+The boat is too small or too large. Its length has to be between 2.5 and 20 metres.	Лодка слишком мала или велика. Длина должна быть от 2,5 до 20 метров.
+The model has no volume.	У модели нет объёма.
+The ZIP is of another boat or another version. Nothing was replaced.	ZIP от другой лодки или версии. Ничего не заменено.
+The model asked for too much memory and could not be analysed.	Модели нужно слишком много памяти, анализ не удался.
+The model has too many moving parts (at most 55).	У модели слишком много подвижных частей (не более 55).
+The hull for collisions and water could not be made.	Не удалось создать корпус для столкновений и воды.
+The model has too many parts for the paint sheet.	У модели слишком много частей для листа раскраски.
+The model has too much detail and could not be reduced.	Модель слишком детальная, упростить не удалось.
+The game files could not be read.	Не удалось прочитать файлы игры.
+Prepare the game first, in Settings > Game and DLC.	Сначала подготовьте игру: Настройки > Игра и DLC.
+Another mod already uses this boat's id.	Код этой лодки уже занят другим модом.
+The MODS folder beside the game could not be created.	Не удалось создать папку MODS рядом с игрой.
+The MODS folder or the settings folder cannot be written. Move the game to a folder of yours, such as Documents.	Нет записи в папку MODS или настроек. Переместите игру в свою папку, например Документы.
+There is not enough free disk space for this boat.	На диске мало места для этой лодки.
+The download did not finish. Check the connection and try again.	Загрузка не завершена. Проверьте связь и повторите.
+The downloaded file is not the size the site says. Nothing was installed.	Размер файла не совпадает с указанным на сайте. Ничего не установлено.
+The downloaded file is not the one published on the site. Nothing was installed.	Файл не совпадает с опубликованным на сайте. Ничего не установлено.
+The site did not give all that is needed to install this boat safely.	Сайт не передал всё нужное для безопасной установки.
+The .glb model is damaged.	Модель .glb повреждена.
+The .glb model is empty.	Модель .glb пуста.
+The model is too heavy.	Модель слишком тяжёлая.
+The model needs files from outside. Export everything inside a single .glb.	Модели нужны внешние файлы. Экспортируйте всё в один .glb.
+The model uses compression (Draco or Meshopt). Export it without compression.	Модель сжата (Draco или Meshopt). Экспортируйте без сжатия.
+A texture of the model could not be read. Use PNG or JPEG.	Не удалось прочитать текстуру модели. Используйте PNG или JPEG.
+The model uses a deforming skeleton. Animate the parts as separate objects.	Модель использует деформирующий скелет. Анимируйте части как отдельные объекты.
+The model uses a kind of mesh the game does not read. Export it as triangles.	Игра не читает такой тип сетки. Экспортируйте треугольниками.
+The model's animation is damaged.	Анимация модели повреждена.
+No turbo nozzle found. The boost works, but without the flame at the nozzle.	Сопла турбо не найдены. Турбо работает, но без пламени.
+The nozzles were guessed from the shape of the boat. Check that they are right.	Сопла определены по форме лодки. Проверьте их.
+The package names a nozzle the model does not have	В пакете указано сопло, которого нет в модели
+Nozzle with something in front of it, turned off	Перед соплом преграда, отключено
+Nozzle mark away from the metal, turned off	Метка сопла далеко от металла, отключена
+The mark of the wake is not a nozzle, turned off	Метка следа на воде не сопло, отключена
+A nozzle mark of the package was wrong. The place was corrected from the shape of the boat.	Метка сопла в пакете была неверной. Место исправлено по форме лодки.
+Nozzle that does not point astern, turned off	Сопло направлено не назад, отключено
+The pieces of each skin could not be told apart. Whoever made the mod has to correct the model.	Не удалось разделить части раскрасок. Автор мода должен исправить модель.
+The skins of this boat were made for a newer version of the game. Only the first is shown.	Раскраски сделаны для более новой версии игры. Видна только первая.
+The list of skins of the model does not match its paints. Only the first is shown.	Список раскрасок не совпадает с моделью. Видна только первая.
+Two skins of the model have the same code, or one is missing. Only the first is shown.	Коды раскрасок повторяются или отсутствуют. Видна только первая.
+A skin of the model has an unknown rarity. Only the first is shown.	У раскраски неизвестная редкость. Видна только первая.
+A turbo animation of a skin is missing, or two have the same name. Only the first is shown.	Нет анимации турбо у раскраски или имена повторяются. Видна только первая.
+The size was guessed. Check that it is right.	Размер определён приблизительно. Проверьте его.
+The parts that take paint were chosen by the area of each material.	Окрашиваемые части выбраны по площади материалов.
+Open as it is	Открыть как есть
+Use safe video	Безопасное видео
+The game could not open the last few times. Safe video uses 720p in a window, without effects. Saves and other options stay the same.	Последние несколько раз игра не открылась. Безопасное видео: 720p в окне, без эффектов. Сохранения и другие настройки не меняются.
+no save yet	сохранения ещё нет
+Autopilot	Автопилот
+On: it races the tracks left. L3 + R3 turns it off.	Включён: проедет оставшиеся трассы. L3 + R3 выключает.
+On: it drives, you choose the tracks. L3 + R3 turns it off.	Включён: он ведёт, трассы выбираете вы. L3 + R3 выключает.
+Off.	Выключен.
+Done: the end of the list.	Готово: список пройден.
+Enter a list of tracks or a race and press L3 + R3.	Откройте список трасс или гонку и нажмите L3 + R3.
+%d on screen (%d generated)	%d на экране (%d созданных)
+Frame generation is not running	Генерация кадров не работает
+worst frame %.1f ms	худший кадр %.1f мс
+Footer	Низ
+Flames	Пламя
+Blue flames	Синее пламя
+Green flames	Зелёное пламя
+Purple flames	Фиолетовое пламя
+Long flames	Длинное пламя
+Blue lightning	Синяя молния
+Purple lightning	Фиолетовая молния
+Golden lightning	Золотая молния
+Water splash	Брызги воды
+Lava splash	Брызги лавы
+Ink	Чернила
+Smoke	Дым
+Claws	Когти
+Shark mouth	Пасть акулы
+Beast eye	Глаз зверя
+Tribal blade	Трайбл-клинок
+Twin tribal	Двойной трайбл
+Tribal wave	Трайбл-волна
+Maori sun	Солнце маори
+Wing	Крыло
+Waves	Волны
+Scales	Чешуя
+Skull	Череп
+Compass rose	Роза ветров
+Anchor	Якорь
+Trident	Трезубец
+Shark	Акула
+Star	Звезда
+Bolt	Молния
+Stripes	Полосы
+Checkers	Клетка
+Chevrons	Шевроны
+Crown	Корона
+Brazil	Бразилия
+Portugal	Португалия
+Argentina	Аргентина
+Uruguay	Уругвай
+Paraguay	Парагвай
+Chile	Чили
+Colombia	Колумбия
+Peru	Перу
+United States	США
+Canada	Канада
+Jamaica	Ямайка
+United Kingdom	Великобритания
+Ireland	Ирландия
+France	Франция
+Spain	Испания
+Italy	Италия
+Germany	Германия
+Netherlands	Нидерланды
+Belgium	Бельгия
+Switzerland	Швейцария
+Austria	Австрия
+Sweden	Швеция
+Norway	Норвегия
+Denmark	Дания
+Finland	Финляндия
+Poland	Польша
+Czechia	Чехия
+Ukraine	Украина
+Greece	Греция
+Turkey	Турция
+Japan	Япония
+South Korea	Южная Корея
+China	Китай
+India	Индия
+Australia	Австралия
+South Africa	ЮАР
+Nigeria	Нигерия
+Cape Verde	Кабо-Верде
+Israel	Израиль
+Russia	Россия
+Action	Действие
+Key	Клавиша
+Alternative	Вторая
+Press a key...	Нажмите клавишу...
+Restore defaults	Сбросить настройки
+Blue keys have an action. Click one to change it.	У синих клавиш есть действие. Щёлкните, чтобы изменить.
+press the new key or pick it on the drawing. Esc cancels.	нажмите новую клавишу или выберите её на рисунке. Esc отменяет.
+Correct the boat	Исправить катер
+error	ошибка
+check	проверить
+Install ZIP...	Установить ZIP...
+Get ready boats in the Discover tab or drag a ZIP onto this window.	Возьмите готовые катера во вкладке «Обзор» или перетащите ZIP в это окно.
+See the boats of the site	Катера на сайте
+Open MODS folder	Открыть папку MODS
+Send a boat	Отправить катер
+You can also drag the ZIP of a boat or a paint onto this window or copy it to the MODS folder.	Можно также перетащить ZIP катера или раскраски в это окно либо скопировать его в папку MODS.
+Paint, upgrades and settings are still kept. The ZIP was deleted.	Раскраска, улучшения и настройки сохранены. ZIP удалён.
+Delete all...	Удалить всё...
+Delete all	Удалить всё
+Paint, upgrades, settings and statistics do not come back, nor the credits spent on it.	Раскраска, улучшения, настройки и статистика не вернутся, как и потраченные кредиты.
+Keep	Оставить
+No connection to the site. This is the last whole list; to install, try again online.	Нет связи с сайтом. Показан последний полный список; для установки подключитесь к сети.
+The site sent only part of the list. The missing boats can be seen but not installed now.	Сайт прислал только часть списка. Остальные катера видны, но пока не устанавливаются.
+The best rated come first. Each boat has 60 days to get 10 ratings and stay on the site.	Сначала лучшие по оценкам. У каждого катера 60 дней, чтобы набрать 10 оценок и остаться на сайте.
+The most downloaded come first. Each boat has 60 days to get 10 ratings and stay on the site.	Сначала самые скачиваемые. У каждого катера 60 дней, чтобы набрать 10 оценок и остаться на сайте.
+No boat with this filter.	Нет катеров с этим фильтром.
+Drag to turn, use the wheel to come closer. Correct only what is wrong.	Тяните, чтобы вращать, колесо приближает. Исправляйте только то, что неверно.
+Leave without saving	Выйти без сохранения
+Unlink account	Отвязать аккаунт
+Link account to rate	Привязать аккаунт для оценок
+Search by name, author or hull	Поиск по названию, автору или корпусу
+All categories	Все категории
+Best rated first	Сначала лучшие по оценкам
+Account of the site:	Аккаунт сайта:
+Cancel	Отмена
+is ready. It is in the boat selection of the game.	готов. Он в списке выбора катеров в игре.
+Review the thrusters. The boat works; check the nozzles in Set up.	Проверьте двигатели. Катер работает; сопла проверьте в «Настроить».
+Choose the model...	Выбрать модель...
+It is a new version of...	Это новая версия...
+Set up	Настроить
+Previous version	Предыдущая версия
+Remove...	Убрать...
+rated	оценка
+Low rating: it leaves the site unless it improves,	Низкая оценка: катер уйдёт с сайта, если она не вырастет,
+Approved so far,	Пока одобрен,
+Being rated:	Оценивается:
+ratings,	оценок,
+last day	последний день
+days left	дн. осталось
+This boat is yours. The stars come from the other players.	Это ваш катер. Звёзды ставят другие игроки.
+star	звезда
+stars	звёзд
+Remove rating	Убрать оценку
+Give your rating	Поставьте оценку
+The code expired. Ask for another one.	Код истёк. Запросите новый.
+The site did not take that rating. You cannot rate your own boat, and the boat has to be online.	Сайт не принял оценку. Свой катер оценивать нельзя, и катер должен быть опубликован.
+The link to the account of the site ended. Link it again to rate.	Связь с аккаунтом сайта прервана. Привяжите его снова, чтобы ставить оценки.
+No connection to the site. The rating was not sent.	Нет связи с сайтом. Оценка не отправлена.
+Your boat left the site:	Ваш катер ушёл с сайта:
+rating	оценка
+ratings	оценок
+The rating was too low: average	Оценка была слишком низкой: средняя
+of 5 in	из 5, оценок:
+It got	Он набрал
+in 60 days and needed 10. You can publish it again.	за 60 дней, а нужно 10. Можно опубликовать его снова.
+Got it	Понятно
+Link to the account of the site	Привязка к аккаунту сайта
+So that each player votes only once, the stars are kept in your account of the site. You do this only once.	Чтобы каждый игрок голосовал один раз, звёзды хранятся в вашем аккаунте сайта. Это делается один раз.
+Click Open the site and confirm this code. To use your phone, open	Нажмите «Открыть сайт» и подтвердите этот код. Чтобы сделать это с телефона, откройте
+and tap Ligar o launcher.	и нажмите «Привязать лаунчер».
+Waiting for the confirmation... This window closes by itself.	Ожидание подтверждения... Это окно закроется само.
+Open the site	Открыть сайт
+No connection to the site.	Нет связи с сайтом.
+Try again	Повторить
+Asking the site for a code...	Запрос кода у сайта...
+Remove boat	Убрать катер
+will be deleted from the MODS folder.	будет удалён из папки MODS.
+Deletes the ZIP. Paint, upgrades, settings and statistics are kept for when it comes back.	Удаляет ZIP. Раскраска, улучшения, настройки и статистика сохраняются до возвращения катера.
+Deletes all of the boat, with no way back: ZIP, paint, upgrades, settings and statistics. The credits spent on it do not come back.	Удаляет всё без возврата: ZIP, раскраску, улучшения, настройки и статистику. Потраченные кредиты не вернутся.
+Use this one	Использовать этот
+Close	Закрыть
+A new version of which boat?	Новая версия какого катера?
+This model brings no identification. Choose the boat it replaces: name, paint, upgrades and points go to it.	В модели нет идентификатора. Выберите катер, который она заменяет: к ней перейдут имя, раскраска, улучшения и очки.
+(removed)	(убран)
+picture of the author did not come along; that sticker stays empty.	картинка автора не пришла; эта наклейка останется пустой.
+You do not have this boat yet. The paint is kept and shows up once it is installed; it does not unlock the boat.	У вас ещё нет этого катера. Раскраска сохранена и появится после его установки; катер она не открывает.
+Yes, replace	Да, заменить
+Stop turbo	Остановить турбо
+Try the turbo	Проверить турбо
+Turbo opening: %.0f%%	Раскрытие турбо: %.0f%%
+Detected:	Обнаружено:
+triangles	треугольников
+Turn 90°	Повернуть на 90°
+The hull changes collisions and how it cuts the water. The blue sheet is the surface. Strength, price and points do not change here.	Корпус меняет столкновения и то, как катер режет воду. Синяя плоскость — поверхность. Сила, цена и очки здесь не меняются.
+Confirmed: no flame at a nozzle. The boost keeps working.	Подтверждено: без пламени. Ускорение работает.
+Nozzles corrected by you.	Сопла исправлены вами.
+Nozzles found. Choose one to correct.	Сопла найдены. Выберите одно для исправления.
+Click the nozzle...	Щёлкните по соплу...
+Confirm no flame	Подтвердить: без пламени
+Click the centre of the nozzle in the picture. The flame goes astern and follows the part.	Щёлкните по центру сопла на изображении. Пламя пойдёт назад и последует за деталью.
+Hull (does not move)	Корпус (неподвижен)
+Controls	Управление
+Opening the profile...	Открываем профиль...
+The boats of the game could not be read.	Не удалось прочитать катера игры.
+Boats	Катера
+Maps and boats	Трассы и катера
+History	История
+Players	Игроки
+Save changes	Сохранить изменения
+Discard	Отбросить
+Undo edit	Отменить правку
+The last edit was undone.	Последняя правка отменена.
+It could not be undone. Nothing changed.	Отменить не удалось. Ничего не изменилось.
+Puts the profile back as it was before the last saved edit. Until the next race.	Возвращает профиль к виду до последней сохранённой правки. Доступно до следующей гонки.
+Insane	Безумие
+Expert	Эксперт
+Pro	Профи
+Novice	Новичок
+The game is open: this is view only. Close the game to change something.	Игра открыта: только просмотр. Закройте игру, чтобы что-то изменить.
+The balance and the upgrades show up here once the game has been opened in Reworked.	Баланс и улучшения появятся здесь после первого запуска игры в Reworked.
+Credits	Кредиты
+Last difficulty	Последняя сложность
+missing	отсутствует
+This boat is not installed. Paint, upgrades and history are still kept.	Этот катер не установлен. Раскраска, улучшения и история сохранены.
+Painting...	Красим...
+< Turn	< Влево
+Turn >	Вправо >
+It is the boat of the last race.	Это катер последней гонки.
+Look	Вид
+Blue: what the boat has. Green: what you are adding. Orange: what you are taking.	Синий: что есть у катера. Зелёный: что вы добавляете. Оранжевый: что убираете.
+Free points (all boats)	Очки (все катера)
+All to the top	Всё на максимум
+Factory	Заводские
+As in the save	Как в сохранении
+This neither spends nor gives back credits. It is noted as an adjustment of the editor.	Кредиты не тратятся и не возвращаются. Записывается как правка редактора.
+Install the boat to change its look.	Установите катер, чтобы изменить его вид.
+Name of the boat	Имя катера
+Unlock this skin	Открыть этот скин
+Unchecked, it costs %d credits in the game.	Без отметки он стоит в игре %d кредитов.
+Unchecked, it depends on the challenge of the game.	Без отметки он зависит от испытания в игре.
+Use in the next race	Взять на следующую гонку
+Colours and stickers	Цвета и наклейки
+Detail	Деталь
+Plain hull, without the drawings of the skin	Однотонный корпус, без рисунков скина
+Stickers:	Наклейки:
+visible %d%%	видно %d%%
+Factory paint	Заводская раскраска
+This skin already has 2 paints of yours. Pick one of them to change it.	У этого скина уже 2 ваши раскраски. Выберите одну, чтобы изменить.
+Name on the list of skins	Название в списке скинов
+New stickers are placed in the garage of the game.	Новые наклейки ставятся в гараже игры.
+None kept	Нет сохранённых
+Pick a kept one...	Выберите сохранённую...
+Save as...	Сохранить как...
+Export...	Экспорт...
+Keep the paint	Сохранить раскраску
+Name of the paint	Название раскраски
+The paint could not be kept.	Не удалось сохранить раскраску.
+Send my pictures along (only if I may share them)	Приложить мои картинки (только если ими можно делиться)
+Send the name I gave the boat	Приложить имя, которое я дал катеру
+Make the ZIP	Создать ZIP
+Maps and events	Трассы и события
+Championships	Чемпионаты
+(free)	(бесплатно)
+Checking or unchecking here neither buys nor gives credits back. Free items stay open, so there is always a boat and a map to play.	Отметки здесь не покупают и не возвращают кредиты. Бесплатное остаётся открытым, чтобы всегда были катер и трасса.
+Nothing has happened in this profile yet.	В этом профиле пока ничего не произошло.
+Race prize	Приз за гонку
+Purchase	Покупка
+Free point	Свободное очко
+Achievement prize	Приз за достижение
+Editor: balance	Редактор: баланс
+Editor: given	Редактор: выдано
+Editor: taken	Редактор: убрано
+Upgrade points	Очки улучшений
+Save read	Сохранение прочитано
+Credits:	Кредиты:
+given	выдано
+locked	закрыто
+Difficulty:	Сложность:
+Next race:	Следующая гонка:
+: name or paint	: имя или раскраска
+and	и
+more	ещё
+Changes the progress	Меняет прогресс
+Changes only looks and choices	Меняет только вид и выбор
+A copy of everything is kept first. It can be undone until the next race.	Сначала сохраняется копия всего. Отменить можно до следующей гонки.
+Changes saved. The state before was kept.	Изменения сохранены. Прежнее состояние сохранено.
+The profile changed while you were editing. It was read again; nothing was written.	Профиль изменился, пока вы его правили. Он прочитан заново; ничего не записано.
+The backup could not be made. Nothing changed.	Не удалось сделать копию. Ничего не изменилось.
+It could not be written. The profile is back as it was.	Не удалось записать. Профиль остался прежним.
+The update did not work. The previous version is back and nothing was lost.	Обновление не удалось. Вернулась прежняя версия, ничего не потеряно.
+First time in Reworked	Первый раз в Reworked
+Reworked has a save of its own and starts from zero: boats, tracks and upgrades are bought with the credits won in it.	У Reworked своё сохранение, и всё начинается с нуля: катера, трассы и улучшения покупаются за заработанные в нём кредиты.
+The save of Original does not change. You can switch modes whenever you like.	Сохранение Original не меняется. Режим можно менять когда угодно.
+Start	Начать
+Reworked is ready, starting from zero.	Reworked готов, начало с нуля.
+credits	кредитов
+· no progress yet	· прогресса пока нет
+Select a folder with the game and update already prepared. For original packages, use the Game/DLC/Update steps.	Выберите папку с уже подготовленными игрой и обновлением. Для исходных пакетов используйте шаги «Игра/DLC/Обновление».
+Game folder registered, no files copied:	Папка игры указана, файлы не копировались:
+Diagnostics saved to:	Диагностика сохранена в:
+Saves backup created in:	Копия сохранений создана в:
+Saves imported. The previous saves were kept in save_backups.	Сохранения импортированы. Прежние лежат в save_backups.
+Progress brought from the other mode. What you had here was copied to the backup folder first.	Прогресс перенесён из другого режима. То, что было здесь, сначала скопировано в папку копий.
+Shortcut created. Open Steam: the game starts directly, skipping the launcher.	Ярлык создан. Откройте Steam: игра запустится сразу, минуя лаунчер.
+Shader cache cleared:	Кэш шейдеров очищен:
+files. It will be rebuilt in the next race; saves kept.	файлов. Он создастся заново в следующей гонке; сохранения целы.
+Xenia save imported. The previous save was kept in save_backups.	Сохранение Xenia импортировано. Прежнее лежит в save_backups.
+DLC installed. It shows up in the game the next time it starts.	DLC установлено. Появится при следующем запуске игры.
+The data is already in that folder.	Данные уже в этой папке.
+Copying the data folder... please wait.	Копируем папку данных... подождите.
+Folder changed. The data already there will be used; the previous folder was not changed.	Папка изменена. Будут использоваться данные оттуда; прежняя папка не тронута.
+Folder changed:	Папка изменена:
+files copied. The previous folder was kept as a backup.	файлов скопировано. Прежняя папка осталась как копия.
+What was at the destination became user_data-anterior.	Прежнее содержимое папки стало user_data-anterior.
+Remove the DLC?	Удалить DLC?
+The extra tracks and boats leave the game (%d MB). Your saves stay the same. The files go to the dlc_removida folder, inside user_data, and you can restore them later.	Дополнительные трассы и катера исчезнут из игры (%d МБ). Сохранения не меняются. Файлы попадут в папку dlc_removida внутри user_data, их можно вернуть.
+DLC removed. To bring it back, use Restore removed DLC.	DLC удалено. Чтобы вернуть, нажмите «Восстановить DLC».
+The chosen folder already has data	В выбранной папке уже есть данные
+There is already a user_data folder with files there. What do you want to do? Nothing will be deleted.	Там уже есть папка user_data с файлами. Что сделать? Ничего не будет удалено.
+Bring my current data	Перенести мои данные
+Use the data there	Использовать данные оттуда
+Bring: what is there becomes a copy (user_data-anterior-...). Use: your current data stays where it is.	Перенести: то, что там есть, станет копией (user_data-anterior-...). Использовать: ваши данные останутся на месте.
+Safe video in use: 720p in a window, without effects. Change it in Graphics whenever you like.	Включено безопасное видео: 720p в окне, без эффектов. Измените в разделе «Графика», когда захотите.
+The video options from the last time the game worked are back.	Возвращены настройки видео с последнего удачного запуска.
+Updated to version	Обновлено до версии
+Not now	Не сейчас
+Version %s is available (%.0f MB). You have %s.	Доступна версия %s (%.0f МБ). У вас %s.
+Saves, game, textures and options stay the same. If the new version does not open, the current one comes back by itself.	Сохранения, игра, текстуры и настройки не меняются. Если новая версия не откроется, текущая вернётся сама.
+Downloading...	Скачивание...
+Checking the files...	Проверка файлов...
+Ready. The launcher will close and open in the new version.	Готово. Лаунчер закроется и откроется в новой версии.
+Nothing was changed.	Ничего не изменилось.
+You already have the latest version.	У вас последняя версия.
+Updates	Обновления
+Installed version:	Установленная версия:
+Look when the launcher opens	Проверять при запуске лаунчера
+Look for an update	Проверить обновление
+Go back to version	Вернуться к версии
+Open the versions page	Открыть страницу версий
+Could not open the browser.	Не удалось открыть браузер.
+This copy does not update itself.	Эта копия не обновляется сама.
+Back to the video that worked	Вернуть рабочее видео
+The game did not close properly	Игра закрылась некорректно
+Last time it did not get to open. If the video was the cause, choose an option below.	В прошлый раз она не открылась. Если причина в видео, выберите вариант ниже.
+Last time it stopped midway. If the screen went black or froze, choose an option below.	В прошлый раз она прервалась. Если экран почернел или завис, выберите вариант ниже.
+Saves and other options stay the same.	Сохранения и другие настройки не меняются.
+Continue without changes	Продолжить без изменений
+Home	Главная
+Save editor	Редактор сохранений
+Achievements	Достижения
+Settings	Настройки
+PLAY	ИГРАТЬ
+What's new	Что нового
+Display and image	Экран и изображение
+Frames and profile	Кадры и профиль
+to update	обновить
+Discover	Обзор
+General	Общее
+Saves and data	Сохранения и данные
+Game and DLC	Игра и DLC
+Prepare the game	Подготовить игру
+The game is running. Close it before continuing.	Игра запущена. Закройте её, чтобы продолжить.
+detecting the GPU...	определяем видеокарту...
+READY TO PLAY	ГОТОВО К ИГРЕ
+Back to Home	На главную
+Prepare the game files to enable Play.	Подготовьте файлы игры, чтобы включить «Играть».
+Game and title update	Игра и обновление
+Ready to play (title update 0.0.2.1)	Готово к игре (обновление 0.0.2.1)
+Change game folder...	Сменить папку игры...
+Manage installation	Управление установкой
+Additional content (DLC)	Дополнительный контент (DLC)
+Installed: extra tracks and boats active.	Установлено: доп. трассы и катера активны.
+Remove DLC...	Удалить DLC...
+Optional: LIVE/CON/PIRS package or a folder with Pack01.apf. The chosen files are only read.	Необязательно: пакет LIVE/CON/PIRS или папка с Pack01.apf. Файлы только читаются.
+Install DLC (file)...	Установить DLC (файл)...
+Folder...	Папка...
+Restore removed DLC	Восстановить DLC
+DLC restored. It shows up in the game the next time it starts.	DLC восстановлено. Появится при следующем запуске игры.
+Checking...	Проверка...
+Can be used.	Подходит.
+Replace the file marked in orange.	Замените файл, отмеченный оранжевым.
+The game is still missing.	Не хватает игры.
+The title update is still missing.	Не хватает обновления.
+Choose above what to install or replace.	Выберите выше, что установить или заменить.
+Prepare the files	Подготовить файлы
+Use your copy of the game. The chosen files are only read; the prepared version goes to a separate folder.	Используйте свою копию игры. Файлы только читаются; готовая версия попадёт в отдельную папку.
+Use an already prepared game folder...	Использовать готовую папку игры...
+Use the game found nearby	Использовать найденную рядом игру
+The previous preparation did not finish. The files you had chosen are below: check them and click Prepare files.	Прошлая подготовка не завершилась. Выбранные файлы ниже: проверьте их и нажмите «Подготовить файлы».
+You can skip this for now: the other tabs already work without the game.	Это можно пропустить: остальные вкладки работают и без игры.
+1. Game	1. Игра
+3. Title update	3. Обновление
+Folder with default.xex and Base.apf, Xbox 360 ISO or original package.	Папка с default.xex и Base.apf, ISO Xbox 360 или исходный пакет.
+LIVE/CON/PIRS package, even without an extension, or a folder with Pack01.apf. Optional.	Пакет LIVE/CON/PIRS, даже без расширения, или папка с Pack01.apf. Необязательно.
+UPDATE file, default.xexp or extracted folder. This build uses title update 0.0.2.1.	Файл UPDATE, default.xexp или распакованная папка. Нужна версия 0.0.2.1.
+installed	установлено
+optional	необязательно
+required	обязательно
+Folder	Папка
+Prepare files	Подготовить файлы
+Game folder registered. Saves stay next to the game (you can change it in Saves and logs).	Папка игры указана. Сохранения остаются рядом с игрой (можно изменить в «Сохранения и данные»).
+The scene is drawn at %dx%d, same as the output.	Сцена рисуется в %dx%d, как и вывод.
+The scene is drawn at %dx%d and enlarged to the output.	Сцена рисуется в %dx%d и увеличивается до вывода.
+The scene is drawn at %dx%d and reduced to the output.	Сцена рисуется в %dx%d и уменьшается до вывода.
+Display	Экран
+Applied the next time the game starts.	Применится при следующем запуске игры.
+Borderless fills the screen and lets you switch programs at once. Fullscreen keeps the screen for the game alone.	«Без рамки» занимает весь экран и позволяет сразу переключаться между программами. «Полный экран» отдаёт экран только игре.
+Automatic (your screen's)	Авто (как у экрана)
+A wider picture shows more to the sides; a taller one, more above and below. Nothing is stretched.	Более широкая картинка показывает больше по бокам, более высокая — сверху и снизу. Ничего не растягивается.
+Size of the picture sent to the screen. Your screen's own size is best.	Размер картинки для экрана. Лучше всего родной размер вашего экрана.
+Image	Изображение
+Same as the output (%dp)	Как вывод (%dp)
+Size the game draws the 3D scene at.\nSame as the output: every pixel of the screen is really drawn.\nLarger than the output: even smoother edges, much heavier GPU load.\nSmaller: lighter and less sharp.	Размер, в котором игра рисует 3D-сцену.\nКак вывод: каждый пиксель экрана действительно нарисован.\nБольше: края ещё ровнее, нагрузка на GPU намного выше.\nМеньше: легче, но менее чётко.
+Combines several frames to smooth the edges and can draw the scene smaller, with more FPS.\nDLSS needs an NVIDIA RTX card. When one is not available, the reason is beside it.	Объединяет несколько кадров, сглаживая края, и может рисовать сцену меньше, давая больше FPS.\nДля DLSS нужна NVIDIA RTX. Если вариант недоступен, причина указана рядом.
+. The game will use SMAA.	. Игра будет использовать SMAA.
+Verified	Проверено
+NVIDIA DLSS ready	NVIDIA DLSS готов
+Cancel DLSS download	Отменить загрузку DLSS
+NVIDIA DLSS installed (nvngx_dlss.dll and nvngx_dlssg.dll).	NVIDIA DLSS установлен (nvngx_dlss.dll и nvngx_dlssg.dll).
+Remove DLSS	Удалить DLSS
+I accept the NVIDIA RTX SDK license to download DLSS	Я принимаю лицензию NVIDIA RTX SDK, чтобы скачать DLSS
+Download NVIDIA DLSS (63 MB)	Скачать NVIDIA DLSS (63 МБ)
+Connecting to NVIDIA...	Подключение к NVIDIA...
+View license	Открыть лицензию
+Native size	Родной размер
+Ultra performance	Макс. производительность
+Native size is the maximum quality. The others draw the scene smaller and enlarge it: lighter at each step.	Родной размер даёт лучшее качество. Остальные рисуют сцену меньше и увеличивают её: каждый шаг легче.
+Enhances the detail of the finished picture. 0 = no extra sharpening (the picture as drawn).	Усиливает детали готовой картинки. 0 = без добавочной резкости.
+Textures remade in high resolution, from the hd_textures folder. Uses more video memory; turn off to see the originals.	Текстуры, переделанные в высоком разрешении, из папки hd_textures. Занимают больше видеопамяти; выключите, чтобы увидеть оригинальные.
+HD textures: %d%%	HD-текстуры: %d%%
+HD textures: see the error	HD-текстуры: см. ошибку
+Go on with HD textures	Продолжить загрузку HD
+Update HD textures	Обновить HD-текстуры
+Download HD textures	Скачать HD-текстуры
+HD textures on	HD-текстуры включены
+HD textures off	HD-текстуры выключены
+Downloads about 3.4 GB and takes 4.5 GB. Needs 6 GB free while installing.	Загрузка около 3,4 ГБ, занимает 4,5 ГБ. При установке нужно 6 ГБ свободного места.
+There is a new version of the pack. The current one stays until the new one is ready.	Есть новая версия набора. Текущая остаётся, пока новая не будет готова.
+Installed. Turn it on or off whenever you want.	Установлено. Включайте и выключайте когда угодно.
+There is a pack you installed in the hd_textures folder. Turn it on or off whenever you want.	В папке hd_textures есть набор, установленный вами. Включайте и выключайте когда угодно.
+The download stopped midway. It goes on from where it stopped.	Загрузка прервалась. Она продолжится с места остановки.
+Use the HD textures	Использовать HD-текстуры
+Downloading part %d of %d: %.0f of %.0f MB	Загрузка части %d из %d: %.0f из %.0f МБ
+Unpacking part %d of %d: %d of %d files	Распаковка части %d из %d: %d из %d файлов
+Removing...	Удаление...
+Finishing...	Завершение...
+Connecting...	Подключение...
+If you close the launcher or open the game, the download stops and later goes on from there.	Если закрыть лаунчер или открыть игру, загрузка остановится и потом продолжится с того же места.
+Cancelling...	Отмена...
+Go on with the download	Продолжить загрузку
+Discard what was downloaded	Удалить загруженное
+Remove HD textures	Удалить HD-текстуры
+The game goes back to the original textures and 4.5 GB are freed. To use them again you will have to download them again.	Игра вернётся к оригинальным текстурам, освободится 4,5 ГБ. Чтобы использовать их снова, придётся скачать заново.
+With FSR, DLSS or XeSS on, that one smooths the edges. To pick another, turn Upscaling off in Display and image.	При включённых FSR, DLSS или XeSS края сглаживают они. Чтобы выбрать другое, выключите масштабирование в «Экран и изображение».
+SMAA: smooth outlines at a very low cost.\nMSAA 2x and 4x: every edge is drawn with more samples; more GPU.	SMAA: ровные контуры почти без затрат.\nMSAA 2x и 4x: каждый край рисуется с большим числом выборок; больше нагрузка на GPU.
+How sharp the edges of the shadows are.\nLight: as on the Xbox 360, easier on the GPU. High: sharper edges and more video memory.\nAt 4K, "High" is already what the internal resolution uses.	Насколько чёткие края у теней.\nЛёгкие: как на Xbox 360, меньше нагрузка. Высокие: чётче края и больше видеопамяти.\nВ 4K внутреннее разрешение уже использует «Высокие».
+From how far the scenery and its details appear.\nOriginal: as on the Xbox 360. Intermediate and Maximum: fewer things popping up and more GPU use.	С какого расстояния видны пейзаж и детали.\nOriginal: как на Xbox 360. Средняя и максимальная: меньше внезапно появляющихся объектов, больше нагрузка на GPU.
+Game default	Как в игре
+Keeps the track and textures seen at an angle sharp in the distance.\n16x is the maximum; very low GPU cost. "Game default" uses the original filtering.	Сохраняет чёткость трассы и текстур под углом вдали.\n16x — максимум, почти не нагружает GPU. «Как в игре» использует исходную фильтрацию.
+Graphics effects	Графические эффекты
+With everything on "The game's", the picture is exactly the original one. The first time, each track takes a few seconds more to open.	Если везде выбрано «Как в игре», картинка точно оригинальная. В первый раз каждая трасса открывается на несколько секунд дольше.
+Hide advanced settings	Скрыть дополнительные
+Advanced settings	Дополнительные настройки
+One by one	По одному
+Frame rate	Частота кадров
+FPS counter (F6)	Счётчик FPS (F6)
+Shows the frames per second in the corner of the screen. F6 turns it on and off during the game.	Показывает кадры в секунду в углу экрана. F6 включает и выключает его во время игры.
+Graphics profile	Профиль графики
+Sets the internal resolution, anti-aliasing and texture filtering at once. Maximum uses MSAA 4x; Balanced, SMAA; Performance draws the scene smaller, with FXAA.	Сразу задаёт внутреннее разрешение, сглаживание и фильтрацию. Максимум — MSAA 4x, сбалансированный — SMAA, производительность рисует сцену меньше, с FXAA.
+On Automatic, the buttons of the connected controller are shown; with no controller, the keys. Xbox keeps the game's original icons.	«Авто» показывает кнопки подключённого контроллера, а без него — клавиши. Xbox оставляет исходные значки игры.
+confirms	подтвердить
+goes back	назад
+switch pages	страницы
+Xbox, PlayStation and Nintendo controllers work without setup. Controller buttons cannot be remapped in this version.	Контроллеры Xbox, PlayStation и Nintendo работают без настройки. Переназначить их кнопки в этой версии нельзя.
+Controller detected.	Контроллер найден.
+No controller detected right now.	Сейчас контроллер не найден.
+Mouse and controller	Мышь и контроллер
+Click a key, on the drawing or in the table, and press the new one. Each action takes two keys; if the key is already used by another action, the two swap. Esc cancels.	Щёлкните клавишу на рисунке или в таблице и нажмите новую. У действия две клавиши; если клавиша занята другим действием, они меняются местами. Esc отменяет.
+Achievements appear here once the game is set up.	Достижения появятся здесь, когда игра будет настроена.
+Achievements are saved next to your saves, in this folder:	Достижения хранятся рядом с сохранениями, в этой папке:
+Open folder	Открыть папку
+Language and startup	Язык и запуск
+Game language	Язык игры
+It also changes inside the game, at once, in Sound and languages. The launcher language is at the top right.	Меняется и в самой игре, сразу, в «Звук и языки». Язык лаунчера — вверху справа.
+Open the launcher on start	Открывать лаунчер при запуске
+When off, HydroThunder.exe opens the game directly. Launcher-Config.exe always opens this window.	Если выключено, HydroThunder.exe сразу открывает игру. Launcher-Config.exe всегда открывает это окно.
+Animated	Анимированный
+Still	Неподвижный
+Light (no picture)	Лёгкий (без картинки)
+Launcher background	Фон лаунчера
+The animation stops by itself when the window is minimized or unfocused and when the game starts.	Анимация сама останавливается, когда окно свёрнуто или неактивно и когда запускается игра.
+On Linux the launcher always opens first. The Steam shortcut starts the game directly.	В Linux лаунчер всегда открывается первым. Ярлык Steam запускает игру сразу.
+Creates a Steam shortcut that opens the game directly, skipping the launcher.	Создаёт ярлык Steam, который открывает игру сразу, минуя лаунчер.
+Add to Steam	Добавить в Steam
+This computer	Этот компьютер
+What the game will use the next time it starts.	Что игра использует при следующем запуске.
+Graphics backend	Графическая система
+not detected (Vulkan unavailable?)	не найдена (нет Vulkan?)
+Processor	Процессор
+Game folder	Папка игры
+Data folder	Папка данных
+Preferences	Параметры
+The game was made for 6 threads. With fewer it opens, but may stutter.	Игра рассчитана на 6 потоков. С меньшим числом она откроется, но может подтормаживать.
+Black screen?	Чёрный экран?
+Changes the video options only. Saves and everything else stay as they are.	Меняет только настройки видео. Сохранения и всё остальное не меняются.
+Performance analyzer	Анализатор производительности
+Measures the races and makes a page with charts, drops and the likely cause of each.	Измеряет гонки и создаёт страницу с графиками, просадками и вероятной причиной каждой.
+Always on in this measuring build	Всегда включён в этой измерительной сборке
+Light: can stay on	Лёгкий: можно не выключать
+Detailed: to investigate	Подробный: для поиска причин
+Open analyses	Открыть отчёты
+The ZIP of each session is ready after a race and when the game closes, without your name or folders.	ZIP каждого сеанса готов после гонки и при закрытии игры, без вашего имени и папок.
+Logs	Журналы
+To investigate a problem.	Чтобы разобраться с проблемой.
+Write log files	Записывать журналы
+Logs help investigate problems. When off, the game writes no log files (applies the next time it starts).	Журналы помогают разобраться с проблемами. Если выключено, игра их не пишет (со следующего запуска).
+Open logs	Открыть журналы
+Export diagnostics (ZIP)...	Экспорт диагностики (ZIP)...
+Report a problem (GitHub)	Сообщить о проблеме (GitHub)
+The ZIP holds only the version, system, graphics options and the last error. Nothing is sent: attaching it is up to you.	В ZIP только версия, система, настройки графики и последняя ошибка. Ничего не отправляется: прикрепить файл решаете вы.
+Data folder (user_data)	Папка данных (user_data)
+Holds the saves, the installed DLC and the achievements. Default: next to the game. You can pick any other folder; when you change it the data is copied and the old folder stays as a backup.	Здесь сохранения, установленное DLC и достижения. По умолчанию рядом с игрой. Можно выбрать другую папку: данные скопируются, а старая останется копией.
+Folder chosen by you	Папка выбрана вами
+Default: next to the game	По умолчанию: рядом с игрой
+Choose another folder...	Выбрать другую папку...
+Back to default	Вернуть по умолчанию
+Saves backup	Копия сохранений
+Exports just the saves to a folder, or brings a backup back.	Сохраняет только сохранения в папку или возвращает копию.
+Import...	Импорт...
+Import from Xenia...	Импорт из Xenia...
+Pick the Xenia folder (or its content folder). The ht2save.dat is found automatically;\nthe current save goes to save_backups first.	Выберите папку Xenia (или её папку content). ht2save.dat найдётся сам;\nтекущее сохранение сначала попадёт в save_backups.
+Bring the progress of Reworked...	Перенести прогресс Reworked...
+Bring the progress?	Перенести прогресс?
+The save of Reworked takes the place of the one of Original. What you have in Original is copied to the backup folder first.	Сохранение Reworked заменит сохранение Original. То, что есть в Original, сначала скопируется в папку копий.
+Bring	Перенести
+The save file is the same in the FINAL BUILD, in Original and in Reworked: a copy made in any of them can be imported in the others.	Файл сохранения одинаков в FINAL BUILD, Original и Reworked: копию из одного можно импортировать в другие.
+Automatic copy when the game starts	Автокопия при запуске игры
+Only when the save changed. The last 10 are kept in save_backups/automatic; your own copies are never deleted.	Только если сохранение изменилось. Последние 10 лежат в save_backups/automatic; ваши копии не удаляются.
+Restore this copy	Вернуть эту копию
+Shaders	Шейдеры
+The game keeps the shaders already prepared for your card. Clear them only if the picture is wrong after a driver change.	Игра хранит готовые шейдеры для вашей видеокарты. Очищайте их, только если после смены драйвера картинка неверная.
+Clear shaders	Очистить шейдеры
+Preferences file	Файл настроек
+Every launcher option is saved here as soon as you change it.	Каждая настройка лаунчера сохраняется сюда сразу после изменения.
+The balance shows up here once the game has been opened in Reworked.	Баланс появится здесь после первого запуска игры в Reworked.
+Balance now:	Баланс сейчас:
+Earned since the start:	Заработано с начала:
+· spent:	· потрачено:
+Save balance	Сохранить баланс
+What you already bought does not change. Every change is noted apart from races and purchases.	Купленное не меняется. Каждая правка отмечается отдельно от гонок и покупок.
+Balance saved:	Баланс сохранён:
+The balance could not be changed. Nothing changed.	Не удалось изменить баланс. Ничего не изменилось.
+Player names (split screen) and the save's credits. Close the game before changing credits.	Имена игроков (разделённый экран) и кредиты сохранения. Перед изменением кредитов закройте игру.
+Player %d	Игрок %d
+Up to 15 letters, no accents (the game font lacks them). Applied the next time the game starts.	До 15 букв, без диакритики (в шрифте игры её нет). Применится при следующем запуске.
+No save found. Play one race so the game creates the save, then come back here.	Сохранение не найдено. Проедьте одну гонку, чтобы игра его создала, и вернитесь сюда.
+Player save	Сохранение игрока
+In the save now: %d credits	Сейчас в сохранении: %d кредитов
+Save credits	Сохранить кредиты
+Credits saved:	Кредиты сохранены:
+. The previous save was kept in save_backups.	. Прежнее сохранение лежит в save_backups.
+Could not change the credits:	Не удалось изменить кредиты:
+Credits unlock new tracks and boats. Before saving, a copy goes to save_backups beside default.xex or the ISO.	За кредиты открываются трассы и катера. Перед записью копия попадает в save_backups рядом с default.xex или ISO.
+Player %d's save could not be read (%s); it will not be changed.	Сохранение игрока %d не читается (%s); оно не будет изменено.
+Confirm shader cache cleanup	Очистить кэш шейдеров?
+Close other game windows before continuing.\nShaders will be rebuilt and may cause some stutter at first.\nSaves, game, DLC and update are kept.	Закройте другие окна игры, чтобы продолжить.\nШейдеры создадутся заново, вначале возможны рывки.\nСохранения, игра, DLC и обновление останутся.
+Clear now	Очистить
+Makes a new frame between each two of the game's: 30 become 60, 60 become 120.	Создаёт новый кадр между двумя кадрами игры: 30 становятся 60, 60 — 120.
+Controls keep the pace of the game's own frames. The counter (F6) shows both numbers.	Управление следует собственным кадрам игры. Счётчик (F6) показывает оба числа.
+The game draws at most half of your screen's Hz, even with a higher FPS limit: on 120 Hz, 60 drawn become 120. On a 60 Hz screen it only works with the limit at 30 FPS.	Игра рисует не больше половины герц экрана, даже если лимит FPS выше: при 120 Гц из 60 получается 120. На экране 60 Гц работает только с лимитом 30 FPS.
+With generation on, MSAA becomes SMAA.	При включённой генерации MSAA заменяется на SMAA.
+They work while they are on. Also in the options of the game.	Действуют, пока включены. Есть и в настройках игры.
+Could not save the options. Check that the preferences folder can be written to.	Не удалось сохранить настройки. Проверьте, доступна ли папка настроек для записи.
+Close Steam before adding. Pick the account:	Закройте Steam перед добавлением. Выберите аккаунт:
+Account	Аккаунт
+Preparing shaders	Подготовка шейдеров
+Reading the shader cache...	Чтение кэша шейдеров...
+%u of %u  (only slow the first time)	%u из %u  (долго только в первый раз)
+Preparing graphics effects: %u of %u	Подготовка графических эффектов: %u из %u
+Only the first time. Worth waiting about 2 minutes.	Только в первый раз. Лучше подождать около 2 минут.
+Races started	Начато гонок
+Wins	Победы
+Podiums	Призовые места
+Win rate	Доля побед
+Abandoned and restarted	Брошено и перезапущено
+Distance	Расстояние
+Time in use	Время использования
+Credits: boat and upgrades	Кредиты: катер и улучшения
+Counting since	Отсчёт с
+Counting starts with the next race.	Отсчёт начнётся со следующей гонки.
+Win 10 races in split screen.	Выиграйте 10 гонок на разделённом экране.
+Unlocked	Открыто
+Locked	Закрыто
+Filter	Вид
+Unlocked on	Открыто
+No results	Ничего не найдено
+Import cancelled. You can continue later.	Импорт отменён. Можно продолжить позже.
+The files could not be copied. Check the free disk space and that the folder can be written to.	Не удалось скопировать файлы. Проверьте свободное место и доступ к папке на запись.
+There is not enough free disk space to copy the game.	Недостаточно места на диске, чтобы скопировать игру.
+That folder has no default.xex. Choose the extracted game folder.	В этой папке нет default.xex. Выберите папку с распакованной игрой.
+The game folder is incomplete: Base.apf is missing.	Папка игры неполная: нет Base.apf.
+default.xex is damaged. Copy the game again.	default.xex повреждён. Скопируйте игру заново.
+File or folder not found.	Файл или папка не найдены.
+The ISO is invalid, incomplete or not from this game.	ISO неверный, неполный или не от этой игры.
+That folder does not have the DLC: Pack01.apf is missing.	В этой папке нет DLC: отсутствует Pack01.apf.
+That folder does not have the update: default.xexp is missing.	В этой папке нет обновления: отсутствует default.xexp.
+The update is damaged or is not version 0.0.2.1.	Обновление повреждено или не версии 0.0.2.1.
+That file is not an Xbox 360 package.	Этот файл — не пакет Xbox 360.
+That package is from another game.	Этот пакет от другой игры.
+The package is damaged and could not be read.	Пакет повреждён и не читается.
+The DLC is not installed.	DLC не установлено.
+There is no removed DLC to restore.	Нет удалённого DLC для восстановления.
+The chosen folder does not exist.	Выбранной папки не существует.
+Choose the original game folder, outside the destination folder.	Выберите исходную папку игры, вне папки назначения.
+The destination cannot be inside the original folder.	Папка назначения не может быть внутри исходной.
+That folder has links instead of files. Use a copy with the real files.	В этой папке ссылки вместо файлов. Используйте копию с настоящими файлами.
+Choose an extracted folder or a valid Xbox 360 package.	Выберите распакованную папку или верный пакет Xbox 360.
+That package is not from Hydro Thunder Hurricane.	Этот пакет не от Hydro Thunder Hurricane.
+The package could not be extracted. Check that the file is complete and that the disk has free space.	Не удалось распаковать пакет. Проверьте, что файл полный и на диске есть место.
+The temporary folder could not be created. Check the free disk space.	Не удалось создать временную папку. Проверьте свободное место.
+The ISO could not be read. It must contain default.xex and Base.apf.	Не удалось прочитать ISO. В нём должны быть default.xex и Base.apf.
+default.xex is missing from the game folder.	В папке игры нет default.xex.
+That package is not the game's DLC: Pack01.apf is missing.	Этот пакет — не DLC игры: нет Pack01.apf.
+That package is not the game's update: default.xexp is missing.	Этот пакет — не обновление игры: нет default.xexp.
+Choose the original game first.	Сначала выберите исходную игру.
+The game update is missing. Version 0.0.2.1 is required.	Нет обновления игры. Нужна версия 0.0.2.1.
+The preparation tool could not be located.	Не найден инструмент подготовки.
+The xextool-re tool is missing. Keep all the files of the package together.	Нет инструмента xextool-re. Держите все файлы комплекта вместе.
+The update does not match the chosen game.	Обновление не подходит к выбранной игре.
+The game program could not be prepared.	Не удалось подготовить программу игры.
+The game files could not be prepared.	Не удалось подготовить файлы игры.
+That update is not version 0.0.2.1.	Это обновление не версии 0.0.2.1.
+The game or its matching update is still missing.	Не хватает игры или подходящего обновления.
+1/3 - Copying the game files...	1/3 - Копирование файлов игры...
+2/3 - Copying the DLC...	2/3 - Копирование DLC...
+3/3 - Copying the update...	3/3 - Копирование обновления...
+Preparing the game with the update...	Подготовка игры с обновлением...
+Files ready. The game can now be started.	Файлы готовы. Игру можно запускать.
+The settings folder could not be found.	Папка настроек не найдена.
+The data folder choice could not be saved.	Не удалось сохранить выбор папки данных.
+The game folder does not exist.	Папка игры не существует.
+The game folder could not be saved.	Не удалось сохранить папку игры.
+The game's source could not be saved.	Не удалось сохранить источник игры.
+The save_backups folder could not be created. Check that the game folder can be written to.	Не удалось создать папку save_backups. Проверьте доступ к папке игры на запись.
+The game could not be started.	Не удалось запустить игру.
+Choose a folder that is not inside the current data folder and does not contain it.	Выберите папку, которая не находится внутри текущей папки данных и не содержит её.
+The chosen path is too long. Choose a folder closer to the root of the disk (e.g. D:\\Games).	Путь слишком длинный. Выберите папку ближе к корню диска (например, D:\\Games).
+That folder cannot be written to. Choose another one.	В эту папку нельзя записывать. Выберите другую.
+The settings are in use by another program. Try again.	Настройки заняты другой программой. Повторите попытку.
+The settings could not be read.	Не удалось прочитать настройки.
+The settings could not be saved.	Не удалось сохранить настройки.
+The diagnostic file could not be created.	Не удалось создать файл диагностики.
+The diagnostic file is incomplete. Check the free disk space.	Файл диагностики неполный. Проверьте свободное место.
+That folder cannot be used. Choose another one.	Эту папку использовать нельзя. Выберите другую.
+The chosen folder could not be saved.	Не удалось сохранить выбранную папку.
+The save in this copy is damaged. Nothing was changed.	Сохранение в этой копии повреждено. Ничего не изменилось.
+The backup has an invalid path and was not used.	В копии неверный путь, она не использована.
+The save folder has a link or an invalid path. Nothing was changed.	В папке сохранений ссылка или неверный путь. Ничего не изменилось.
+Choose a folder outside user_data for the backup.	Выберите для копии папку вне user_data.
+The backup could not be created. Check that the folder can be written to.	Не удалось создать копию. Проверьте доступ к папке на запись.
+No saves found. Play once before exporting.	Сохранений нет. Сыграйте хотя бы раз перед экспортом.
+The achievements file has an invalid path.	У файла достижений неверный путь.
+The achievements file could not be read.	Не удалось прочитать файл достижений.
+The achievements could not be copied.	Не удалось скопировать достижения.
+The backup could not be finished.	Не удалось завершить копию.
+Choose the Xenia folder, not this game's save folder.	Выберите папку Xenia, а не папку сохранений этой игры.
+No save of this game (ht2save.dat) was found. Choose the Xenia folder or its content folder.	Сохранение этой игры (ht2save.dat) не найдено. Выберите папку Xenia или её папку content.
+Start the game once and let it save. Then import the Xenia save.	Запустите игру один раз и дайте ей сохраниться. Затем импортируйте сохранение Xenia.
+Choose the Hydro-Thunder-saves folder created by the export.	Выберите папку Hydro-Thunder-saves, созданную при экспорте.
+That backup has no saves of this game.	В этой копии нет сохранений этой игры.
+incomplete file	файл неполный
+unknown format	неизвестный формат
+not a Hydro Thunder save	это не сохранение Hydro Thunder
+unknown save version	неизвестная версия сохранения
+the file could not be opened	не удалось открыть файл
+file too large	файл слишком большой
+value out of range	значение вне диапазона
+invalid profile path	неверный путь профиля
+invalid save path	неверный путь сохранения
+the save is damaged	сохранение повреждено
+invalid player	неверный игрок
+the save has no credits entry	в сохранении нет записи о кредитах
+the final check failed and nothing was changed	итоговая проверка не прошла, ничего не изменено
+the save could not be written	не удалось записать сохранение
+The shader folder was not recognised. Nothing was removed.	Папка шейдеров не распознана. Ничего не удалено.
+The shader folder is a link and cannot be cleared here.	Папка шейдеров — это ссылка, здесь её не очистить.
+Steam's shortcuts file is too large. Nothing was changed.	Файл ярлыков Steam слишком большой. Ничего не изменилось.
+Steam's shortcuts file is incomplete. Nothing was changed.	Файл ярлыков Steam неполный. Ничего не изменилось.
+Steam's shortcuts file is invalid. Nothing was changed.	Файл ярлыков Steam неверный. Ничего не изменилось.
+Unknown Steam shortcuts format. Nothing was changed.	Неизвестный формат ярлыков Steam. Ничего не изменилось.
+Close Steam completely and click again. While open, it may erase the shortcut.	Полностью закройте Steam и нажмите снова. Пока он открыт, он может стереть ярлык.
+Choose your account's config folder, inside Steam/userdata.	Выберите папку config своего аккаунта в Steam/userdata.
+Steam's shortcuts file is a link. Nothing was changed.	Файл ярлыков Steam — это ссылка. Ничего не изменилось.
+Steam's shortcuts file has unknown data. Nothing was changed.	В файле ярлыков Steam неизвестные данные. Ничего не изменилось.
+That Steam file has no shortcuts. Nothing was changed.	В этом файле Steam нет ярлыков. Ничего не изменилось.
+The game program was not found.	Программа игры не найдена.
+The shortcut could not be saved.	Не удалось сохранить ярлык.
+Steam's shortcuts could not be updated.	Не удалось обновить ярлыки Steam.
+The update server could not be reached. Check the connection and try again.	Сервер обновлений недоступен. Проверьте соединение и повторите.
+This system lacks the libcurl library. Download the new version from the project's page.	В системе нет библиотеки libcurl. Скачайте новую версию со страницы проекта.
+The list of versions failed the security check.	Список версий не прошёл проверку безопасности.
+The downloaded file is damaged. Try again.	Загруженный файл повреждён. Повторите попытку.
+The new version's package is not valid.	Пакет новой версии неверный.
+There is not enough disk space for the update.	Недостаточно места на диске для обновления.
+The game's folder cannot be written. Move it elsewhere or check its permissions.	В папку игры нельзя записывать. Переместите её или проверьте права.
+There is not enough disk space. Free about 6 GB and go on from where it stopped.	Недостаточно места на диске. Освободите около 6 ГБ и продолжите с места остановки.
+The HD textures are already being downloaded in another launcher window.	HD-текстуры уже скачиваются в другом окне лаунчера.
+The HD textures are in use. Close the game and try again.	HD-текстуры используются. Закройте игру и повторите.
+The hd_textures folder is a link. Install the pack by hand.	Папка hd_textures — это ссылка. Установите набор вручную.
+This installation uses links and cannot update itself.	Эта установка использует ссылки и не может обновиться сама.
+Another update is under way.	Уже идёт другое обновление.
+The update could not be started.	Не удалось начать обновление.
+Something went wrong. Detail:	Что-то пошло не так. Подробности:
+Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.	Баланс катеров: на «Профи», «Эксперт» и «Безумие» слабые катера, оригинальные и из модов, получают скорость и ускорение, чтобы бороться на равных. На «Новичок» ничего не меняется. В Original и в Reworked.
+When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.	При выборе катера оранжевым показано, что добавила сложность. Купленное в гараже остаётся зелёным и прибавляется сверху.
+Mods in the game: the list now goes down, ten boats at a time, with the bars of each one.	Моды в игре: список идёт вниз, по десять катеров, с полосками каждого.
+The most downloaded boats come first, in the launcher and in the game, with the number of downloads.	Самые скачиваемые катера идут первыми, в лаунчере и в игре, с числом загрузок.
+stickers	наклейки
+handling	управляемость
+nozzle	сопло
+vent	воздухозаборник
+colour	цвет
+tint	оттенок
+Boat requests	Заявки на катера
+Opens the requests on the site: ask for a boat or make one somebody asked for.	Открывает заявки на сайте: попросите катер или сделайте тот, о котором просят.
+Launcher in the 13 languages of the game, by the language of the system. It can still be changed by hand, and the menus of the game no longer mix English.	Лаунчер на 13 языках игры, по языку системы. Его можно сменить вручную, а меню игры больше не смешиваются с английским.
+Boat requests button in the Mods tab of the game: it opens the requests of the site.	Кнопка «Заявки на катера» во вкладке модов игры: открывает заявки на сайте.
+Splish Splash	Плюх-плюх
+Earn a bronze or better in any Single Player event.	Возьмите бронзу или выше в любом одиночном заезде.
+It's a Start	Начало положено
+Earn a bronze trophy or better on every track in Single Player Race Mode.	Возьмите бронзу или выше на каждой трассе в одиночной гонке.
+Medal Master	Мастер медалей
+Earn a bronze trophy or better in every event in the Single Player game.	Возьмите бронзу или выше во всех одиночных заездах.
+Special Delivery	Особая доставка
+Collect 80 hidden packages.	Соберите 80 тайников.
+Golden Delicious	Золотой вкус
+Earn a gold trophy in every event in the Single Player game.	Возьмите золото во всех одиночных заездах.
+Taste My Wake	Глотни моих волн
+People Person	Душа компании
+Earn 10,000 credits playing online or local Multiplayer events.	Заработайте 10 000 кредитов в сетевых или локальных заездах на нескольких игроков.
+Humans Gooood	Люди рулят
+Play a 4 way local Multiplayer race in which all the humans beat all the AI.	Проведите локальную гонку вчетвером, где все люди обгонят всех соперников ИИ.
+Ding Dong	Динь-дон
+Hit one buoy at every checkpoint while racing Lake Powell and still take first.	На озере Пауэлл заденьте буй на каждой контрольной точке и всё равно придите первым.
+Spare Change	Мелочь
+Earn 1,000 credits.	Заработайте 1000 кредитов.
+Cha Ching!	Дзынь!
+Earn 5,000 credits.	Заработайте 5000 кредитов.
+Loco For Thunder Pops	Без ума от Thunder Pops
+Earn 100,000 credits.	Заработайте 100 000 кредитов.
+You already have 100 boats, the most at once. Remove one to install another.	У вас уже 100 катеров — это максимум. Удалите один, чтобы установить другой.
+Up to 100 boats installed at once, and the game uses much less memory with many of them. It also no longer closes at the start with many boats.	До 100 катеров одновременно, и с ними игра занимает намного меньше памяти. Она больше не закрывается при запуске со множеством катеров.
+Daily challenge	Испытание дня
+Daily challenge done!	Испытание дня выполнено!
+Another one tomorrow.	Завтра будет новое.
+Done!	Выполнено!
+Prize:	Награда:
+Finish on the podium at {t}.	Займите место на пьедестале: {t}.
+Finish on the podium {n} times at {t}.	Займите место на пьедестале ({n} раза): {t}.
+Win a race at {t}.	Выиграйте гонку: {t}.
+Win {n} times at {t}.	Победите {n} раза: {t}.
+Finish on the podium in Ring Master at {t}.	«Мастер ворот», пьедестал: {t}.
+Finish on the podium {n} times in Ring Master at {t}.	«Мастер ворот», пьедестал {n} раза: {t}.
+Win in Ring Master at {t}.	«Мастер ворот», победа: {t}.
+Win {n} times in Ring Master at {t}.	«Мастер ворот», {n} победы: {t}.
+Finish on the podium in Gauntlet at {t}.	«Полоса препятствий», пьедестал: {t}.
+Finish on the podium {n} times in Gauntlet at {t}.	«Полоса препятствий», пьедестал {n} раза: {t}.
+Win in Gauntlet at {t}.	«Полоса препятствий», победа: {t}.
+Win {n} times in Gauntlet at {t}.	«Полоса препятствий», {n} победы: {t}.
+Go over {n} mph at {t}.	Превысьте {n} миль/ч: {t}.
+Finish the race at {t} within {n}.	Завершите гонку за {n}: {t}.
+Finish on the podium {n} times today.	Сегодня займите место на пьедестале (раз: {n}).
+Win {n} events today.	Выиграйте сегодня заездов: {n}.
+Race {n} km today.	Проплывите сегодня {n} км в гонках.
+Finish on the podium on {n} different tracks today.	Сегодня займите место на пьедестале на разных трассах: {n}.
+Win on {n} different tracks today.	Победите сегодня на разных трассах: {n}.
+Win {n} events in a row.	Победите подряд заездов: {n}.
+Level Pro or higher.	Уровень: Профи или выше.
+Level Expert or Insane.	Уровень: Эксперт или Безумие.
+Shows a challenge a day in the main menu, with a prize in credits.	Каждый день показывает в главном меню испытание с наградой в кредитах.
+New boat notice	Уведомление о новой лодке
+Puts a gold mark on the Reworked button when the site gets a new boat.	Ставит золотой знак на кнопке Reworked, когда на сайте появляется новый катер.
+Notices	Уведомления
+New	Новое
+Rate	Оценить
+Give 1 to 5 stars. No account is needed.	Поставьте от 1 до 5 звёзд. Аккаунт не нужен.
+Your rating:	Ваша оценка:
+Rating sent. Thank you!	Оценка отправлена. Спасибо!
+Rating removed.	Оценка убрана.
+Takes back the rating you gave this boat.	Убирает вашу оценку этой лодки.
+Link account of the site	Привязать аккаунт сайта
+The link to the account of the site ended. Link it again if you want.	Связь с аккаунтом сайта прервана. При желании привяжите его снова.
+The link to the account of the site ended. Rate again to send the rating without an account.	Связь с аккаунтом сайта прервана. Оцените ещё раз, чтобы отправить оценку без аккаунта.
+The site did not take that rating. A boat gets one rating from each connection, and nobody rates their own boat.	Сайт не принял эту оценку. С одного подключения лодка получает одну оценку, и никто не оценивает свою лодку.
+You do not need an account to rate. With one, your ratings are kept on the site and you get the notices of your boats.	Для оценки аккаунт не нужен. С ним оценки хранятся на сайте, и вы получаете уведомления о своих лодках.
+boat point	очко улучшения
+boat points	очка улучшения
+Daily challenge in Reworked: one each day, 365 different ones, with credits or upgrade points. Seven make a round, each harder than the last. It can be turned off in Game and cheats.	Испытание дня в Reworked: одно каждый день, 365 разных, с кредитами или очками улучшения. Семь составляют круг, каждое труднее предыдущего. Отключается в «Игра и читы».
+Rate the boats of the site without an account, in the launcher and now also inside the game.	Оценивайте лодки сайта без аккаунта: в лаунчере и теперь прямо в игре.
+A gold mark on the Reworked button tells when the site has a new boat, until you see it. It can be turned off.	Золотой знак на кнопке Reworked сообщает о новом катере на сайте, пока вы его не посмотрите. Его можно отключить.
+Mods	Моды
+Letters of the launcher	АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюяЁё

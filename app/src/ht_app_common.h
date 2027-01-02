@@ -210,7 +210,8 @@ class HtBaseApp : public rex::ReXApp {
         if(!wallet.Started())wallet.Loaded(0);
       }else{ht::wallet::Mine().Open(user_data);ht::wallet::Mine().Follow();}
       HtOpenMods(library_root_);
-      if(ht::mode::Reworked())HtOpenGarage(library_root_);
+      if(ht::mode::Reworked()){HtOpenGarage(library_root_);ht::challenges::Mine().Open(user_data);}
+      ht::mods::News().Open(ht::SettingsDirectory()/"mods",rex::cvar::GetFlagByName("ht_mod_catalog"),rex::cvar::GetFlagByName("ht_new_boat_notice")!="false");
       if(ht::mode::Reworked())if(const int gifts=ht::prizes::PayGifts()){  // reached before they paid
         spdlog::info("[ht-wallet] gifts already reached paid {}",gifts);
         const auto text=ht::UiText();

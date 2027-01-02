@@ -8,6 +8,7 @@
 // From the menu to this file: a "set info string" action whose text starts with "Rw!" is a command.
 // From this file to the menu: an event of the screen ("RwPop"), caught by an AkUIEventEntity.
 #include "ht_art.h"
+#include "ht_challenges.h"
 #include "ht_dlc.h"
 #include "ht_letters.h"
 #include "ht_options.h"
@@ -202,6 +203,31 @@ inline void Asks(Tree& t, const std::vector<std::string>& commands) {
     t.Connect("Actions/" + box, "OnYes", "Actions/Do_" + what, "Trigger");
   }
 }
+inline void Picture(Tree& t, const std::string& group, const std::string& name, const std::string& texture, float x, float y, float w, float h, int depth, bool shown);
+// The mark of a boat the player did not see yet, at one of the places of mods::Fresh; NewsFrame makes it breathe. It goes when
+// `button` has the focus.
+inline void Shown(Tree& t, const std::string& group, const std::string& name) {  // by the events Rw<name>Show and Rw<name>Hide
+  for (const char* what : {"Show", "Hide"}) {
+    const auto event = "Rw" + name + what;
+    t.Add("Events", event, "AkUIEventEntity", {{"Event", T(event)}});
+    t.Connect("Events/" + event, "Trigger", group + "/" + name, what);
+  }
+}
+inline void DotSteps(Tree& t, const std::string& group, const std::string& dot, int x, int y, int depth, int all) {
+  for (int i = 0; i < all; ++i) {
+    const auto name = dot + "_" + std::to_string(i);
+    Picture(t, group, name, art::Dot(i, all), x, y, 24, 24, depth, false);
+    Shown(t, group, name);
+  }
+}
+inline void NewsDot(Tree& t, int place, const std::string& button, const std::string& enter, int y) {
+  t.Add("", "RwNew", "AkUIContainerEntity");  // not among the buttons: what is there takes a place in their column
+  DotSteps(t, "RwNew", "Dot", 1039, y + 2, -8, art::kDots);
+  Command(t, "RwDots", "dots_" + std::to_string(place));
+  t.Connect(enter, "Trigger", "Actions/RwDots", "Trigger");
+  Command(t, "RwPassed", "passed_" + std::to_string(place));
+  t.Connect(button, "OnFocus", "Actions/RwPassed", "Trigger");
+}
 inline void Goes(Tree& t, const std::string& screen);
 inline Tree Hub() {
   auto t = Blank("RwMenu", "Rwt_title", "Rwt_sub", {{"Common_Accept", "ButtonAccept"}, {"Common_Back", "ButtonCancel"}}, true);
@@ -212,6 +238,7 @@ inline Tree Hub() {
   list.push_back({"Credits", "HelpOptions_013", "HelpOptions_InfoCredits", "Credits", ""});
   if (!Menu().Waiting().empty()) list.push_back({"Restart", "Rwt_restart", "Rwt_restart_i", "", "ask_restart"});
   Buttons(t, list);
+  NewsDot(t, 1, "Buttons/Mods", "Events/Enter", 189 + 40 * int(std::find_if(list.begin(), list.end(), [](const Button& b) { return b.id == "Mods"; }) - list.begin()));
   Asks(t, {"restart"});
   Goes(t, "RwMods");
   return t;
@@ -395,7 +422,7 @@ inline std::string TrophyPicture(const trophies::Item& item) {
 // The list of the console: a picture, the name, what to do, the points. Those done come first.
 inline Tree TrophyScreen() {
   auto& a = Achievements();
-  a.items = trophies::Load(a.xex, a.user_data, std::atoi(ht::GameText()("0", "1", "2")));
+  a.items = trophies::Load(a.xex, a.user_data, std::atoi(ht::GameText()("0", "1", "2")), std::max(1, std::atoi(rex::cvar::GetFlagByName("user_language").c_str())));
   auto t = Blank("RwTrophies", "Rwt_trophies", "Rwt_none", {{"Common_Back", "ButtonCancel"}, {"Common_Accept", "ButtonAccept"}}, true);
   // Beside the bar, always with the focus: the options of the achievements.
   t.Add("Buttons", "Options", "#UIButton", {{"String ID", T("Rwn_Achieve")}, {"X", N(916)}, {"Y", N(175)}});
@@ -620,6 +647,33 @@ inline void LanScreen(Tree& t) {
   t.Add("", "Events", "AkUIContainerEntity");
   Goes(t, "RwPlayer");  // to type the code
 }
+// The challenge of the day, under the last button of the main menu: to be read, not pressed.
+// The game reads this menu once, so all it can show is here, hidden: the flag of each day and the words in some sizes. DayFrame picks.
+inline constexpr float kDayText[] = {2.9f, 2.65f, 2.4f, 2.2f, 2.0f, 1.8f}, kDayTitle[] = {3.9f, 3.5f, 3.1f, 2.7f}, kDayPrize[] = {2.8f, 2.3f, 2.05f, 1.8f};
+inline constexpr int kDayLeft = 782, kDayRight = 1080, kDayTextWide = 246;  // the words end with the buttons
+inline std::vector<std::string>& DayParts() { static std::vector<std::string> names; return names; }
+inline void DayCard(Tree& t) {
+  constexpr int kX = 566, kY = 428, kWide = kDayRight - kDayLeft;
+  const bool first = DayParts().empty();  // read again at each race, always with the same parts
+  t.Add("", "RwDay", "AkUIContainerEntity");
+  const auto part = [&](const std::string& name) { Shown(t, "RwDay", name); if (first) DayParts().push_back(name); };
+  const auto line = [&](const std::string& name, const char* id, const std::string& font, int x, int y, int w, int h, const char* side, bool wrap = false) {
+    Line(t, "RwDay", name, id, font.c_str(), x, y, w, h, side, wrap);
+    t.Set("RwDay/" + name, "Visible", Value::Bool(false));
+    part(name);
+  };
+  Picture(t, "RwDay", "DayWave", art::Wave(), kX, kY, 620, 110, 2, false); part("DayWave");
+  for (int i = 0; i < challenges::kRound; ++i) { const auto name = "DayFlag" + std::to_string(i); Picture(t, "RwDay", name, art::Flag(i, challenges::kRound), kX + 104, kY + 2, 96, 96, 1, false); part(name); }
+  for (size_t i = 0; i < std::size(kDayTitle); ++i) line("DayTitle" + std::to_string(i), "Rwj_title", "RwDayTitle" + std::to_string(i), kDayLeft, kY + 10, kWide, 28, "left");
+  for (size_t i = 0; i < std::size(kDayText); ++i) line("DayText" + std::to_string(i), "Rwj_text", "RwDayText" + std::to_string(i), kDayLeft, kY + 42, kDayTextWide, 54, "left", true);
+  for (size_t i = 0; i < std::size(kDayPrize); ++i) {  // one prize beside the title, or two, one under the other
+    const auto n = std::to_string(i), font = "RwDayPrize" + n;
+    line("DayPrize" + n, "Rwj_prize", font, kDayRight - 200, kY + 14, 200, 20, "right");
+    line("DayFirst" + n, "Rwj_prize", font, kDayRight - 200, kY + 5, 200, 20, "right");
+    line("DayMore" + n, "Rwj_more", font, kDayRight - 200, kY + 21, 200, 20, "right");
+  }
+}
+inline std::string DayWords(std::string_view id);
 inline constexpr int kWordPages = 3;
 // Asked once to each save whose player 1 still has the factory name, old or new, after the words of the first time.
 inline void AskName(Tree& t, const std::string& after) {
@@ -747,10 +801,16 @@ inline void Fonts(Value& tree) {  // the letters of our own pieces, beside those
   auto* fonts = tree.Find("AkDBAsset");
   if (!fonts) return;
   struct Font { const char *name, *face; float size; int r, g, b; int a = 255; bool lean = false, edge = false; };
-  for (const Font& f : {Font{"RwCardOn", "UIBold", 3.5f, 18, 62, 104}, {"RwCardOnText", "UI", 2.65f, 70, 78, 88}, {"RwCardOff", "UIBold", 3.5f, 255, 255, 255, 235}, {"RwCardOffText", "UI", 2.65f, 206, 226, 242, 235},
+  std::vector<Font> all = {Font{"RwCardOn", "UIBold", 3.5f, 18, 62, 104}, {"RwCardOnText", "UI", 2.65f, 70, 78, 88}, {"RwCardOff", "UIBold", 3.5f, 255, 255, 255, 235}, {"RwCardOffText", "UI", 2.65f, 206, 226, 242, 235},
                         {"RwScoreOn", "Title", 4.2f, 196, 104, 0, 255, true}, {"RwScoreOff", "Title", 4.2f, 220, 232, 244, 200, true}, {"RwPrize", "UIBold", 2.9f, 255, 205, 20}, {"RwBig", "Title", 8.0f, 255, 205, 20, 255, true, true},
                         {"RwLabel", "UIBold", 3.1f, 255, 255, 255}, {"RwRow", "UIBold", 3.3f, 74, 82, 92}, {"RwRowValue", "UIBold", 3.5f, 18, 74, 128}, {"RwGain", "UIBold", 3.4f, 255, 205, 20}, {"RwWait", "UIBold", 3.3f, 255, 225, 90}, {"RwNote", "UIBold", 3.0f, 255, 255, 255},
-                        {"RwKey", "UIBold", 4.0f, 255, 255, 255, 255, false, true}, {"RwKeyWide", "UIBold", 3.5f, 18, 74, 128}, {"RwTyped", "UIBold", 4.2f, 255, 205, 20}}) {
+                        {"RwKey", "UIBold", 4.0f, 255, 255, 255, 255, false, true}, {"RwKeyWide", "UIBold", 3.5f, 18, 74, 128}, {"RwTyped", "UIBold", 4.2f, 255, 205, 20}};
+  std::list<std::string> names;
+  const auto sizes = [&](const char* name, const auto& list, Font f) { for (size_t i = 0; i < std::size(list); ++i) { f.name = names.emplace_back(name + std::to_string(i)).c_str(); f.size = list[i]; all.push_back(f); } };
+  sizes("RwDayTitle", kDayTitle, {"", "UIBold", 0, 255, 255, 255, 255, true});
+  sizes("RwDayText", kDayText, {"", "UI", 0, 244, 249, 252});
+  sizes("RwDayPrize", kDayPrize, {"", "UIBold", 0, 255, 214, 74, 255, true});
+  for (const Font& f : all) {
     const auto colour = [](int r, int g, int b, int a) { auto c = Color(r, g, b); c.Set("A", N(a)); return c; };
     auto v = Value::Map();
     v.Set("Color", colour(f.r, f.g, f.b, f.a)); v.Set("FontAsset", T(f.face)); v.Set("Size", Value::Float(f.size)); v.Set("Stretch", Value::Float(f.lean ? 1.1f : 1.0f));
@@ -818,7 +878,7 @@ inline std::vector<uint8_t> Change(std::span<const uint8_t> data) {
   if (fonts) Fonts(*tree);
   const bool named = logo && Logo(*tree);  // never inside a log line: those do not run at the usual log level
   if (logo) REXLOG_INFO("[ht-menu] logo {}", named);
-  if (main) Adopt(*tree, "Main", [](Tree& t) { if (mode::Reworked()) MainMenu(t); else OriginalMenu(t); if (lan::Available()) t.Set("SetInfoString MP", "Info String ID", T("Rwt_lan_i")); else LocalOnly(t); Even(t); VideoTrial(t); });
+  if (main) Adopt(*tree, "Main", [](Tree& t) { if (mode::Reworked()) { MainMenu(t); DayCard(t); } else OriginalMenu(t); NewsDot(t, 0, "Buttons/DownloadContent", "Events/OnEvent ScreenEnter", mode::Reworked() ? 349 : 309); if (lan::Available()) t.Set("SetInfoString MP", "Info String ID", T("Rwt_lan_i")); else LocalOnly(t); Even(t); VideoTrial(t); });
   if (pause) Adopt(*tree, "PauseMenu", [](Tree& t) { if (mode::Reworked()) PauseMenu(t); else OriginalPause(t); Even(t); });
   if (start) Adopt(*tree, "MultiPlayer", lan::Available() ? LanStart : LocalStart);
   if (match) Adopt(*tree, match, LanScreen);
@@ -879,6 +939,7 @@ inline std::string Words(const std::string& id) {
   if (kind == "Rwf_") { const auto dot = rest.find('.'); const auto* o = Menu().Find(rest.substr(0, dot)); return o ? Info(*o) : ""; }
   if (kind == "Rwx_") return Refusal();
   if (kind == "Rwb_") return mods_tab::Words(rest);
+  if (kind == "Rwj_") return DayWords(rest);
   if (kind == "Rwh_") return PhotoWords(rest);
   if (kind == "Rwq_") return mods::Words(rest, Tr("Original", "Original", "Original"));  // Body_Mod_x, Body_Mod_x_Info, Skin_Mod_xSkin01
   if (kind == "Rwg_") return GarageWords(id);
@@ -1134,6 +1195,10 @@ inline void TypeFor(int player);
 inline void LanRun(const PPCContext& ctx, uint8_t* base, const std::string& command);
 inline void LanFrame(const PPCContext& ctx, uint8_t* base);
 inline void ModsFrame(const PPCContext& ctx, uint8_t* base);
+inline void NewsFrame(const PPCContext& ctx, uint8_t* base);
+struct DotPlace { uint32_t screen = 0; int place = 0, shown = -1; };  // the strength on screen, 99 for none, -1: not known
+inline DotPlace& Dots() { static DotPlace dots; return dots; }
+inline void PassDot(int place);
 inline bool ModsAim();
 inline void Run(const PPCContext& ctx, uint8_t* base, const std::string& command) {
   if (command.starts_with("g:")) return GarageRun(ctx, base, command.substr(2));
@@ -1204,6 +1269,8 @@ inline void Run(const PPCContext& ctx, uint8_t* base, const std::string& command
     if (result == wallet::Bought::kFailed) Tell(ctx, base, Words("Rwt_failed"));
   }
   else if (command == "restart") { if (menu.host.restart) menu.host.restart(); }
+  else if (command.starts_with("dots_")) Dots() = {Front(), command.back() - '0', -1};
+  else if (command.starts_with("passed_")) PassDot(command.back() - '0');
   else if (command.starts_with("lan_")) LanRun(ctx, base, command.substr(4));
   else if (command == "main") {
     lan::Leave();
@@ -1318,7 +1385,7 @@ REX_HOOK_RAW(sub_82129E08) {
 }
 
 // "Give me this file of the pack": (pack, kind, name, extension, out, out, bytes). 1 when it was read.
-namespace ht::language { inline thread_local int adding = 0; }  // the letters being read get: 1 those of Russian, Polish and Turkish, 2 the Chinese ones too
+namespace ht::language { inline thread_local int adding = 0; }  // the letters being read get: 1 those of Russian, Polish and Turkish, then those of the menus of the port in 2 simplified Chinese, 3 Japanese, 4 Korean, 5 traditional Chinese
 REX_EXTERN(rex_original_sub_82163118);
 REX_HOOK_RAW(sub_82163118) {
   const PPCContext local = ctx;
@@ -1341,12 +1408,15 @@ REX_HOOK_RAW(sub_82163118) {
     rex_original_sub_82163118(ctx, base);
     if (ctx.r3.u32 != 1 || !local.r9.u32) return;
     const auto kind = ht::paint::CText(base, local.r4.u32);
+    const bool words = kind == "AkFontAsset" && (name.ends_with("UI") || name.ends_with("UIBold"));
+    if (words) ht::letters::Measure(reinterpret_cast<const uint8_t*>(REX_RAW_ADDR(REX_LOAD_U32(local.r9.u32))), REX_LOAD_U32(local.r9.u32 + 4), name.ends_with("Bold"));
     if (kind == "AkFontAsset" && ht::language::adding) {
       const auto* data = reinterpret_cast<const uint8_t*>(REX_RAW_ADDR(REX_LOAD_U32(local.r9.u32)));
       static const std::string more = ht::ReadAll(rex::filesystem::GetExecutableFolder() / "ui" / "letters.bin");
-      const auto made = ht::letters::Extend(data, REX_LOAD_U32(local.r9.u32 + 4), name.ends_with("Title") ? 0 : name.ends_with("Bold") ? 2 : 1, ht::language::adding == 2, more);
+      const auto made = ht::letters::Extend(data, REX_LOAD_U32(local.r9.u32 + 4), name.ends_with("Title") ? 0 : name.ends_with("Bold") ? 2 : 1, ht::language::adding - 1, more);
       REXLOG_INFO("[ht-language] {}: {} -> {} bytes", name, REX_LOAD_U32(local.r9.u32 + 4), made.size());
       if (!made.empty()) {
+        if (words) ht::letters::Measure(made.data(), made.size(), name.ends_with("Bold"));
         sub_82125B80_call(local, base, local.r9.u32, uint32_t(made.size()));
         std::memcpy(reinterpret_cast<uint8_t*>(REX_RAW_ADDR(REX_LOAD_U32(local.r9.u32))), made.data(), made.size());
       }
@@ -1579,6 +1649,7 @@ REX_HOOK_RAW(sub_822EA058) {
   if (!menu.Capturing() && !ht::menu_screens::ModsAim()) rex_original_sub_822EA058(ctx, base);
   ht::menu_screens::PhotoFrame(local, base);
   ht::menu_screens::ModsFrame(local, base);
+  ht::menu_screens::NewsFrame(local, base);
   ht::menu_screens::PlayerFrame(local, base);
   ht::menu_screens::LanFrame(local, base);
   if (menu.TrialExpired()) menu.Revert();

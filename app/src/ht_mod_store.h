@@ -25,7 +25,7 @@
 namespace ht::mods {
 namespace fs = std::filesystem;
 inline constexpr int kReader = 1;  // a new number looks inside every ZIP again
-struct Limits { static constexpr uint64_t kZip = 256u << 20, kOpen = 400u << 20; static constexpr size_t kFiles = 512, kDepth = 8; };
+struct Limits { static constexpr uint64_t kZip = 256u << 20, kOpen = 400u << 20; static constexpr size_t kFiles = 512, kDepth = 8, kBoats = 100; };  // kBoats: installed at once, on or off
 
 struct Refused { std::string why; };  // thrown inside this file only
 [[noreturn]] inline void Refuse(const std::string& why) { throw Refused{why}; }
@@ -56,17 +56,41 @@ struct Item {
   uint64_t bytes = 0;
   bool corrected = false, old = false;   // old: there is a version to go back to
 };
+// The file of a boat that is ready, read when a part of it is asked: with a hundred boats, whole they were two gigabytes of
+// memory. It stays open, so that removing the boat while the game uses it does not take the parts away.
+class Source {
+ public:
+  explicit Source(const fs::path& path) : path_(path), in_(path, std::ios::binary) {}
+  std::vector<uint8_t> Read(uint64_t at, size_t size) {
+    std::lock_guard guard(lock_);
+    std::vector<uint8_t> out(size);
+    for (int turn = 0; turn < 2; ++turn) {
+      in_.clear();
+      if (in_.is_open() && in_.seekg(std::streamoff(at)) && in_.read(reinterpret_cast<char*>(out.data()), std::streamsize(size))) return out;
+      in_.close(); in_.clear(); in_.open(path_, std::ios::binary);
+    }
+    return {};
+  }
+ private:
+  std::mutex lock_;
+  fs::path path_;
+  std::ifstream in_;
+};
+struct Piece {
+  std::shared_ptr<Source> from; uint64_t at = 0; size_t size = 0;
+  std::vector<uint8_t> Read() const { return from ? from->Read(at, size) : std::vector<uint8_t>(); }
+};
 // A boat ready for the game.
 struct Ready {
   std::string id, boat, name, author, description, version;
-  std::map<std::string, std::shared_ptr<const std::vector<uint8_t>>> files;  // "type/name"
+  std::map<std::string, Piece> files;  // "type/name"
   akjb::Value body, skins;
   std::vector<std::string> looks;  // Skin01, Skin02...
   bool paid = false;               // all but the first are bought (wallet::SkinPrice)
-  std::vector<uint8_t> surface;
+  Piece surface;  // packed: Surface()
   texture::Image photo;
   Report report;
-  const std::vector<uint8_t>* File(const std::string& type, const std::string& name) const { const auto it = files.find(type + "/" + name); return it == files.end() ? nullptr : it->second.get(); }
+  std::vector<uint8_t> Surface() const;
 };
 
 namespace detail {
@@ -337,15 +361,19 @@ inline std::string Pack(const Built& b, const About& a, const texture::Image& ph
   const auto check = update::Hash(s.out.data(), s.out.size());
   return s.out + check;
 }
-inline std::optional<Ready> Open(const fs::path& file, bool files = true) {
+inline std::vector<uint8_t> Ready::Surface() const { return detail::Grow(surface.Read()); }
+// `files`: also where its parts are. `known`: it was checked a moment ago.
+inline std::optional<Ready> Open(const fs::path& file, bool files = true, bool known = false) {
   std::error_code ec;
   std::string data;
   try { data = update::Slurp(file); } catch (const std::exception&) { return {}; }
   if (data.size() < 80 || !data.starts_with("HTMB")) return {};
   const auto check = data.substr(data.size() - 64);
   data.resize(data.size() - 64);
-  if (update::Hash(data.data(), data.size()) != check) return {};
+  if (!known && update::Hash(data.data(), data.size()) != check) return {};
   detail::Loader l{data};
+  const auto source = files ? std::make_shared<Source>(file) : nullptr;
+  const auto piece = [&](std::span<const uint8_t> b) { return Piece{source, uint64_t(reinterpret_cast<const char*>(b.data()) - data.data()), b.size()}; };
   if (l.Number() != kBuilder) return {};
   Ready r;
   const auto about = json::Read(l.Text());
@@ -356,13 +384,13 @@ inline std::optional<Ready> Open(const fs::path& file, bool files = true) {
   auto body = akjb::Reader(l.Bytes()).Read(), skins = akjb::Reader(l.Bytes()).Read();
   if (!body || !skins) return {};
   r.body = std::move(*body); r.skins = std::move(*skins);
-  r.surface = detail::Grow(l.Bytes());
+  if (const auto b = l.Bytes(); files && l.good) r.surface = piece(b);
   const uint32_t w = l.Number(), h = l.Number();
   if (!l.good || w > 4096 || h > 4096 || data.size() - l.at < size_t(w) * h * 4) return {};
   r.photo = texture::Image(int(w), int(h), {});
   std::memcpy(r.photo.pixels.data(), data.data() + l.at, size_t(w) * h * 4);
   l.at += size_t(w) * h * 4;
-  if (files) for (uint32_t n = l.Number(); n && l.good; --n) { const auto type = l.Text(), name = l.Text(); const auto b = l.Bytes(); r.files[type + "/" + name] = std::make_shared<std::vector<uint8_t>>(b.begin(), b.end()); }
+  if (files) for (uint32_t n = l.Number(); n && l.good; --n) { const auto type = l.Text(), name = l.Text(); const auto b = l.Bytes(); if (l.good) r.files[type + "/" + name] = piece(b); }
   return l.good ? std::optional(std::move(r)) : std::nullopt;
 }
 
@@ -405,6 +433,13 @@ class Store {
     return {};
   }
   std::vector<Item> Items() { std::lock_guard guard(lock_); return items_; }
+  // Why one more boat cannot come in, or nothing. A new version of one that is here always can.
+  size_t most = Limits::kBoats;
+  std::string Room(const std::string& id) {
+    std::set<std::string> ids;
+    for (const auto& i : Items()) if (i.error.empty()) ids.insert(i.about.id);
+    return ids.contains(id) || ids.size() < most ? "" : "mod-full";
+  }
   unsigned Turn() const { return turn_; }  // changes when Items does
   // Looks at the folder and builds what is new. Everything is published at the end, at once.
   void Scan(const Progress& progress = {}, const std::atomic<bool>* stop = nullptr) {
@@ -424,6 +459,20 @@ class Store {
     std::map<std::string, std::string> boats;
     std::vector<size_t> build;
     std::vector<uint8_t> twice(items.size());
+    // More than the limit, put in the folder by hand: those that came last stay out, with the reason.
+    if (by.size() > most) {
+      std::vector<std::pair<fs::file_time_type, std::string>> age;
+      for (const auto& [id, all] : by) {
+        auto first = fs::file_time_type::max();
+        for (const size_t i : all) { std::error_code none; if (const auto t = fs::last_write_time(items[i].from, none); !none) first = std::min(first, t); }
+        age.emplace_back(first, id);
+      }
+      std::sort(age.begin(), age.end());
+      for (size_t k = most; k < age.size(); ++k) {
+        for (const size_t i : by[age[k].second]) { items[i].state = State::kError; items[i].error = "mod-full"; }
+        by.erase(age[k].second);
+      }
+    }
     for (auto& [id, all] : by) {
       const auto picked = registry_["picks"][id].Text();
       size_t best = all[0];
@@ -463,7 +512,7 @@ class Store {
   std::vector<Ready> Boats() {
     std::vector<Ready> out;
     for (const auto& i : Items())
-      if (i.state == State::kReady || i.state == State::kReview) if (auto r = mods::Open(data_ / "cache" / detail::Path(i.build))) out.push_back(std::move(*r));
+      if (i.state == State::kReady || i.state == State::kReview) if (auto r = mods::Open(data_ / "cache" / detail::Path(i.build), true, true)) { r->photo = {}; out.push_back(std::move(*r)); }
     return out;
   }
   std::optional<Ready> Boat(const Item& i, bool files = true) { return i.build.empty() ? std::nullopt : mods::Open(data_ / "cache" / detail::Path(i.build), files); }
@@ -493,6 +542,7 @@ class Store {
     if (id) *id = item.about.id;
     if (!item.error.empty()) return item.error;
     if ((!want.empty() && item.about.id != want) || (!version.empty() && Compare(item.about.version, version))) return "mod-other";
+    if (const auto e = Room(item.about.id); !e.empty()) return e;
     item.state = State::kReady;
     Prepare(item);
     if (item.state == State::kError) return item.error;

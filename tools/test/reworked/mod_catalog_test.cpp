@@ -65,6 +65,13 @@ int main(int argc, char** argv) {
     c.Open(data, base + "down/catalog.json");
     Check(Ask(c) == Network::kOffline && c.Offers().empty(), "no list and none kept: offline, nothing breaks");
   }
+  {  // the order of the site: the most downloaded first, whoever made them; equal ones as they came
+    const auto l = mods::ReadListing(R"({"formatVersion":1,"items":[{"id":"a.a","version":"1","name":"A","downloads":3,"community":false},{"id":"b.b","version":"1","name":"B","downloads":9,"community":true,"specs":{"bars":{"speed":8,"acceleration":5,"handling":6,"air":4,"nitro":7}}},{"id":"c.c","version":"1","name":"C","community":true,"rating":5,"voteCount":4},{"id":"d.d","version":"1","name":"D","downloads":9}]})", base + "catalog.json");
+    std::string by_downloads, by_rating;
+    if (l) { auto o = l->offers; mods::Order(o, false); for (const auto& i : o) by_downloads += i.name; mods::Order(o, true); by_rating = o[0].name; }
+    Check(by_downloads == "BDAC" && by_rating == "C", "the most downloaded first: " + by_downloads);
+    Check(l && l->offers[1].bars == std::array<int, 5>{8, 5, 6, 4, 7} && mods::Strength(l->offers[0].bars, "Catamarã")[2] == 9, "the bars of a boat of the site");
+  }
   mods::Catalog c;
   c.Open(data, base + "whole/catalog.json");
   Check(c.Offers().empty() && Ask(c) == Network::kWhole && fresh(c) == 5, "the whole list: five boats");

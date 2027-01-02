@@ -24,7 +24,7 @@ struct Boat {
   const Image* Base(const std::string& texture) const { const auto it = skins.find(texture); return it == skins.end() ? nullptr : &it->second; }
 };
 // What is paint on the sheet of a mod (ht_mods.h); nothing for the boats of the game.
-inline const std::vector<uint8_t>* (*OwnSurface)(const std::string& boat) = nullptr;
+inline std::optional<std::vector<uint8_t>> (*OwnSurface)(const std::string& boat) = nullptr;
 // Skins of a mod with pieces or a turbo of their own have their own files: which ones, 0 for those of the boat (ht_mods.h).
 inline int (*OwnSet)(const std::string& boat, const std::string& skin) = nullptr;
 inline bool OwnFile(const std::string& path) { return path.starts_with("Rw/B/"); }
@@ -49,8 +49,8 @@ inline std::shared_ptr<const Boat> Open(const std::string& id) {
       boat = std::make_shared<Boat>();
       boat->about = *it;
       boat->model = std::move(*m);
-      const auto* mask = OwnSurface ? OwnSurface(id) : nullptr;
-      boat->own = mask != nullptr;
+      const auto mask = OwnSurface ? OwnSurface(id) : std::nullopt;
+      boat->own = mask.has_value();
       boat->wide = mask ? boat->model : Widen(boat->model);
       for (const auto& s : it->skins)
         if (!s.diffuse.empty() && !boat->skins.count(s.diffuse)) if (auto i = texture::Read(pack::Files().Read("AkTextureAsset", s.diffuse))) boat->skins.emplace(s.diffuse, std::move(*i));

@@ -58,7 +58,7 @@ inline void Texts(const fs::path& file, std::map<std::string, std::string>& out)
 }
 
 // All of it, from the files. The packs of the game and the mods too when `whole`. Not while the game is open.
-inline Profile Load(const fs::path& library, int language, bool whole) {
+inline Profile Load(const fs::path& library, int language, bool whole, const std::string& locale = {}) {
   Profile p;
   const auto profile = UserDataRoot(library);
   if (whole) {
@@ -82,8 +82,12 @@ inline Profile Load(const fs::path& library, int language, bool whole) {
   static constexpr const char* kFiles[] = {"pt-pt.resx", "en-us.resx", "es-es.resx"};
   Texts(GameDirectory(library) / "Strings" / kFiles[language], p.texts);
   Texts(dlc::Folder(profile) / "Strings" / kFiles[language], p.texts);
-  if (language == 0) {  // the game gets these over its own texts too
-    std::istringstream table(profile_change::Read(rex::filesystem::GetExecutableFolder() / "translations" / "pt-br-base.txt"));
+  if (!locale.empty()) {  // over the English, for what one of them may not have
+    Texts(GameDirectory(library) / "Strings" / (locale + ".resx"), p.texts);
+    Texts(dlc::Folder(profile) / "Strings" / (locale + ".resx"), p.texts);
+  }
+  if (language == 0 || !locale.empty()) {  // the game gets these over its own texts too
+    std::istringstream table(profile_change::Read(rex::filesystem::GetExecutableFolder() / "translations" / (locale.empty() ? "pt-br-base.txt" : "game-" + locale + ".txt")));
     for (std::string line; std::getline(table, line);)
       if (const auto tab = line.find('\t'); tab != line.npos && line[0] != '#') { if (line.back() == '\r') line.pop_back(); p.texts[line.substr(0, tab)] = Plain(line.substr(tab + 1)); }
   }

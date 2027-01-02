@@ -10,11 +10,11 @@ cxx="$clang --target=x86_64-linux-gnu -std=c++23 -O2 -DSPDLOG_HEADER_ONLY -DFMT_
 $clang --target=x86_64-linux-gnu -O2 $I -x c -c "$sdk/thirdparty/libmspack/libmspack/mspack/lzxd.c" -o lzxd.o && $cxx -c "$t/lzx_decompress.cpp" -o lzx.o || exit 8
 build() { $cxx ${2:-} "$t/$1.cpp" lzx.o lzxd.o -o "$1" -ldl -lpthread > "$1.build" 2>&1 || { echo "BUILD $1"; grep -m3 -E "error|undefined" "$1.build"; }; }
 export -f build; export cxx t
-printf '%s\n' akjb_test analysis_test disk_test economy_test folders_test history_test mod_build_test mod_catalog_test mod_jets_test mod_skins_test mod_store_test mod_test mod_wears_test paint_share_test paint_test profile_change_test site_answer_test texture_test upgrades_test wallet_test | xargs -P 6 -I{} bash -c 'build {}'
+printf '%s\n' akjb_test analysis_test balance_test challenges_test disk_test economy_test folders_test history_test mod_build_test mod_catalog_test mod_jets_test mod_skins_test mod_store_test mod_test mod_wears_test paint_share_test paint_test profile_change_test site_answer_test texture_test upgrades_test wallet_test | xargs -P 6 -I{} bash -c 'build {}'
 build profile_start_test -Wl,--unresolved-symbols=ignore-all
 build save_exchange -Wl,--unresolved-symbols=ignore-all
 run() { local n=$1; shift; mkdir -p "w-$n"; local s=$SECONDS; timeout 100 "$@" > "$n.log" 2>&1; local r=$?; echo "$n: exit $r, $(grep -c '^ok' "$n.log") ok, $(grep -cE 'WRONG|BAD|FAIL' "$n.log") wrong, $((SECONDS - s)) s"; grep -m8 -E 'WRONG|BAD|FAIL' "$n.log"; }
-run analysis ./analysis_test w-analysis; run disk ./disk_test w-disk; run folders ./folders_test w-folders; run wallet ./wallet_test w-wallet; run upgrades ./upgrades_test w-upgrades; run history ./history_test w-history
+run balance ./balance_test "$t/../../../docs/reworked/BARCOS-ORIGINAIS.csv"; run analysis ./analysis_test w-analysis; run challenges ./challenges_test w-challenges; run disk ./disk_test w-disk; run folders ./folders_test w-folders; run wallet ./wallet_test w-wallet; run upgrades ./upgrades_test w-upgrades; run history ./history_test w-history
 run profile_change ./profile_change_test w-profile_change; run profile_start ./profile_start_test w-profile_start; run economy ./economy_test; (cd "$t/../../.." && run words python3 "$t/mod_words_check.py") 2>/dev/null; mv "$t/../../../words.log" . 2>/dev/null
 python3 "$t/make_bad_mods.py" "$zips/Torque_28.zip" "$work/broken" > /dev/null
 first=$(find "$kit/BARCOS" -name "*.glb" | sort | head -1); mkdir two; cp "$(dirname "$first")/mod.json" two/; python3 "$t/make_skins.py" "$first" two/boat.glb; run skins ./mod_skins_test "$base" skins.ppm two/boat.glb

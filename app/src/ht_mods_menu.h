@@ -6,6 +6,8 @@
 #include <rex/ui/imgui_dialog.h>
 
 #include "ht_mod_draw.h"
+#include "ht_history_hooks.h"
+#include "ht_mod_fresh.h"
 #include "ht_mods_desk.h"
 
 REXCVAR_DECLARE(std::string, ht_mod_catalog);
@@ -21,6 +23,7 @@ struct Tab {
   std::unique_ptr<mods::Desk> desk;
   std::string screen;                 // the one of ours in front
   uint32_t front = 0;
+  std::array<int, 10> dots{};  // of the lines of the site
   int quiet = 0;                      // frames since it is in front, with no box over it
   bool leaving = false;
   std::string until;                  // screens are closed until this one is in front
@@ -35,6 +38,7 @@ struct Tab {
   unsigned turn = ~0u;
   std::string mine, site, search;     // the file, the id and the words
   bool best = false;  // the best rated first
+  int rated = -1;     // stars on their way to the site, 0 to take them back; -1 for none
   int kind = -1;  // the category being shown, of mods::kCategories; -1 for all
   int zip = 0, removed = 0, model = 0, join = 0;
   Item boat;                          // the one things are done to
@@ -59,6 +63,11 @@ struct Tab {
   std::shared_ptr<const mods::Shown> shown;
   bool drawn = false, flame = false;
   std::string note;
+  // The list of the screen in front: one boat in each line, up and down.
+  int first = 0, lit = -1;            // the first line seen; the one with the gold strip, -1 before the first frame
+  uint16_t list_held = 0xFFFF;
+  float repeat = 0;
+  std::optional<std::array<int, 5>> bars;  // of the boat picked in it
 };
 inline Tab& Get() { static Tab tab; return tab; }
 
@@ -67,6 +76,8 @@ inline std::string Comma(std::string t) { if (garage::Language() != 1) for (auto
 inline std::string Number(const char* form, double v) { char b[48]; std::snprintf(b, sizeof b, form, v); return Comma(b); }
 inline std::string Metres(double v) { return Number("%.1f", v); }
 inline std::string Megabytes(uint64_t bytes) { return Number("%.1f MB", double(bytes) / 1048576); }
+inline std::string Downloads(int n) { return std::to_string(n) + (n == 1 ? Tr(" download", " download", " descarga") : Tr(" downloads", " downloads", " descargas")); }
+inline std::string CategoryName(int k) { const auto& n = mods::kCategories[k].name; return Tr(n[0], n[1], n[2]); }
 inline std::string Nozzles(int n) { return std::to_string(n) + (n == 1 ? Tr(" bocal de turbo", " turbo nozzle", " boquilla de turbo") : Tr(" bocais de turbo", " turbo nozzles", " boquillas de turbo")); }
 inline std::string Short(const std::string& t, int most) {  // letters, not bytes
   if (menu_screens::Letters(t) <= most) return t;
@@ -124,6 +135,7 @@ inline void Follow(Tab& t) {
   t.zips = t.desk->Zips(&t.zips_ready);
   t.zip = std::clamp(t.zip, 0, std::max(0, int(t.zips.size()) - 1));
   t.removed = std::clamp(t.removed, 0, std::max(0, int(t.gone.size()) - 1));
+  if (t.desk->Site().State() == mods::Network::kWhole) mods::News().Look(t.offers);
   List(t);
   if (!t.desk->Busy()) Changed() = mods::Lineup(t.items) != mods::Loaded();
 }
@@ -187,6 +199,60 @@ inline void Close(Tab& t) {
   if (options::Menu().host.boats) options::Menu().host.boats(false);
 }
 
+// ---- the lists -----------------------------------------------------------------------------------------------------
+inline constexpr int kRowDots = 6, kLines = 10, kListX = 604, kListW = 612, kLineY = 234, kLineH = 36, kBarsY = 539;
+inline bool IsList(const std::string& screen) { return screen == "RwModSite" || screen == "RwModMine" || screen == "RwModZip" || screen == "RwModGone" || screen == "RwModPick" || screen == "RwModJoin"; }
+inline int Lines(const Tab& t) {
+  return int(t.screen == "RwModSite" ? t.listed.size() : t.screen == "RwModMine" ? t.items.size() : t.screen == "RwModZip" ? t.zips.size() : t.screen == "RwModGone" ? t.gone.size() : t.screen == "RwModPick" ? t.boat.about.models.size() : t.screen == "RwModJoin" ? t.joins.size() : 0);
+}
+inline int Picked(const Tab& t) {
+  if (t.screen == "RwModSite") { const auto* o = Listed(t); for (size_t k = 0; o && k < t.listed.size(); ++k) if (&t.offers[t.listed[k]] == o) return int(k); return 0; }
+  if (t.screen == "RwModMine") { const auto* i = Mine(t); return i ? int(i - t.items.data()) : 0; }
+  return t.screen == "RwModZip" ? t.zip : t.screen == "RwModGone" ? t.removed : t.screen == "RwModPick" ? t.model : t.join;
+}
+inline void Pick(Tab& t, int k) {
+  if (k < 0 || k >= Lines(t)) return;
+  if (t.screen == "RwModSite") t.site = t.offers[t.listed[size_t(k)]].id;
+  else if (t.screen == "RwModMine") t.mine = t.items[size_t(k)].file;
+  else (t.screen == "RwModZip" ? t.zip : t.screen == "RwModGone" ? t.removed : t.screen == "RwModPick" ? t.model : t.join) = k;
+}
+inline void SawPicked(const Tab& t) { if (t.screen == "RwModSite" || t.screen == "RwModOffer") if (const auto* o = Listed(t)) mods::News().Saw(o->id); }
+inline void Reveal(Tab& t) {  // the line before and the one after stay in sight
+  const int at = Picked(t);
+  if (at - 1 < t.first) t.first = at - 1;
+  if (at + 1 >= t.first + kLines) t.first = at + 2 - kLines;
+  t.first = std::clamp(t.first, 0, std::max(0, Lines(t) - kLines));
+}
+inline std::string LineName(const Tab& t, int k) {
+  const auto file = [](const std::string& path) { return path.substr(path.rfind('/') + 1); };
+  const size_t i = size_t(k);
+  return Short(t.screen == "RwModSite" ? t.offers[t.listed[i]].name : t.screen == "RwModMine" ? t.items[i].about.name.empty() ? t.items[i].file : t.items[i].about.name : t.screen == "RwModZip" ? t.zips[i].name :
+               t.screen == "RwModGone" ? t.gone[i].second.name : t.screen == "RwModPick" ? file(t.boat.about.models[i]) : t.joins[i].second, 26);
+}
+inline std::string LineNote(const Tab& t, int k) {
+  const size_t i = size_t(k);
+  if (t.screen == "RwModSite") {
+    const auto& o = t.offers[t.listed[i]];
+    const auto count = Downloads(o.downloads);
+    if (const auto* have = Have(t, o)) return (Newer(o, *have) ? Tr("Versão nova", "New version", "Versión nueva") : Tr("Instalado", "Installed", "Instalada")) + "  -  " + count;
+    return (mods::News().Is(o.id) ? Tr("Novo", "New", "Nueva") + "  -  " : std::string()) + count;
+  }
+  if (t.screen == "RwModMine") {
+    const auto& it = t.items[i];
+    const auto* o = it.about.declared ? OfferOf(t, it.about.id) : nullptr;
+    return !it.error.empty() ? Tr("Com problema", "With a problem", "Con problemas") : o && Newer(*o, it) ? Tr("Versão nova", "New version", "Versión nueva") : it.state == State::kOff ? Tr("Desativado", "Turned off", "Desactivada") :
+           it.state == State::kOther ? Tr("Outra versão", "Other version", "Otra versión") : it.state == State::kReview ? Tr("Revisar", "To review", "Revisar") : Tr("Em uso", "In use", "En uso");
+  }
+  if (t.screen == "RwModZip") return t.zips[i].paint ? Tr("Pintura", "Paint", "Pintura") : Tr("Barco", "Boat", "Lancha");
+  if (t.screen == "RwModGone") return Returns(t, t.gone[i]) ? Tr("Pode voltar", "Can come back", "Puede volver") : std::string(" ");
+  return " ";
+}
+inline std::optional<std::array<int, 5>> PickedBars(const Tab& t) {
+  if (t.screen == "RwModSite") if (const auto* o = Listed(t)) return mods::Strength(o->bars, o->hull);
+  if (t.screen == "RwModMine") if (const auto* i = Mine(t); i && i->error.empty()) return mods::Strength(i->about.plan.specs, i->shape);
+  return {};
+}
+
 // ---- rows ----------------------------------------------------------------------------------------------------------
 inline const std::vector<menu_screens::GarageRow>& Rows() {
   using garage::Wrap;
@@ -194,7 +260,6 @@ inline const std::vector<menu_screens::GarageRow>& Rows() {
   static const auto step = [](auto how) { return [how](int dir) { auto& t = Get(); std::lock_guard guard(t.lock); how(t, dir); }; };
   static const auto none = [] { return Tr("Nenhum", "None", "Ninguno"); };
   static const auto on_off = [](bool on) { return on ? Tr("Ligada", "On", "Activada") : Tr("Desligada", "Off", "Apagada"); };
-  static const auto file = [](const std::string& path) { return path.substr(path.rfind('/') + 1); };
   // A number of the picked jet: how much a step is, and between what.
   static const auto jet = [](const char* id, std::function<std::string()> title, const char* form, float by, float low, float high, float (*get)(const mods::Nozzle&), void (*set)(mods::Nozzle&, float), std::function<std::string()> help) {
     return menu_screens::GarageRow{id, title, with([=](Tab& t) { return t.jet >= 0 && t.jet < int(Jets(t).size()) ? Number(form, get(Jets(t)[size_t(t.jet)])) : std::string("-"); }), help,
@@ -212,36 +277,6 @@ inline const std::vector<menu_screens::GarageRow>& Rows() {
   static const auto up_of = [](const mods::Nozzle& n) { return std::asin(std::clamp(n.way.z, -1.f, 1.f)) * deg; };
   static const auto side_of = [](const mods::Nozzle& n) { return std::atan2(n.way.x, -n.way.y) * deg; };
   static const std::vector<menu_screens::GarageRow> rows = {
-    {"b_mine", [] { return Tr("Barco", "Boat", "Lancha"); }, with([](Tab& t) { const auto* i = Mine(t); return i ? Short(i->about.name, 20) : none(); }),
-     with([](Tab& t) { const auto* i = Mine(t); return i ? Place(int(i - t.items.data()), t.items.size()) + ".  " + Tr("Esquerda e direita trocam de barco.", "Left and right change the boat.", "Izquierda y derecha cambian de lancha.") : Tr("Pegue barcos em Barcos da comunidade ou instale um ZIP.", "Get boats in Community boats or install a ZIP.", "Consigue lanchas en Lanchas de la comunidad o instala un ZIP."); }),
-     step([](Tab& t, int dir) { if (const auto* i = Mine(t)) t.mine = t.items[size_t(Wrap(int(i - t.items.data()) + dir, int(t.items.size())))].file; })},
-    {"b_site", [] { return Tr("Barco", "Boat", "Lancha"); }, with([](Tab& t) { const auto* o = Listed(t); return o ? Short(o->name, 20) : none(); }),
-     with([](Tab& t) {
-       const auto* o = Listed(t);
-       for (size_t k = 0; o && k < t.listed.size(); ++k) if (t.offers[t.listed[k]].id == o->id) return Place(int(k), t.listed.size()) + ".  " + Tr("Esquerda e direita trocam de barco.", "Left and right change the boat.", "Izquierda y derecha cambian de lancha.");
-       return Tr("Nenhum barco nesta lista.", "No boat in this list.", "Ninguna lancha en esta lista."); }),
-     step([](Tab& t, int dir) {
-       const auto* o = Listed(t);
-       for (size_t k = 0; o && k < t.listed.size(); ++k) if (t.offers[t.listed[k]].id == o->id) { t.site = t.offers[t.listed[size_t(Wrap(int(k) + dir, int(t.listed.size())))]].id; break; }
-     })},
-    {"b_kind", [] { return Tr("Categoria", "Category", "Categoría"); }, with([](Tab& t) { return t.kind < 0 ? Tr("Todas", "All", "Todas") : std::string(mods::kCategories[t.kind].name[garage::Language()]); }),
-     [] { return Tr("Em que o barco foi inspirado. Só aparecem as que têm barco.", "What inspired the boat. Only the ones with a boat are here.", "En qué se inspira la lancha. Solo aparecen las que tienen lancha."); },
-     step([](Tab& t, int dir) { do t.kind = Wrap(t.kind + 1 + dir, mods::kCategoryCount + 1) - 1; while (!Kinds(t, t.kind)); List(t); })},
-    {"b_best", [] { return Tr("Melhores notas", "Best rated", "Mejor valoradas"); }, with([](Tab& t) { return t.best ? Tr("Sim", "Yes", "Sí") : Tr("Não", "No", "No"); }),
-     [] { return Tr("Sim: as melhores notas primeiro. Não: os mais novos primeiro.", "Yes: best rated first. No: newest first.", "Sí: las mejores notas primero. No: las más nuevas primero."); },
-     step([](Tab& t, int) { t.best = !t.best; mods::Order(t.offers, t.best); List(t); t.site = t.listed.empty() ? std::string() : t.offers[t.listed.front()].id; })},
-    {"b_zip", [] { return Tr("Arquivo", "File", "Archivo"); }, with([](Tab& t) { return !t.zips_ready ? Tr("Procurando...", "Looking...", "Buscando...") : t.zips.empty() ? none() : Short(t.zips[size_t(t.zip)].name, 20); }),
-     with([](Tab& t) { return t.zips.empty() ? Tr("Ponha o ZIP em Downloads, na área de trabalho ou ao lado do jogo.", "Put the ZIP in Downloads, on the desktop or beside the game.", "Pon el ZIP en Descargas, en el escritorio o junto al juego.") : Place(t.zip, t.zips.size()) + ".  " + Tr("Os mais novos vêm primeiro.", "The newest come first.", "Los más nuevos van primero."); }),
-     step([](Tab& t, int dir) { t.zip = Wrap(t.zip + dir, int(t.zips.size())); })},
-    {"b_gone", [] { return Tr("Barco", "Boat", "Lancha"); }, with([](Tab& t) { return t.gone.empty() ? none() : Short(t.gone[size_t(t.removed)].second.name, 20); }),
-     with([](Tab& t) { return t.gone.empty() ? Tr("Os barcos que você tirar da seleção ficam nesta lista.", "The boats you take out of the selection stay in this list.", "Las lanchas que quites de la selección quedan en esta lista.") : Place(t.removed, t.gone.size()) + ".  " + Tr("Esquerda e direita trocam de barco.", "Left and right change the boat.", "Izquierda y derecha cambian de lancha."); }),
-     step([](Tab& t, int dir) { t.removed = Wrap(t.removed + dir, int(t.gone.size())); })},
-    {"b_model", [] { return Tr("Modelo", "Model", "Modelo"); }, with([](Tab& t) { return t.boat.about.models.empty() ? none() : Short(file(t.boat.about.models[size_t(t.model)]), 20); }),
-     with([](Tab& t) { return Place(t.model, t.boat.about.models.size()) + ".  " + Tr("Este ZIP traz mais de um modelo.", "This ZIP brings more than one model.", "Este ZIP trae más de un modelo."); }),
-     step([](Tab& t, int dir) { t.model = Wrap(t.model + dir, int(t.boat.about.models.size())); })},
-    {"b_join", [] { return Tr("Barco", "Boat", "Lancha"); }, with([](Tab& t) { return t.joins.empty() ? none() : Short(t.joins[size_t(t.join)].second, 20); }),
-     [] { return Tr("Nome, pintura, melhorias e pontos deste barco passam para a versão nova.", "Name, paint, upgrades and points of this boat go to the new version.", "Nombre, pintura, mejoras y puntos de esta lancha pasan a la versión nueva."); },
-     step([](Tab& t, int dir) { t.join = Wrap(t.join + dir, int(t.joins.size())); })},
     // The workshop: the boat.
     {"b_turn", [] { return Tr("Frente", "Front", "Frente"); }, with([](Tab& t) { return std::to_string((t.plan.turn >= 0 ? t.plan.turn : t.report.turn) * 90) + "°"; }),
      [] { return Tr("Gira o barco de 90 em 90 graus, se a proa estiver errada.", "Turns the boat 90 degrees at a time, if the bow is wrong.", "Gira la lancha de 90 en 90 grados, si la proa está mal."); },
@@ -332,9 +367,11 @@ inline std::string Facts(const Tab& t, const Offer& o) {
   std::string text = Tr("Versão ", "Version ", "Versión ") + o.version;
   if (!o.author.empty()) text += "  -  " + Short(o.author, 28); else if (!o.community) text += Tr("  -  oficial", "  -  official", "  -  oficial");
   if (o.bytes) text += "  -  " + Megabytes(o.bytes);
-  std::string more = mods::kCategories[o.category].name[garage::Language()];
+  if (o.downloads) text += "  -  " + Downloads(o.downloads);
+  std::string more = CategoryName(o.category);
   const auto add = [&](const std::string& s) { more += (more.empty() ? "" : "  -  ") + s; };
-  if (!o.hull.empty()) add(Short(o.hull, 24));
+  // The site says the hull in Portuguese.
+  if (!o.hull.empty()) add(mods::HullName(o.hull, garage::Language()));
   if (o.length > 0) add(Metres(o.length) + " x " + Metres(o.width) + " m");
   if (o.jets) add(Nozzles(o.jets));
   if (o.skins > 1) add(mods::SkinsLine(o.skins, o.paid, o.tiers, garage::Language()));
@@ -342,11 +379,25 @@ inline std::string Facts(const Tab& t, const Offer& o) {
   if (o.votes) text += Tr("Nota ", "Rated ", "Nota ") + Metres(o.rating) + Tr(" de 5", " of 5", " de 5") + " (" + std::to_string(o.votes) + (o.votes == 1 ? Tr(" voto", " vote", " voto") : Tr(" votos", " votes", " votos")) + ")\n";
   return text + Brief(o.description, 60);
 }
+// Two lines: the bars are under them. All of it is in the screen of the options.
+inline std::string Short2(const std::string& text) {
+  const auto first = text.find('\n'), second = first == text.npos ? first : text.find('\n', first + 1);
+  std::string out = text.substr(0, second);
+  // Each in one line: what comes last, which the screen of the boat also says, goes first.
+  constexpr float most = (kW - 16) / (2.65f * 7.2f);
+  for (size_t at = 0; at != out.npos; at = out.find('\n', at), at += at != out.npos)
+    for (size_t end; end = std::min(out.find('\n', at), out.size()), letters::Wide(out.substr(at, end - at), false) > most;) {
+      const auto cut = out.rfind("  -  ", end);
+      if (cut == out.npos || cut <= at) break;
+      out.erase(cut, end - cut);
+    }
+  return out;
+}
 // The line over the footer: what is being done, or what is worth knowing.
 inline std::string Line(const Tab& t) {
   if (const auto s = t.desk->Status(); !s.empty()) return s;
   if (t.screen == "RwModFix" || t.screen == "RwModJets" || t.screen == "RwModView") return " ";
-  if (t.screen == "RwModSite" || t.screen == "RwMods") {
+  if (t.screen == "RwModSite" || t.screen == "RwModOffer" || t.screen == "RwMods") {
     const auto n = t.desk->Site().State();
     if (n == mods::Network::kAsking) return Tr("Procurando barcos no site...", "Looking for boats on the site...", "Buscando lanchas en el sitio...");
     if (n == mods::Network::kOffline) return Tr("Sem conexão com o site. Os barcos instalados continuam funcionando.", "No connection to the site. The installed boats keep working.", "Sin conexión con el sitio. Las lanchas instaladas siguen funcionando.");
@@ -358,12 +409,34 @@ inline std::string Words(std::string id) {
   if (const auto dot = id.find('.'); dot != id.npos) id.resize(dot);
   auto& t = Get();
   std::lock_guard guard(t.lock);
-  if (id == "t") return "Mods";
+  if (id == "t") return Tr("Mods", "Mods", "Mods");
   if (id == "t_i") return Tr("Instale, atualize e configure barcos novos, tudo com o controle.", "Install, update and set up new boats, all with the pad.", "Instala, actualiza y configura lanchas nuevas, todo con el mando.");
   if (!t.desk) return " ";
   const auto* mine = Mine(t);
   const auto* offer = Listed(t);
   if (id == "line") return Line(t);
+  // A line of a list: q<line><n: name, v: note><o: with the strip, f: without>.
+  if (id.size() == 4 && id[0] == 'q' && id[1] >= '0' && id[1] <= '9') {
+    const int k = t.first + id[1] - '0';
+    if (!IsList(t.screen) || k >= Lines(t) || (k == Picked(t)) != (id[3] == 'o')) return " ";
+    return id[2] == 'n' ? LineName(t, k) : LineNote(t, k);
+  }
+  if (id == "q_head") {
+    if (t.screen == "RwModSite") return "<  " + (t.kind < 0 ? Tr("Todas", "All", "Todas") : CategoryName(t.kind)) + "  >   " + (t.best ? Tr("Melhores notas", "Best rated", "Mejor valoradas") : Tr("Mais baixados", "Most downloaded", "Más descargadas"));
+    return t.screen == "RwModZip" && !t.zips_ready ? Tr("Procurando...", "Looking...", "Buscando...") : " ";
+  }
+  if (id == "q_count") return Lines(t) ? Place(Picked(t), size_t(Lines(t))) : " ";
+  if (id == "q_i") return Tr("Cima e baixo: outro barco.  LB e RB: uma página.", "Up and down: another boat.  LB and RB: a page.", "Arriba y abajo: otra lancha.  LB y RB: una página.");
+  if (id == "q_site_i") return Tr("Cima e baixo: outro barco.  Lados: categoria.  LB e RB: uma página.", "Up and down: another boat.  Sides: category.  LB and RB: a page.", "Arriba y abajo: otra lancha.  Lados: categoría.  LB y RB: una página.");
+  if (id == "q_join_i") return Tr("Nome, pintura, melhorias e pontos deste barco passam para a versão nova.", "Name, paint, upgrades and points of this boat go to the new version.", "Nombre, pintura, mejoras y puntos de esta lancha pasan a la versión nueva.");
+  if (id == "find_x") return t.search.empty() ? Tr("PROCURAR", "SEARCH", "BUSCAR") : Short(t.search, 10);
+  if (id == "best_x") return Tr("ORDEM", "ORDER", "ORDEN");
+  if (id == "seek_x") return Tr("PROCURAR DE NOVO", "LOOK AGAIN", "BUSCAR DE NUEVO");
+  if (id == "take_x") return Tr("INSTALAR", "INSTALL", "INSTALAR");
+  if (id == "bring_x") return Tr("BAIXAR DE NOVO", "DOWNLOAD AGAIN", "DESCARGAR");
+  if (id == "wipe_x") return Tr("APAGAR TUDO", "DELETE ALL", "BORRAR TODO");
+  if (id == "this_x") return Tr("USAR ESTE", "USE THIS", "USAR ESTE");
+  if (id.size() == 2 && id[0] == 'v' && id[1] >= '0' && id[1] <= '4') return PickedBars(t) ? Tr(mods::BarName(id[1] - '0', 0), mods::BarName(id[1] - '0', 1), mods::BarName(id[1] - '0', 2)) : std::string(" ");
   // The pages.
   if (id == "mine") return Tr("Barcos instalados", "Installed boats", "Lanchas instaladas") + " (" + std::to_string(t.items.size()) + ")";
   if (id == "mine_t") return Tr("Barcos instalados", "Installed boats", "Lanchas instaladas");
@@ -371,6 +444,8 @@ inline std::string Words(std::string id) {
   if (id == "site") return Tr("Barcos da comunidade", "Community boats", "Lanchas de la comunidad");
   if (id == "site_t") return Tr("Barcos da comunidade", "Community boats", "De la comunidad");  // the title: the whole of it ran over the logo
   if (id == "site_i") return Tr("Veja e instale os barcos publicados no site.", "See and install the boats published on the site.", "Mira e instala las lanchas publicadas en el sitio.");
+  if (id == "ask") return Tr("Pedidos de barcos", "Boat requests", "Pedidos de lanchas");
+  if (id == "ask_i") return Tr("Abre no site os pedidos: peça um barco ou faça o que alguém pediu.", "Opens the requests on the site: ask for a boat or make one somebody asked for.", "Abre los pedidos en el sitio: pide una lancha o haz la que alguien pidió.");
   if (id == "zip") return Tr("Instalar ZIP", "Install a ZIP", "Instalar ZIP");
   if (id == "zip_i") return Tr("Barcos e pinturas em ZIP que já estão no seu aparelho.", "Boats and paints in ZIPs that are on your device.", "Lanchas y pinturas en ZIP que ya están en tu dispositivo.");
   if (id == "gone") return Tr("Removidos", "Removed", "Quitadas") + " (" + std::to_string(t.gone.size()) + ")";
@@ -394,6 +469,8 @@ inline std::string Words(std::string id) {
   if (id == "options_x") return Tr("OPÇÕES", "OPTIONS", "OPCIONES");
   if (id == "my_name") return mine ? mine->about.name : Tr("Nenhum barco instalado", "No boat installed", "Ninguna lancha instalada");
   if (id == "my_state") return mine ? Standing(*mine) : " ";
+  if (id == "my_short") return mine ? mine->error.empty() ? Short2(Facts(t, *mine)) : Facts(t, *mine) : mods_tab::Words("my_facts");
+  if (id == "o_short") return offer ? Short2(Facts(t, *offer)) : " ";
   if (id == "my_facts") return mine ? Facts(t, *mine) : Tr("Pegue barcos prontos em Barcos da comunidade ou instale um ZIP.", "Get ready boats in Community boats or install a ZIP.", "Consigue lanchas listas en Lanchas de la comunidad o instala un ZIP.");
   if (id == "b_name") return t.boat.about.name;
   if (id == "b_state") return Standing(t.boat);
@@ -444,6 +521,13 @@ inline std::string Words(std::string id) {
     if (i && !Newer(*offer, *i) && !t.desk->Downloading()) return mods_tab::Words("drop_i");
     return Tr("Baixa e prepara o barco. Você pode continuar olhando os outros.", "Downloads and makes the boat ready. You can go on looking at the others.", "Descarga y prepara la lancha. Puedes seguir mirando las otras.");
   }
+  if (id == "rate") return Tr("Avaliar", "Rate", "Valorar");
+  if (id == "rate_i") return Tr("Dê de 1 a 5 estrelas. Não precisa de conta.", "Give 1 to 5 stars. No account is needed.", "Da de 1 a 5 estrellas. No hace falta cuenta.");
+  if (id == "rate_mine") { const int n = offer ? t.desk->Stars().Stars(offer->id) : 0; return n ? Tr("Sua nota: ", "Your rating: ", "Tu nota: ") + std::to_string(n) + Tr(" de ", " of ", " de ") + "5" : Tr("Dê sua nota", "Give your rating", "Da tu nota"); }
+  if (id == "star0") return Tr("Retirar nota", "Remove rating", "Quitar nota");
+  if (id == "star0_i") return Tr("Tira a nota que você deu a este barco.", "Takes back the rating you gave this boat.", "Quita la nota que le diste a este barco.");
+  if (id.size() == 5 && id.starts_with("star")) return std::string(1, id[4]) + (id[4] == '1' ? Tr(" estrela", " star", " estrella") : Tr(" estrelas", " stars", " estrellas"));
+  if (id.size() == 7 && id.starts_with("star")) return mods_tab::Words("rate_i");
   if (id == "see") return Tr("Ver em 3D", "See in 3D", "Ver en 3D");
   if (id == "see_i") return Tr("Gire o barco e veja com e sem o turbo.", "Turn the boat and see it with and without the turbo.", "Gira la lancha y mírala con y sin el turbo.");
   if (id == "see_facts") {
@@ -530,14 +614,17 @@ class Frame : public rex::ui::ImGuiDialog {
     std::shared_ptr<const mods::Shown> shown;
     mods::Desk::Picture picture;
     std::string note;
-    bool flame, adding, wide;
-    int jet;
+    bool flame, adding, wide, list, bare;
+    int jet, first = 0, lines = 0;
+    std::optional<std::array<int, 5>> bars;
     float cx, cy;
     {
       auto& t = Get();
       std::lock_guard guard(t.lock);
       if (!t.drawn) return;
       shown = t.shown; picture = t.picture; note = t.note; flame = t.flame; adding = t.adding; jet = t.jet; cx = t.cx; cy = t.cy; wide = t.screen == "RwModView";
+      list = IsList(t.screen); bare = t.screen == "RwModZip" || t.screen == "RwModGone";
+      if (list) first = t.first, lines = Lines(t), bars = t.bars;
     }
     if (shown) picture = {shown, &shown->image};
     if (picture != last_) {
@@ -548,19 +635,27 @@ class Frame : public rex::ui::ImGuiDialog {
     const ImVec2 at((io.DisplaySize.x - across) / 2 + kX * k, (io.DisplaySize.y - down) / 2 + (wide ? kWideY : kY) * down / 720), to(at.x + (wide ? kWideW : kW) * k, at.y + (wide ? kWideH : kH) * down / 720);
     const float w = to.x - at.x, h = to.y - at.y;
     auto* draw = ImGui::GetBackgroundDrawList();
-    draw->AddRectFilled(at, to, IM_COL32(10, 28, 48, 255));
-    if (texture_) {
+    const bool plain = bare;
+    if (!plain) draw->AddRectFilled(at, to, IM_COL32(10, 28, 48, 255));
+    if (texture_ && !plain) {
       const float have = float(picture->width) / float(picture->height), want = w / h, cut = have > want ? (1 - want / have) / 2 : 0, trim = have < want ? (1 - have / want) / 2 : 0;
       draw->AddImage(reinterpret_cast<ImTextureID>(texture_.get()), at, to, ImVec2(cut, trim), ImVec2(1 - cut, 1 - trim));
       if (shown) mods::DrawJets(draw, *shown, at, w, h, wide ? -2 : jet, flame, k);
     }
-    draw->AddRect(at, to, IM_COL32(214, 224, 234, 255), 0, 0, 2 * k);
+    if (!plain) draw->AddRect(at, to, IM_COL32(214, 224, 234, 255), 0, 0, 2 * k);
     if (adding) {
       const ImVec2 c(at.x + cx * w, at.y + cy * h);
       for (const auto& [color, wide] : {std::pair{IM_COL32(0, 0, 0, 200), 4 * k}, {IM_COL32(255, 214, 70, 255), 2 * k}}) {
         draw->AddCircle(c, 13 * k, color, 32, wide);
         for (const auto& [x, y] : {std::pair{1.f, 0.f}, {-1.f, 0.f}, {0.f, 1.f}, {0.f, -1.f}}) draw->AddLine(ImVec2(c.x + x * 7 * k, c.y + y * 7 * k), ImVec2(c.x + x * 20 * k, c.y + y * 20 * k), color, wide);
       }
+    }
+    const auto spot = [&](float x, float y) { return ImVec2((io.DisplaySize.x - across) / 2 + x * k, (io.DisplaySize.y - down) / 2 + y * down / 720); };
+    if (bars) for (int i = 0; i < 5; ++i) mods::DrawBar(draw, spot(float(kX + 116 + i / 3 * 262), float(kBarsY + 4 + i % 3 * 17)), 13 * k, 10 * down / 720, (*bars)[size_t(i)]);
+    if (list && lines > kLines) {  // where the list is
+      const float top = float(kLineY), high = float(kLines * kLineH - 4), thumb = std::max(28.f, high * kLines / float(lines)), y = top + (high - thumb) * float(first) / float(lines - kLines);
+      draw->AddRectFilled(spot(kListX + kListW - 16, top), spot(kListX + kListW - 10, top + high), IM_COL32(8, 30, 56, 190));
+      draw->AddRectFilled(spot(kListX + kListW - 16, y), spot(kListX + kListW - 10, y + thumb), IM_COL32(255, 206, 44, 255));
     }
     if (!note.empty()) {
       const float size = 17 * k;
@@ -605,6 +700,33 @@ inline void ModButtons(Tree& t, const std::vector<std::pair<std::string, std::st
   for (const auto& [text, command] : list) all.push_back({"B_" + text, "Rwb_" + text, "Rwb_" + text + "_i", "", "m:" + command});
   GarageButtonsOn(t, all, y, chain, x, step);
 }
+// The list: its panel, its lines and the gold strip of the picked one (ModsFrame moves it).
+inline void ModList(Tree& t, const char* help) {
+  using namespace mods_tab;
+  Picture(t, "List", "Rows", art::Panel(float(kListW), 408), kListX, kY - 12, kListW, 408, 2);
+  Line(t, "List", "Head", "Rwb_q_head", "RwGain", kListX + 20, kY - 8, 400, 30);
+  Line(t, "List", "Count", "Rwb_q_count", "RwCardOffText", kListX + kListW - 192, kY - 8, 170, 30, "right");
+  for (int i = 0; i < kLines; ++i) {
+    const auto k = std::to_string(i);
+    const int y = kLineY + i * kLineH;
+    Picture(t, "List", "On" + k, art::LetterKey(float(kListW - 34), float(kLineH - 3), 12, 2), kListX + 10, y, kListW - 34, kLineH - 3, 0, false);
+    for (const auto& [end, name, note] : {std::tuple{"o", "RwCardOn", "RwCardOnText"}, {"f", "RwCardOff", "RwCardOffText"}}) {
+      Line(t, "List", "N" + k + end, "Rwb_q" + k + "n" + end, name, kListX + 32, y + 2, 340, 30);
+      Line(t, "List", "V" + k + end, "Rwb_q" + k + "v" + end, note, kListX + kListW - 276, y + 2, 230, 30, "right");
+    }
+    for (const char* what : {"Show", "Hide"}) {
+      const auto event = "RwLine" + k + what;
+      t.Add("Events", event, "AkUIEventEntity", {{"Event", T(event)}});
+      t.Connect("Events/" + event, "Trigger", "List/On" + k, what);
+    }
+    if (t.name == "RwModSite") DotSteps(t, "List", "New" + k, kListX + 9, y + 5, -7, kRowDots);
+  }
+  t.Add("Actions", "Info", "AkSetInfoStringUIAction", {{"Info String ID", T(std::string("Rwb_") + help)}});
+  t.Connect("Events/Enter", "Trigger", "Actions/Info", "Trigger");
+}
+inline void ModBars(Tree& t) {
+  for (int i = 0; i < 5; ++i) Line(t, "List", "Bar" + std::to_string(i), "Rwb_v" + std::to_string(i), "RwCardOffText", mods_tab::kX + 6 + i / 3 * 262, mods_tab::kBarsY + i % 3 * 17, 108, 18);
+}
 inline std::optional<Tree> ModScreen(std::string_view name) {
   if (!name.starts_with("RwMod")) return {};
   auto& tab = mods_tab::Get();
@@ -616,8 +738,9 @@ inline std::optional<Tree> ModScreen(std::string_view name) {
   if (id == "RwMods") {
     auto t = ModPage(id, "Rwb_t", "Rwt_title", {accept, back});
     y = 189;
-    ModButtons(t, {{"mine", "go:RwModMine"}, {"site", "go:RwModSite"}, {"zip", "go:RwModZip"}, {"gone", "go:RwModGone"}, {"folder", "folder"}, {"restart", "restart"}}, y, chain, 756, 40);
+    ModButtons(t, {{"mine", "go:RwModMine"}, {"site", "go:RwModSite"}, {"ask", "ask"}, {"zip", "go:RwModZip"}, {"gone", "go:RwModGone"}, {"folder", "folder"}, {"restart", "restart"}}, y, chain, 756, 40);
     Chain(t, chain);
+    NewsDot(t, 2, "Buttons/B_site", "Events/Enter", 229);
     for (const char* s : {"RwModMine", "RwModSite", "RwModZip", "RwModGone"}) Goes(t, s);
     Asks(t, "RwAskRestart", "Rwb_restart_q", "m:restart_yes"); Asks(t, "RwAskLeave", "Rwb_restart_q", "m:restart_yes"); Asks(t, "RwAskStop", "Rwb_stop_q", "m:close");
     Command(t, "Later", "m:close");
@@ -629,11 +752,10 @@ inline std::optional<Tree> ModScreen(std::string_view name) {
   }
   if (id == "RwModMine") {
     auto t = ModPage(id, "Rwb_mine_t", "Rwb_t", {{"Rwb_options_x", "ButtonAccept"}, back});
-    GarageRowsOn(t, {"b_mine"}, y, chain);
-    Chain(t, chain);
+    ModList(t, "q_i");
     On(t, "PadA", "m:boat");
     Goes(t, "RwModBoat");
-    ModCard(t, "my_name", "my_state", "my_facts");
+    ModCard(t, "my_name", "my_state", "my_short"); ModBars(t);
     return t;
   }
   if (id == "RwModBoat") {
@@ -659,29 +781,50 @@ inline std::optional<Tree> ModScreen(std::string_view name) {
     ModCard(t, "b_name", "b_state", "b_facts");
     return t;
   }
-  if (id == "RwModPick" || id == "RwModJoin" || id == "RwModGone") {
-    const bool pick = id == "RwModPick", gone = id == "RwModGone";
-    auto t = ModPage(id, pick ? "Rwb_pick_t" : gone ? "Rwb_gone_t" : "Rwb_join", "Rwb_t", {accept, back});
-    GarageRowsOn(t, {pick ? "b_model" : gone ? "b_gone" : "b_join"}, y, chain);
-    y += 10;
-    ModButtons(t, {pick ? std::pair{"pick", "pick"} : gone ? std::pair{"bring", "bring"} : std::pair{"join_do", "join"}}, y, chain);
-    if (gone) { ModButtons(t, {{"d_all", "ask:RwAskWipe"}}, y, chain); Asks(t, "RwAskWipe", "Rwb_d_all_q", "m:wipe"); }
-    Chain(t, chain);
-    if (gone) {
-      Picture(t, "List", "Back", art::Panel(452, 190), 76, 196, 452, 190, 2);
-      Line(t, "List", "Name", "Rwb_g_name", "RwCardOff", 100, 212, 404, 28);
-      Line(t, "List", "Facts", "Rwb_g_facts", "RwCardOffText", 100, 246, 404, 130, "left", true);
-    } else ModCard(t, pick ? "pick_name" : "b_name", nullptr, pick ? "b_name" : "b_facts");
+  if (id == "RwModPick" || id == "RwModJoin") {
+    const bool pick = id == "RwModPick";
+    auto t = ModPage(id, pick ? "Rwb_pick_t" : "Rwb_join", "Rwb_t", {{"Rwb_this_x", "ButtonAccept"}, back});
+    ModList(t, pick ? "pick_i" : "q_join_i");
+    On(t, "PadA", pick ? "m:pick" : "m:join");
+    ModCard(t, pick ? "pick_name" : "b_name", nullptr, pick ? "b_name" : "b_facts");
+    return t;
+  }
+  if (id == "RwModGone") {
+    auto t = ModPage(id, "Rwb_gone_t", "Rwb_t", {{"Rwb_bring_x", "ButtonAccept"}, {"Rwb_wipe_x", "Button_X"}, back});
+    ModList(t, "bring_i");
+    On(t, "PadA", "m:bring"); On(t, "PadX", "m:ask:RwAskWipe");
+    Asks(t, "RwAskWipe", "Rwb_d_all_q", "m:wipe");
+    Picture(t, "List", "Back", art::Panel(452, 190), 76, 196, 452, 190, 2);
+    Line(t, "List", "Name", "Rwb_g_name", "RwCardOff", 100, 212, 404, 28);
+    Line(t, "List", "Facts", "Rwb_g_facts", "RwCardOffText", 100, 246, 404, 130, "left", true);
     return t;
   }
   if (id == "RwModSite") {
+    auto t = ModPage(id, "Rwb_site_t", "Rwb_t", {{"Rwb_options_x", "ButtonAccept"}, {"Rwb_find_x", "Button_X"}, {"Rwb_best_x", "Button_Y"}, back});
+    ModList(t, "q_site_i");
+    On(t, "PadA", "m:offer"); On(t, "PadX", "m:find"); On(t, "PadY", "m:best");
+    for (const char* s : {"RwModSearch", "RwModOffer"}) Goes(t, s);
+    ModCard(t, "o_name", "o_state", "o_short"); ModBars(t);
+    return t;
+  }
+  if (id == "RwModOffer") {  // what can be done with a boat of the site
     auto t = ModPage(id, "Rwb_site_t", "Rwb_t", {accept, back});
-    GarageRowsOn(t, {"b_site", "b_kind", "b_best"}, y, chain, 38);
-    y += 6;
-    ModButtons(t, {{"get", "get"}, {"see", "see_site"}, {"view", "view"}, {"find", "find"}}, y, chain, 910, 38);
+    std::vector<std::pair<std::string, std::string>> list{{"get", "get"}, {"see", "see_site"}, {"rate", "go:RwModRate"}, {"view", "view"}};
+    if (const auto* o = mods_tab::Listed(tab); o && !o->community) list.erase(list.begin() + 2);  // the site takes stars of the others only
+    ModButtons(t, list, y, chain, 756, 40);
     Chain(t, chain);
-    for (const char* s : {"RwModSearch", "RwModView", "RwModDrop"}) Goes(t, s);
+    for (const char* s : {"RwModView", "RwModDrop", "RwModRate"}) Goes(t, s);
     ModCard(t, "o_name", "o_state", "o_facts");
+    return t;
+  }
+  if (id == "RwModRate") {  // the stars of the player, without an account
+    auto t = ModPage(id, "Rwb_rate", "Rwb_site_t", {accept, back});
+    std::vector<std::pair<std::string, std::string>> list;
+    for (const char* n : {"5", "4", "3", "2", "1"}) list.push_back({std::string("star") + n, std::string("star") + n});
+    if (tab.desk) if (const auto* o = mods_tab::Listed(tab); o && tab.desk->Stars().Stars(o->id)) list.push_back({"star0", "star0"});
+    ModButtons(t, list, y, chain, 756, 40);
+    Chain(t, chain);
+    ModCard(t, "o_name", "rate_mine", "o_facts");
     return t;
   }
   if (id == "RwModDrop") {
@@ -700,11 +843,9 @@ inline std::optional<Tree> ModScreen(std::string_view name) {
     return t;
   }
   if (id == "RwModZip") {
-    auto t = ModPage(id, "Rwb_zip", "Rwb_t", {accept, back});
-    GarageRowsOn(t, {"b_zip"}, y, chain);
-    y += 10;
-    ModButtons(t, {{"take", "take"}, {"seek", "seek"}}, y, chain);
-    Chain(t, chain);
+    auto t = ModPage(id, "Rwb_zip", "Rwb_t", {{"Rwb_take_x", "ButtonAccept"}, {"Rwb_seek_x", "Button_X"}, back});
+    ModList(t, "take_i");
+    On(t, "PadA", "m:take"); On(t, "PadX", "m:seek");
     Goes(t, "RwModPaint");
     Picture(t, "List", "Back", art::Panel(452, 190), 76, 196, 452, 190, 2);
     Line(t, "List", "Name", "Rwb_z_name", "RwCardOff", 100, 212, 404, 28);
@@ -804,7 +945,8 @@ inline void ModsRun(const PPCContext& ctx, uint8_t* base, const std::string& c) 
   auto& desk = *t.desk;
   if (c.starts_with("in:")) {
     t.screen = c.substr(3);
-    t.front = Front(); t.quiet = 0; t.leaving = false; t.held = 0xFFFF;
+    t.dots.fill(99); t.front = Front(); t.quiet = 0; t.leaving = false; t.held = 0xFFFF;
+    t.lit = -1; t.list_held = 0xFFFF; t.bars.reset();
     t.picture.reset(); t.note.clear();
     if (t.until == t.screen) t.until.clear();
     const bool typing = t.screen == "RwModSearch";
@@ -815,6 +957,7 @@ inline void ModsRun(const PPCContext& ctx, uint8_t* base, const std::string& c) 
     if (t.screen == "RwModZip") desk.FindZips(ZipPlaces());
     if (t.screen == "RwModSite" && desk.Site().State() == mods::Network::kOffline) desk.Site().Refresh();
     Follow(t);
+    if (IsList(t.screen)) Reveal(t);
     return;
   }
   const auto busy = [&] {
@@ -840,12 +983,18 @@ inline void ModsRun(const PPCContext& ctx, uint8_t* base, const std::string& c) 
     return ModPop(ctx, base);
   }
   if (c == "close") { ModPop(ctx, base); return Close(t); }
+  if (c == "ask:RwAskWipe" && t.screen == "RwModGone" && t.gone.empty()) return;
   if (c.starts_with("ask:")) { if (!busy()) ModEmit(ctx, base, c.substr(4)); return; }
   if (c.starts_with("go:")) {
     const auto to = c.substr(3);
     if (to == "RwModSite" && !Site(t)) return ModTell(ctx, base, Tr("O endereço do site está desligado nas opções.", "The address of the site is turned off in the options.", "La dirección del sitio está desactivada en las opciones."));
     if (to == "RwModFix" && busy()) return;
+    if (to == "RwModSite") for (const auto k : t.listed) if (mods::News().Is(t.offers[k].id)) { t.site = t.offers[k].id; break; }  // straight to the new one
     return ModGo(ctx, base, to);
+  }
+  if (c == "ask") {
+    const std::string catalog = REXCVAR_GET(ht_mod_catalog), site = catalog.empty() ? mods::kCatalog : catalog;  // the page beside the list of boats
+    return ModOpenUrl(ctx, base, site.substr(0, site.rfind('/')) + "/#pedidos");
   }
   if (c == "folder") { if (const auto why = store.Prepare(); !why.empty()) return ModTell(ctx, base, mods::Reason(why, garage::Language())); return ModOpenUrl(ctx, base, photo::FolderUrl(store.Folder())); }
   if (c == "restart") { if (busy()) return; return Changed() ? ModEmit(ctx, base, "RwAskRestart") : Say(ctx, base, mods_tab::Words("restart_i")); }
@@ -896,13 +1045,16 @@ inline void ModsRun(const PPCContext& ctx, uint8_t* base, const std::string& c) 
   if (c == "see_skin") { if (const auto names = t.bench ? t.bench->Looks() : std::vector<std::string>(); names.size() > 1) t.look.skin = (t.look.skin + 1) % int(names.size()); return; }
   // The site.
   const auto* offer = Listed(t);
+  if (c == "offer") return offer ? ModGo(ctx, base, "RwModOffer") : ModTell(ctx, base, mods_tab::Words("o_name"));
+  if (c == "best") { t.best = !t.best; mods::Order(t.offers, t.best); List(t); t.site = t.listed.empty() ? std::string() : t.offers[t.listed.front()].id; return Reveal(t); }
   if (c == "find") return ModGo(ctx, base, "RwModSearch");
   if (c == "get") {
     if (desk.Downloading()) return desk.Cancel();
     if (!offer || busy()) return;
-    if (const auto* i = Have(t, *offer); i && !Newer(*offer, *i)) { t.boat = *i; t.from = t.screen; return ModGo(ctx, base, "RwModDrop"); }
+    if (const auto* i = Have(t, *offer); i && !Newer(*offer, *i)) { t.boat = *i; t.from = "RwModSite"; return ModGo(ctx, base, "RwModDrop"); }
     if (!offer->fresh || !offer->Whole()) return ModTell(ctx, base, Tr("Sem conexão com o site agora. Saia de Mods e entre de novo para tentar outra vez.", "No connection to the site now. Leave Mods and come in again to retry.", "Sin conexión con el sitio ahora. Sal de Mods y vuelve a entrar para reintentar."));
-    return desk.Install(*offer);
+    desk.Install(*offer);
+    return ModPop(ctx, base);  // to the list: another one may be looked at meanwhile
   }
   if (c == "see_site") {
     if (!offer || busy()) return;
@@ -911,6 +1063,14 @@ inline void ModsRun(const PPCContext& ctx, uint8_t* base, const std::string& c) 
     t.boat = {}; t.boat.about.name = offer->name; t.peek = offer->id; t.report = {};
     desk.Peek(*offer);
     return ModGo(ctx, base, "RwModView");
+  }
+  if (c.starts_with("star") && c.size() == 5) {
+    if (!offer || desk.Stars().Busy()) return;
+    if (!offer->fresh) return ModTell(ctx, base, Tr("Sem conexão com o site agora. Saia de Mods e entre de novo para tentar outra vez.", "No connection to the site now. Leave Mods and come in again to retry.", "Sin conexión con el sitio ahora. Sal de Mods y entra de nuevo para reintentar."));
+    if (desk.Stars().Own(offer->id)) return ModTell(ctx, base, Tr("Este barco é seu. As estrelas vêm dos outros jogadores.", "This boat is yours. The stars come from the other players.", "Este barco es tuyo. Las estrellas vienen de los demás jugadores."));
+    t.rated = c[4] - '0';
+    desk.Stars().Vote(offer->id, t.rated);
+    return ModPop(ctx, base);
   }
   if (c == "view") { if (offer) ModOpenUrl(ctx, base, offer->viewer.empty() ? offer->page : offer->viewer); return; }
   // A ZIP and a paint.
@@ -960,6 +1120,89 @@ inline void ModsRun(const PPCContext& ctx, uint8_t* base, const std::string& c) 
   if (c == "j_drop") { Keep(t); Jet(t); t.plan.jets.erase(t.plan.jets.begin() + t.jet); t.jet = -1; return Push(t); }
 }
 
+inline void PassDot(int place) { mods::News().Pass(place); }
+// It breathes: up and down in two seconds and a half.
+inline int Breath(int all) {
+  const double t = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count() / 2.5;
+  const float at = float(t - std::floor(t));
+  return int(std::lround((0.5f - 0.5f * std::cos(at * 6.2831853f)) * float(all - 1)));
+}
+inline void ShowDot(const PPCContext& ctx, uint8_t* base, const std::string& dot, int now, int& shown) {
+  if (now == shown) return;
+  if (now != 99) Emit(ctx, base, "Rw" + dot + "_" + std::to_string(now) + "Show");
+  if (shown != 99) Emit(ctx, base, "Rw" + dot + "_" + std::to_string(shown) + "Hide");
+  shown = now;
+}
+inline std::string DayWords(std::string_view id);
+inline bool DotsOn() { return rex::cvar::GetFlagByName("ht_new_boat_notice") != "false"; }
+inline std::string DayWords(std::string_view id, const challenges::Challenges::Now& now) {
+  if (id.starts_with("title")) return Tr("Desafio do dia", "Daily challenge", "Reto del día");
+  if (id.starts_with("text")) return history::TaskWords(now.task);
+  const bool more = id.starts_with("more");  // the second line of the prize
+  if (now.paid) return more ? Tr("Amanhã tem outro.", "Another one tomorrow.", "Mañana hay otro.") : Tr("Cumprido!", "Done!", "¡Cumplido!");
+  const bool both = now.prize.credits && now.prize.points;
+  return prizes::Words(more ? 0 : now.prize.credits, more || !both ? now.prize.points : 0, std::atoi(ht::GameText()("0", "1", "2")));
+}
+inline std::string DayWords(std::string_view id) { return DayWords(id, challenges::Mine().Today()); }
+// Which parts of the challenge of the day are seen: the words in the largest size that stays inside the wave.
+inline std::vector<std::string> DayLook(const challenges::Challenges::Now& now, bool* inside = nullptr) {
+  constexpr float kEm = 7.2f, kLean = 1.1f;  // units of the screen for an em of a letter of size 1
+  const auto wide = [&](const char* id, float size) { return letters::Wide(DayWords(id, now), true) * size * kEm * kLean; };
+  const bool two = now.paid || (now.prize.credits && now.prize.points);
+  size_t title = 0, prize = two, text = 0;
+  while (wide("title", kDayTitle[title]) + 12 + std::max(wide("prize", kDayPrize[prize]), two ? wide("more", kDayPrize[prize]) : 0.0f) > kDayRight - kDayLeft) {
+    if (prize + 1 < std::size(kDayPrize) && prize <= title + two) ++prize; else if (title + 1 < std::size(kDayTitle)) ++title; else if (prize + 1 < std::size(kDayPrize)) ++prize; else { if (inside) *inside = false; break; }
+  }
+  for (const auto words = DayWords("text", now);; ++text) {
+    const float em = kDayText[text] * kEm;
+    const auto lines = letters::Lines(words, false, kDayTextWide / em);
+    bool fits = lines.size() * em * 0.96f <= 52;  // the water ends at the foot, and narrows there
+    for (size_t i = 0; i < lines.size(); ++i) fits &= lines[i] * em <= std::min(float(kDayTextWide), 306.0f - 1.1f * (i + 1) * em);
+    if (fits) break;
+    if (text + 1 == std::size(kDayText)) { if (inside) *inside = false; break; }
+  }
+  const auto n = [](const char* name, size_t i) { return name + std::to_string(i); };
+  std::vector<std::string> look = {"DayWave", n("DayFlag", size_t(now.step)), n("DayTitle", title), n("DayText", text)};
+  if (two) { look.push_back(n("DayFirst", prize)); look.push_back(n("DayMore", prize)); } else look.push_back(n("DayPrize", prize));
+  return look;
+}
+inline void DayFrame(const PPCContext& ctx, uint8_t* base, bool fresh) {
+  static std::string key;
+  static std::vector<std::string> seen;
+  const bool on = mode::Reworked() && rex::cvar::GetFlagByName("ht_daily_challenge") != "false";
+  const auto now = challenges::Mine().Today();
+  const auto next = on ? std::to_string(now.step) + (now.paid ? "p" : "-") + DayWords("title") + DayWords("text") + DayWords("prize") + DayWords("more") : std::string("off");
+  if (!fresh && next == key) return;
+  key = next;
+  const auto look = on ? DayLook(now) : std::vector<std::string>{};
+  const auto in = [](const std::vector<std::string>& list, const std::string& name) { return std::find(list.begin(), list.end(), name) != list.end(); };
+  for (const auto& name : DayParts())
+    if (in(look, name)) { if (fresh || !in(seen, name)) Emit(ctx, base, "Rw" + name + "Show"); }
+    else if (fresh || in(seen, name)) Emit(ctx, base, "Rw" + name + "Hide");
+  seen = look;
+  if (std::getenv("HT_BOOT_TEST") && std::getenv("HT_TEST_DAYS")) {  // every challenge there is, in this language
+    int out = 0, count[8] = {};
+    for (int day = 0; day < 365; ++day) {
+      bool inside = true;
+      const challenges::Challenges::Now it{challenges::Year()[size_t(day)], day, day % challenges::kRound, 0, 1, false, challenges::kPrizes[day % challenges::kRound]};
+      const auto parts = DayLook(it, &inside);
+      ++count[parts[3].back() - '0'];
+      if (!inside) { ++out; REXLOG_ERROR("[ht-day] {} passes the wave: {} {}", day + 1, DayWords("text", it), DayWords("more", it)); }
+      if (parts[3].back() > '2') REXLOG_INFO("[ht-day] small {} {} {}: {}", day + 1, parts[3], parts[4], DayWords("text", it));
+    }
+    REXLOG_INFO("[ht-day] 365 days, {} outside; sizes {} {} {} {} {} {}", out, count[0], count[1], count[2], count[3], count[4], count[5]);
+  }
+  if (std::getenv("HT_BOOT_TEST") && on) REXLOG_INFO("[ht-day] look {} {} {} {}: text {:.1f} em, title {:.1f} em", look[1], look[2], look[3], look[4], letters::Wide(DayWords("text"), false), letters::Wide(DayWords("title"), true));
+}
+inline void NewsFrame(const PPCContext& ctx, uint8_t* base) {
+  auto& d = Dots();
+  if (!d.screen || Front() != d.screen) return;
+  const bool fresh = d.shown < 0;
+  if (fresh) { for (int i = 0; i < art::kDots; ++i) Emit(ctx, base, "RwDot_" + std::to_string(i) + "Hide"); d.shown = 99; }
+  if (!d.place) DayFrame(ctx, base, fresh);
+  ShowDot(ctx, base, "Dot", DotsOn() && mods::News().Count(d.place) ? Breath(art::kDots) : 99, d.shown);
+}
+
 // Once a frame, from the pad of the screen in front; true: the pad is for the picture, not for the menu.
 inline bool ModsAim() {
   auto& t = mods_tab::Get();
@@ -967,6 +1210,45 @@ inline bool ModsAim() {
   std::lock_guard guard(t.lock);
   if (t.hold && !pad::Read().buttons) t.hold = false;
   return (t.adding || t.hold) && Front() == t.front;
+}
+inline void ModListFrame(const PPCContext& ctx, uint8_t* base, float dt) {
+  using namespace mods_tab;
+  auto& t = Get();
+  const auto p = pad::Read();
+  const uint16_t now = uint16_t(p.buttons | menu::StickDirection(int(p.lx * 32767), int(p.ly * 32767)));
+  uint16_t edge = t.list_held == 0xFFFF ? 0 : now & ~t.list_held;
+  constexpr uint16_t kHeld = menu::kUp | menu::kDown | 0x300;  // these repeat
+  t.repeat -= dt;
+  if (edge) t.repeat = 0.34f;
+  else if (now & kHeld && t.list_held != 0xFFFF && t.repeat <= 0) edge = now & kHeld, t.repeat = 0.075f;
+  t.list_held = t.list_held == 0xFFFF && now ? 0xFFFF : now;  // what opened the screen has to be let go first
+  const int n = Lines(t);
+  int at = Picked(t);
+  if (n) {
+    // One step goes around the ends, a repeated one and a page stop there.
+    const bool first = edge & now && t.repeat > 0.3f;
+    if (edge & menu::kUp) at = at > 0 ? at - 1 : first ? n - 1 : 0;
+    if (edge & menu::kDown) at = at < n - 1 ? at + 1 : first ? 0 : n - 1;
+    if (edge & 0x100) at = std::max(0, at - (kLines - 1));
+    if (edge & 0x200) at = std::min(n - 1, at + kLines - 1);
+    if (at != Picked(t)) { SawPicked(t); Pick(t, at); SawPicked(t); }  // passed over
+  }
+  if (t.screen == "RwModSite" && edge & (menu::kWest | menu::kEast)) {
+    const int dir = edge & menu::kEast ? 1 : -1;
+    do t.kind = garage::Wrap(t.kind + 1 + dir, mods::kCategoryCount + 1) - 1; while (!Kinds(t, t.kind));
+    List(t);
+  }
+  Reveal(t);
+  if (t.screen == "RwModSite") for (int i = 0; i < kLines; ++i) {
+    const size_t k = size_t(t.first + i);
+    ShowDot(ctx, base, "New" + std::to_string(i), DotsOn() && k < t.listed.size() && mods::News().Is(t.offers[t.listed[k]].id) ? Breath(kRowDots) : 99, t.dots[i]);
+  }
+  t.bars = PickedBars(t);
+  const int lit = Lines(t) ? Picked(t) - t.first : kLines;  // kLines: none
+  if (lit == t.lit) return;
+  for (int i = 0; i < kLines; ++i) if (i != lit && (t.lit < 0 || i == t.lit)) ModEmit(ctx, base, "RwLine" + std::to_string(i) + "Hide");
+  if (lit < kLines) ModEmit(ctx, base, "RwLine" + std::to_string(lit) + "Show");
+  t.lit = lit;
 }
 inline void ModsFrame(const PPCContext& ctx, uint8_t* base) {
   using namespace mods_tab;
@@ -981,16 +1263,27 @@ inline void ModsFrame(const PPCContext& ctx, uint8_t* base) {
   Follow(t);
   auto& desk = *t.desk;
   const bool ready = t.quiet > 3 && !t.leaving;
-  t.drawn = ready && (t.screen == "RwModMine" || t.screen == "RwModBoat" || t.screen == "RwModPick" || t.screen == "RwModJoin" || t.screen == "RwModSite" || t.screen == "RwModPaint" || t.screen == "RwModView" || t.screen == "RwModDrop" || t.bench);
+  t.drawn = ready && (t.screen == "RwModMine" || t.screen == "RwModBoat" || t.screen == "RwModPick" || t.screen == "RwModJoin" || t.screen == "RwModSite" || t.screen == "RwModOffer" || t.screen == "RwModRate" || t.screen == "RwModZip" || t.screen == "RwModGone" || t.screen == "RwModPaint" || t.screen == "RwModView" || t.screen == "RwModDrop" || t.bench);
   if (!ready) return;
   if (!t.until.empty() && t.until != t.screen) return ModPop(ctx, base);
   t.until.clear();
   if (t.screen == "RwModSearch") return LettersFrame(ctx, base, pad::Read(), dt, &ModLettersDone);
+  if (IsList(t.screen)) ModListFrame(ctx, base, dt);
+  if (t.screen == "RwModOffer" || (t.screen == "RwModSite" && t.quiet > 150)) mods_tab::SawPicked(t);  // stopped on it
   // What there is to say, one at a time.
   if (t.quiet > 12) {
     if (const auto w = desk.Said()) {
       if (w->bad) return ModTell(ctx, base, w->text);
-      notice::Say("Mods", w->text);
+      notice::Say(Tr("Mods", "Mods", "Mods"), w->text);
+    }
+    if (t.rated >= 0 && !desk.Stars().Busy()) {  // what the site said of the stars
+      const int stars = std::exchange(t.rated, -1);
+      const auto why = desk.Stars().Problem();
+      if (why == mods::Account::Trouble::kRefused) return ModTell(ctx, base, Tr(mods::kVoteRefused[0], mods::kVoteRefused[1], mods::kVoteRefused[2]));
+      if (why == mods::Account::Trouble::kEnded) return ModTell(ctx, base, Tr("A ligação com a conta do site terminou. Avalie de novo para enviar a nota sem conta.", "The link to the account of the site ended. Rate again to send the rating without an account.", "La vinculación con la cuenta del sitio terminó. Valora de nuevo para enviar la nota sin cuenta."));
+      if (why != mods::Account::Trouble::kNone) return ModTell(ctx, base, Tr("Sem conexão com o site. A nota não foi enviada.", "No connection to the site. The rating was not sent.", "Sin conexión con el sitio. La nota no se envió."));
+      notice::Say(Tr("Mods", "Mods", "Mods"), stars ? Tr("Nota enviada. Obrigado!", "Rating sent. Thank you!", "Nota enviada. ¡Gracias!") : Tr("Nota retirada.", "Rating removed.", "Nota quitada."));
+      desk.Site().Refresh();
     }
     if (t.screen == "RwModZip" && desk.Paint()) return ModGo(ctx, base, "RwModPaint");
   }
@@ -1001,7 +1294,7 @@ inline void ModsFrame(const PPCContext& ctx, uint8_t* base) {
   };
   if (t.screen == "RwModMine") { if (const auto* i = Mine(t)) of_boat(*i); else { t.picture.reset(); t.note = Tr("Nenhum barco", "No boat", "Ninguna lancha"); } }
   else if (t.screen == "RwModBoat" || t.screen == "RwModJoin" || t.screen == "RwModDrop") of_boat(t.boat);
-  else if (t.screen == "RwModSite") {
+  else if (t.screen == "RwModSite" || t.screen == "RwModOffer" || t.screen == "RwModRate") {
     const auto* o = Listed(t);
     t.picture = !o || o->preview.empty() ? nullptr : desk.Get("site " + o->id + " " + o->version, desk.Site().Turn(), [&site = desk.Site(), o = *o]() -> std::optional<texture::Image> { const auto bytes = site.Cover(o); return bytes.empty() ? std::nullopt : mods::Decoded(bytes); });
     t.note = t.picture ? "" : !o ? Tr("Nenhum barco", "No boat", "Ninguna lancha") : o->preview.empty() ? Tr("Sem imagem", "No picture", "Sin imagen") : Tr("Carregando...", "Loading...", "Cargando...");

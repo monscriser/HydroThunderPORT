@@ -38,7 +38,20 @@ int main(int, char** argv) {
   Check(five.size() == 5 && std::all_of(five.begin(), five.end(), [](auto& i) { return i.state == mods::State::kReady; }), "the five of the kit are ready, " + std::to_string(ms) + " ms");
   ms = scan();
   Check(ms < 700, "again, from what was kept: " + std::to_string(ms) + " ms");
-  Check(s.Boats().size() == 5 && s.Boats()[0].files.size() > 15 && s.Boats()[0].surface.size() == 2048u * 2048 && s.Boats()[0].photo.width == 480, "whole boats come out");
+  const auto boats = s.Boats();
+  Check(boats.size() == 5 && boats[0].files.size() > 15 && boats[0].Surface().size() == 2048u * 2048 && s.Boat(s.Items()[0], false)->photo.width == 480, "whole boats come out");
+  {  // the parts are read from the file when they are asked, also after it was removed with the game open
+    std::map<std::string, std::vector<uint8_t>> parts;
+    bool whole = true;
+    for (const auto& b : boats) for (const auto& [name, p] : b.files) { parts[name] = p.Read(); whole &= p.size > 0 && parts[name].size() == p.size; }
+    Check(whole && parts.size() > 75, "every part is read when it is asked");
+    std::error_code gone;
+    for (const auto& i : s.Items()) fs::remove(work / "data" / "cache" / i.build, gone);
+    bool same = true;
+    for (const auto& b : boats) for (const auto& [name, p] : b.files) same &= p.Read() == parts[name];
+    Check(same, "and is still there after the file was removed");
+    scan();
+  }
   const std::string torque = "reworked.torque_28";
   // The same ZIP under another name, and off, and on.
   fs::copy_file(folder / "Torque_28.zip", folder / "outra copia.zip"); old(folder / "outra copia.zip");
@@ -157,6 +170,23 @@ int main(int, char** argv) {
   { const auto f = data / "cache" / find(torque).build; std::string t = update::Slurp(f); t[t.size() / 2] ^= 1; std::ofstream(f, std::ios::binary) << t; }
   scan();
   Check(find(torque).state == mods::State::kReady && s.Boat(find(torque)).has_value(), "a damaged copy is made again");
+  // The limit of boats: a new one waits for another to go, a new version of one that is here does not.
+  {
+    const auto here = s.Items();
+    std::set<std::string> ids;
+    for (const auto& i : here) if (i.error.empty()) ids.insert(i.about.id);
+    s.most = ids.size();
+    Check(s.Install(broken / "good/outra_medida.zip", "") == "mod-full", "full: one more does not come in");
+    scan();
+    Check(s.Items().size() == here.size(), "and nothing changed");
+    Check(s.Room(torque).empty() && s.Install(find(torque).from, "") == "", "the same boat again can");
+    scan();
+    s.most = ids.size() - 1; scan();
+    const auto out = s.Items();
+    Check(std::count_if(out.begin(), out.end(), [](auto& i) { return i.error == "mod-full"; }) == 1 && s.Boats().size() <= s.most, "one too many in the folder: it stays out, with the reason");
+    s.most = 100; scan();
+    Check(s.Items().size() == here.size() && find(torque).error.empty(), "with room again it is back");
+  }
   std::printf(bad ? "%d WRONG\n" : "all right\n", bad);
   return bad != 0;
 }

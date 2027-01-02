@@ -1,0 +1,1674 @@
+# Menus of the port: English<TAB>text. Made by tools/languages/make_game.py.
+Cheats	Triches
+Infinite boost	Boost infini
+The boost tank never empties. Works at once, even during a race.	Le réservoir de boost ne se vide jamais. Effet immédiat, même en pleine course.
+Your boost tank stays full.	Votre réservoir de boost reste plein.
+Opens every skin of every boat.	Débloque toutes les skins de tous les bateaux.
+Skins from feats can be bought with credits.	Les skins d'exploits s'achètent avec des crédits.
+Every credit prize pays twice.	Chaque prix en crédits est doublé.
+Opens at the title, without the logos.	S'ouvre sur le titre, sans les logos.
+Double credits	Crédits doublés
+Every prize in credits pays twice. Works from the next race on.	Chaque prix en crédits est doublé. Effet dès la prochaine course.
+Skip the intro	Passer l'intro
+The game opens straight at the title, without the logos of the companies.	Le jeu s'ouvre directement sur le titre, sans les logos des sociétés.
+Buy the special skins	Acheter les skins spéciales
+Skins that need a special feat can also be bought with credits. They cost more than the common ones.	Les skins liées à un exploit s'achètent aussi avec des crédits. Elles coûtent plus cher que les autres.
+All boat skins	Toutes les skins
+Every skin of every boat can be picked. Turn it on before opening the boat screen.	Toutes les skins de tous les bateaux sont disponibles. À activer avant d'ouvrir l'écran des bateaux.
+Diagnostics	Diagnostic
+Graphics	Graphismes
+Audio	Audio
+Input	Commandes
+Game	Jeu
+Trophies	Succès
+Custom	Personnalisé
+restart	redémarrage
+Windows only	Windows uniquement
+not included in this version	absent de cette version
+needs Microsoft Visual C++ 2015-2022 (x64)	nécessite Microsoft Visual C++ 2015-2022 (x64)
+Size of the picture and of the window. Applies the next time the game starts.	Taille de l'image et de la fenêtre. Effet au prochain démarrage du jeu.
+Output resolution	Résolution de sortie
+Aspect ratio	Format d'image
+Automatic follows the screen. A wider picture shows more to the sides, a taller one more above and below. Applies the next time the game starts.	Automatique suit l'écran. Une image plus large montre plus sur les côtés, une plus haute plus en haut et en bas. Effet au prochain démarrage du jeu.
+Display mode	Mode d'affichage
+Windowed	Fenêtré
+Borderless	Sans bordure
+Fullscreen	Plein écran
+Borderless switches to other windows faster. Applies the next time the game starts.	Sans bordure passe plus vite aux autres fenêtres. Effet au prochain démarrage du jeu.
+FPS limit	Limite de FPS
+Without a limit the game goes up to the Hz of the screen, or past them with V-Sync off. Race speed does not change. Applies the next time the game starts.	Sans limite, le jeu monte jusqu'aux Hz de l'écran, ou au-delà sans V-Sync. La vitesse des courses ne change pas. Effet au prochain démarrage du jeu.
+Other value	Autre valeur
+Buttons on screen	Boutons à l'écran
+Automatic follows the controller or the keyboard in use.	Automatique suit la manette ou le clavier utilisé.
+Automatic	Automatique
+Keyboard	Clavier
+Keyboard keys	Touches du clavier
+Monitor	Écran
+0 lets the OS decide. 1 is the primary display.	0 laisse le système choisir. 1 est l'écran principal.
+Profile	Profil
+Sets the resolution, the anti-aliasing and the filter at once. Applies the next time the game starts.	Règle d'un coup la résolution, l'anticrénelage et le filtre. Effet au prochain démarrage du jeu.
+Maximum quality	Qualité maximale
+Balanced (default)	Équilibré (par défaut)
+Balanced	Équilibré
+Performance (Deck, Ally, weak GPU)	Performances (Deck, Ally, GPU modeste)
+Performance	Performances
+Quality	Qualité
+Frame generation	Génération d'images
+Makes a new frame between each two of the game's. The game draws at most half of the screen's Hz: on 120 Hz, 60 drawn become 120.	Crée une image entre deux images du jeu. Le jeu en dessine au plus la moitié des Hz de l'écran : à 120 Hz, 60 dessinées deviennent 120.
+Same as the output	Comme la sortie
+Internal resolution	Résolution interne
+Size the 3D scene is drawn at.	Taille à laquelle la scène 3D est dessinée.
+Off	Désactivé
+On	Activé
+No	Non
+Yes	Oui
+Open	Ouvrir
+Native	Native
+Anything but the native size draws the scene smaller.	Toute taille autre que native dessine la scène en plus petit.
+Anti-aliasing	Anticrénelage
+0 leaves the picture as drawn.	0 laisse l'image telle quelle.
+Shadows	Ombres
+Light is the Xbox 360's size. High has sharper edges and uses more video memory.	Léger correspond à la Xbox 360. Élevé a des bords plus nets et utilise plus de mémoire vidéo.
+Original	Original
+Intermediate	Intermédiaire
+Maximum	Maximum
+Same as the internal resolution	Comme la résolution interne
+Light	Léger
+High	Élevé
+HD textures	Textures HD
+Anisotropic filtering	Filtrage anisotrope
+Sharpens the track surface ahead of you. Nearly free, and the best value here.	Rend la piste plus nette devant vous. Presque gratuit, et le réglage le plus rentable ici.
+Game default (no override)	Réglage du jeu
+Hide idle cursor	Masquer le curseur inactif
+Lets the game see the Guide button of the controller.	Le jeu reçoit le bouton Guide de la manette.
+Mouse & keyboard mode	Mode clavier et souris
+Keyboard and mouse as a controller. Steering is all-or-nothing, so harsh for driving.	Clavier et souris comme manette. La direction est tout ou rien, donc brusque.
+Mouse sensitivity	Sensibilité de la souris
+Scales mouse movement into right-stick travel.	Conversion des mouvements de la souris en stick droit.
+Controller slot	Emplacement de manette
+Which of the four pad slots the keyboard occupies.	Lequel des quatre emplacements occupe le clavier.
+Achievement notices	Notifications de succès
+Shown during play when the game unlocks one.	Affichée en jeu quand un succès est débloqué.
+Career bonus!	Bonus de carrière !
+Career bonus	Bonus de carrière
+Achievement prizes	Prix des succès
+Each achievement pays credits, the hardest also boat points. Those already done are paid when the game opens.	Chaque succès rapporte des crédits, les plus durs aussi des points de bateau. Ceux déjà obtenus sont payés à l'ouverture du jeu.
+Each achievement pays credits; the hardest, upgrade points too.	Chaque succès rapporte des crédits ; les plus durs, aussi des points d'amélioration.
+Achievement sound	Son des succès
+A short chime with the notice.	Un court son avec la notification.
+Language	Langue
+60 FPS (original)	60 FPS (original)
+30 FPS (maximum GPU savings)	30 FPS (économie maximale du GPU)
+40 FPS (Steam Deck / 40 Hz screen)	40 FPS (Steam Deck / écran 40 Hz)
+Unlimited (experimental)	Illimité (expérimental)
+MSAA does not work together with frame generation. The game is using SMAA.	Le MSAA ne fonctionne pas avec la génération d'images. Le jeu utilise le SMAA.
+MSAA is on. The first time, the scenery may come in little by little for a few seconds.	Le MSAA est activé. La première fois, le décor peut apparaître peu à peu pendant quelques secondes.
+On. In use now.	Activé. Utilisé en ce moment.
+This screen has too few Hz for the FPS limit in use. Use the 30 FPS limit.	Cet écran a trop peu de Hz pour la limite de FPS choisie. Utilisez la limite de 30 FPS.
+It could not start on this graphics card. The game goes on without it.	Démarrage impossible sur cette carte graphique. Le jeu continue sans.
+needs an NVIDIA RTX card	nécessite une carte NVIDIA RTX
+needs an NVIDIA RTX 40 card or newer	nécessite une NVIDIA RTX 40 ou plus récente
+Video and graphics	Vidéo et graphismes
+Screen, resolution, frames per second, textures and graphics effects.	Écran, résolution, images par seconde, textures et effets graphiques.
+Unlimited	Illimité
+Whole pictures, at the pace of the screen. Off, the controls answer a little sooner, but the picture may tear. With frame generation it is always on.	Des images entières, au rythme de l'écran. Désactivé, les commandes répondent un peu plus vite, mais l'image peut se déchirer. Toujours actif avec la génération d'images.
+FPS counter	Compteur de FPS
+Shows the frames per second and the time of each frame in the corner.	Affiche dans le coin les images par seconde et la durée de chacune.
+Video	Vidéo
+Upscaling	Mise à l'échelle
+Combines several frames: smooth edges and, below the native size, more FPS. Its quality is picked in the line below.	Combine plusieurs images : bords lisses et, sous la taille native, plus de FPS. La qualité se choisit à la ligne suivante.
+Upscaling quality	Qualité de mise à l'échelle
+No upscaling	Sans mise à l'échelle
+SMAA is nearly free. MSAA draws every edge with more samples. With FSR, DLSS or XeSS on, that one smooths the edges.	Le SMAA est presque gratuit. Le MSAA dessine chaque bord avec plus d'échantillons. Avec FSR, DLSS ou XeSS, c'est lui qui lisse les bords.
+By the upscaling	Par la mise à l'échelle
+Sharpness	Netteté
+Draw distance	Distance d'affichage
+From how far the scenery and its details appear. Intermediate and Maximum use the GPU more.	À quelle distance apparaissent le décor et ses détails. Intermédiaire et Maximum sollicitent plus le GPU.
+They are downloaded once, in the launcher.	Elles se téléchargent une fois, dans le launcher.
+Graphics effects: image	Effets graphiques : image
+Graphics effects: scene	Effets graphiques : scène
+Graphics effects: camera	Effets graphiques : caméra
+Effects, one by one	Effets, un par un
+What the groups above put together, apart.	Ce que réunissent les groupes ci-dessus, séparément.
+Scene	Scène
+Camera	Caméra
+Preset for each track	Préréglage par circuit
+A heavier track can have a preset of its own.	Un circuit plus lourd peut avoir son propre préréglage.
+Tracks of the game	Circuits du jeu
+Tracks of the DLC	Circuits du DLC
+Graphics effects: details	Effets graphiques : détails
+Sound and languages	Son et langues
+Language of the game, volumes, subtitles and units.	Langue du jeu, volumes, sous-titres et unités.
+For the whole game: texts, subtitles, menus and launcher.	Pour tout le jeu : textes, sous-titres, menus et launcher.
+Buttons on screen, keys, mouse and the commands of the game.	Boutons à l'écran, touches, souris et commandes du jeu.
+Move the mouse to show it again.	Bougez la souris pour le réafficher.
+Guide button in game	Bouton Guide en jeu
+Pick the keyboard key of each action.	Choisissez la touche de chaque action.
+Controller commands	Commandes de la manette
+See what each button of the controller does.	Voir ce que fait chaque bouton de la manette.
+Press accept and then the new key. Esc cancels. If another action used it, the two swap.	Validez, puis appuyez sur la nouvelle touche. Échap annule. Si une autre action l'utilisait, les deux s'échangent.
+Driving	Conduite
+Buttons	Boutons
+Game and cheats	Jeu et triches
+Achievement notices, boost, skins, credits and intro.	Notifications de succès, boost, skins, crédits et intro.
+First turn on FSR, DLSS or XeSS in Upscaling, in the line above.	Activez d'abord FSR, DLSS ou XeSS dans Mise à l'échelle, ligne du dessus.
+Press the key...	Appuyez sur la touche...
+none	aucun
+minimal	minimal
+low	faible
+medium	moyen
+high	élevé
+very high	très élevé
+. Appears on the next track that opens.	. Visible au prochain circuit chargé.
+Handheld	Portable
+Low	Faible
+Medium	Moyen
+Cinematic	Cinéma
+Ultra	Ultra
+The game's	Celui du jeu
+Strong	Fort
+Effects preset	Préréglage des effets
+Sets all the effects at once. Original is the picture of the game, with no change at all.	Règle tous les effets d'un coup. Original est l'image du jeu, sans aucun changement.
+Colours	Couleurs
+The game's keeps the original saturation with any preset. Livelier makes the colours stronger, also the same with all of them.	Celui du jeu garde la saturation d'origine avec tous les préréglages. Plus vives renforce les couleurs, avec tous aussi.
+Livelier	Plus vives
+Lighting and materials	Lumière et matériaux
+Medium: highlights and reflections by angle. High: also relief, wet rock, varnish on the boats and stronger lamps.	Moyen : reflets selon l'angle. Élevé : en plus, relief, roche mouillée, vernis des bateaux et lampes plus fortes.
+Shadow softness	Douceur des ombres
+Shadows of the sun with a soft edge, without steps.	Ombres du soleil aux bords doux, sans marches.
+Ambient occlusion	Occlusion ambiante
+Darkens corners and where surfaces meet, in place of the game's own.	Assombrit les coins et les contacts, à la place de celle du jeu.
+Water	Eau
+Ripples, glint of the sun, light through the waves, dancing reflections and wet shores.	Rides, éclat du soleil, lumière dans les vagues, reflets dansants et rives mouillées.
+Fog and sun shafts	Brume et rayons du soleil
+Fog that follows height and the sun, and shafts of light when it is in view.	Brume selon la hauteur et le soleil, et rayons quand il est visible.
+Post-processing	Post-traitement
+Light that spills from what is bright, film contrast and automatic exposure.	Lumière qui déborde des zones claires, contraste de film et exposition automatique.
+Motion blur	Flou de mouvement
+Blurs what goes by fast. The boat stays sharp.	Floute ce qui défile vite. Le bateau reste net.
+Vignette	Vignettage
+Darkens the corners of the picture a little.	Assombrit un peu les coins de l'image.
+Film grain	Grain de film
+A fine texture, as in a film.	Une fine texture, comme au cinéma.
+Chromatic aberration	Aberration chromatique
+Splits the colours near the edges, as an old lens does.	Sépare les couleurs près des bords, comme un vieil objectif.
+Water surface	Surface de l'eau
+Fine ripples, glint and light through the waves. High: more waves, sky reflected by angle and foam with volume.	Rides fines, éclat et lumière dans les vagues. Élevé : plus de vagues, ciel reflété selon l'angle et écume en volume.
+Water light on rocks	Lumière de l'eau sur les rochers
+The light of the waves dances on what is near the water.	La lumière des vagues danse sur ce qui est près de l'eau.
+Wet shore	Rive mouillée
+Darker, shinier ground and rock beside the water.	Sol et roche plus sombres et brillants au bord de l'eau.
+Fog	Brume
+Fog that follows height and brightens towards the sun.	Brume selon la hauteur, plus claire vers le soleil.
+Sun shafts	Rayons du soleil
+Shafts of light between the rocks when the sun is ahead.	Rayons de lumière entre les rochers quand le soleil est devant.
+Bloom	Halo lumineux
+Light spills from what is very bright.	La lumière déborde de ce qui est très clair.
+Film contrast	Contraste de film
+Deeper darks and stronger lights, without changing the colours.	Noirs plus profonds et lumières plus fortes, sans changer les couleurs.
+Automatic exposure	Exposition automatique
+Brightens dark places and holds back very bright ones, as the eye does.	Éclaircit les lieux sombres et retient les très clairs, comme l'œil.
+A preset for this track alone. Used when it opens.	Un préréglage pour ce circuit seul. Utilisé à son ouverture.
+Same as the others	Comme les autres
+Throttle	Accélérer
+Brake	Freiner
+Boost / confirm	Boost / valider
+Jump	Sauter
+Steer left	Tourner à gauche
+Steer right	Tourner à droite
+Up (menus)	Haut (menus)
+Down (menus)	Bas (menus)
+Back	Retour
+Y button	Bouton Y
+Start / pause	Démarrer / pause
+Applies the next time the game starts.	Effet au prochain démarrage du jeu.
+Chosen: it applies when the game restarts.	Choisi : effet au redémarrage du jeu.
+Needs a restart.	Redémarrage nécessaire.
+1 more option below	1 autre option plus bas
+more options below	autres options plus bas
+CREDITS	CRÉDITS
+Price:	Prix :
+credits.	crédits.
+You need	Il vous manque
+more.	de plus.
+Press ACCEPT to buy it.	Appuyez sur VALIDER pour l'acheter.
+(unsupported)	(non pris en charge)
+Secret achievement	Succès secret
+Keep playing to find out.	Continuez à jouer pour le découvrir.
+Race with up to 4 players on this device, in split screen.	Course jusqu'à 4 joueurs sur cet appareil, en écran partagé.
+Garage	Garage
+GARAGE	GARAGE
+Pick a boat	Choisissez un bateau
+See your boats, change their paint and upgrade each one.	Voyez vos bateaux, changez leur peinture et améliorez chacun.
+Upgrades	Améliorations
+GAIN	GAIN
+COST	COÛT
+NOTICE	AVIS
+UPGRADE	AMÉLIORER
+All the options	Toutes les options
+Video, graphics, sound, controls, language, cheats and help.	Vidéo, graphismes, son, commandes, langue, triches et aide.
+CHANGE THE KEY	CHANGER LA TOUCHE
+Restart needed	Redémarrage nécessaire
+Restart the game	Redémarrer le jeu
+Waiting for a restart:	En attente d'un redémarrage :
+No option is waiting for a restart.	Aucune option n'attend un redémarrage.
+DEFAULTS	PAR DÉFAUT
+Could not save. Check that the settings folder can be written to.	Enregistrement impossible. Vérifiez que le dossier des réglages est accessible en écriture.
+Everything on this screen is back to the default.	Tout cet écran est revenu aux valeurs par défaut.
+PRIZES	PRIX
+See the achievements still to do and those you have done.	Voir les succès à faire et ceux obtenus.
+DLC installed	DLC installé
+DLC not installed	DLC non installé
+The Tempest Pack is active. It adds new tracks, boats, skins and achievements to the game. Everything is already in the races.	Le Tempest Pack est actif. Il ajoute des circuits, bateaux, skins et succès. Tout est déjà dans les courses.
+We recommend installing the Tempest Pack DLC: it adds new tracks, boats, skins and achievements. Use the launcher, in Extra content (DLC).	Nous conseillons le DLC Tempest Pack : circuits, bateaux, skins et succès. Dans le launcher, Contenu additionnel (DLC).
+Not enough credits	Crédits insuffisants
+. Your balance:	. Votre solde :
+. You need	. Il vous manque
+more. Race on the tracks you own to earn more.	. Courez sur vos circuits pour en gagner plus.
+Buy	Acheter
+for	pour
+credits?	crédits ?
+Balance:	Solde :
+. After buying:	. Après l'achat :
+The boats and tracks already open stay open.	Les bateaux et circuits déjà ouverts le restent.
+and others	et d'autres
+Restart the game now?	Redémarrer le jeu maintenant ?
+If not, it is already saved and applies the next time you open it.	Sinon, c'est déjà enregistré et s'appliquera à la prochaine ouverture.
+The game closes and opens again with the new options. A race in progress is lost. Restart now?	Le jeu se ferme et se rouvre avec les nouvelles options. Une course en cours est perdue. Redémarrer maintenant ?
+The old screen mode is back.	L'ancien mode d'affichage est revenu.
+Keep this screen mode? Without an answer the old one returns in	Garder ce mode d'affichage ? Sans réponse, l'ancien revient dans
+Saved	Enregistré
+The options were saved.	Les options ont été enregistrées.
+Prizes off: the achievements pay nothing.	Prix désactivés : les succès ne rapportent rien.
+Prizes on.	Prix activés.
+Buy this boat to open its garage.	Achetez ce bateau pour ouvrir son garage.
+English	Anglais
+Japanese	Japonais
+Korean	Coréen
+Chinese (Traditional)	Chinois (traditionnel)
+Russian	Russe
+Chinese (Simplified)	Chinois (simplifié)
+Top speed	Vitesse max.
+Acceleration	Accélération
+Handling	Maniabilité
+Stability	Stabilité
+Speed limit	Limite de vitesse
+Engine thrust	Poussée du moteur
+Turning speed	Vitesse de virage
+Steadiness on waves and jumps	Tenue sur les vagues et les sauts
+Boost strength	Force du boost
+MAX	MAX
+1 point	1 point
+points	points
+Use the upgrades	Utiliser les améliorations
+Use it as factory	Utiliser d'origine
+The boat races as it left the factory. The upgrades are kept.	Le bateau court comme à sa sortie d'usine. Les améliorations sont gardées.
+Races with the factory boat without losing what you bought.	Court avec le bateau d'origine sans perdre vos achats.
+Already at its best.	Déjà au maximum.
+This is the limit of this boat: it is not one of its strengths.	C'est la limite de ce bateau : ce n'est pas son point fort.
+Free points:	Points libres :
+Costs	Coûte
+Statistics	Statistiques
+Races, wins, distance and credits of this boat.	Courses, victoires, distance et crédits de ce bateau.
+Use 1 free point? You have	Utiliser 1 point libre ? Vous avez
+Upgrade for	Améliorer pour
+. After:	. Après :
+more. Race to earn more.	. Courez pour en gagner plus.
+Bars	Barres
+Lines	Lignes
+This skin already has 2 paints of yours.\nPick one of them on the list of skins to change it, or give one its original look to make room.	Cette skin a déjà 2 de vos peintures.\nChoisissez-en une dans la liste pour la modifier, ou rendez à l'une son aspect d'origine.
+My paint	Ma peinture
+It could not be saved.\nCheck the free space on the disk.	Enregistrement impossible.\nVérifiez l'espace libre du disque.
+Main	Principale
+Secondary	Secondaire
+Details	Détails
+Effects	Effets
+Tattoos	Tatouages
+Symbols	Symboles
+Flags	Drapeaux
+Letters	Lettres
+My pictures	Mes images
+None	Aucun
+Hull	Coque
+Plain	Uni
+Original keeps the drawing of the skin. Plain paints it all in the main colour, for stickers.	Original garde le dessin de la skin. Uni peint tout dans la couleur principale, pour les autocollants.
+Part	Partie
+Which of the three colours of the paint changes.	Laquelle des trois couleurs de la peinture change.
+Colour	Couleur
+Ready colours. The original one is before white.	Couleurs prêtes. L'originale est avant le blanc.
+Recent	Récentes
+The last colours you saved.	Les dernières couleurs enregistrées.
+Hue	Teinte
+Turns the colour around the rainbow.	Fait tourner la couleur dans l'arc-en-ciel.
+Saturation	Saturation
+From grey to vivid.	Du gris au vif.
+Brightness	Luminosité
+From dark to light.	Du sombre au clair.
+Sticker	Autocollant
+Picks which sticker of the hull you change.	Choisit l'autocollant de la coque à modifier.
+Kind	Type
+Your pictures: PNG with a clear background in the ADESIVOS folder, beside the game.	Vos images : PNG à fond transparent dans le dossier ADESIVOS, à côté du jeu.
+Picture	Image
+Changes the picture, shown on the boat at once.	Change l'image, visible aussitôt sur le bateau.
+Tints the picture. White ones take the whole colour.	Teinte l'image. Les blanches prennent toute la couleur.
+Size	Taille
+Width of the sticker.	Largeur de l'autocollant.
+Turn	Rotation
+Turns 5 degrees at a time.	Tourne de 5 degrés à la fois.
+Opacity	Opacité
+Less opacity lets the paint show through.	Moins d'opacité laisse voir la peinture.
+Mirror	Miroir
+Turns the picture the other way.	Retourne l'image.
+Layer	Calque
+To the right, the sticker goes over the others.	Vers la droite, l'autocollant passe au-dessus.
+Paint	Peinture
+On the boat	Sur le bateau
+None kept yet. Use Save as.	Aucune gardée. Utilisez Enregistrer sous.
+Pick one and see it on the boat. It only counts after SAVE.	Choisissez-en une et voyez-la sur le bateau. Elle ne compte qu'après ENREGISTRER.
+Your pictures	Vos images
+Go along	Incluses
+Name only	Nom seul
+When exporting: send along only pictures you may share.	À l'export : n'incluez que des images que vous pouvez partager.
+Boat name	Nom du bateau
+Goes along	Inclus
+Left out	Exclu
+When exporting: the name you gave the boat may go or not.	À l'export : le nom donné au bateau peut être inclus ou non.
+SPACE	ESPACE
+DELETE	EFFACER
+Your boat	Votre bateau
+The colours of the boat, ready made or your own.	Les couleurs du bateau, prêtes ou à vous.
+Stickers	Autocollants
+Tattoos, effects, flags, letters and your own pictures.	Tatouages, effets, drapeaux, lettres et vos images.
+Speed, acceleration, handling, stability and nitro.	Vitesse, accélération, maniabilité, stabilité et nitro.
+The name shown in the lists, in the race and in the results.	Le nom affiché dans les listes, la course et les résultats.
+Paint name	Nom de la peinture
+The name of your paint on the list of skins.	Le nom de votre peinture dans la liste des skins.
+Name on the hull	Nom sur la coque
+Writes the name on both sides. Then move it like any sticker.	Écrit le nom des deux côtés. Ensuite, déplacez-le comme un autocollant.
+See the boat	Voir le bateau
+Turn it, zoom in and see the turbo open.	Tournez-le, zoomez et voyez le turbo s'ouvrir.
+New sticker	Nouvel autocollant
+Puts a sticker on the side of the boat in view.	Pose un autocollant sur le côté visible du bateau.
+Write	Écrire
+A sticker with any words you like.	Un autocollant avec les mots de votre choix.
+Move it	Déplacer
+Drag it over the hull with the stick. LB and RB turn it, LT and RT change the size.	Glissez-le sur la coque avec le stick. LB et RB tournent, LT et RT changent la taille.
+Picture and settings	Image et réglages
+Picture, colour, size, turn, opacity and layer.	Image, couleur, taille, rotation, opacité et calque.
+Duplicate	Dupliquer
+Another one like it, a little to the side.	Un autre pareil, un peu à côté.
+Copy to the other side	Copier de l'autre côté
+The same sticker on the other side of the hull. Words can still be read.	Le même autocollant de l'autre côté de la coque. Les mots restent lisibles.
+Delete	Supprimer
+Takes this sticker off. Undo brings it back.	Retire cet autocollant. Annuler le ramène.
+My paints	Mes peintures
+Keep several paints, switch between them, send and receive.	Gardez plusieurs peintures, changez-en, envoyez et recevez.
+Save as	Enregistrer sous
+Keeps the paint on the boat under a new name.	Garde la peinture du bateau sous un nouveau nom.
+Update this one	Mettre à jour celle-ci
+Replaces the picked paint with the one the boat had.	Remplace la peinture choisie par celle du bateau.
+Replace the kept paint	Remplacer la peinture gardée
+with the one the boat had?	par celle du bateau ?
+Export paint	Exporter la peinture
+Makes a ZIP in the PINTURAS folder, beside the game. Nothing is published.	Crée un ZIP dans le dossier PINTURAS, à côté du jeu. Rien n'est publié.
+Import paint	Importer une peinture
+Takes in the paint ZIPs that are in the PINTURAS folder, beside the game.	Prend les ZIP de peinture du dossier PINTURAS, à côté du jeu.
+Take off the list	Retirer de la liste
+Takes the picked paint off the list. The boat stays the same.	Retire la peinture choisie de la liste. Le bateau ne change pas.
+Take off the kept paint	Retirer la peinture gardée
+Pick a kept paint first.	Choisissez d'abord une peinture gardée.
+Undo	Annuler
+Redo	Rétablir
+Goes one change back.	Revient d'un changement.
+Does the undone change again.	Refait le changement annulé.
+Original look	Aspect d'origine
+Takes the colours and stickers off this skin. The upgrades stay.	Retire les couleurs et autocollants de cette skin. Les améliorations restent.
+SAVE	ENREGISTRER
+UNDO	ANNULER
+Original skin back.	Skin d'origine rétablie.
+Saved on the list of skins:	Enregistré dans la liste des skins :
+Pick or make a sticker first.	Choisissez ou créez d'abord un autocollant.
+The hull already has 24 stickers, the limit.	La coque a déjà 24 autocollants, la limite.
+You changed the paint. Save it?	Vous avez changé la peinture. Enregistrer ?
+Up to 20 letters.	Jusqu'à 20 lettres.
+Up to 20 letters. Empty goes back to the original name.	Jusqu'à 20 lettres. Vide rend le nom d'origine.
+MIRROR	MIROIR
+NEXT PICTURE	IMAGE SUIVANTE
+Grid	Grille
+White	Blanc
+Silver	Argent
+Graphite	Graphite
+Black	Noir
+Red	Rouge
+Wine	Bordeaux
+Orange	Orange
+Amber	Ambre
+Yellow	Jaune
+Gold	Or
+Lime	Citron vert
+Green	Vert
+Dark green	Vert foncé
+Turquoise	Turquoise
+Light blue	Bleu clair
+Blue	Bleu
+Navy	Bleu marine
+Purple	Violet
+Pink	Rose
+Brown	Marron
+The name could not be saved.	Le nom n'a pas pu être enregistré.
+Paint kept:	Peinture gardée :
+Paint updated:	Peinture mise à jour :
+Paint taken off the list:	Peinture retirée de la liste :
+Could not write in the PINTURAS folder.	Écriture impossible dans le dossier PINTURAS.
+Ready in PINTURAS:	Prêt dans PINTURAS :
+No paint in the PINTURAS folder, beside the game.	Aucune peinture dans le dossier PINTURAS, à côté du jeu.
+Paints:	Peintures :
+This is a skin of the game, and its name stays.\nChange the colours or add stickers and save: your paint goes on the list of skins under the name you give it.	C'est une skin du jeu, son nom reste.\nChangez les couleurs ou ajoutez des autocollants et enregistrez : votre peinture rejoint la liste des skins sous le nom choisi.
+Paint saved	Peinture enregistrée
+Field of view	Champ de vision
+Fewer degrees bring it closer, more show more of the scene.	Moins de degrés rapprochent, plus montrent davantage la scène.
+Exposure	Exposition
+Makes only the picture brighter or darker.	Rend seulement la photo plus claire ou plus sombre.
+Blur	Flou
+Puts out of focus what is far from the chosen point.	Rend flou ce qui est loin du point choisi.
+Focus	Mise au point
+The boat	Le bateau
+The distance that stays sharp when the blur is on.	La distance qui reste nette quand le flou est actif.
+Of the screen	De l'écran
+Photo mode	Mode photo
+Walk the camera around the paused race and keep pictures.	Promenez la caméra dans la course en pause et gardez des photos.
+Take the picture	Prendre la photo
+Keeps a PNG in the FOTOS folder, beside the game.	Garde un PNG dans le dossier FOTOS, à côté du jeu.
+Reset the camera	Réinitialiser la caméra
+Puts the camera back where the race stopped.	Remet la caméra là où la course s'est arrêtée.
+Open the folder	Ouvrir le dossier
+Shows the FOTOS folder on the computer.	Affiche le dossier FOTOS sur l'ordinateur.
+PHOTO	PHOTO
+HIDE	MASQUER
+Boat	Bateau
+of	sur
+Left and right change the boat.	Gauche et droite changent de bateau.
+Get boats in Community boats or install a ZIP.	Prenez des bateaux dans Bateaux de la communauté ou installez un ZIP.
+No boat in this list.	Aucun bateau dans cette liste.
+Category	Catégorie
+All	Toutes
+What inspired the boat. Only the ones with a boat are here.	Ce qui a inspiré le bateau. Seules celles ayant un bateau sont ici.
+Best rated	Mieux notés
+Yes: best rated first. No: newest first.	Oui : les mieux notés d'abord. Non : les plus récents.
+File	Fichier
+Looking...	Recherche...
+Put the ZIP in Downloads, on the desktop or beside the game.	Mettez le ZIP dans Téléchargements, sur le bureau ou à côté du jeu.
+The newest come first.	Les plus récents d'abord.
+The boats you take out of the selection stay in this list.	Les bateaux retirés de la sélection restent dans cette liste.
+Model	Modèle
+This ZIP brings more than one model.	Ce ZIP contient plusieurs modèles.
+Name, paint, upgrades and points of this boat go to the new version.	Nom, peinture, améliorations et points de ce bateau passent à la nouvelle version.
+Front	Avant
+Length	Longueur
+Height on water	Hauteur sur l'eau
+View	Vue
+Stern	Poupe
+Bow	Proue
+Side	Côté
+Top	Dessus
+The right stick turns it. RT comes closer and LT goes away.	Le stick droit tourne. RT rapproche et LT éloigne.
+Shows the water in the picture.	Montre l'eau dans l'image.
+1 m grid	Grille de 1 m
+Shows squares of 1 metre, to compare the size.	Montre des carrés de 1 mètre pour comparer la taille.
+Turbo opening	Ouverture du turbo
+Nozzle	Tuyère
+Pick one	Choisir
+Height	Hauteur
+Tilt	Inclinaison
+Ready, with your corrections	Prêt, avec vos corrections
+Ready	Prêt
+It works, but check the thrusters in Set up	Fonctionne, mais vérifiez les tuyères dans Configurer
+Turned off	Désactivé
+Another version of this boat is in use	Une autre version de ce bateau est utilisée
+It cannot be used	Inutilisable
+Version	Version
+There is a new version on the site:	Nouvelle version sur le site :
+From the site	Du site
+Looking for boats on the site...	Recherche de bateaux sur le site...
+No connection to the site. The installed boats keep working.	Pas de connexion au site. Les bateaux installés fonctionnent toujours.
+The site sent only part of the list.	Le site n'a envoyé qu'une partie de la liste.
+The changes apply after a restart of the game.	Les changements s'appliquent après un redémarrage du jeu.
+Install, update and set up new boats, all with the pad.	Installez, mettez à jour et configurez de nouveaux bateaux, tout à la manette.
+Installed boats	Bateaux installés
+Turn on, update, set up or remove the boats you have.	Activez, mettez à jour, configurez ou retirez vos bateaux.
+Community boats	Bateaux de la communauté
+See and install the boats published on the site.	Voir et installer les bateaux publiés sur le site.
+Install a ZIP	Installer un ZIP
+Boats and paints in ZIPs that are on your device.	Bateaux et peintures en ZIP sur votre appareil.
+Removed	Retirés
+The list of the boats you took out of the selection.	La liste des bateaux retirés de la sélection.
+Open the MODS folder	Ouvrir le dossier MODS
+You can also copy a ZIP into it; the game notices by itself.	Vous pouvez aussi y copier un ZIP ; le jeu le remarque tout seul.
+The boats changed: restart to race with them.	Les bateaux ont changé : redémarrez pour courir avec eux.
+Nothing waits for a restart now.	Rien n'attend un redémarrage.
+The boats changed and come up after a restart of the game.	Les bateaux ont changé et apparaîtront après un redémarrage du jeu.
+The race in progress is lost.	La course en cours est perdue.
+Restart now?	Redémarrer maintenant ?
+A download is under way. Cancel it and leave?	Un téléchargement est en cours. L'annuler et quitter ?
+Your mod boats	Vos bateaux de mod
+in use	utilisés
+with a problem	avec un problème
+with a new version on the site	avec une nouvelle version sur le site
+boats on the site	bateaux sur le site
+OPTIONS	OPTIONS
+No boat installed	Aucun bateau installé
+Get ready boats in Community boats or install a ZIP.	Prenez des bateaux prêts dans Bateaux de la communauté ou installez un ZIP.
+Update to	Mettre à jour vers
+Downloads the new version from the site. This one is kept.	Télécharge la nouvelle version du site. Celle-ci est gardée.
+Choose the model	Choisir le modèle
+Set up in 3D	Configurer en 3D
+Correct the front, the size, the height on the water and the thrusters.	Corrigez l'avant, la taille, la hauteur sur l'eau et les tuyères.
+Turn on	Activer
+Turn off	Désactiver
+Turned off, it stays in the folder but is not in the selection.	Désactivé, il reste dans le dossier mais pas dans la sélection.
+Go back a version	Revenir d'une version
+Brings back the version from before the last change.	Ramène la version d'avant le dernier changement.
+Remove	Retirer
+Takes the boat out of the selection or deletes all of it. You choose.	Retire le bateau de la sélection ou le supprime entièrement. À vous de choisir.
+Delete the file	Supprimer le fichier
+Remove the boat	Retirer le bateau
+Only from the selection	Seulement de la sélection
+Deletes the ZIP. Paint, upgrades and settings wait for its return.	Supprime le ZIP. Peinture, améliorations et réglages attendent son retour.
+Remove for good	Supprimer définitivement
+Deletes all of the boat: ZIP, paint, upgrades, settings, statistics.	Supprime tout : ZIP, peinture, améliorations, réglages, statistiques.
+Delete all of	Tout supprimer de
+Paint, upgrades and statistics do not come back, nor the credits spent on it.	Peinture, améliorations et statistiques ne reviendront pas, ni les crédits dépensés.
+Use this model	Utiliser ce modèle
+No boat in this list	Aucun bateau dans cette liste
+Not installed yet	Pas encore installé
+Installed, with a new version	Installé, nouvelle version disponible
+Installed	Installé
+Cancel the download	Annuler le téléchargement
+Install	Installer
+Update	Mettre à jour
+Downloads and makes the boat ready. You can go on looking at the others.	Télécharge et prépare le bateau. Vous pouvez continuer à regarder les autres.
+See in 3D	Voir en 3D
+Turn the boat and see it with and without the turbo.	Tournez le bateau et voyez-le avec et sans le turbo.
+VIEW	VOIR
+Search by name	Chercher par nom
+Searching:	Recherche :
+Search a boat	Chercher un bateau
+Open on the site	Ouvrir sur le site
+Opens the browser at the boat, with all there is about it.	Ouvre le navigateur sur le bateau, avec tous ses détails.
+No ZIP found	Aucun ZIP trouvé
+Install this one	Installer celui-ci
+Look again	Chercher à nouveau
+Download again	Télécharger à nouveau
+Thrusters	Propulseurs
+Restore detection	Rétablir la détection
+Save	Enregistrer
+Add	Ajouter
+You changed the boat. Save it?	Vous avez modifié le bateau. Enregistrer ?
+No flame	Sans flamme
+Nothing to undo.	Rien à annuler.
+Nothing changed.	Rien n'a changé.
+No picture	Pas d'image
+Loading...	Chargement...
+No boat	Aucun bateau
+Preparing the picture...	Préparation de l'image...
+Analysing...	Analyse...
+turbo nozzle	tuyère de turbo
+turbo nozzles	tuyères de turbo
+Player names, boost, skins, credits and intro.	Noms des joueurs, boost, skins, crédits et intro.
+Player names	Noms des joueurs
+Player	Joueur
+Press ACCEPT to type the name shown in split screen.	Appuyez sur VALIDER pour saisir le nom affiché en écran partagé.
+Name of player	Nom du joueur
+Up to 15 letters. Empty goes back to the factory name.	Jusqu'à 15 lettres. Vide rend le nom par défaut.
+Your name	Votre nom
+Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.	Choisir maintenant le nom du joueur 1 ? Vous pourrez le changer dans Reworked, Jeu et triches.
+LAN play	Jeu en LAN
+This is not an IPv4 address, like 192.168.1.20.	Ce n'est pas une adresse IPv4, comme 192.168.1.20.
+See the open matches on the local network.	Voir les parties ouvertes sur le réseau local.
+Create a match for the players on the local network.	Créez une partie pour les joueurs du réseau local.
+Player name	Nom du joueur
+The name the others see:	Le nom que voient les autres :
+Different version	Version différente
+plays version	joue à la version
+. To race together, everyone needs the same version.	. Pour courir ensemble, il faut la même version.
+Multiplayer also opens the matches of the local network or a VPN. Off, it goes straight to split screen.	Multijoueur ouvre aussi les parties du réseau local ou d'un VPN. Désactivé, il va droit à l'écran partagé.
+Race over the local network or a VPN, or in split screen on this device.	Course par réseau local ou VPN, ou en écran partagé sur cet appareil.
+Join a match without a code on the local network. If there is none, one is created.	Rejoignez une partie sans code du réseau local. S'il n'y en a pas, elle est créée.
+Create a match. To join, players need the code	Créez une partie. Pour entrer, il faut le code
+Join by address	Rejoindre par adresse
+Type the address of the match's host. For a VPN such as Radmin, or if the search does not find it.	Saisissez l'adresse de l'hôte. Pour un VPN comme Radmin, ou si la recherche ne le trouve pas.
+The address of the match's host, like 192.168.1.20. On a VPN, the one it shows.	L'adresse de l'hôte, comme 192.168.1.20. Sur un VPN, celle qu'il affiche.
+Lobby code:	Code du salon :
+Lobby code	Code du salon
+(code)	(code)
+Local network	Réseau local
+For the matches you create: keeps out players who were not invited. It is no strong password, as nothing is encrypted.	Pour vos parties : écarte les joueurs non invités. Ce n'est pas un vrai mot de passe, rien n'est chiffré.
+This lobby asks for a code of 6 letters and numbers. Its host knows it.	Ce salon demande un code de 6 lettres et chiffres. Son hôte le connaît.
+A code has 6 letters and numbers, without 0, 1, I, L and O.	Un code a 6 lettres et chiffres, sans 0, 1, I, L ni O.
+Asking...	Demande en cours...
+That is not the code of this lobby. Try again.	Ce n'est pas le code de ce salon. Réessayez.
+Too many wrong codes. Wait a little and try again.	Trop de codes erronés. Attendez un peu et réessayez.
+The match is full.	La partie est complète.
+The match does not answer. It may be over.	La partie ne répond pas. Elle est peut-être finie.
+The match there is of another version of the game.	La partie est d'une autre version du jeu.
+No match answers there. Is it open? Does the firewall there let the game through?	Aucune partie ne répond. Est-elle ouverte ? Son pare-feu laisse-t-il passer le jeu ?
+You are the host now. The code stays the same.	Vous êtes maintenant l'hôte. Le code reste le même.
+Give it to the players you want in the match.	Donnez-le aux joueurs que vous voulez dans la partie.
+Could not join	Impossible de rejoindre
+Most downloaded	Plus téléchargés
+downloads	téléchargements
+download	téléchargement
+Up and down: another boat.  Sides: category.  LB and RB: a page.	Haut et bas : autre bateau.  Côtés : catégorie.  LB et RB : une page.
+Up and down: another boat.  LB and RB: a page.	Haut et bas : autre bateau.  LB et RB : une page.
+Speed	Vitesse
+Air	Air
+Nitro	Nitro
+In use	Utilisé
+To review	À vérifier
+Other version	Autre version
+New version	Nouvelle version
+Can come back	Peut revenir
+With a problem	Avec un problème
+ORDER	ORDRE
+SEARCH	CHERCHER
+INSTALL	INSTALLER
+LOOK AGAIN	CHERCHER
+DOWNLOAD AGAIN	RETÉLÉCHARGER
+DELETE ALL	TOUT SUPPRIMER
+USE THIS	UTILISER
+new	nouvelles
+for another boat	pour un autre bateau
+for other boats	pour d'autres bateaux
+of a boat to be installed	d'un bateau à installer
+of boats to be installed	de bateaux à installer
+was already here	était déjà là
+were already here	étaient déjà là
+refused	refusées
+The model of this boat could not be opened to write on it.	Le modèle de ce bateau n'a pas pu être ouvert pour y écrire.
+is already on the hull.\nTo move or resize it: Stickers, Move it.	est déjà sur la coque.\nPour le déplacer ou le redimensionner : Autocollants, Déplacer.
+No flat side was found on this hull for the name.\nUse Stickers, Write to put the words where you like.	Aucun côté plat trouvé pour le nom.\nUtilisez Autocollants, Écrire pour placer les mots où vous voulez.
+written on both sides of the hull and saved.	écrit des deux côtés de la coque et enregistré.
+written on one side of the hull and saved.	écrit d'un côté de la coque et enregistré.
+To move it: Stickers, Move it.	Pour le déplacer : Autocollants, Déplacer.
+Turns the boat 90 degrees at a time, if the bow is wrong.	Tourne le bateau de 90 degrés si la proue est mal placée.
+The size of the whole boat. The boats of the game have about 7 metres.	La taille du bateau entier. Ceux du jeu font environ 7 mètres.
+Raises or lowers the hull. The blue sheet is the water.	Monte ou descend la coque. La surface bleue est l'eau.
+Changes collisions and how it cuts the water. Strength and points stay.	Change les collisions et la façon de fendre l'eau. Force et points restent.
+Opens the parts of the turbo little by little, to check the nozzles.	Ouvre peu à peu les pièces du turbo, pour vérifier les tuyères.
+Confirmed: no flame. The boost keeps working.	Confirmé : sans flamme. Le boost fonctionne toujours.
+The picked nozzle is yellow in the picture.	La tuyère choisie est en jaune dans l'image.
+Sideways	Latéral
+Moves the nozzle to the left or the right of the boat.	Déplace la tuyère à gauche ou à droite du bateau.
+Forward	Avancée
+Moves the nozzle towards the bow or the stern.	Déplace la tuyère vers la proue ou la poupe.
+Raises or lowers the nozzle.	Monte ou descend la tuyère.
+Points the flame to a side.	Oriente la flamme d'un côté.
+Points the flame up or down.	Oriente la flamme vers le haut ou le bas.
+The width of the flame.	La largeur de la flamme.
+The part that carries the nozzle as it moves. The hull does not move.	La pièce qui porte la tuyère en bougeant. La coque ne bouge pas.
+-  official	-  officiel
+Rated	Note
+of 5	sur 5
+vote	vote
+votes	votes
+The ZIP brings more than one model: see each one and choose.	Le ZIP contient plusieurs modèles : voyez-les et choisissez.
+Make it a boat apart	En faire un bateau à part
+It stops being a version of another boat and has its own garage again.	Ce n'est plus la version d'un autre bateau et il retrouve son garage.
+New version of...	Nouvelle version de...
+Says which boat this model replaces, to keep its garage.	Indique quel bateau ce modèle remplace, pour garder son garage.
+Use as a new version	Utiliser comme nouvelle version
+Use this version	Utiliser cette version
+This boat has more than one file in the folder; this one is used.	Ce bateau a plusieurs fichiers dans le dossier ; celui-ci est utilisé.
+Makes the boat with the model in the picture.	Crée le bateau avec le modèle de l'image.
+Sticks: turn.  RT and LT: closer and away.	Sticks : tourner.  RT et LT : près et loin.
+Name, author or hull. Empty shows them all.	Nom, auteur ou coque. Vide les montre tous.
+The game looks in Downloads, on the desktop and beside the game.	Le jeu cherche dans Téléchargements, sur le bureau et à côté du jeu.
+It is in:	Emplacement :
+The file stays where it is. It is checked before it goes in the game.	Le fichier reste où il est. Il est vérifié avant d'entrer dans le jeu.
+Checks the whole file and makes the boat or the paint ready.	Vérifie tout le fichier et prépare le bateau ou la peinture.
+Use it after you download or copy a file.	À utiliser après avoir téléchargé ou copié un fichier.
+No boat removed	Aucun bateau retiré
+It can be downloaded again.	Il peut être téléchargé à nouveau.
+Looking on the site...	Recherche sur le site...
+Not on the site now. To bring it back, install its ZIP.	Absent du site pour l'instant. Pour le ramener, installez son ZIP.
+The boat comes back with the paint and the upgrades it had.	Le bateau revient avec sa peinture et ses améliorations.
+Paint received	Peinture reçue
+Boat:	Bateau :
+picture did not come along and stays empty.	image n'a pas suivi et reste vide.
+You do not have this boat yet. The paint is kept and shows up once it is installed.	Vous n'avez pas encore ce bateau. La peinture est gardée et apparaîtra une fois installé.
+Keep as a new one	Garder comme nouvelle
+It goes to My paints, in the garage of the boat.	Elle va dans Mes peintures, au garage du bateau.
+Replace mine	Remplacer la mienne
+You already have a paint with this name on this boat.	Vous avez déjà une peinture de ce nom sur ce bateau.
+Replace your paint	Remplacer votre peinture
+with this one?	par celle-ci ?
+See the boat on the site	Voir le bateau sur le site
+Keeps the paint and shows its boat to install.	Garde la peinture et montre son bateau à installer.
+Opening the boat...	Ouverture du bateau...
+Left stick: aim. A: puts the nozzle. B: gives up.	Stick gauche : viser. A : poser la tuyère. B : abandonner.
+Right stick: turn. RT and LT: closer and away. X: turbo.	Stick droit : tourner. RT et LT : près et loin. X : turbo.
+Where the flame of the turbo comes out: move, add, mirror and delete.	Où sort la flamme du turbo : déplacer, ajouter, refléter et supprimer.
+Everything goes back to what the game detected. Undo brings it back.	Tout revient à ce que le jeu a détecté. Annuler le ramène.
+Keeps the corrections and makes the boat again.	Garde les corrections et recrée le bateau.
+Aim at the nozzle with the left stick and press A.	Visez la tuyère avec le stick gauche et appuyez sur A.
+Makes one like it on the other side of the boat.	En crée une pareille de l'autre côté du bateau.
+Takes the picked nozzle off. Undo brings it back.	Retire la tuyère choisie. Annuler la ramène.
+Takes them all off. The boost keeps working.	Les retire toutes. Le boost fonctionne toujours.
+This boat has no such page.	Ce bateau n'a pas de telle page.
+The browser could not be opened. The address is:	Le navigateur n'a pas pu s'ouvrir. L'adresse est :
+Desktop	Bureau
+Folder of the game	Dossier du jeu
+Wait for this to end:	Attendez la fin de ceci :
+The address of the site is turned off in the options.	L'adresse du site est désactivée dans les options.
+There is no other mod boat, installed or removed.	Il n'y a aucun autre bateau de mod, installé ou retiré.
+This boat is not on the site now. If you have its ZIP, use Install a ZIP.	Ce bateau n'est pas sur le site. Si vous avez son ZIP, utilisez Installer un ZIP.
+No connection to the site now. Leave Mods and come in again to retry.	Pas de connexion au site. Quittez Mods et revenez pour réessayer.
+was kept. Use it in the garage of the boat, in My paints.	est gardée. Utilisez-la au garage du bateau, dans Mes peintures.
+The limit is 8 nozzles.	La limite est de 8 tuyères.
+Pick a nozzle in the first line.	Choisissez une tuyère à la première ligne.
+The boat could not be opened.	Le bateau n'a pas pu s'ouvrir.
+The aim was not over the boat.	La visée n'était pas sur le bateau.
+V-Sync	V-Sync
+Achievement options	Options des succès
+Notices, sound and prizes of the achievements.	Notifications, son et prix des succès.
+Notices and sound of the achievements.	Notifications et son des succès.
+Does not fit the free memory of this GPU. The most now is	Trop grand pour la mémoire libre de ce GPU. Maximum actuel :
+Those larger than the screen are drawn again at that size, not stretched.	Au-delà de l'écran, l'image est redessinée à cette taille, pas étirée.
+Left stick or WASD: move	Stick gauche ou WASD : se déplacer
+Right stick or mouse drag: look	Stick droit ou glisser la souris : regarder
+RT and LT, or E and Q: up and down	RT et LT, ou E et Q : haut et bas
+RB and LB, or C and Z: tilt. Shift: faster	RB et LB, ou C et Z : incliner. Maj : plus vite
+The last picture is still being kept.	La dernière photo est encore en cours d'enregistrement.
+Pictures need the native Vulkan renderer.	Les photos demandent le moteur de rendu Vulkan natif.
+Not enough free memory for that size. Changed to:	Mémoire libre insuffisante pour cette taille. Changée en :
+The picture could not be taken. Try again.	La photo n'a pas pu être prise. Réessayez.
+Kept in FOTOS:	Gardée dans FOTOS :
+It could not be written. Check the free space on the disk.	Écriture impossible. Vérifiez l'espace libre du disque.
+Futuristic	Futuriste
+Anime	Anime
+Pirate	Pirate
+Racing	Course
+Military	Militaire
+Classic	Classique
+Animals	Animaux
+Horror	Horreur
+Movies and games	Films et jeux
+Other	Autre
+Deep V	V profond
+Catamaran	Catamaran
+Flat bottom	Fond plat
+Common	Commune
+Epic	Épique
+Legendary	Légendaire
+skins	skins
+, free	, gratuites
+to	à
+credits each	crédits chacune
+Downloading	Téléchargement
+Checking	Vérification
+is ready. Restart the game to race with it.	est prêt. Redémarrez le jeu pour courir avec.
+Preparing	Préparation
+Checking the boats...	Vérification des bateaux...
+The hull changed since this paint:	La coque a changé depuis cette peinture :
+stickers moved,	autocollants déplacés,
+without a place.	sans place.
+Pictures that did not come:	Images manquantes :
+Made on another skin.	Faite sur une autre skin.
+Space	Espace
+Enter	Entrée
+Backspace	Retour arrière
+Left arrow	Flèche gauche
+Right arrow	Flèche droite
+Up arrow	Flèche haut
+Down arrow	Flèche bas
+The ZIP is damaged or incomplete. Download or copy it again.	Le ZIP est endommagé ou incomplet. Téléchargez-le ou copiez-le à nouveau.
+The ZIP is too large (at most 256 MB and 512 files).	Le ZIP est trop gros (256 Mo et 512 fichiers au plus).
+The ZIP has paths that leave its own folder. Refused for safety.	Le ZIP contient des chemins hors de son dossier. Refusé par sécurité.
+The ZIP has links instead of files. Refused for safety.	Le ZIP contient des liens au lieu de fichiers. Refusé par sécurité.
+The ZIP has the same file twice.	Le ZIP contient deux fois le même fichier.
+The ZIP has programs or scripts. Boat mods carry only a model and pictures.	Le ZIP contient des programmes ou scripts. Un mod de bateau n'a qu'un modèle et des images.
+The paint file is too large or could not be read.	Le fichier de peinture est trop gros ou illisible.
+The paint file is damaged or has something that does not belong in a paint. Nothing was changed.	Le fichier de peinture est endommagé ou contient autre chose. Rien n'a changé.
+Paints only work in Reworked mode. Change the mode in the launcher and drop the file again.	Les peintures ne marchent qu'en mode Reworked. Changez de mode dans le launcher et déposez à nouveau le fichier.
+You already have this paint.	Vous avez déjà cette peinture.
+There is no .glb model in the ZIP.	Il n'y a pas de modèle .glb dans le ZIP.
+The ZIP only has a .blend file. In Blender, export it as binary glTF (.glb) and put it in the ZIP.	Le ZIP n'a qu'un fichier .blend. Dans Blender, exportez-le en glTF binaire (.glb) et mettez-le dans le ZIP.
+The ZIP has more than one model. Choose which one to use.	Le ZIP a plusieurs modèles. Choisissez lequel utiliser.
+The ZIP has more than one mod.json. Each ZIP carries one boat.	Le ZIP a plusieurs mod.json. Un ZIP contient un seul bateau.
+mod.json could not be read.	mod.json est illisible.
+This mod was made for a newer version of the game.	Ce mod est fait pour une version plus récente du jeu.
+The model named in mod.json is not in the ZIP.	Le modèle indiqué dans mod.json n'est pas dans le ZIP.
+The boat's id in mod.json is not valid.	L'identifiant du bateau dans mod.json n'est pas valide.
+mod.json gives a direction the game does not know.	mod.json donne une direction inconnue du jeu.
+The boat is too small or too large. Its length has to be between 2.5 and 20 metres.	Le bateau est trop petit ou trop grand. Sa longueur doit être entre 2,5 et 20 mètres.
+The model has no volume.	Le modèle n'a pas de volume.
+The ZIP is of another boat or another version. Nothing was replaced.	Le ZIP est d'un autre bateau ou d'une autre version. Rien n'a été remplacé.
+The model asked for too much memory and could not be analysed.	Le modèle demande trop de mémoire et n'a pas pu être analysé.
+The model has too many moving parts (at most 55).	Le modèle a trop de pièces mobiles (55 au plus).
+The hull for collisions and water could not be made.	La coque pour les collisions et l'eau n'a pas pu être créée.
+The model has too many parts for the paint sheet.	Le modèle a trop de pièces pour la feuille de peinture.
+The model has too much detail and could not be reduced.	Le modèle est trop détaillé et n'a pas pu être réduit.
+The game files could not be read.	Les fichiers du jeu n'ont pas pu être lus.
+Prepare the game first, in Settings > Game and DLC.	Préparez d'abord le jeu, dans Réglages > Jeu et DLC.
+Another mod already uses this boat's id.	Un autre mod utilise déjà l'identifiant de ce bateau.
+The MODS folder beside the game could not be created.	Le dossier MODS à côté du jeu n'a pas pu être créé.
+The MODS folder or the settings folder cannot be written. Move the game to a folder of yours, such as Documents.	Écriture impossible dans MODS ou le dossier des réglages. Déplacez le jeu dans un dossier à vous, comme Documents.
+There is not enough free disk space for this boat.	Pas assez d'espace libre pour ce bateau.
+The download did not finish. Check the connection and try again.	Le téléchargement n'a pas abouti. Vérifiez la connexion et réessayez.
+The downloaded file is not the size the site says. Nothing was installed.	Le fichier téléchargé n'a pas la taille annoncée par le site. Rien n'a été installé.
+The downloaded file is not the one published on the site. Nothing was installed.	Le fichier téléchargé n'est pas celui publié sur le site. Rien n'a été installé.
+The site did not give all that is needed to install this boat safely.	Le site n'a pas fourni tout le nécessaire pour installer ce bateau sans risque.
+The .glb model is damaged.	Le modèle .glb est endommagé.
+The .glb model is empty.	Le modèle .glb est vide.
+The model is too heavy.	Le modèle est trop lourd.
+The model needs files from outside. Export everything inside a single .glb.	Le modèle demande des fichiers externes. Exportez tout dans un seul .glb.
+The model uses compression (Draco or Meshopt). Export it without compression.	Le modèle est compressé (Draco ou Meshopt). Exportez-le sans compression.
+A texture of the model could not be read. Use PNG or JPEG.	Une texture du modèle est illisible. Utilisez PNG ou JPEG.
+The model uses a deforming skeleton. Animate the parts as separate objects.	Le modèle utilise un squelette déformant. Animez les pièces comme objets séparés.
+The model uses a kind of mesh the game does not read. Export it as triangles.	Le modèle utilise un maillage que le jeu ne lit pas. Exportez-le en triangles.
+The model's animation is damaged.	L'animation du modèle est endommagée.
+No turbo nozzle found. The boost works, but without the flame at the nozzle.	Aucune tuyère trouvée. Le boost fonctionne, mais sans flamme.
+The nozzles were guessed from the shape of the boat. Check that they are right.	Les tuyères ont été devinées d'après la forme du bateau. Vérifiez-les.
+The package names a nozzle the model does not have	Le paquet cite une tuyère absente du modèle
+Nozzle with something in front of it, turned off	Tuyère obstruée, désactivée
+Nozzle mark away from the metal, turned off	Repère de tuyère loin du métal, désactivé
+The mark of the wake is not a nozzle, turned off	Le repère du sillage n'est pas une tuyère, désactivé
+A nozzle mark of the package was wrong. The place was corrected from the shape of the boat.	Un repère de tuyère du paquet était faux. Sa place a été corrigée d'après la forme du bateau.
+Nozzle that does not point astern, turned off	Tuyère non orientée vers l'arrière, désactivée
+The pieces of each skin could not be told apart. Whoever made the mod has to correct the model.	Les pièces de chaque skin n'ont pas pu être distinguées. L'auteur du mod doit corriger le modèle.
+The skins of this boat were made for a newer version of the game. Only the first is shown.	Les skins de ce bateau sont faites pour une version plus récente. Seule la première est montrée.
+The list of skins of the model does not match its paints. Only the first is shown.	La liste des skins ne correspond pas aux peintures. Seule la première est montrée.
+Two skins of the model have the same code, or one is missing. Only the first is shown.	Deux skins ont le même code, ou il en manque un. Seule la première est montrée.
+A skin of the model has an unknown rarity. Only the first is shown.	Une skin a une rareté inconnue. Seule la première est montrée.
+A turbo animation of a skin is missing, or two have the same name. Only the first is shown.	Une animation de turbo manque, ou deux ont le même nom. Seule la première skin est montrée.
+The size was guessed. Check that it is right.	La taille a été devinée. Vérifiez-la.
+The parts that take paint were chosen by the area of each material.	Les parties à peindre ont été choisies selon la surface de chaque matériau.
+Open as it is	Ouvrir tel quel
+Use safe video	Utiliser la vidéo sûre
+The game could not open the last few times. Safe video uses 720p in a window, without effects. Saves and other options stay the same.	Le jeu n'a pas pu s'ouvrir les dernières fois. La vidéo sûre utilise 720p en fenêtre, sans effets. Les sauvegardes et autres options ne changent pas.
+no save yet	pas encore de sauvegarde
+Autopilot	Pilote automatique
+On: it races the tracks left. L3 + R3 turns it off.	Activé : il court les circuits restants. L3 + R3 le désactive.
+On: it drives, you choose the tracks. L3 + R3 turns it off.	Activé : il conduit, vous choisissez les circuits. L3 + R3 le désactive.
+Off.	Désactivé.
+Done: the end of the list.	Terminé : fin de la liste.
+Enter a list of tracks or a race and press L3 + R3.	Ouvrez une liste de circuits ou une course et appuyez sur L3 + R3.
+%d on screen (%d generated)	%d à l'écran (%d générées)
+Frame generation is not running	La génération d'images ne tourne pas
+worst frame %.1f ms	pire image %.1f ms
+Footer	Pied de page
+Flames	Flammes
+Blue flames	Flammes bleues
+Green flames	Flammes vertes
+Purple flames	Flammes violettes
+Long flames	Longues flammes
+Blue lightning	Éclair bleu
+Purple lightning	Éclair violet
+Golden lightning	Éclair doré
+Water splash	Éclaboussure d'eau
+Lava splash	Éclaboussure de lave
+Ink	Encre
+Smoke	Fumée
+Claws	Griffes
+Shark mouth	Gueule de requin
+Beast eye	Œil de bête
+Tribal blade	Lame tribale
+Twin tribal	Double tribal
+Tribal wave	Vague tribale
+Maori sun	Soleil maori
+Wing	Aile
+Waves	Vagues
+Scales	Écailles
+Skull	Crâne
+Compass rose	Rose des vents
+Anchor	Ancre
+Trident	Trident
+Shark	Requin
+Star	Étoile
+Bolt	Foudre
+Stripes	Bandes
+Checkers	Damier
+Chevrons	Chevrons
+Crown	Couronne
+Brazil	Brésil
+Portugal	Portugal
+Argentina	Argentine
+Uruguay	Uruguay
+Paraguay	Paraguay
+Chile	Chili
+Colombia	Colombie
+Peru	Pérou
+United States	États-Unis
+Canada	Canada
+Jamaica	Jamaïque
+United Kingdom	Royaume-Uni
+Ireland	Irlande
+France	France
+Spain	Espagne
+Italy	Italie
+Germany	Allemagne
+Netherlands	Pays-Bas
+Belgium	Belgique
+Switzerland	Suisse
+Austria	Autriche
+Sweden	Suède
+Norway	Norvège
+Denmark	Danemark
+Finland	Finlande
+Poland	Pologne
+Czechia	Tchéquie
+Ukraine	Ukraine
+Greece	Grèce
+Turkey	Turquie
+Japan	Japon
+South Korea	Corée du Sud
+China	Chine
+India	Inde
+Australia	Australie
+South Africa	Afrique du Sud
+Nigeria	Nigeria
+Cape Verde	Cap-Vert
+Israel	Israël
+Russia	Russie
+Action	Action
+Key	Touche
+Alternative	Autre touche
+Press a key...	Appuyez sur une touche...
+Restore defaults	Rétablir par défaut
+Blue keys have an action. Click one to change it.	Les touches bleues ont une action. Cliquez pour la changer.
+press the new key or pick it on the drawing. Esc cancels.	appuyez sur la nouvelle touche ou choisissez-la sur le dessin. Échap annule.
+Correct the boat	Corriger le bateau
+error	erreur
+check	à vérifier
+Install ZIP...	Installer un ZIP...
+Get ready boats in the Discover tab or drag a ZIP onto this window.	Prenez des bateaux prêts dans l'onglet Découvrir ou glissez un ZIP sur cette fenêtre.
+See the boats of the site	Voir les bateaux du site
+Open MODS folder	Ouvrir le dossier MODS
+Send a boat	Envoyer un bateau
+You can also drag the ZIP of a boat or a paint onto this window or copy it to the MODS folder.	Vous pouvez aussi glisser le ZIP d'un bateau ou d'une peinture sur cette fenêtre, ou le copier dans MODS.
+Paint, upgrades and settings are still kept. The ZIP was deleted.	Peinture, améliorations et réglages sont gardés. Le ZIP a été supprimé.
+Delete all...	Tout supprimer...
+Delete all	Tout supprimer
+Paint, upgrades, settings and statistics do not come back, nor the credits spent on it.	Peinture, améliorations, réglages et statistiques ne reviendront pas, ni les crédits dépensés.
+Keep	Garder
+No connection to the site. This is the last whole list; to install, try again online.	Pas de connexion au site. Voici la dernière liste complète ; pour installer, réessayez en ligne.
+The site sent only part of the list. The missing boats can be seen but not installed now.	Le site n'a envoyé qu'une partie de la liste. Les bateaux manquants sont visibles mais pas installables pour l'instant.
+The best rated come first. Each boat has 60 days to get 10 ratings and stay on the site.	Les mieux notés d'abord. Chaque bateau a 60 jours pour obtenir 10 notes et rester sur le site.
+The most downloaded come first. Each boat has 60 days to get 10 ratings and stay on the site.	Les plus téléchargés d'abord. Chaque bateau a 60 jours pour obtenir 10 notes et rester sur le site.
+No boat with this filter.	Aucun bateau avec ce filtre.
+Drag to turn, use the wheel to come closer. Correct only what is wrong.	Glissez pour tourner, molette pour approcher. Corrigez seulement ce qui est faux.
+Leave without saving	Quitter sans enregistrer
+Unlink account	Dissocier le compte
+Link account to rate	Associer le compte pour noter
+Search by name, author or hull	Chercher par nom, auteur ou coque
+All categories	Toutes les catégories
+Best rated first	Les mieux notés d'abord
+Account of the site:	Compte du site :
+Cancel	Annuler
+is ready. It is in the boat selection of the game.	est prêt. Il est dans la sélection de bateaux du jeu.
+Review the thrusters. The boat works; check the nozzles in Set up.	Vérifiez les propulseurs. Le bateau fonctionne ; contrôlez les tuyères dans Configurer.
+Choose the model...	Choisir le modèle...
+It is a new version of...	C'est une nouvelle version de...
+Set up	Configurer
+Previous version	Version précédente
+Remove...	Retirer...
+rated	noté
+Low rating: it leaves the site unless it improves,	Note basse : il quittera le site si elle ne monte pas,
+Approved so far,	Approuvé pour l'instant,
+Being rated:	En cours de notation :
+ratings,	notes,
+last day	dernier jour
+days left	jours restants
+This boat is yours. The stars come from the other players.	Ce bateau est à vous. Les étoiles viennent des autres joueurs.
+star	étoile
+stars	étoiles
+Remove rating	Retirer la note
+Give your rating	Donnez votre note
+The code expired. Ask for another one.	Le code a expiré. Demandez-en un autre.
+The site did not take that rating. You cannot rate your own boat, and the boat has to be online.	Le site a refusé cette note. Vous ne pouvez pas noter votre bateau, et il doit être en ligne.
+The link to the account of the site ended. Link it again to rate.	Le lien avec le compte du site a pris fin. Associez-le à nouveau pour noter.
+No connection to the site. The rating was not sent.	Pas de connexion au site. La note n'a pas été envoyée.
+Your boat left the site:	Votre bateau a quitté le site :
+rating	note
+ratings	notes
+The rating was too low: average	La note était trop basse : moyenne
+of 5 in	sur 5 pour
+It got	Il a obtenu
+in 60 days and needed 10. You can publish it again.	en 60 jours et il en fallait 10. Vous pouvez le republier.
+Got it	Compris
+Link to the account of the site	Associer au compte du site
+So that each player votes only once, the stars are kept in your account of the site. You do this only once.	Pour que chacun ne vote qu'une fois, les étoiles sont gardées dans votre compte du site. C'est à faire une seule fois.
+Click Open the site and confirm this code. To use your phone, open	Cliquez sur Ouvrir le site et confirmez ce code. Depuis un téléphone, ouvrez
+and tap Ligar o launcher.	et touchez Associer le launcher.
+Waiting for the confirmation... This window closes by itself.	En attente de confirmation... Cette fenêtre se ferme toute seule.
+Open the site	Ouvrir le site
+No connection to the site.	Pas de connexion au site.
+Try again	Réessayer
+Asking the site for a code...	Demande d'un code au site...
+Remove boat	Retirer le bateau
+will be deleted from the MODS folder.	sera supprimé du dossier MODS.
+Deletes the ZIP. Paint, upgrades, settings and statistics are kept for when it comes back.	Supprime le ZIP. Peinture, améliorations, réglages et statistiques sont gardés pour son retour.
+Deletes all of the boat, with no way back: ZIP, paint, upgrades, settings and statistics. The credits spent on it do not come back.	Supprime tout, sans retour : ZIP, peinture, améliorations, réglages et statistiques. Les crédits dépensés sont perdus.
+Use this one	Utiliser celui-ci
+Close	Fermer
+A new version of which boat?	Nouvelle version de quel bateau ?
+This model brings no identification. Choose the boat it replaces: name, paint, upgrades and points go to it.	Ce modèle n'a pas d'identifiant. Choisissez le bateau qu'il remplace : nom, peinture, améliorations et points lui reviennent.
+(removed)	(retiré)
+picture of the author did not come along; that sticker stays empty.	image de l'auteur n'a pas suivi ; cet autocollant reste vide.
+You do not have this boat yet. The paint is kept and shows up once it is installed; it does not unlock the boat.	Vous n'avez pas encore ce bateau. La peinture est gardée et apparaîtra une fois installé ; elle ne débloque pas le bateau.
+Yes, replace	Oui, remplacer
+Stop turbo	Arrêter le turbo
+Try the turbo	Essayer le turbo
+Turbo opening: %.0f%%	Ouverture du turbo : %.0f%%
+Detected:	Détecté :
+triangles	triangles
+Turn 90°	Tourner de 90°
+The hull changes collisions and how it cuts the water. The blue sheet is the surface. Strength, price and points do not change here.	La coque change les collisions et la façon de fendre l'eau. Le plan bleu est la surface. Force, prix et points ne changent pas ici.
+Confirmed: no flame at a nozzle. The boost keeps working.	Confirmé : sans flamme. Le boost fonctionne toujours.
+Nozzles corrected by you.	Tuyères corrigées par vous.
+Nozzles found. Choose one to correct.	Tuyères trouvées. Choisissez-en une à corriger.
+Click the nozzle...	Cliquez sur la tuyère...
+Confirm no flame	Confirmer sans flamme
+Click the centre of the nozzle in the picture. The flame goes astern and follows the part.	Cliquez au centre de la tuyère dans l'image. La flamme part vers l'arrière et suit la pièce.
+Hull (does not move)	Coque (fixe)
+Controls	Commandes
+Opening the profile...	Ouverture du profil...
+The boats of the game could not be read.	Les bateaux du jeu n'ont pas pu être lus.
+Boats	Bateaux
+Maps and boats	Circuits et bateaux
+History	Historique
+Players	Joueurs
+Save changes	Enregistrer
+Discard	Abandonner
+Undo edit	Annuler la modification
+The last edit was undone.	La dernière modification a été annulée.
+It could not be undone. Nothing changed.	Annulation impossible. Rien n'a changé.
+Puts the profile back as it was before the last saved edit. Until the next race.	Remet le profil comme avant la dernière modification enregistrée. Jusqu'à la prochaine course.
+Insane	Dément
+Expert	Expert
+Pro	Pro
+Novice	Novice
+The game is open: this is view only. Close the game to change something.	Le jeu est ouvert : lecture seule. Fermez-le pour changer quelque chose.
+The balance and the upgrades show up here once the game has been opened in Reworked.	Le solde et les améliorations apparaissent ici une fois le jeu ouvert en Reworked.
+Credits	Crédits
+Last difficulty	Dernière difficulté
+missing	absent
+This boat is not installed. Paint, upgrades and history are still kept.	Ce bateau n'est pas installé. Peinture, améliorations et historique sont gardés.
+Painting...	Peinture...
+< Turn	< Tourner
+Turn >	Tourner >
+It is the boat of the last race.	C'est le bateau de la dernière course.
+Look	Apparence
+Blue: what the boat has. Green: what you are adding. Orange: what you are taking.	Bleu : ce que le bateau a. Vert : ce que vous ajoutez. Orange : ce que vous retirez.
+Free points (all boats)	Points (tous les bateaux)
+All to the top	Tout au maximum
+Factory	D'origine
+As in the save	Comme dans la sauvegarde
+This neither spends nor gives back credits. It is noted as an adjustment of the editor.	Cela ne dépense ni ne rend de crédits. C'est noté comme un ajustement de l'éditeur.
+Install the boat to change its look.	Installez le bateau pour changer son apparence.
+Name of the boat	Nom du bateau
+Unlock this skin	Débloquer cette skin
+Unchecked, it costs %d credits in the game.	Décoché, elle coûte %d crédits dans le jeu.
+Unchecked, it depends on the challenge of the game.	Décoché, elle dépend du défi du jeu.
+Use in the next race	Utiliser à la prochaine course
+Colours and stickers	Couleurs et autocollants
+Detail	Détail
+Plain hull, without the drawings of the skin	Coque unie, sans les dessins de la skin
+Stickers:	Autocollants :
+visible %d%%	visible %d%%
+Factory paint	Peinture d'origine
+This skin already has 2 paints of yours. Pick one of them to change it.	Cette skin a déjà 2 de vos peintures. Choisissez-en une pour la modifier.
+Name on the list of skins	Nom dans la liste des skins
+New stickers are placed in the garage of the game.	Les nouveaux autocollants se posent dans le garage du jeu.
+None kept	Aucune gardée
+Pick a kept one...	Choisir une gardée...
+Save as...	Enregistrer sous...
+Export...	Exporter...
+Keep the paint	Garder la peinture
+Name of the paint	Nom de la peinture
+The paint could not be kept.	La peinture n'a pas pu être gardée.
+Send my pictures along (only if I may share them)	Joindre mes images (seulement si je peux les partager)
+Send the name I gave the boat	Joindre le nom que j'ai donné au bateau
+Make the ZIP	Créer le ZIP
+Maps and events	Circuits et épreuves
+Championships	Championnats
+(free)	(gratuit)
+Checking or unchecking here neither buys nor gives credits back. Free items stay open, so there is always a boat and a map to play.	Cocher ou décocher ici n'achète ni ne rembourse. Le gratuit reste ouvert, pour toujours avoir un bateau et un circuit.
+Nothing has happened in this profile yet.	Rien ne s'est encore passé dans ce profil.
+Race prize	Prix de course
+Purchase	Achat
+Free point	Point libre
+Achievement prize	Prix de succès
+Editor: balance	Éditeur : solde
+Editor: given	Éditeur : donné
+Editor: taken	Éditeur : retiré
+Upgrade points	Points d'amélioration
+Save read	Sauvegarde lue
+Credits:	Crédits :
+given	donné
+locked	verrouillé
+Difficulty:	Difficulté :
+Next race:	Prochaine course :
+: name or paint	: nom ou peinture
+and	et
+more	de plus
+Changes the progress	Change la progression
+Changes only looks and choices	Ne change que l'apparence et les choix
+A copy of everything is kept first. It can be undone until the next race.	Une copie de tout est gardée d'abord. Annulable jusqu'à la prochaine course.
+Changes saved. The state before was kept.	Modifications enregistrées. L'état précédent a été gardé.
+The profile changed while you were editing. It was read again; nothing was written.	Le profil a changé pendant la modification. Il a été relu ; rien n'a été écrit.
+The backup could not be made. Nothing changed.	La copie n'a pas pu être faite. Rien n'a changé.
+It could not be written. The profile is back as it was.	Écriture impossible. Le profil est revenu comme avant.
+The update did not work. The previous version is back and nothing was lost.	La mise à jour a échoué. La version précédente est revenue, rien n'est perdu.
+First time in Reworked	Première fois en Reworked
+Reworked has a save of its own and starts from zero: boats, tracks and upgrades are bought with the credits won in it.	Reworked a sa propre sauvegarde et part de zéro : bateaux, circuits et améliorations s'achètent avec les crédits gagnés.
+The save of Original does not change. You can switch modes whenever you like.	La sauvegarde d'Original ne change pas. Changez de mode quand vous voulez.
+Start	Commencer
+Reworked is ready, starting from zero.	Reworked est prêt, à partir de zéro.
+credits	crédits
+· no progress yet	· pas encore de progression
+Select a folder with the game and update already prepared. For original packages, use the Game/DLC/Update steps.	Choisissez un dossier où jeu et mise à jour sont déjà préparés. Pour les paquets d'origine, suivez les étapes Jeu/DLC/Mise à jour.
+Game folder registered, no files copied:	Dossier du jeu enregistré, aucun fichier copié :
+Diagnostics saved to:	Diagnostic enregistré dans :
+Saves backup created in:	Copie des sauvegardes créée dans :
+Saves imported. The previous saves were kept in save_backups.	Sauvegardes importées. Les anciennes sont dans save_backups.
+Progress brought from the other mode. What you had here was copied to the backup folder first.	Progression reprise de l'autre mode. Ce qu'il y avait ici a d'abord été copié dans le dossier de sauvegarde.
+Shortcut created. Open Steam: the game starts directly, skipping the launcher.	Raccourci créé. Ouvrez Steam : le jeu démarre directement, sans le launcher.
+Shader cache cleared:	Cache des shaders vidé :
+files. It will be rebuilt in the next race; saves kept.	fichiers. Il sera recréé à la prochaine course ; sauvegardes gardées.
+Xenia save imported. The previous save was kept in save_backups.	Sauvegarde de Xenia importée. L'ancienne est dans save_backups.
+DLC installed. It shows up in the game the next time it starts.	DLC installé. Il apparaît au prochain démarrage du jeu.
+The data is already in that folder.	Les données sont déjà dans ce dossier.
+Copying the data folder... please wait.	Copie du dossier de données... patientez.
+Folder changed. The data already there will be used; the previous folder was not changed.	Dossier changé. Les données qui s'y trouvent seront utilisées ; l'ancien dossier n'a pas changé.
+Folder changed:	Dossier changé :
+files copied. The previous folder was kept as a backup.	fichiers copiés. L'ancien dossier reste comme copie.
+What was at the destination became user_data-anterior.	Ce qui était à destination est devenu user_data-anterior.
+Remove the DLC?	Retirer le DLC ?
+The extra tracks and boats leave the game (%d MB). Your saves stay the same. The files go to the dlc_removida folder, inside user_data, and you can restore them later.	Les circuits et bateaux en plus quittent le jeu (%d Mo). Vos sauvegardes ne changent pas. Les fichiers vont dans dlc_removida, dans user_data, et peuvent être restaurés.
+DLC removed. To bring it back, use Restore removed DLC.	DLC retiré. Pour le ramener, utilisez Restaurer le DLC retiré.
+The chosen folder already has data	Le dossier choisi a déjà des données
+There is already a user_data folder with files there. What do you want to do? Nothing will be deleted.	Il y a déjà un dossier user_data avec des fichiers. Que faire ? Rien ne sera supprimé.
+Bring my current data	Apporter mes données actuelles
+Use the data there	Utiliser les données là-bas
+Bring: what is there becomes a copy (user_data-anterior-...). Use: your current data stays where it is.	Apporter : ce qui s'y trouve devient une copie (user_data-anterior-...). Utiliser : vos données restent où elles sont.
+Safe video in use: 720p in a window, without effects. Change it in Graphics whenever you like.	Vidéo sûre active : 720p en fenêtre, sans effets. À changer dans Graphismes quand vous voulez.
+The video options from the last time the game worked are back.	Les options vidéo du dernier démarrage réussi sont revenues.
+Updated to version	Mis à jour vers la version
+Not now	Pas maintenant
+Version %s is available (%.0f MB). You have %s.	La version %s est disponible (%.0f Mo). Vous avez %s.
+Saves, game, textures and options stay the same. If the new version does not open, the current one comes back by itself.	Sauvegardes, jeu, textures et options ne changent pas. Si la nouvelle version ne s'ouvre pas, l'actuelle revient toute seule.
+Downloading...	Téléchargement...
+Checking the files...	Vérification des fichiers...
+Ready. The launcher will close and open in the new version.	Prêt. Le launcher va se fermer et s'ouvrir dans la nouvelle version.
+Nothing was changed.	Rien n'a été changé.
+You already have the latest version.	Vous avez déjà la dernière version.
+Updates	Mises à jour
+Installed version:	Version installée :
+Look when the launcher opens	Chercher à l'ouverture du launcher
+Look for an update	Chercher une mise à jour
+Go back to version	Revenir à la version
+Open the versions page	Ouvrir la page des versions
+Could not open the browser.	Impossible d'ouvrir le navigateur.
+This copy does not update itself.	Cette copie ne se met pas à jour seule.
+Back to the video that worked	Revenir à la vidéo qui marchait
+The game did not close properly	Le jeu ne s'est pas bien fermé
+Last time it did not get to open. If the video was the cause, choose an option below.	La dernière fois, il ne s'est pas ouvert. Si la vidéo en est la cause, choisissez une option.
+Last time it stopped midway. If the screen went black or froze, choose an option below.	La dernière fois, il s'est arrêté en route. Si l'écran était noir ou figé, choisissez une option.
+Saves and other options stay the same.	Les sauvegardes et autres options ne changent pas.
+Continue without changes	Continuer sans changer
+Home	Accueil
+Save editor	Éditeur de sauvegarde
+Achievements	Succès
+Settings	Réglages
+PLAY	JOUER
+What's new	Nouveautés
+Display and image	Écran et image
+Frames and profile	Images et profil
+to update	à mettre à jour
+Discover	Découvrir
+General	Général
+Saves and data	Sauvegardes et données
+Game and DLC	Jeu et DLC
+Prepare the game	Préparer le jeu
+The game is running. Close it before continuing.	Le jeu tourne. Fermez-le avant de continuer.
+detecting the GPU...	détection du GPU...
+READY TO PLAY	PRÊT À JOUER
+Back to Home	Retour à l'accueil
+Prepare the game files to enable Play.	Préparez les fichiers du jeu pour activer Jouer.
+Game and title update	Jeu et mise à jour
+Ready to play (title update 0.0.2.1)	Prêt à jouer (mise à jour 0.0.2.1)
+Change game folder...	Changer le dossier du jeu...
+Manage installation	Gérer l'installation
+Additional content (DLC)	Contenu additionnel (DLC)
+Installed: extra tracks and boats active.	Installé : circuits et bateaux en plus actifs.
+Remove DLC...	Retirer le DLC...
+Optional: LIVE/CON/PIRS package or a folder with Pack01.apf. The chosen files are only read.	Facultatif : paquet LIVE/CON/PIRS ou dossier avec Pack01.apf. Les fichiers sont seulement lus.
+Install DLC (file)...	Installer le DLC (fichier)...
+Folder...	Dossier...
+Restore removed DLC	Restaurer le DLC retiré
+DLC restored. It shows up in the game the next time it starts.	DLC restauré. Il apparaît au prochain démarrage du jeu.
+Checking...	Vérification...
+Can be used.	Utilisable.
+Replace the file marked in orange.	Remplacez le fichier marqué en orange.
+The game is still missing.	Il manque encore le jeu.
+The title update is still missing.	Il manque encore la mise à jour.
+Choose above what to install or replace.	Choisissez ci-dessus quoi installer ou remplacer.
+Prepare the files	Préparer les fichiers
+Use your copy of the game. The chosen files are only read; the prepared version goes to a separate folder.	Utilisez votre copie du jeu. Les fichiers sont seulement lus ; la version préparée va dans un autre dossier.
+Use an already prepared game folder...	Utiliser un dossier déjà préparé...
+Use the game found nearby	Utiliser le jeu trouvé à côté
+The previous preparation did not finish. The files you had chosen are below: check them and click Prepare files.	La préparation précédente n'a pas abouti. Vos fichiers sont ci-dessous : vérifiez-les et cliquez sur Préparer les fichiers.
+You can skip this for now: the other tabs already work without the game.	Vous pouvez passer : les autres onglets marchent déjà sans le jeu.
+1. Game	1. Jeu
+3. Title update	3. Mise à jour
+Folder with default.xex and Base.apf, Xbox 360 ISO or original package.	Dossier avec default.xex et Base.apf, ISO Xbox 360 ou paquet d'origine.
+LIVE/CON/PIRS package, even without an extension, or a folder with Pack01.apf. Optional.	Paquet LIVE/CON/PIRS, même sans extension, ou dossier avec Pack01.apf. Facultatif.
+UPDATE file, default.xexp or extracted folder. This build uses title update 0.0.2.1.	Fichier UPDATE, default.xexp ou dossier extrait. Cette version utilise la mise à jour 0.0.2.1.
+installed	installé
+optional	facultatif
+required	requis
+Folder	Dossier
+Prepare files	Préparer les fichiers
+Game folder registered. Saves stay next to the game (you can change it in Saves and logs).	Dossier du jeu enregistré. Les sauvegardes restent à côté du jeu (modifiable dans Sauvegardes et données).
+The scene is drawn at %dx%d, same as the output.	La scène est dessinée en %dx%d, comme la sortie.
+The scene is drawn at %dx%d and enlarged to the output.	La scène est dessinée en %dx%d puis agrandie.
+The scene is drawn at %dx%d and reduced to the output.	La scène est dessinée en %dx%d puis réduite.
+Display	Écran
+Applied the next time the game starts.	Appliqué au prochain démarrage du jeu.
+Borderless fills the screen and lets you switch programs at once. Fullscreen keeps the screen for the game alone.	Sans bordure remplit l'écran et permet de changer de programme aussitôt. Plein écran réserve l'écran au jeu.
+Automatic (your screen's)	Automatique (celui de l'écran)
+A wider picture shows more to the sides; a taller one, more above and below. Nothing is stretched.	Une image plus large montre plus sur les côtés, plus haute, plus en haut et en bas. Rien n'est étiré.
+Size of the picture sent to the screen. Your screen's own size is best.	Taille de l'image envoyée à l'écran. La taille native de l'écran est la meilleure.
+Image	Image
+Same as the output (%dp)	Comme la sortie (%dp)
+Size the game draws the 3D scene at.\nSame as the output: every pixel of the screen is really drawn.\nLarger than the output: even smoother edges, much heavier GPU load.\nSmaller: lighter and less sharp.	Taille à laquelle le jeu dessine la scène 3D.\nComme la sortie : chaque pixel est vraiment dessiné.\nPlus grande : bords encore plus lisses, GPU bien plus chargé.\nPlus petite : plus léger et moins net.
+Combines several frames to smooth the edges and can draw the scene smaller, with more FPS.\nDLSS needs an NVIDIA RTX card. When one is not available, the reason is beside it.	Combine plusieurs images pour lisser les bords et peut dessiner la scène plus petite, avec plus de FPS.\nDLSS demande une carte NVIDIA RTX. Si l'un est indisponible, la raison est à côté.
+. The game will use SMAA.	. Le jeu utilisera SMAA.
+Verified	Vérifié
+NVIDIA DLSS ready	NVIDIA DLSS prêt
+Cancel DLSS download	Annuler le téléchargement de DLSS
+NVIDIA DLSS installed (nvngx_dlss.dll and nvngx_dlssg.dll).	NVIDIA DLSS installé (nvngx_dlss.dll et nvngx_dlssg.dll).
+Remove DLSS	Retirer DLSS
+I accept the NVIDIA RTX SDK license to download DLSS	J'accepte la licence NVIDIA RTX SDK pour télécharger DLSS
+Download NVIDIA DLSS (63 MB)	Télécharger NVIDIA DLSS (63 Mo)
+Connecting to NVIDIA...	Connexion à NVIDIA...
+View license	Voir la licence
+Native size	Taille native
+Ultra performance	Ultra performance
+Native size is the maximum quality. The others draw the scene smaller and enlarge it: lighter at each step.	La taille native donne la meilleure qualité. Les autres dessinent plus petit et agrandissent : plus léger à chaque cran.
+Enhances the detail of the finished picture. 0 = no extra sharpening (the picture as drawn).	Renforce le détail de l'image finie. 0 = pas de netteté ajoutée.
+Textures remade in high resolution, from the hd_textures folder. Uses more video memory; turn off to see the originals.	Textures refaites en haute résolution, du dossier hd_textures. Utilise plus de mémoire vidéo ; désactivez pour voir les originales.
+HD textures: %d%%	Textures HD : %d%%
+HD textures: see the error	Textures HD : voir l'erreur
+Go on with HD textures	Continuer les textures HD
+Update HD textures	Mettre à jour les textures HD
+Download HD textures	Télécharger les textures HD
+HD textures on	Textures HD activées
+HD textures off	Textures HD désactivées
+Downloads about 3.4 GB and takes 4.5 GB. Needs 6 GB free while installing.	Télécharge environ 3,4 Go et occupe 4,5 Go. Il faut 6 Go libres pendant l'installation.
+There is a new version of the pack. The current one stays until the new one is ready.	Une nouvelle version du pack existe. L'actuelle reste jusqu'à ce que la nouvelle soit prête.
+Installed. Turn it on or off whenever you want.	Installées. Activez ou désactivez quand vous voulez.
+There is a pack you installed in the hd_textures folder. Turn it on or off whenever you want.	Un pack installé par vous se trouve dans hd_textures. Activez ou désactivez quand vous voulez.
+The download stopped midway. It goes on from where it stopped.	Le téléchargement s'est arrêté. Il reprendra où il en était.
+Use the HD textures	Utiliser les textures HD
+Downloading part %d of %d: %.0f of %.0f MB	Téléchargement de la partie %d sur %d : %.0f sur %.0f Mo
+Unpacking part %d of %d: %d of %d files	Extraction de la partie %d sur %d : %d sur %d fichiers
+Removing...	Suppression...
+Finishing...	Finalisation...
+Connecting...	Connexion...
+If you close the launcher or open the game, the download stops and later goes on from there.	Si vous fermez le launcher ou ouvrez le jeu, le téléchargement s'arrête et reprendra de là.
+Cancelling...	Annulation...
+Go on with the download	Reprendre le téléchargement
+Discard what was downloaded	Jeter ce qui a été téléchargé
+Remove HD textures	Retirer les textures HD
+The game goes back to the original textures and 4.5 GB are freed. To use them again you will have to download them again.	Le jeu revient aux textures d'origine et 4,5 Go sont libérés. Pour les réutiliser, il faudra les retélécharger.
+With FSR, DLSS or XeSS on, that one smooths the edges. To pick another, turn Upscaling off in Display and image.	Avec FSR, DLSS ou XeSS, c'est lui qui lisse les bords. Pour en choisir un autre, désactivez la mise à l'échelle dans Écran et image.
+SMAA: smooth outlines at a very low cost.\nMSAA 2x and 4x: every edge is drawn with more samples; more GPU.	SMAA : contours lisses à très faible coût.\nMSAA 2x et 4x : chaque bord est dessiné avec plus d'échantillons ; plus de GPU.
+How sharp the edges of the shadows are.\nLight: as on the Xbox 360, easier on the GPU. High: sharper edges and more video memory.\nAt 4K, "High" is already what the internal resolution uses.	La netteté du bord des ombres.\nLégères : comme sur Xbox 360, moins de GPU. Hautes : bords plus nets et plus de mémoire vidéo.\nEn 4K, la résolution interne utilise déjà "Hautes".
+From how far the scenery and its details appear.\nOriginal: as on the Xbox 360. Intermediate and Maximum: fewer things popping up and more GPU use.	De quelle distance le décor et ses détails apparaissent.\nOriginal : comme sur Xbox 360. Intermédiaire et Maximum : moins d'apparitions soudaines, plus de GPU.
+Game default	Défaut du jeu
+Keeps the track and textures seen at an angle sharp in the distance.\n16x is the maximum; very low GPU cost. "Game default" uses the original filtering.	Garde nets au loin la piste et les textures vues de biais.\n16x est le maximum ; coût GPU très faible. "Défaut du jeu" utilise le filtrage d'origine.
+Graphics effects	Effets graphiques
+With everything on "The game's", the picture is exactly the original one. The first time, each track takes a few seconds more to open.	Avec tout sur le réglage du jeu, l'image est exactement l'originale. La première fois, chaque circuit met quelques secondes de plus à s'ouvrir.
+Hide advanced settings	Masquer les réglages avancés
+Advanced settings	Réglages avancés
+One by one	Un par un
+Frame rate	Images par seconde
+FPS counter (F6)	Compteur de FPS (F6)
+Shows the frames per second in the corner of the screen. F6 turns it on and off during the game.	Affiche les images par seconde dans le coin. F6 l'active ou le coupe pendant le jeu.
+Graphics profile	Profil graphique
+Sets the internal resolution, anti-aliasing and texture filtering at once. Maximum uses MSAA 4x; Balanced, SMAA; Performance draws the scene smaller, with FXAA.	Règle d'un coup résolution interne, anticrénelage et filtrage. Maximum utilise MSAA 4x ; Équilibré, SMAA ; Performance dessine plus petit, avec FXAA.
+On Automatic, the buttons of the connected controller are shown; with no controller, the keys. Xbox keeps the game's original icons.	Automatique montre les boutons de la manette connectée, sinon les touches. Xbox garde les icônes d'origine.
+confirms	valide
+goes back	retour
+switch pages	changer de page
+Xbox, PlayStation and Nintendo controllers work without setup. Controller buttons cannot be remapped in this version.	Les manettes Xbox, PlayStation et Nintendo marchent sans réglage. Leurs boutons ne peuvent pas être changés dans cette version.
+Controller detected.	Manette détectée.
+No controller detected right now.	Aucune manette détectée pour l'instant.
+Mouse and controller	Souris et manette
+Click a key, on the drawing or in the table, and press the new one. Each action takes two keys; if the key is already used by another action, the two swap. Esc cancels.	Cliquez sur une touche, sur le dessin ou dans le tableau, puis appuyez sur la nouvelle. Chaque action a deux touches ; si elle est déjà prise, les deux s'échangent. Échap annule.
+Achievements appear here once the game is set up.	Les succès apparaissent ici une fois le jeu préparé.
+Achievements are saved next to your saves, in this folder:	Les succès sont gardés à côté des sauvegardes, dans ce dossier :
+Open folder	Ouvrir le dossier
+Language and startup	Langue et démarrage
+Game language	Langue du jeu
+It also changes inside the game, at once, in Sound and languages. The launcher language is at the top right.	Elle change aussi dans le jeu, aussitôt, dans Son et langues. La langue du launcher est en haut à droite.
+Open the launcher on start	Ouvrir le launcher au démarrage
+When off, HydroThunder.exe opens the game directly. Launcher-Config.exe always opens this window.	Désactivé, HydroThunder.exe ouvre directement le jeu. Launcher-Config.exe ouvre toujours cette fenêtre.
+Animated	Animé
+Still	Fixe
+Light (no picture)	Léger (sans image)
+Launcher background	Fond du launcher
+The animation stops by itself when the window is minimized or unfocused and when the game starts.	L'animation s'arrête toute seule quand la fenêtre est réduite ou inactive et quand le jeu démarre.
+On Linux the launcher always opens first. The Steam shortcut starts the game directly.	Sous Linux, le launcher s'ouvre toujours d'abord. Le raccourci Steam démarre directement le jeu.
+Creates a Steam shortcut that opens the game directly, skipping the launcher.	Crée un raccourci Steam qui ouvre le jeu sans passer par le launcher.
+Add to Steam	Ajouter à Steam
+This computer	Cet ordinateur
+What the game will use the next time it starts.	Ce que le jeu utilisera au prochain démarrage.
+Graphics backend	Moteur graphique
+not detected (Vulkan unavailable?)	non détecté (Vulkan indisponible ?)
+Processor	Processeur
+Game folder	Dossier du jeu
+Data folder	Dossier de données
+Preferences	Préférences
+The game was made for 6 threads. With fewer it opens, but may stutter.	Le jeu est fait pour 6 threads. Avec moins, il s'ouvre mais peut saccader.
+Black screen?	Écran noir ?
+Changes the video options only. Saves and everything else stay as they are.	Ne change que les options vidéo. Les sauvegardes et le reste ne bougent pas.
+Performance analyzer	Analyseur de performances
+Measures the races and makes a page with charts, drops and the likely cause of each.	Mesure les courses et crée une page avec graphiques, chutes et cause probable de chacune.
+Always on in this measuring build	Toujours actif dans cette version de mesure
+Light: can stay on	Léger : peut rester actif
+Detailed: to investigate	Détaillé : pour enquêter
+Open analyses	Ouvrir les analyses
+The ZIP of each session is ready after a race and when the game closes, without your name or folders.	Le ZIP de chaque session est prêt après une course et à la fermeture, sans votre nom ni vos dossiers.
+Logs	Journaux
+To investigate a problem.	Pour examiner un problème.
+Write log files	Écrire les journaux
+Logs help investigate problems. When off, the game writes no log files (applies the next time it starts).	Les journaux aident à examiner les problèmes. Désactivé, le jeu n'en écrit pas (au prochain démarrage).
+Open logs	Ouvrir les journaux
+Export diagnostics (ZIP)...	Exporter le diagnostic (ZIP)...
+Report a problem (GitHub)	Signaler un problème (GitHub)
+The ZIP holds only the version, system, graphics options and the last error. Nothing is sent: attaching it is up to you.	Le ZIP contient seulement la version, le système, les options graphiques et la dernière erreur. Rien n'est envoyé : c'est à vous de le joindre.
+Data folder (user_data)	Dossier de données (user_data)
+Holds the saves, the installed DLC and the achievements. Default: next to the game. You can pick any other folder; when you change it the data is copied and the old folder stays as a backup.	Contient les sauvegardes, le DLC installé et les succès. Par défaut à côté du jeu. Si vous changez de dossier, les données sont copiées et l'ancien reste comme copie.
+Folder chosen by you	Dossier choisi par vous
+Default: next to the game	Par défaut : à côté du jeu
+Choose another folder...	Choisir un autre dossier...
+Back to default	Revenir au défaut
+Saves backup	Copie des sauvegardes
+Exports just the saves to a folder, or brings a backup back.	Exporte seulement les sauvegardes dans un dossier, ou ramène une copie.
+Import...	Importer...
+Import from Xenia...	Importer de Xenia...
+Pick the Xenia folder (or its content folder). The ht2save.dat is found automatically;\nthe current save goes to save_backups first.	Choisissez le dossier de Xenia (ou son dossier content). Le ht2save.dat est trouvé tout seul ;\nla sauvegarde actuelle va d'abord dans save_backups.
+Bring the progress of Reworked...	Apporter la progression de Reworked...
+Bring the progress?	Apporter la progression ?
+The save of Reworked takes the place of the one of Original. What you have in Original is copied to the backup folder first.	La sauvegarde de Reworked remplace celle d'Original. Ce que vous avez dans Original est d'abord copié dans le dossier de copies.
+Bring	Apporter
+The save file is the same in the FINAL BUILD, in Original and in Reworked: a copy made in any of them can be imported in the others.	Le fichier de sauvegarde est le même dans FINAL BUILD, Original et Reworked : une copie de l'un s'importe dans les autres.
+Automatic copy when the game starts	Copie automatique au démarrage du jeu
+Only when the save changed. The last 10 are kept in save_backups/automatic; your own copies are never deleted.	Seulement si la sauvegarde a changé. Les 10 dernières sont dans save_backups/automatic ; vos propres copies ne sont jamais supprimées.
+Restore this copy	Restaurer cette copie
+Shaders	Shaders
+The game keeps the shaders already prepared for your card. Clear them only if the picture is wrong after a driver change.	Le jeu garde les shaders préparés pour votre carte. Videz-les seulement si l'image est fausse après un changement de pilote.
+Clear shaders	Vider les shaders
+Preferences file	Fichier des préférences
+Every launcher option is saved here as soon as you change it.	Chaque option du launcher est enregistrée ici dès que vous la changez.
+The balance shows up here once the game has been opened in Reworked.	Le solde apparaît ici une fois le jeu ouvert en Reworked.
+Balance now:	Solde actuel :
+Earned since the start:	Gagnés depuis le début :
+· spent:	· dépensés :
+Save balance	Enregistrer le solde
+What you already bought does not change. Every change is noted apart from races and purchases.	Vos achats ne changent pas. Chaque modification est notée à part des courses et des achats.
+Balance saved:	Solde enregistré :
+The balance could not be changed. Nothing changed.	Le solde n'a pas pu être changé. Rien n'a changé.
+Player names (split screen) and the save's credits. Close the game before changing credits.	Noms des joueurs (écran partagé) et crédits de la sauvegarde. Fermez le jeu avant de changer les crédits.
+Player %d	Joueur %d
+Up to 15 letters, no accents (the game font lacks them). Applied the next time the game starts.	Jusqu'à 15 lettres, sans accents (la police du jeu n'en a pas). Appliqué au prochain démarrage.
+No save found. Play one race so the game creates the save, then come back here.	Aucune sauvegarde trouvée. Faites une course pour que le jeu la crée, puis revenez ici.
+Player save	Sauvegarde du joueur
+In the save now: %d credits	Dans la sauvegarde : %d crédits
+Save credits	Enregistrer les crédits
+Credits saved:	Crédits enregistrés :
+. The previous save was kept in save_backups.	. L'ancienne sauvegarde est dans save_backups.
+Could not change the credits:	Impossible de changer les crédits :
+Credits unlock new tracks and boats. Before saving, a copy goes to save_backups beside default.xex or the ISO.	Les crédits débloquent circuits et bateaux. Avant d'enregistrer, une copie va dans save_backups, à côté de default.xex ou de l'ISO.
+Player %d's save could not be read (%s); it will not be changed.	La sauvegarde du joueur %d est illisible (%s) ; elle ne sera pas changée.
+Confirm shader cache cleanup	Confirmer le nettoyage des shaders
+Close other game windows before continuing.\nShaders will be rebuilt and may cause some stutter at first.\nSaves, game, DLC and update are kept.	Fermez les autres fenêtres du jeu avant de continuer.\nLes shaders seront recréés, avec peut-être des saccades au début.\nSauvegardes, jeu, DLC et mise à jour sont gardés.
+Clear now	Vider maintenant
+Makes a new frame between each two of the game's: 30 become 60, 60 become 120.	Crée une image entre chaque paire du jeu : 30 deviennent 60, 60 deviennent 120.
+Controls keep the pace of the game's own frames. The counter (F6) shows both numbers.	Les commandes gardent le rythme des images du jeu. Le compteur (F6) montre les deux nombres.
+The game draws at most half of your screen's Hz, even with a higher FPS limit: on 120 Hz, 60 drawn become 120. On a 60 Hz screen it only works with the limit at 30 FPS.	Le jeu dessine au plus la moitié des Hz de l'écran, même avec une limite plus haute : à 120 Hz, 60 deviennent 120. Sur un écran 60 Hz, il faut la limite à 30 FPS.
+With generation on, MSAA becomes SMAA.	Avec la génération, MSAA devient SMAA.
+They work while they are on. Also in the options of the game.	Actives tant qu'elles sont cochées. Aussi dans les options du jeu.
+Could not save the options. Check that the preferences folder can be written to.	Les options n'ont pas pu être enregistrées. Vérifiez que le dossier des préférences est accessible en écriture.
+Close Steam before adding. Pick the account:	Fermez Steam avant d'ajouter. Choisissez le compte :
+Account	Compte
+Preparing shaders	Préparation des shaders
+Reading the shader cache...	Lecture du cache des shaders...
+%u of %u  (only slow the first time)	%u sur %u  (lent seulement la première fois)
+Preparing graphics effects: %u of %u	Préparation des effets graphiques : %u sur %u
+Only the first time. Worth waiting about 2 minutes.	Seulement la première fois. Mieux vaut attendre environ 2 minutes.
+Races started	Courses commencées
+Wins	Victoires
+Podiums	Podiums
+Win rate	Taux de victoire
+Abandoned and restarted	Abandonnées et relancées
+Distance	Distance
+Time in use	Temps d'utilisation
+Credits: boat and upgrades	Crédits : bateau et améliorations
+Counting since	Compté depuis
+Counting starts with the next race.	Le compte commence à la prochaine course.
+Win 10 races in split screen.	Gagnez 10 courses en écran partagé.
+Unlocked	Débloqué
+Locked	Verrouillé
+Filter	Filtre
+Unlocked on	Débloqué le
+No results	Aucun résultat
+Import cancelled. You can continue later.	Importation annulée. Vous pourrez continuer plus tard.
+The files could not be copied. Check the free disk space and that the folder can be written to.	Les fichiers n'ont pas pu être copiés. Vérifiez l'espace libre et l'accès en écriture.
+There is not enough free disk space to copy the game.	Pas assez d'espace libre pour copier le jeu.
+That folder has no default.xex. Choose the extracted game folder.	Ce dossier n'a pas de default.xex. Choisissez le dossier du jeu extrait.
+The game folder is incomplete: Base.apf is missing.	Le dossier du jeu est incomplet : Base.apf manque.
+default.xex is damaged. Copy the game again.	default.xex est endommagé. Copiez à nouveau le jeu.
+File or folder not found.	Fichier ou dossier introuvable.
+The ISO is invalid, incomplete or not from this game.	L'ISO est invalide, incomplète ou d'un autre jeu.
+That folder does not have the DLC: Pack01.apf is missing.	Ce dossier n'a pas le DLC : Pack01.apf manque.
+That folder does not have the update: default.xexp is missing.	Ce dossier n'a pas la mise à jour : default.xexp manque.
+The update is damaged or is not version 0.0.2.1.	La mise à jour est endommagée ou n'est pas la version 0.0.2.1.
+That file is not an Xbox 360 package.	Ce fichier n'est pas un paquet Xbox 360.
+That package is from another game.	Ce paquet vient d'un autre jeu.
+The package is damaged and could not be read.	Le paquet est endommagé et illisible.
+The DLC is not installed.	Le DLC n'est pas installé.
+There is no removed DLC to restore.	Aucun DLC retiré à restaurer.
+The chosen folder does not exist.	Le dossier choisi n'existe pas.
+Choose the original game folder, outside the destination folder.	Choisissez le dossier d'origine du jeu, hors du dossier de destination.
+The destination cannot be inside the original folder.	La destination ne peut pas être dans le dossier d'origine.
+That folder has links instead of files. Use a copy with the real files.	Ce dossier contient des liens au lieu de fichiers. Utilisez une copie avec les vrais fichiers.
+Choose an extracted folder or a valid Xbox 360 package.	Choisissez un dossier extrait ou un paquet Xbox 360 valide.
+That package is not from Hydro Thunder Hurricane.	Ce paquet n'est pas de Hydro Thunder Hurricane.
+The package could not be extracted. Check that the file is complete and that the disk has free space.	Le paquet n'a pas pu être extrait. Vérifiez que le fichier est complet et qu'il reste de l'espace.
+The temporary folder could not be created. Check the free disk space.	Le dossier temporaire n'a pas pu être créé. Vérifiez l'espace libre.
+The ISO could not be read. It must contain default.xex and Base.apf.	L'ISO n'a pas pu être lue. Elle doit contenir default.xex et Base.apf.
+default.xex is missing from the game folder.	default.xex manque dans le dossier du jeu.
+That package is not the game's DLC: Pack01.apf is missing.	Ce paquet n'est pas le DLC du jeu : Pack01.apf manque.
+That package is not the game's update: default.xexp is missing.	Ce paquet n'est pas la mise à jour du jeu : default.xexp manque.
+Choose the original game first.	Choisissez d'abord le jeu d'origine.
+The game update is missing. Version 0.0.2.1 is required.	La mise à jour du jeu manque. La version 0.0.2.1 est requise.
+The preparation tool could not be located.	L'outil de préparation est introuvable.
+The xextool-re tool is missing. Keep all the files of the package together.	L'outil xextool-re manque. Gardez tous les fichiers du paquet ensemble.
+The update does not match the chosen game.	La mise à jour ne correspond pas au jeu choisi.
+The game program could not be prepared.	Le programme du jeu n'a pas pu être préparé.
+The game files could not be prepared.	Les fichiers du jeu n'ont pas pu être préparés.
+That update is not version 0.0.2.1.	Cette mise à jour n'est pas la version 0.0.2.1.
+The game or its matching update is still missing.	Il manque encore le jeu ou sa mise à jour.
+1/3 - Copying the game files...	1/3 - Copie des fichiers du jeu...
+2/3 - Copying the DLC...	2/3 - Copie du DLC...
+3/3 - Copying the update...	3/3 - Copie de la mise à jour...
+Preparing the game with the update...	Préparation du jeu avec la mise à jour...
+Files ready. The game can now be started.	Fichiers prêts. Le jeu peut démarrer.
+The settings folder could not be found.	Le dossier des réglages est introuvable.
+The data folder choice could not be saved.	Le choix du dossier de données n'a pas pu être enregistré.
+The game folder does not exist.	Le dossier du jeu n'existe pas.
+The game folder could not be saved.	Le dossier du jeu n'a pas pu être enregistré.
+The game's source could not be saved.	La source du jeu n'a pas pu être enregistrée.
+The save_backups folder could not be created. Check that the game folder can be written to.	Le dossier save_backups n'a pas pu être créé. Vérifiez l'accès en écriture au dossier du jeu.
+The game could not be started.	Le jeu n'a pas pu démarrer.
+Choose a folder that is not inside the current data folder and does not contain it.	Choisissez un dossier qui n'est pas dans le dossier de données actuel et ne le contient pas.
+The chosen path is too long. Choose a folder closer to the root of the disk (e.g. D:\\Games).	Le chemin est trop long. Choisissez un dossier plus près de la racine du disque (ex. D:\\Games).
+That folder cannot be written to. Choose another one.	Impossible d'écrire dans ce dossier. Choisissez-en un autre.
+The settings are in use by another program. Try again.	Les réglages sont utilisés par un autre programme. Réessayez.
+The settings could not be read.	Les réglages n'ont pas pu être lus.
+The settings could not be saved.	Les réglages n'ont pas pu être enregistrés.
+The diagnostic file could not be created.	Le fichier de diagnostic n'a pas pu être créé.
+The diagnostic file is incomplete. Check the free disk space.	Le fichier de diagnostic est incomplet. Vérifiez l'espace libre.
+That folder cannot be used. Choose another one.	Ce dossier ne peut pas être utilisé. Choisissez-en un autre.
+The chosen folder could not be saved.	Le dossier choisi n'a pas pu être enregistré.
+The save in this copy is damaged. Nothing was changed.	La sauvegarde de cette copie est endommagée. Rien n'a changé.
+The backup has an invalid path and was not used.	La copie a un chemin invalide et n'a pas été utilisée.
+The save folder has a link or an invalid path. Nothing was changed.	Le dossier de sauvegarde a un lien ou un chemin invalide. Rien n'a changé.
+Choose a folder outside user_data for the backup.	Choisissez pour la copie un dossier hors de user_data.
+The backup could not be created. Check that the folder can be written to.	La copie n'a pas pu être créée. Vérifiez l'accès en écriture au dossier.
+No saves found. Play once before exporting.	Aucune sauvegarde trouvée. Jouez une fois avant d'exporter.
+The achievements file has an invalid path.	Le fichier des succès a un chemin invalide.
+The achievements file could not be read.	Le fichier des succès n'a pas pu être lu.
+The achievements could not be copied.	Les succès n'ont pas pu être copiés.
+The backup could not be finished.	La copie n'a pas pu être terminée.
+Choose the Xenia folder, not this game's save folder.	Choisissez le dossier de Xenia, pas celui des sauvegardes de ce jeu.
+No save of this game (ht2save.dat) was found. Choose the Xenia folder or its content folder.	Aucune sauvegarde de ce jeu (ht2save.dat) trouvée. Choisissez le dossier de Xenia ou son dossier content.
+Start the game once and let it save. Then import the Xenia save.	Lancez le jeu une fois et laissez-le enregistrer. Importez ensuite la sauvegarde de Xenia.
+Choose the Hydro-Thunder-saves folder created by the export.	Choisissez le dossier Hydro-Thunder-saves créé par l'export.
+That backup has no saves of this game.	Cette copie ne contient aucune sauvegarde de ce jeu.
+incomplete file	fichier incomplet
+unknown format	format inconnu
+not a Hydro Thunder save	pas une sauvegarde de Hydro Thunder
+unknown save version	version de sauvegarde inconnue
+the file could not be opened	le fichier n'a pas pu être ouvert
+file too large	fichier trop gros
+value out of range	valeur hors limites
+invalid profile path	chemin de profil invalide
+invalid save path	chemin de sauvegarde invalide
+the save is damaged	la sauvegarde est endommagée
+invalid player	joueur invalide
+the save has no credits entry	la sauvegarde n'a pas d'entrée de crédits
+the final check failed and nothing was changed	le contrôle final a échoué et rien n'a changé
+the save could not be written	la sauvegarde n'a pas pu être écrite
+The shader folder was not recognised. Nothing was removed.	Le dossier des shaders n'a pas été reconnu. Rien n'a été supprimé.
+The shader folder is a link and cannot be cleared here.	Le dossier des shaders est un lien et ne peut pas être vidé ici.
+Steam's shortcuts file is too large. Nothing was changed.	Le fichier des raccourcis Steam est trop gros. Rien n'a changé.
+Steam's shortcuts file is incomplete. Nothing was changed.	Le fichier des raccourcis Steam est incomplet. Rien n'a changé.
+Steam's shortcuts file is invalid. Nothing was changed.	Le fichier des raccourcis Steam est invalide. Rien n'a changé.
+Unknown Steam shortcuts format. Nothing was changed.	Format des raccourcis Steam inconnu. Rien n'a changé.
+Close Steam completely and click again. While open, it may erase the shortcut.	Fermez complètement Steam et cliquez à nouveau. Ouvert, il peut effacer le raccourci.
+Choose your account's config folder, inside Steam/userdata.	Choisissez le dossier config de votre compte, dans Steam/userdata.
+Steam's shortcuts file is a link. Nothing was changed.	Le fichier des raccourcis Steam est un lien. Rien n'a changé.
+Steam's shortcuts file has unknown data. Nothing was changed.	Le fichier des raccourcis Steam a des données inconnues. Rien n'a changé.
+That Steam file has no shortcuts. Nothing was changed.	Ce fichier Steam n'a pas de raccourcis. Rien n'a changé.
+The game program was not found.	Le programme du jeu est introuvable.
+The shortcut could not be saved.	Le raccourci n'a pas pu être enregistré.
+Steam's shortcuts could not be updated.	Les raccourcis Steam n'ont pas pu être mis à jour.
+The update server could not be reached. Check the connection and try again.	Le serveur de mises à jour est injoignable. Vérifiez la connexion et réessayez.
+This system lacks the libcurl library. Download the new version from the project's page.	Il manque la bibliothèque libcurl. Téléchargez la nouvelle version sur la page du projet.
+The list of versions failed the security check.	La liste des versions n'a pas passé le contrôle de sécurité.
+The downloaded file is damaged. Try again.	Le fichier téléchargé est endommagé. Réessayez.
+The new version's package is not valid.	Le paquet de la nouvelle version est invalide.
+There is not enough disk space for the update.	Pas assez d'espace disque pour la mise à jour.
+The game's folder cannot be written. Move it elsewhere or check its permissions.	Impossible d'écrire dans le dossier du jeu. Déplacez-le ou vérifiez ses droits.
+There is not enough disk space. Free about 6 GB and go on from where it stopped.	Pas assez d'espace disque. Libérez environ 6 Go et reprenez où c'était.
+The HD textures are already being downloaded in another launcher window.	Les textures HD sont déjà en téléchargement dans une autre fenêtre du launcher.
+The HD textures are in use. Close the game and try again.	Les textures HD sont utilisées. Fermez le jeu et réessayez.
+The hd_textures folder is a link. Install the pack by hand.	Le dossier hd_textures est un lien. Installez le pack à la main.
+This installation uses links and cannot update itself.	Cette installation utilise des liens et ne peut pas se mettre à jour seule.
+Another update is under way.	Une autre mise à jour est en cours.
+The update could not be started.	La mise à jour n'a pas pu démarrer.
+Something went wrong. Detail:	Un problème est survenu. Détail :
+Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.	Équilibre des bateaux : en Pro, Expert et Dément, les bateaux plus faibles, d'origine et mods, gagnent vitesse et accélération pour vraiment rivaliser. Rien ne change en Novice. Dans Original et Reworked.
+When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.	Au choix du bateau, l'orange des barres montre ce que la difficulté a ajouté. Vos achats du garage restent verts et s'ajoutent.
+Mods in the game: the list now goes down, ten boats at a time, with the bars of each one.	Mods dans le jeu : la liste descend maintenant, dix bateaux à la fois, avec les barres de chacun.
+The most downloaded boats come first, in the launcher and in the game, with the number of downloads.	Les bateaux les plus téléchargés viennent d'abord, dans le launcher et le jeu, avec leur nombre de téléchargements.
+stickers	autocollants
+handling	maniabilité
+nozzle	tuyère
+vent	prise d'air
+colour	couleur
+tint	teinte
+Boat requests	Demandes de bateaux
+Opens the requests on the site: ask for a boat or make one somebody asked for.	Ouvre les demandes sur le site : demandez un bateau ou faites celui que quelqu'un veut.
+Launcher in the 13 languages of the game, by the language of the system. It can still be changed by hand, and the menus of the game no longer mix English.	Launcher dans les 13 langues du jeu, selon la langue du système. Modifiable à la main, et les menus du jeu ne mélangent plus l'anglais.
+Boat requests button in the Mods tab of the game: it opens the requests of the site.	Bouton Demandes de bateaux dans l'onglet Mods du jeu : il ouvre les demandes du site.
+Splish Splash	Splish Splash
+Earn a bronze or better in any Single Player event.	Earn a bronze or better in any Single Player event.
+It's a Start	It's a Start
+Earn a bronze trophy or better on every track in Single Player Race Mode.	Earn a bronze trophy or better on every track in Single Player Race Mode.
+Medal Master	Medal Master
+Earn a bronze trophy or better in every event in the Single Player game.	Earn a bronze trophy or better in every event in the Single Player game.
+Special Delivery	Special Delivery
+Collect 80 hidden packages.	Collect 80 hidden packages.
+Golden Delicious	Golden Delicious
+Earn a gold trophy in every event in the Single Player game.	Earn a gold trophy in every event in the Single Player game.
+Taste My Wake	Taste My Wake
+People Person	People Person
+Earn 10,000 credits playing online or local Multiplayer events.	Earn 10,000 credits playing online or local Multiplayer events.
+Humans Gooood	Humans Gooood
+Play a 4 way local Multiplayer race in which all the humans beat all the AI.	Play a 4 way local Multiplayer race in which all the humans beat all the AI.
+Ding Dong	Ding Dong
+Hit one buoy at every checkpoint while racing Lake Powell and still take first.	Hit one buoy at every checkpoint while racing Lake Powell and still take first.
+Spare Change	Spare Change
+Earn 1,000 credits.	Earn 1,000 credits.
+Cha Ching!	Cha Ching!
+Earn 5,000 credits.	Earn 5,000 credits.
+Loco For Thunder Pops	Loco For Thunder Pops
+Earn 100,000 credits.	Earn 100,000 credits.
+You already have 100 boats, the most at once. Remove one to install another.	Vous avez déjà 100 bateaux, le maximum à la fois. Retirez-en un pour en installer un autre.
+Up to 100 boats installed at once, and the game uses much less memory with many of them. It also no longer closes at the start with many boats.	Jusqu'à 100 bateaux à la fois, et le jeu utilise bien moins de mémoire. Il ne se ferme plus au démarrage avec beaucoup de bateaux.
+Daily challenge	Défi du jour
+Daily challenge done!	Défi du jour réussi !
+Another one tomorrow.	Un autre demain.
+Done!	Réussi !
+Prize:	Prix :
+Finish on the podium at {t}.	Montez sur le podium : {t}.
+Finish on the podium {n} times at {t}.	Montez {n} fois sur le podium : {t}.
+Win a race at {t}.	Gagnez une course : {t}.
+Win {n} times at {t}.	Gagnez {n} fois : {t}.
+Finish on the podium in Ring Master at {t}.	Montez sur le podium en Slalom : {t}.
+Finish on the podium {n} times in Ring Master at {t}.	Montez {n} fois sur le podium en Slalom : {t}.
+Win in Ring Master at {t}.	Gagnez en Slalom : {t}.
+Win {n} times in Ring Master at {t}.	Gagnez {n} fois en Slalom : {t}.
+Finish on the podium in Gauntlet at {t}.	Montez sur le podium en Derby : {t}.
+Finish on the podium {n} times in Gauntlet at {t}.	Montez {n} fois sur le podium en Derby : {t}.
+Win in Gauntlet at {t}.	Gagnez en Derby : {t}.
+Win {n} times in Gauntlet at {t}.	Gagnez {n} fois en Derby : {t}.
+Go over {n} mph at {t}.	Dépassez {n} mph : {t}.
+Finish the race at {t} within {n}.	Terminez la course en {n} ou moins : {t}.
+Finish on the podium {n} times today.	Montez {n} fois sur le podium aujourd'hui.
+Win {n} events today.	Gagnez {n} épreuves aujourd'hui.
+Race {n} km today.	Parcourez {n} km en course aujourd'hui.
+Finish on the podium on {n} different tracks today.	Montez sur le podium sur {n} circuits différents aujourd'hui.
+Win on {n} different tracks today.	Gagnez sur {n} circuits différents aujourd'hui.
+Win {n} events in a row.	Gagnez {n} épreuves de suite.
+Level Pro or higher.	Niveau Pro ou supérieur.
+Level Expert or Insane.	Niveau Expert ou Dément.
+Shows a challenge a day in the main menu, with a prize in credits.	Affiche un défi par jour dans le menu principal, avec un prix en crédits.
+New boat notice	Avis de nouveau bateau
+Puts a gold mark on the Reworked button when the site gets a new boat.	Met un signe doré sur le bouton Reworked quand le site reçoit un nouveau bateau.
+Notices	Avis
+New	Nouveau
+Rate	Noter
+Give 1 to 5 stars. No account is needed.	Donnez de 1 à 5 étoiles. Aucun compte requis.
+Your rating:	Votre note :
+Rating sent. Thank you!	Note envoyée. Merci !
+Rating removed.	Note retirée.
+Takes back the rating you gave this boat.	Retire la note que vous avez donnée à ce bateau.
+Link account of the site	Lier un compte du site
+The link to the account of the site ended. Link it again if you want.	Le lien avec le compte du site a pris fin. Vous pouvez le lier à nouveau.
+The link to the account of the site ended. Rate again to send the rating without an account.	Le lien avec le compte du site a pris fin. Notez à nouveau pour envoyer sans compte.
+The site did not take that rating. A boat gets one rating from each connection, and nobody rates their own boat.	Le site n'a pas accepté cette note. Un bateau reçoit une note par connexion, et personne ne note le sien.
+You do not need an account to rate. With one, your ratings are kept on the site and you get the notices of your boats.	Pas besoin de compte pour noter. Avec un compte, vos notes restent sur le site et vous recevez les avis sur vos bateaux.
+boat point	point d'amélioration
+boat points	points d'amélioration
+Daily challenge in Reworked: one each day, 365 different ones, with credits or upgrade points. Seven make a round, each harder than the last. It can be turned off in Game and cheats.	Défi du jour dans Reworked : un par jour, 365 différents, avec des crédits ou des points d'amélioration. Sept forment une série, chacun plus dur que le précédent. Désactivable dans Jeu et triches.
+Rate the boats of the site without an account, in the launcher and now also inside the game.	Notez les bateaux du site sans compte, dans le launcher et maintenant aussi dans le jeu.
+A gold mark on the Reworked button tells when the site has a new boat, until you see it. It can be turned off.	Un signe doré sur le bouton Reworked signale un nouveau bateau du site jusqu'à ce que vous le voyiez. Désactivable.
+Mods	Mods
+Letters of the launcher	ŒœŸ

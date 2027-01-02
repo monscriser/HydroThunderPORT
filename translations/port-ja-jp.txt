@@ -1,0 +1,1675 @@
+# Menus of the port: English<TAB>text. Made by tools/languages/make_game.py.
+# ’　、。「」あいうえおかがきぎくぐけげこごさざしじすずせぜそぞただちっつづてでとどなにねのはばぱひびふぶへべほぼまみむめもゃやゆょよらりるれろわをんァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソタダチッツテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロワンヴー一万三上下不世中乗乱了予争人今介仕他代以仲件休位低体何余作使係保信俺個倍備催優先光免入全公典内再出分切初別利到制前割力功加効動勝化北区十協単危厳参反収取口古可台右叶各合同名向告周味品員問器回図国園在地型城域基報場増壁士声変夏外多夢大失好始字存学宅安完定宝実客害家容密富対専小少届山島川州工左巨己市布帯帰常幕平底度座建引弱強当形役待後得御復徴心必応怖思性悟悪情意感態慣憩成戦戻所手扱抜択押担招拾持指挑振探接換揮損操改攻敗数整料断新方明易時曲更書替最有期本条来杯果格検業楽構様権横機次止正歩殊残段比気水氷求決河沸沿法波注津活流浮海消混済渓測湖満源準滑火点無熟爆版物牲特犠状獲現球理生用田由画界略異疾痛癖発登的目直相真着瞬砲破確示祝神禁福秒秘種稼空突立端競答策算簡粋純索細紹終経結継続総練縦縫縮績缶置群考者聖聞職胴能腕自舎舞舶船良荒落行街衝表装補複要覇見規視覚観角解触計記設許試詰話認読誰調謎講警谷豪負財責貯賞購贈走起超越足距跡路跳車転較載輝輸込近追退逆通速連進遊運過道達違適選遺部都酬重量金録鐘長門開間関闘防限除険随際障隠集離難雷電非面韓音順題願類風飛馬駆験騰驚高魅魔
+Cheats	チート
+Infinite boost	無限ブースト
+The boost tank never empties. Works at once, even during a race.	ブーストタンクが空になりません。レース中でもすぐに反映されます。
+Your boost tank stays full.	ブーストタンクは満タンのままです。
+Opens every skin of every boat.	全ボートの全スキンを解放します。
+Skins from feats can be bought with credits.	達成報酬のスキンをクレジットで買えます。
+Every credit prize pays twice.	クレジット賞金がすべて2倍になります。
+Opens at the title, without the logos.	ロゴを飛ばしてタイトルから始まります。
+Double credits	クレジット2倍
+Every prize in credits pays twice. Works from the next race on.	クレジット賞金がすべて2倍になります。次のレースから有効です。
+Skip the intro	オープニングをスキップ
+The game opens straight at the title, without the logos of the companies.	会社のロゴを飛ばし、タイトル画面から始まります。
+Buy the special skins	特別なスキンを購入
+Skins that need a special feat can also be bought with credits. They cost more than the common ones.	特別な達成が必要なスキンもクレジットで買えます。通常より高価です。
+All boat skins	全ボートスキン
+Every skin of every boat can be picked. Turn it on before opening the boat screen.	全ボートの全スキンを選べます。ボート画面を開く前にオンにしてください。
+Diagnostics	診断
+Graphics	グラフィック
+Audio	オーディオ
+Input	入力
+Game	ゲーム
+Trophies	実績
+Custom	カスタム
+restart	再起動
+Windows only	Windowsのみ
+not included in this version	このバージョンには含まれていません
+needs Microsoft Visual C++ 2015-2022 (x64)	Microsoft Visual C++ 2015-2022 (x64) が必要です
+Size of the picture and of the window. Applies the next time the game starts.	画面とウィンドウの大きさです。次回の起動時に反映されます。
+Output resolution	出力解像度
+Aspect ratio	アスペクト比
+Automatic follows the screen. A wider picture shows more to the sides, a taller one more above and below. Applies the next time the game starts.	自動は画面に合わせます。横長なら左右が、縦長なら上下が広く見えます。次回の起動時に反映されます。
+Display mode	表示モード
+Windowed	ウィンドウ
+Borderless	ボーダーレス
+Fullscreen	フルスクリーン
+Borderless switches to other windows faster. Applies the next time the game starts.	ボーダーレスは他のウィンドウへ素早く切り替えられます。次回の起動時に反映されます。
+FPS limit	FPS制限
+Without a limit the game goes up to the Hz of the screen, or past them with V-Sync off. Race speed does not change. Applies the next time the game starts.	無制限では画面のHzまで、V-Syncオフならそれ以上になります。レースの速さは変わりません。次回の起動時に反映されます。
+Other value	その他の値
+Buttons on screen	画面のボタン表示
+Automatic follows the controller or the keyboard in use.	自動は使用中のコントローラーやキーボードに合わせます。
+Automatic	自動
+Keyboard	キーボード
+Keyboard keys	キーボードのキー
+Monitor	モニター
+0 lets the OS decide. 1 is the primary display.	0はOSに任せます。1はメイン画面です。
+Profile	プロファイル
+Sets the resolution, the anti-aliasing and the filter at once. Applies the next time the game starts.	解像度、アンチエイリアス、フィルターを一度に設定します。次回の起動時に反映されます。
+Maximum quality	最高画質
+Balanced (default)	バランス(標準)
+Balanced	バランス
+Performance (Deck, Ally, weak GPU)	パフォーマンス(Deck、Ally、低性能GPU)
+Performance	パフォーマンス
+Quality	画質
+Frame generation	フレーム生成
+Makes a new frame between each two of the game's. The game draws at most half of the screen's Hz: on 120 Hz, 60 drawn become 120.	ゲームの2フレームの間に新しいフレームを作ります。描画は画面のHzの半分までです。120Hzなら60が120になります。
+Same as the output	出力と同じ
+Internal resolution	内部解像度
+Size the 3D scene is drawn at.	3Dシーンを描画する大きさです。
+Off	オフ
+On	オン
+No	いいえ
+Yes	はい
+Open	開く
+Native	ネイティブ
+Anything but the native size draws the scene smaller.	ネイティブ以外ではシーンを小さく描画します。
+Anti-aliasing	アンチエイリアス
+0 leaves the picture as drawn.	0では画像をそのまま表示します。
+Shadows	影
+Light is the Xbox 360's size. High has sharper edges and uses more video memory.	軽量はXbox 360と同じ大きさです。高は輪郭が鮮明で、ビデオメモリを多く使います。
+Original	オリジナル
+Intermediate	中間
+Maximum	最大
+Same as the internal resolution	内部解像度と同じ
+Light	軽量
+High	高
+HD textures	HDテクスチャ
+Anisotropic filtering	異方性フィルタリング
+Sharpens the track surface ahead of you. Nearly free, and the best value here.	前方のコース表面を鮮明にします。負荷はほとんどなく、効果は大きい設定です。
+Game default (no override)	ゲームの標準
+Hide idle cursor	使っていないカーソルを隠す
+Lets the game see the Guide button of the controller.	コントローラーのガイドボタンをゲームに渡します。
+Mouse & keyboard mode	マウスとキーボード
+Keyboard and mouse as a controller. Steering is all-or-nothing, so harsh for driving.	キーボードとマウスをコントローラーとして使います。操舵は全開か無しだけなので急です。
+Mouse sensitivity	マウス感度
+Scales mouse movement into right-stick travel.	マウスの動きを右スティックに換算する量です。
+Controller slot	コントローラー番号
+Which of the four pad slots the keyboard occupies.	4つのうち、キーボードが使う番号です。
+Achievement notices	実績の通知
+Shown during play when the game unlocks one.	実績を解除するとプレイ中に表示されます。
+Career bonus!	キャリアボーナス!
+Career bonus	キャリアボーナス
+Achievement prizes	実績の賞金
+Each achievement pays credits, the hardest also boat points. Those already done are paid when the game opens.	実績ごとにクレジット、難しいものはボートポイントも得られます。達成済みの分は起動時に支払われます。
+Each achievement pays credits; the hardest, upgrade points too.	実績ごとにクレジット、難しいものは強化ポイントも得られます。
+Achievement sound	実績の効果音
+A short chime with the notice.	通知と一緒に短い音が鳴ります。
+Language	言語
+60 FPS (original)	60 FPS(オリジナル)
+30 FPS (maximum GPU savings)	30 FPS(GPUを最も節約)
+40 FPS (Steam Deck / 40 Hz screen)	40 FPS(Steam Deck / 40Hz画面)
+Unlimited (experimental)	無制限(実験的)
+MSAA does not work together with frame generation. The game is using SMAA.	MSAAはフレーム生成と併用できません。SMAAを使用しています。
+MSAA is on. The first time, the scenery may come in little by little for a few seconds.	MSAAはオンです。初回は数秒間、背景が少しずつ表示されることがあります。
+On. In use now.	オン。使用中です。
+This screen has too few Hz for the FPS limit in use. Use the 30 FPS limit.	現在のFPS制限には画面のHzが足りません。30 FPS制限を使ってください。
+It could not start on this graphics card. The game goes on without it.	このグラフィックカードでは開始できませんでした。なしで続行します。
+needs an NVIDIA RTX card	NVIDIA RTXカードが必要です
+needs an NVIDIA RTX 40 card or newer	NVIDIA RTX 40以降が必要です
+Video and graphics	映像とグラフィック
+Screen, resolution, frames per second, textures and graphics effects.	画面、解像度、フレームレート、テクスチャ、グラフィック効果。
+Unlimited	無制限
+Whole pictures, at the pace of the screen. Off, the controls answer a little sooner, but the picture may tear. With frame generation it is always on.	画面に合わせて完全な画像を表示します。オフでは反応が少し速くなりますが、画像がずれることがあります。フレーム生成中は常にオンです。
+FPS counter	FPSカウンター
+Shows the frames per second and the time of each frame in the corner.	隅にフレームレートと1フレームの時間を表示します。
+Video	映像
+Upscaling	アップスケーリング
+Combines several frames: smooth edges and, below the native size, more FPS. Its quality is picked in the line below.	複数のフレームを合成します。輪郭が滑らかになり、ネイティブ未満ではFPSも上がります。画質は下の行で選びます。
+Upscaling quality	アップスケーリング品質
+No upscaling	アップスケーリングなし
+SMAA is nearly free. MSAA draws every edge with more samples. With FSR, DLSS or XeSS on, that one smooths the edges.	SMAAはほとんど負荷がありません。MSAAは輪郭をより多くのサンプルで描きます。FSR、DLSS、XeSS使用中はそちらが輪郭を滑らかにします。
+By the upscaling	アップスケーリングに任せる
+Sharpness	シャープネス
+Draw distance	描画距離
+From how far the scenery and its details appear. Intermediate and Maximum use the GPU more.	背景や細部が現れる距離です。中間と最大はGPUの負荷が増えます。
+They are downloaded once, in the launcher.	ランチャーで一度だけダウンロードします。
+Graphics effects: image	グラフィック効果: 画像
+Graphics effects: scene	グラフィック効果: シーン
+Graphics effects: camera	グラフィック効果: カメラ
+Effects, one by one	効果を個別に設定
+What the groups above put together, apart.	上のグループの内容を個別に設定します。
+Scene	シーン
+Camera	カメラ
+Preset for each track	コース別プリセット
+A heavier track can have a preset of its own.	重いコースに専用のプリセットを設定できます。
+Tracks of the game	ゲームのコース
+Tracks of the DLC	DLCのコース
+Graphics effects: details	グラフィック効果: 詳細
+Sound and languages	サウンドと言語
+Language of the game, volumes, subtitles and units.	ゲームの言語、音量、字幕、単位。
+For the whole game: texts, subtitles, menus and launcher.	文章、字幕、メニュー、ランチャーなどゲーム全体に反映されます。
+Buttons on screen, keys, mouse and the commands of the game.	画面のボタン表示、キー、マウス、ゲームの操作。
+Move the mouse to show it again.	マウスを動かすとまた表示されます。
+Guide button in game	ゲーム内のガイドボタン
+Pick the keyboard key of each action.	各操作のキーを選びます。
+Controller commands	コントローラーの操作
+See what each button of the controller does.	各ボタンの役割を確認します。
+Press accept and then the new key. Esc cancels. If another action used it, the two swap.	決定を押してから新しいキーを押します。Escで取消。他の操作で使用中なら入れ替わります。
+Driving	運転
+Buttons	ボタン
+Game and cheats	ゲームとチート
+Achievement notices, boost, skins, credits and intro.	実績の通知、ブースト、スキン、クレジット、オープニング。
+First turn on FSR, DLSS or XeSS in Upscaling, in the line above.	先に上の行のアップスケーリングでFSR、DLSS、XeSSのいずれかをオンにしてください。
+Press the key...	キーを押してください...
+none	なし
+minimal	最小
+low	低
+medium	中
+high	高
+very high	最高
+. Appears on the next track that opens.	。次に開くコースから反映されます。
+Handheld	携帯機
+Low	低
+Medium	中
+Cinematic	シネマティック
+Ultra	ウルトラ
+The game's	ゲームのまま
+Strong	強
+Effects preset	効果プリセット
+Sets all the effects at once. Original is the picture of the game, with no change at all.	すべての効果を一度に設定します。オリジナルは何も変えないゲーム本来の映像です。
+Colours	色
+The game's keeps the original saturation with any preset. Livelier makes the colours stronger, also the same with all of them.	ゲームのままは、どのプリセットでも元の彩度を保ちます。鮮やかは、どのプリセットでも色を強めます。
+Livelier	鮮やか
+Lighting and materials	照明と質感
+Medium: highlights and reflections by angle. High: also relief, wet rock, varnish on the boats and stronger lamps.	中: 角度に応じた光沢と反射。高: さらに凹凸、濡れた岩、ボートのつや、強いランプ。
+Shadow softness	影の柔らかさ
+Shadows of the sun with a soft edge, without steps.	太陽の影の縁を柔らかくし、段差をなくします。
+Ambient occlusion	アンビエントオクルージョン
+Darkens corners and where surfaces meet, in place of the game's own.	隅や面の接する所を暗くします。ゲーム本来の処理の代わりです。
+Water	水
+Ripples, glint of the sun, light through the waves, dancing reflections and wet shores.	さざ波、太陽のきらめき、波を通る光、揺れる反射、濡れた岸。
+Fog and sun shafts	霧と太陽の光芒
+Fog that follows height and the sun, and shafts of light when it is in view.	高さと太陽に応じた霧と、太陽が見えるときの光芒。
+Post-processing	ポストプロセス
+Light that spills from what is bright, film contrast and automatic exposure.	明るい部分からにじむ光、フィルム調コントラスト、自動露出。
+Motion blur	モーションブラー
+Blurs what goes by fast. The boat stays sharp.	速く流れるものをぼかします。ボートは鮮明なままです。
+Vignette	ビネット
+Darkens the corners of the picture a little.	画面の四隅を少し暗くします。
+Film grain	フィルムグレイン
+A fine texture, as in a film.	映画のような細かい粒子です。
+Chromatic aberration	色収差
+Splits the colours near the edges, as an old lens does.	古いレンズのように縁の色をずらします。
+Water surface	水面
+Fine ripples, glint and light through the waves. High: more waves, sky reflected by angle and foam with volume.	細かいさざ波、きらめき、波を通る光。高: 波が増え、角度で空が映り、泡に厚みが出ます。
+Water light on rocks	岩に映る水の光
+The light of the waves dances on what is near the water.	水辺のものに波の光が揺れます。
+Wet shore	濡れた岸
+Darker, shinier ground and rock beside the water.	水際の地面と岩が暗く、つやを帯びます。
+Fog	霧
+Fog that follows height and brightens towards the sun.	高さに応じ、太陽に向かって明るくなる霧です。
+Sun shafts	太陽の光芒
+Shafts of light between the rocks when the sun is ahead.	太陽が正面にあると岩の間から光が差します。
+Bloom	ブルーム
+Light spills from what is very bright.	とても明るい所から光がにじみます。
+Film contrast	フィルム調コントラスト
+Deeper darks and stronger lights, without changing the colours.	色を変えずに、暗部を深く、明部を強くします。
+Automatic exposure	自動露出
+Brightens dark places and holds back very bright ones, as the eye does.	目のように、暗い所を明るく、明るすぎる所を抑えます。
+A preset for this track alone. Used when it opens.	このコース専用のプリセットです。開くときに使われます。
+Same as the others	他と同じ
+Throttle	アクセル
+Brake	ブレーキ
+Boost / confirm	ブースト / 決定
+Jump	ジャンプ
+Steer left	左に曲がる
+Steer right	右に曲がる
+Up (menus)	上(メニュー)
+Down (menus)	下(メニュー)
+Back	戻る
+Y button	Yボタン
+Start / pause	スタート / ポーズ
+Applies the next time the game starts.	次回の起動時に反映されます。
+Chosen: it applies when the game restarts.	選択済み。ゲームの再起動で反映されます。
+Needs a restart.	再起動が必要です。
+1 more option below	下にあと1項目
+more options below	項目が下にあります
+CREDITS	クレジット
+Price:	価格:
+credits.	クレジット。
+You need	不足:
+more.	。
+Press ACCEPT to buy it.	決定を押すと購入します。
+(unsupported)	(非対応)
+Secret achievement	シークレット実績
+Keep playing to find out.	プレイを続けると分かります。
+Race with up to 4 players on this device, in split screen.	この端末で最大4人の画面分割レース。
+Garage	ガレージ
+GARAGE	ガレージ
+Pick a boat	ボートを選択
+See your boats, change their paint and upgrade each one.	ボートを見て、塗装を変え、強化します。
+Upgrades	強化
+GAIN	効果
+COST	費用
+NOTICE	お知らせ
+UPGRADE	強化
+All the options	すべての設定
+Video, graphics, sound, controls, language, cheats and help.	映像、グラフィック、音、操作、言語、チート、ヘルプ。
+CHANGE THE KEY	キーを変更
+Restart needed	再起動が必要
+Restart the game	ゲームを再起動
+Waiting for a restart:	再起動待ち:
+No option is waiting for a restart.	再起動待ちの設定はありません。
+DEFAULTS	初期設定
+Could not save. Check that the settings folder can be written to.	保存できませんでした。設定フォルダーに書き込めるか確認してください。
+Everything on this screen is back to the default.	この画面をすべて初期設定に戻しました。
+PRIZES	賞金
+See the achievements still to do and those you have done.	未達成と達成済みの実績を見ます。
+DLC installed	DLC導入済み
+DLC not installed	DLC未導入
+The Tempest Pack is active. It adds new tracks, boats, skins and achievements to the game. Everything is already in the races.	Tempest Packは有効です。新しいコース、ボート、スキン、実績が加わり、レースですぐ使えます。
+We recommend installing the Tempest Pack DLC: it adds new tracks, boats, skins and achievements. Use the launcher, in Extra content (DLC).	DLC「Tempest Pack」がおすすめです。コース、ボート、スキン、実績が増えます。ランチャーの追加コンテンツ(DLC)から導入できます。
+Not enough credits	クレジットが足りません
+. Your balance:	。残高:
+. You need	。不足:
+more. Race on the tracks you own to earn more.	。持っているコースで走って稼ぎましょう。
+Buy	購入:
+for	価格
+credits?	クレジット。よろしいですか?
+Balance:	残高:
+. After buying:	。購入後:
+The boats and tracks already open stay open.	解放済みのボートとコースはそのままです。
+and others	ほか
+Restart the game now?	今すぐ再起動しますか?
+If not, it is already saved and applies the next time you open it.	しない場合も保存済みで、次に開いたとき反映されます。
+The game closes and opens again with the new options. A race in progress is lost. Restart now?	ゲームを閉じ、新しい設定で開き直します。進行中のレースは失われます。再起動しますか?
+The old screen mode is back.	元の表示モードに戻りました。
+Keep this screen mode? Without an answer the old one returns in	この表示モードを使いますか?応答がなければ元に戻ります。残り
+Saved	保存しました
+The options were saved.	設定を保存しました。
+Prizes off: the achievements pay nothing.	賞金オフ: 実績で賞金は出ません。
+Prizes on.	賞金オン。
+Buy this boat to open its garage.	ガレージを開くにはこのボートを購入してください。
+English	英語
+Japanese	日本語
+Korean	韓国語
+Chinese (Traditional)	中国語(繁体字)
+Russian	ロシア語
+Chinese (Simplified)	中国語(簡体字)
+Top speed	最高速度
+Acceleration	加速
+Handling	操作性
+Stability	安定性
+Speed limit	速度の上限
+Engine thrust	エンジンの推力
+Turning speed	旋回の速さ
+Steadiness on waves and jumps	波とジャンプでの安定
+Boost strength	ブーストの強さ
+MAX	最大
+1 point	1ポイント
+points	ポイント
+Use the upgrades	強化を使う
+Use it as factory	初期状態で使う
+The boat races as it left the factory. The upgrades are kept.	ボートは初期状態で走ります。強化は残ります。
+Races with the factory boat without losing what you bought.	購入した強化を失わずに初期状態で走ります。
+Already at its best.	すでに最大です。
+This is the limit of this boat: it is not one of its strengths.	このボートの限界です。得意分野ではありません。
+Free points:	残りポイント:
+Costs	費用:
+Statistics	統計
+Races, wins, distance and credits of this boat.	このボートのレース、勝利、距離、クレジット。
+Use 1 free point? You have	1ポイント使いますか?所持:
+Upgrade for	強化費用:
+. After:	。残り:
+more. Race to earn more.	。レースで稼ぎましょう。
+Bars	バー
+Lines	ライン
+This skin already has 2 paints of yours.\nPick one of them on the list of skins to change it, or give one its original look to make room.	このスキンには自作の塗装がもう2つあります。\n一覧から選んで変更するか、1つを元に戻してください。
+My paint	自分の塗装
+It could not be saved.\nCheck the free space on the disk.	保存できませんでした。\nディスクの空き容量を確認してください。
+Main	メイン
+Secondary	サブ
+Details	細部
+Effects	エフェクト
+Tattoos	タトゥー
+Symbols	シンボル
+Flags	国旗
+Letters	文字
+My pictures	自分の画像
+None	なし
+Hull	船体
+Plain	無地
+Original keeps the drawing of the skin. Plain paints it all in the main colour, for stickers.	オリジナルはスキンの柄を残します。無地は全体をメイン色で塗り、ステッカー向きです。
+Part	部分
+Which of the three colours of the paint changes.	3色のうちどれを変えるか選びます。
+Colour	色
+Ready colours. The original one is before white.	用意された色です。元の色は白の前にあります。
+Recent	最近
+The last colours you saved.	最近保存した色です。
+Hue	色相
+Turns the colour around the rainbow.	虹の順に色を変えます。
+Saturation	彩度
+From grey to vivid.	灰色から鮮やかまで。
+Brightness	明るさ
+From dark to light.	暗いから明るいまで。
+Sticker	ステッカー
+Picks which sticker of the hull you change.	変更する船体のステッカーを選びます。
+Kind	種類
+Your pictures: PNG with a clear background in the ADESIVOS folder, beside the game.	自分の画像: 背景が透明なPNGを、ゲームの横のADESIVOSフォルダーに入れます。
+Picture	画像
+Changes the picture, shown on the boat at once.	画像を変えます。すぐボートに表示されます。
+Tints the picture. White ones take the whole colour.	画像に色を付けます。白い画像は完全に染まります。
+Size	大きさ
+Width of the sticker.	ステッカーの幅です。
+Turn	回転
+Turns 5 degrees at a time.	5度ずつ回します。
+Opacity	不透明度
+Less opacity lets the paint show through.	下げると塗装が透けて見えます。
+Mirror	反転
+Turns the picture the other way.	画像を左右反転します。
+Layer	重なり
+To the right, the sticker goes over the others.	右にすると他のステッカーの上になります。
+Paint	塗装
+On the boat	ボートに適用中
+None kept yet. Use Save as.	まだありません。名前を付けて保存を使ってください。
+Pick one and see it on the boat. It only counts after SAVE.	選ぶとボートで確認できます。保存するまで確定しません。
+Your pictures	自分の画像
+Go along	含める
+Name only	名前のみ
+When exporting: send along only pictures you may share.	書き出し時: 共有してよい画像だけを含めてください。
+Boat name	ボート名
+Goes along	含める
+Left out	含めない
+When exporting: the name you gave the boat may go or not.	書き出し時に、付けた名前を含めるか選べます。
+SPACE	スペース
+DELETE	削除
+Your boat	あなたのボート
+The colours of the boat, ready made or your own.	ボートの色。用意された色か自分の色。
+Stickers	ステッカー
+Tattoos, effects, flags, letters and your own pictures.	タトゥー、エフェクト、国旗、文字、自分の画像。
+Speed, acceleration, handling, stability and nitro.	速度、加速、操作性、安定性、ニトロ。
+The name shown in the lists, in the race and in the results.	一覧、レース、結果に表示される名前です。
+Paint name	塗装の名前
+The name of your paint on the list of skins.	スキン一覧での塗装の名前です。
+Name on the hull	船体の名前
+Writes the name on both sides. Then move it like any sticker.	両側に名前を書きます。その後はステッカーと同じように動かせます。
+See the boat	ボートを見る
+Turn it, zoom in and see the turbo open.	回したり近づいたりして、ターボが開くのを見ます。
+New sticker	新しいステッカー
+Puts a sticker on the side of the boat in view.	見えている側にステッカーを貼ります。
+Write	文字を書く
+A sticker with any words you like.	好きな言葉のステッカーです。
+Move it	動かす
+Drag it over the hull with the stick. LB and RB turn it, LT and RT change the size.	スティックで船体の上を動かします。LBとRBで回転、LTとRTで大きさを変えます。
+Picture and settings	画像と設定
+Picture, colour, size, turn, opacity and layer.	画像、色、大きさ、回転、不透明度、重なり。
+Duplicate	複製
+Another one like it, a little to the side.	同じものを少し横に作ります。
+Copy to the other side	反対側にコピー
+The same sticker on the other side of the hull. Words can still be read.	船体の反対側に同じステッカーを貼ります。文字も読めるままです。
+Delete	削除
+Takes this sticker off. Undo brings it back.	このステッカーを外します。元に戻すで戻せます。
+My paints	自分の塗装
+Keep several paints, switch between them, send and receive.	複数の塗装を保存、切り替え、送受信します。
+Save as	名前を付けて保存
+Keeps the paint on the boat under a new name.	今の塗装を新しい名前で保存します。
+Update this one	これを更新
+Replaces the picked paint with the one the boat had.	選んだ塗装をボートの塗装で置き換えます。
+Replace the kept paint	保存した塗装
+with the one the boat had?	をボートの塗装で置き換えますか?
+Export paint	塗装を書き出す
+Makes a ZIP in the PINTURAS folder, beside the game. Nothing is published.	ゲームの横のPINTURASフォルダーにZIPを作ります。公開はされません。
+Import paint	塗装を取り込む
+Takes in the paint ZIPs that are in the PINTURAS folder, beside the game.	ゲームの横のPINTURASフォルダーにある塗装ZIPを取り込みます。
+Take off the list	一覧から外す
+Takes the picked paint off the list. The boat stays the same.	選んだ塗装を一覧から外します。ボートは変わりません。
+Take off the kept paint	保存した塗装を外す:
+Pick a kept paint first.	先に保存した塗装を選んでください。
+Undo	元に戻す
+Redo	やり直す
+Goes one change back.	1つ前の変更に戻します。
+Does the undone change again.	戻した変更をもう一度行います。
+Original look	元の見た目
+Takes the colours and stickers off this skin. The upgrades stay.	このスキンの色とステッカーを外します。強化は残ります。
+SAVE	保存
+UNDO	元に戻す
+Original skin back.	元のスキンに戻しました。
+Saved on the list of skins:	スキン一覧に保存しました:
+Pick or make a sticker first.	先にステッカーを選ぶか作ってください。
+The hull already has 24 stickers, the limit.	船体のステッカーは上限の24枚です。
+You changed the paint. Save it?	塗装を変更しました。保存しますか?
+Up to 20 letters.	20文字まで。
+Up to 20 letters. Empty goes back to the original name.	20文字まで。空欄で元の名前に戻ります。
+MIRROR	反転
+NEXT PICTURE	次の画像
+Grid	グリッド
+White	白
+Silver	シルバー
+Graphite	グラファイト
+Black	黒
+Red	赤
+Wine	ワイン
+Orange	オレンジ
+Amber	琥珀
+Yellow	黄
+Gold	ゴールド
+Lime	ライム
+Green	緑
+Dark green	深緑
+Turquoise	ターコイズ
+Light blue	水色
+Blue	青
+Navy	ネイビー
+Purple	紫
+Pink	ピンク
+Brown	茶
+The name could not be saved.	名前を保存できませんでした。
+Paint kept:	塗装を保存しました:
+Paint updated:	塗装を更新しました:
+Paint taken off the list:	一覧から外しました:
+Could not write in the PINTURAS folder.	PINTURASフォルダーに書き込めませんでした。
+Ready in PINTURAS:	PINTURASに作成しました:
+No paint in the PINTURAS folder, beside the game.	ゲームの横のPINTURASフォルダーに塗装がありません。
+Paints:	塗装:
+This is a skin of the game, and its name stays.\nChange the colours or add stickers and save: your paint goes on the list of skins under the name you give it.	ゲームのスキンなので名前は変わりません。\n色やステッカーを変えて保存すると、付けた名前でスキン一覧に加わります。
+Paint saved	塗装を保存しました
+Field of view	視野角
+Fewer degrees bring it closer, more show more of the scene.	小さいほど近づき、大きいほど広く写ります。
+Exposure	露出
+Makes only the picture brighter or darker.	写真だけを明るく、または暗くします。
+Blur	ぼかし
+Puts out of focus what is far from the chosen point.	選んだ点から遠いものをぼかします。
+Focus	ピント
+The boat	ボート
+The distance that stays sharp when the blur is on.	ぼかし中に鮮明なままの距離です。
+Of the screen	画面と同じ
+Photo mode	フォトモード
+Walk the camera around the paused race and keep pictures.	停止中のレースでカメラを動かし、写真を残します。
+Take the picture	撮影する
+Keeps a PNG in the FOTOS folder, beside the game.	ゲームの横のFOTOSフォルダーにPNGを保存します。
+Reset the camera	カメラを戻す
+Puts the camera back where the race stopped.	レースが止まった位置にカメラを戻します。
+Open the folder	フォルダーを開く
+Shows the FOTOS folder on the computer.	パソコンのFOTOSフォルダーを表示します。
+PHOTO	撮影
+HIDE	隠す
+Boat	ボート
+of	/
+Left and right change the boat.	左右でボートを切り替えます。
+Get boats in Community boats or install a ZIP.	コミュニティのボートから入手するか、ZIPを導入してください。
+No boat in this list.	この一覧にボートはありません。
+Category	カテゴリー
+All	すべて
+What inspired the boat. Only the ones with a boat are here.	ボートの元になったもの。ボートがある分類だけを表示します。
+Best rated	高評価順
+Yes: best rated first. No: newest first.	はい: 高評価順。いいえ: 新しい順。
+File	ファイル
+Looking...	検索中...
+Put the ZIP in Downloads, on the desktop or beside the game.	ZIPをダウンロード、デスクトップ、またはゲームの横に置いてください。
+The newest come first.	新しい順に並びます。
+The boats you take out of the selection stay in this list.	選択から外したボートはこの一覧に残ります。
+Model	モデル
+This ZIP brings more than one model.	このZIPには複数のモデルがあります。
+Name, paint, upgrades and points of this boat go to the new version.	名前、塗装、強化、ポイントは新バージョンに引き継がれます。
+Front	前方
+Length	長さ
+Height on water	水面からの高さ
+View	視点
+Stern	船尾
+Bow	船首
+Side	側面
+Top	上面
+The right stick turns it. RT comes closer and LT goes away.	右スティックで回転。RTで近づき、LTで離れます。
+Shows the water in the picture.	画像に水を表示します。
+1 m grid	1mグリッド
+Shows squares of 1 metre, to compare the size.	大きさを比べる1mのマスを表示します。
+Turbo opening	ターボの開き
+Nozzle	ノズル
+Pick one	選択
+Height	高さ
+Tilt	傾き
+Ready, with your corrections	準備完了(修正済み)
+Ready	準備完了
+It works, but check the thrusters in Set up	使えますが、設定でノズルを確認してください
+Turned off	無効
+Another version of this boat is in use	別のバージョンを使用中です
+It cannot be used	使用できません
+Version	バージョン
+There is a new version on the site:	サイトに新バージョン:
+From the site	サイトから
+Looking for boats on the site...	サイトのボートを検索中...
+No connection to the site. The installed boats keep working.	サイトに接続できません。導入済みのボートは使えます。
+The site sent only part of the list.	サイトから一覧の一部だけが届きました。
+The changes apply after a restart of the game.	変更はゲームの再起動後に反映されます。
+Install, update and set up new boats, all with the pad.	新しいボートの導入、更新、設定をコントローラーだけで行えます。
+Installed boats	導入済みのボート
+Turn on, update, set up or remove the boats you have.	持っているボートの有効化、更新、設定、削除。
+Community boats	コミュニティのボート
+See and install the boats published on the site.	サイトで公開されたボートを見て導入します。
+Install a ZIP	ZIPを導入
+Boats and paints in ZIPs that are on your device.	この端末にあるボートや塗装のZIP。
+Removed	外したもの
+The list of the boats you took out of the selection.	選択から外したボートの一覧です。
+Open the MODS folder	MODSフォルダーを開く
+You can also copy a ZIP into it; the game notices by itself.	ZIPを入れてもかまいません。ゲームが自動で見つけます。
+The boats changed: restart to race with them.	ボートが変わりました。再起動すると使えます。
+Nothing waits for a restart now.	再起動待ちはありません。
+The boats changed and come up after a restart of the game.	ボートの変更はゲームの再起動後に表示されます。
+The race in progress is lost.	進行中のレースは失われます。
+Restart now?	今すぐ再起動しますか?
+A download is under way. Cancel it and leave?	ダウンロード中です。中止して戻りますか?
+Your mod boats	あなたのMODボート
+in use	使用中
+with a problem	問題あり
+with a new version on the site	サイトに新バージョンあり
+boats on the site	隻がサイトにあります
+OPTIONS	オプション
+No boat installed	導入済みのボートはありません
+Get ready boats in Community boats or install a ZIP.	コミュニティのボートから入手するか、ZIPを導入してください。
+Update to	更新:
+Downloads the new version from the site. This one is kept.	サイトから新バージョンを入手します。今の版も残ります。
+Choose the model	モデルを選ぶ
+Set up in 3D	3Dで設定
+Correct the front, the size, the height on the water and the thrusters.	前方、大きさ、水面からの高さ、ノズルを直します。
+Turn on	有効にする
+Turn off	無効にする
+Turned off, it stays in the folder but is not in the selection.	無効にすると、フォルダーには残りますが選択には出ません。
+Go back a version	前のバージョンに戻す
+Brings back the version from before the last change.	最後の変更前の版に戻します。
+Remove	外す
+Takes the boat out of the selection or deletes all of it. You choose.	選択から外すか、すべて削除するかを選べます。
+Delete the file	ファイルを削除
+Remove the boat	ボートを外す
+Only from the selection	選択からだけ外す
+Deletes the ZIP. Paint, upgrades and settings wait for its return.	ZIPを削除します。塗装、強化、設定は戻したときのために残ります。
+Remove for good	完全に削除
+Deletes all of the boat: ZIP, paint, upgrades, settings, statistics.	ZIP、塗装、強化、設定、統計をすべて削除します。
+Delete all of	すべて削除:
+Paint, upgrades and statistics do not come back, nor the credits spent on it.	塗装、強化、統計、使ったクレジットは戻りません。
+Use this model	このモデルを使う
+No boat in this list	この一覧にボートはありません
+Not installed yet	未導入
+Installed, with a new version	導入済み(新バージョンあり)
+Installed	導入済み
+Cancel the download	ダウンロードを中止
+Install	導入
+Update	更新
+Downloads and makes the boat ready. You can go on looking at the others.	ダウンロードして準備します。その間も他のボートを見られます。
+See in 3D	3Dで見る
+Turn the boat and see it with and without the turbo.	ボートを回し、ターボの有無で見比べます。
+VIEW	見る
+Search by name	名前で検索
+Searching:	検索:
+Search a boat	ボートを検索
+Open on the site	サイトで開く
+Opens the browser at the boat, with all there is about it.	ブラウザーでボートの詳細を開きます。
+No ZIP found	ZIPが見つかりません
+Install this one	これを導入
+Look again	もう一度検索
+Download again	再ダウンロード
+Thrusters	スラスター
+Restore detection	検出結果に戻す
+Save	保存
+Add	追加
+You changed the boat. Save it?	ボートを変更しました。保存しますか?
+No flame	炎なし
+Nothing to undo.	元に戻すものはありません。
+Nothing changed.	変更はありません。
+No picture	画像なし
+Loading...	読み込み中...
+No boat	ボートなし
+Preparing the picture...	画像を準備中...
+Analysing...	解析中...
+turbo nozzle	個のターボノズル
+turbo nozzles	個のターボノズル
+Player names, boost, skins, credits and intro.	プレイヤー名、ブースト、スキン、クレジット、オープニング。
+Player names	プレイヤー名
+Player	プレイヤー
+Press ACCEPT to type the name shown in split screen.	決定を押すと、画面分割で表示する名前を入力できます。
+Name of player	名前: プレイヤー
+Up to 15 letters. Empty goes back to the factory name.	15文字まで。空欄で初期の名前に戻ります。
+Your name	あなたの名前
+Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.	プレイヤー1の名前を決めますか?後でReworkedの「ゲームとチート」で変更できます。
+LAN play	LANプレイ
+This is not an IPv4 address, like 192.168.1.20.	192.168.1.20のようなIPv4アドレスではありません。
+See the open matches on the local network.	ローカルネットワークの募集中の対戦を見ます。
+Create a match for the players on the local network.	ローカルネットワークの対戦を作ります。
+Player name	プレイヤー名
+The name the others see:	相手に見える名前:
+Different version	バージョン違い
+plays version	のバージョン:
+. To race together, everyone needs the same version.	。一緒に走るには全員同じバージョンが必要です。
+Multiplayer also opens the matches of the local network or a VPN. Off, it goes straight to split screen.	マルチプレイヤーからLANやVPNの対戦も開けます。オフでは画面分割に直行します。
+Race over the local network or a VPN, or in split screen on this device.	LANやVPN、またはこの端末の画面分割でレース。
+Join a match without a code on the local network. If there is none, one is created.	ローカルネットワークのコードなしの対戦に参加します。なければ作成します。
+Create a match. To join, players need the code	対戦を作ります。参加に必要なコード:
+Join by address	アドレスで参加
+Type the address of the match's host. For a VPN such as Radmin, or if the search does not find it.	ホストのアドレスを入力します。RadminなどのVPNや、検索で見つからないときに使います。
+The address of the match's host, like 192.168.1.20. On a VPN, the one it shows.	192.168.1.20のようなホストのアドレス。VPNではVPNに表示されるもの。
+Lobby code:	ロビーコード:
+Lobby code	ロビーコード
+(code)	(コード)
+Local network	ローカルネットワーク
+For the matches you create: keeps out players who were not invited. It is no strong password, as nothing is encrypted.	自分の対戦に招いていない人が入るのを防ぎます。暗号化はされないため、強いパスワードではありません。
+This lobby asks for a code of 6 letters and numbers. Its host knows it.	このロビーには英数字6文字のコードが必要です。ホストが知っています。
+A code has 6 letters and numbers, without 0, 1, I, L and O.	コードは英数字6文字で、0、1、I、L、Oは使いません。
+Asking...	問い合わせ中...
+That is not the code of this lobby. Try again.	このロビーのコードではありません。もう一度お試しください。
+Too many wrong codes. Wait a little and try again.	コードの間違いが多すぎます。少し待ってからお試しください。
+The match is full.	対戦は満員です。
+The match does not answer. It may be over.	対戦から応答がありません。終了した可能性があります。
+The match there is of another version of the game.	対戦のゲームバージョンが違います。
+No match answers there. Is it open? Does the firewall there let the game through?	応答がありません。対戦は開いていますか?相手のファイアウォールはゲームを許可していますか?
+You are the host now. The code stays the same.	あなたがホストになりました。コードは同じです。
+Give it to the players you want in the match.	参加してほしい人に伝えてください。
+Could not join	参加できませんでした
+Most downloaded	ダウンロード数順
+downloads	ダウンロード
+download	ダウンロード
+Up and down: another boat.  Sides: category.  LB and RB: a page.	上下: ボート  左右: カテゴリー  LBとRB: ページ
+Up and down: another boat.  LB and RB: a page.	上下: ボート  LBとRB: ページ
+Speed	速度
+Air	空中
+Nitro	ニトロ
+In use	使用中
+To review	要確認
+Other version	別バージョン
+New version	新バージョン
+Can come back	戻せます
+With a problem	問題あり
+ORDER	並び順
+SEARCH	検索
+INSTALL	導入
+LOOK AGAIN	再検索
+DOWNLOAD AGAIN	再ダウンロード
+DELETE ALL	すべて削除
+USE THIS	これを使う
+new	件追加
+for another boat	件は別のボート用
+for other boats	件は別のボート用
+of a boat to be installed	件は未導入のボート用
+of boats to be installed	件は未導入のボート用
+was already here	件は導入済み
+were already here	件は導入済み
+refused	件は不可
+The model of this boat could not be opened to write on it.	文字を書くためのモデルを開けませんでした。
+is already on the hull.\nTo move or resize it: Stickers, Move it.	はすでに船体にあります。\n移動や大きさの変更: ステッカー、動かす。
+No flat side was found on this hull for the name.\nUse Stickers, Write to put the words where you like.	名前を書ける平らな面がありません。\nステッカーの「文字を書く」で好きな所に置いてください。
+written on both sides of the hull and saved.	を船体の両側に書いて保存しました。
+written on one side of the hull and saved.	を船体の片側に書いて保存しました。
+To move it: Stickers, Move it.	移動: ステッカー、動かす。
+Turns the boat 90 degrees at a time, if the bow is wrong.	船首の向きが違うとき、90度ずつ回します。
+The size of the whole boat. The boats of the game have about 7 metres.	ボート全体の大きさです。ゲームのボートは約7mです。
+Raises or lowers the hull. The blue sheet is the water.	船体を上下させます。青い面が水です。
+Changes collisions and how it cuts the water. Strength and points stay.	衝突と水の切り方が変わります。強さとポイントは変わりません。
+Opens the parts of the turbo little by little, to check the nozzles.	ターボの部品を少しずつ開き、ノズルを確認します。
+Confirmed: no flame. The boost keeps working.	確定: 炎なし。ブーストは使えます。
+The picked nozzle is yellow in the picture.	選んだノズルは画像で黄色です。
+Sideways	左右
+Moves the nozzle to the left or the right of the boat.	ノズルを左右に動かします。
+Forward	前後
+Moves the nozzle towards the bow or the stern.	ノズルを船首か船尾へ動かします。
+Raises or lowers the nozzle.	ノズルを上下させます。
+Points the flame to a side.	炎を横に向けます。
+Points the flame up or down.	炎を上下に向けます。
+The width of the flame.	炎の幅です。
+The part that carries the nozzle as it moves. The hull does not move.	ノズルと一緒に動く部品です。船体は動きません。
+-  official	-  公式
+Rated	評価
+of 5	/ 5
+vote	票
+votes	票
+The ZIP brings more than one model: see each one and choose.	複数のモデルがあります。見比べて選んでください。
+Make it a boat apart	独立したボートにする
+It stops being a version of another boat and has its own garage again.	他のボートの版ではなくなり、専用のガレージに戻ります。
+New version of...	別のボートの新版にする...
+Says which boat this model replaces, to keep its garage.	どのボートを置き換えるか選び、ガレージを引き継ぎます。
+Use as a new version	新バージョンとして使う
+Use this version	このバージョンを使う
+This boat has more than one file in the folder; this one is used.	このボートには複数のファイルがあります。これを使います。
+Makes the boat with the model in the picture.	画像のモデルでボートを作ります。
+Sticks: turn.  RT and LT: closer and away.	スティック: 回転  RTとLT: 遠近
+Name, author or hull. Empty shows them all.	名前、作者、船体。空欄ですべて表示します。
+The game looks in Downloads, on the desktop and beside the game.	ダウンロード、デスクトップ、ゲームの横を探します。
+It is in:	場所:
+The file stays where it is. It is checked before it goes in the game.	ファイルは元の場所に残り、導入前に確認されます。
+Checks the whole file and makes the boat or the paint ready.	ファイル全体を確認し、ボートや塗装を準備します。
+Use it after you download or copy a file.	ファイルをダウンロードまたはコピーした後に使います。
+No boat removed	外したボートはありません
+It can be downloaded again.	もう一度ダウンロードできます。
+Looking on the site...	サイトを検索中...
+Not on the site now. To bring it back, install its ZIP.	現在サイトにありません。戻すにはZIPを導入してください。
+The boat comes back with the paint and the upgrades it had.	以前の塗装と強化のまま戻ります。
+Paint received	塗装を受け取りました
+Boat:	ボート:
+picture did not come along and stays empty.	枚の画像がなく、空のままです。
+You do not have this boat yet. The paint is kept and shows up once it is installed.	このボートはまだありません。塗装は保存され、導入すると表示されます。
+Keep as a new one	新しい塗装として保存
+It goes to My paints, in the garage of the boat.	ガレージの「自分の塗装」に入ります。
+Replace mine	自分のものと置き換える
+You already have a paint with this name on this boat.	このボートには同名の塗装があります。
+Replace your paint	自分の塗装
+with this one?	をこれで置き換えますか?
+See the boat on the site	サイトでボートを見る
+Keeps the paint and shows its boat to install.	塗装を保存し、対応するボートを表示します。
+Opening the boat...	ボートを開いています...
+Left stick: aim. A: puts the nozzle. B: gives up.	左スティック: 狙う。A: ノズルを置く。B: やめる。
+Right stick: turn. RT and LT: closer and away. X: turbo.	右スティック: 回転。RTとLT: 遠近。X: ターボ。
+Where the flame of the turbo comes out: move, add, mirror and delete.	ターボの炎が出る位置: 移動、追加、反転、削除。
+Everything goes back to what the game detected. Undo brings it back.	ゲームが検出した状態に戻します。元に戻すで取り消せます。
+Keeps the corrections and makes the boat again.	修正を保存し、ボートを作り直します。
+Aim at the nozzle with the left stick and press A.	左スティックでノズルを狙い、Aを押してください。
+Makes one like it on the other side of the boat.	反対側に同じものを作ります。
+Takes the picked nozzle off. Undo brings it back.	選んだノズルを外します。元に戻すで戻せます。
+Takes them all off. The boost keeps working.	すべて外します。ブーストは使えます。
+This boat has no such page.	このボートにそのページはありません。
+The browser could not be opened. The address is:	ブラウザーを開けませんでした。アドレス:
+Desktop	デスクトップ
+Folder of the game	ゲームのフォルダー
+Wait for this to end:	終わるまでお待ちください:
+The address of the site is turned off in the options.	サイトのアドレスは設定で無効になっています。
+There is no other mod boat, installed or removed.	他のMODボートはありません。
+This boat is not on the site now. If you have its ZIP, use Install a ZIP.	このボートは現在サイトにありません。ZIPがあれば「ZIPを導入」を使ってください。
+No connection to the site now. Leave Mods and come in again to retry.	サイトに接続できません。Modsを開き直すと再試行します。
+was kept. Use it in the garage of the boat, in My paints.	を保存しました。ガレージの「自分の塗装」で使えます。
+The limit is 8 nozzles.	ノズルは8個までです。
+Pick a nozzle in the first line.	最初の行でノズルを選んでください。
+The boat could not be opened.	ボートを開けませんでした。
+The aim was not over the boat.	ボートの上を狙っていません。
+V-Sync	V-Sync
+Achievement options	実績の設定
+Notices, sound and prizes of the achievements.	実績の通知、音、賞金。
+Notices and sound of the achievements.	実績の通知と音。
+Does not fit the free memory of this GPU. The most now is	このGPUの空きメモリに収まりません。現在の上限:
+Those larger than the screen are drawn again at that size, not stretched.	画面より大きい場合は、引き伸ばさずその大きさで描き直します。
+Left stick or WASD: move	左スティックかWASD: 移動
+Right stick or mouse drag: look	右スティックかマウスドラッグ: 視点
+RT and LT, or E and Q: up and down	RTとLT、またはEとQ: 上下
+RB and LB, or C and Z: tilt. Shift: faster	RBとLB、またはCとZ: 傾き。Shift: 速く
+The last picture is still being kept.	前の写真を保存中です。
+Pictures need the native Vulkan renderer.	撮影にはネイティブVulkanレンダラーが必要です。
+Not enough free memory for that size. Changed to:	その大きさにはメモリが足りません。変更後:
+The picture could not be taken. Try again.	撮影できませんでした。もう一度お試しください。
+Kept in FOTOS:	FOTOSに保存しました:
+It could not be written. Check the free space on the disk.	書き込めませんでした。ディスクの空き容量を確認してください。
+Futuristic	未来
+Anime	アニメ
+Pirate	海賊
+Racing	レース
+Military	軍事
+Classic	クラシック
+Animals	動物
+Horror	ホラー
+Movies and games	映画とゲーム
+Other	その他
+Deep V	ディープV
+Catamaran	カタマラン
+Flat bottom	フラットボトム
+Common	コモン
+Epic	エピック
+Legendary	レジェンダリー
+skins	種のスキン
+, free	、無料
+to	~
+credits each	クレジット/種
+Downloading	ダウンロード中
+Checking	確認中
+is ready. Restart the game to race with it.	の準備ができました。再起動すると使えます。
+Preparing	準備中
+Checking the boats...	ボートを確認中...
+The hull changed since this paint:	この塗装の後に船体が変わりました:
+stickers moved,	枚のステッカーを移動、
+without a place.	枚は場所なし。
+Pictures that did not come:	届かなかった画像:
+Made on another skin.	別のスキンで作られました。
+Space	スペース
+Enter	Enter
+Backspace	Backspace
+Left arrow	←キー
+Right arrow	→キー
+Up arrow	↑キー
+Down arrow	↓キー
+The ZIP is damaged or incomplete. Download or copy it again.	ZIPが破損しているか不完全です。入手し直してください。
+The ZIP is too large (at most 256 MB and 512 files).	ZIPが大きすぎます(最大256MB、512ファイル)。
+The ZIP has paths that leave its own folder. Refused for safety.	ZIPにフォルダー外へのパスがあります。安全のため拒否しました。
+The ZIP has links instead of files. Refused for safety.	ZIPにファイルではなくリンクがあります。安全のため拒否しました。
+The ZIP has the same file twice.	ZIPに同じファイルが2つあります。
+The ZIP has programs or scripts. Boat mods carry only a model and pictures.	ZIPにプログラムやスクリプトがあります。ボートMODはモデルと画像だけです。
+The paint file is too large or could not be read.	塗装ファイルが大きすぎるか読み込めません。
+The paint file is damaged or has something that does not belong in a paint. Nothing was changed.	塗装ファイルが破損しているか、余分な内容があります。何も変更していません。
+Paints only work in Reworked mode. Change the mode in the launcher and drop the file again.	塗装はReworkedモード専用です。ランチャーでモードを変え、もう一度ドロップしてください。
+You already have this paint.	この塗装はすでにあります。
+There is no .glb model in the ZIP.	ZIPに.glbモデルがありません。
+The ZIP only has a .blend file. In Blender, export it as binary glTF (.glb) and put it in the ZIP.	ZIPに.blendしかありません。BlenderでバイナリglTF(.glb)に書き出して入れてください。
+The ZIP has more than one model. Choose which one to use.	複数のモデルがあります。使うものを選んでください。
+The ZIP has more than one mod.json. Each ZIP carries one boat.	mod.jsonが複数あります。1つのZIPにボートは1隻です。
+mod.json could not be read.	mod.jsonを読み込めませんでした。
+This mod was made for a newer version of the game.	このMODは新しいバージョンのゲーム用です。
+The model named in mod.json is not in the ZIP.	mod.jsonに書かれたモデルがZIPにありません。
+The boat's id in mod.json is not valid.	mod.jsonのボートIDが無効です。
+mod.json gives a direction the game does not know.	mod.jsonの向きが不明です。
+The boat is too small or too large. Its length has to be between 2.5 and 20 metres.	ボートの大きさが範囲外です。長さは2.5~20mにしてください。
+The model has no volume.	モデルに体積がありません。
+The ZIP is of another boat or another version. Nothing was replaced.	別のボートか別の版のZIPです。何も置き換えていません。
+The model asked for too much memory and could not be analysed.	モデルのメモリ使用量が多すぎて解析できませんでした。
+The model has too many moving parts (at most 55).	可動部品が多すぎます(最大55)。
+The hull for collisions and water could not be made.	衝突と水用の船体を作れませんでした。
+The model has too many parts for the paint sheet.	部品が多すぎて塗装シートに収まりません。
+The model has too much detail and could not be reduced.	モデルが細かすぎて簡略化できませんでした。
+The game files could not be read.	ゲームのファイルを読み込めませんでした。
+Prepare the game first, in Settings > Game and DLC.	先に設定 > ゲームとDLCでゲームを準備してください。
+Another mod already uses this boat's id.	このボートIDは別のMODが使用中です。
+The MODS folder beside the game could not be created.	ゲームの横にMODSフォルダーを作れませんでした。
+The MODS folder or the settings folder cannot be written. Move the game to a folder of yours, such as Documents.	MODSフォルダーか設定フォルダーに書き込めません。ドキュメントなど自分のフォルダーにゲームを移してください。
+There is not enough free disk space for this boat.	このボートにはディスクの空きが足りません。
+The download did not finish. Check the connection and try again.	ダウンロードが完了しませんでした。接続を確認して再試行してください。
+The downloaded file is not the size the site says. Nothing was installed.	ファイルの大きさがサイトの情報と違います。何も導入していません。
+The downloaded file is not the one published on the site. Nothing was installed.	サイトで公開されたファイルと違います。何も導入していません。
+The site did not give all that is needed to install this boat safely.	安全に導入するための情報がサイトから揃いませんでした。
+The .glb model is damaged.	.glbモデルが破損しています。
+The .glb model is empty.	.glbモデルが空です。
+The model is too heavy.	モデルが重すぎます。
+The model needs files from outside. Export everything inside a single .glb.	外部ファイルが必要なモデルです。すべてを1つの.glbに書き出してください。
+The model uses compression (Draco or Meshopt). Export it without compression.	モデルが圧縮されています(DracoかMeshopt)。圧縮なしで書き出してください。
+A texture of the model could not be read. Use PNG or JPEG.	読み込めないテクスチャがあります。PNGかJPEGを使ってください。
+The model uses a deforming skeleton. Animate the parts as separate objects.	変形する骨格が使われています。部品を別々の物体として動かしてください。
+The model uses a kind of mesh the game does not read. Export it as triangles.	読み込めない種類のメッシュです。三角形で書き出してください。
+The model's animation is damaged.	モデルのアニメーションが破損しています。
+No turbo nozzle found. The boost works, but without the flame at the nozzle.	ターボノズルがありません。ブーストは使えますが炎は出ません。
+The nozzles were guessed from the shape of the boat. Check that they are right.	ノズルは形から推定しました。正しいか確認してください。
+The package names a nozzle the model does not have	モデルにないノズルが指定されています
+Nozzle with something in front of it, turned off	前に物があるノズルを無効にしました
+Nozzle mark away from the metal, turned off	金属から離れたノズル印を無効にしました
+The mark of the wake is not a nozzle, turned off	航跡の印はノズルではないため無効にしました
+A nozzle mark of the package was wrong. The place was corrected from the shape of the boat.	ノズル印の位置が誤っていたため、ボートの形から修正しました。
+Nozzle that does not point astern, turned off	後方を向いていないノズルを無効にしました
+The pieces of each skin could not be told apart. Whoever made the mod has to correct the model.	スキンごとの部品を区別できません。MODの作者による修正が必要です。
+The skins of this boat were made for a newer version of the game. Only the first is shown.	スキンが新しいバージョン用のため、最初の1つだけ表示します。
+The list of skins of the model does not match its paints. Only the first is shown.	スキン一覧と塗装が一致しないため、最初の1つだけ表示します。
+Two skins of the model have the same code, or one is missing. Only the first is shown.	スキンのコードが重複または不足しているため、最初の1つだけ表示します。
+A skin of the model has an unknown rarity. Only the first is shown.	不明なレア度のスキンがあるため、最初の1つだけ表示します。
+A turbo animation of a skin is missing, or two have the same name. Only the first is shown.	ターボの動きが不足または重複しているため、最初のスキンだけ表示します。
+The size was guessed. Check that it is right.	大きさは推定です。正しいか確認してください。
+The parts that take paint were chosen by the area of each material.	塗装する部品は材質の面積から選びました。
+Open as it is	そのまま開く
+Use safe video	セーフビデオを使う
+The game could not open the last few times. Safe video uses 720p in a window, without effects. Saves and other options stay the same.	ここ数回、ゲームを開けませんでした。セーフビデオは720pのウィンドウで効果なしです。セーブや他の設定は変わりません。
+no save yet	セーブはまだありません
+Autopilot	オートパイロット
+On: it races the tracks left. L3 + R3 turns it off.	オン: 残りのコースを走ります。L3 + R3でオフ。
+On: it drives, you choose the tracks. L3 + R3 turns it off.	オン: 運転は自動、コースは自分で選びます。L3 + R3でオフ。
+Off.	オフ。
+Done: the end of the list.	完了: リストの最後です。
+Enter a list of tracks or a race and press L3 + R3.	コース一覧かレースに入り、L3 + R3を押してください。
+%d on screen (%d generated)	画面 %d(生成 %d)
+Frame generation is not running	フレーム生成は動作していません
+worst frame %.1f ms	最悪フレーム %.1f ms
+Footer	フッター
+Flames	炎
+Blue flames	青い炎
+Green flames	緑の炎
+Purple flames	紫の炎
+Long flames	長い炎
+Blue lightning	青い稲妻
+Purple lightning	紫の稲妻
+Golden lightning	金の稲妻
+Water splash	水しぶき
+Lava splash	溶岩しぶき
+Ink	インク
+Smoke	煙
+Claws	爪
+Shark mouth	サメの口
+Beast eye	獣の目
+Tribal blade	トライバルの刃
+Twin tribal	ツイントライバル
+Tribal wave	トライバルの波
+Maori sun	マオリの太陽
+Wing	翼
+Waves	波
+Scales	うろこ
+Skull	ドクロ
+Compass rose	羅針図
+Anchor	いかり
+Trident	三叉の矛
+Shark	サメ
+Star	星
+Bolt	稲妻
+Stripes	ストライプ
+Checkers	チェッカー
+Chevrons	山形
+Crown	王冠
+Brazil	ブラジル
+Portugal	ポルトガル
+Argentina	アルゼンチン
+Uruguay	ウルグアイ
+Paraguay	パラグアイ
+Chile	チリ
+Colombia	コロンビア
+Peru	ペルー
+United States	アメリカ
+Canada	カナダ
+Jamaica	ジャマイカ
+United Kingdom	イギリス
+Ireland	アイルランド
+France	フランス
+Spain	スペイン
+Italy	イタリア
+Germany	ドイツ
+Netherlands	オランダ
+Belgium	ベルギー
+Switzerland	スイス
+Austria	オーストリア
+Sweden	スウェーデン
+Norway	ノルウェー
+Denmark	デンマーク
+Finland	フィンランド
+Poland	ポーランド
+Czechia	チェコ
+Ukraine	ウクライナ
+Greece	ギリシャ
+Turkey	トルコ
+Japan	日本
+South Korea	韓国
+China	中国
+India	インド
+Australia	オーストラリア
+South Africa	南アフリカ
+Nigeria	ナイジェリア
+Cape Verde	カーボベルデ
+Israel	イスラエル
+Russia	ロシア
+Action	操作
+Key	キー
+Alternative	予備
+Press a key...	キーを押してください...
+Restore defaults	初期設定に戻す
+Blue keys have an action. Click one to change it.	青いキーには操作があります。クリックして変更できます。
+press the new key or pick it on the drawing. Esc cancels.	新しいキーを押すか、図から選んでください。Escで取消。
+Correct the boat	ボートを修正
+error	エラー
+check	要確認
+Install ZIP...	ZIPを導入...
+Get ready boats in the Discover tab or drag a ZIP onto this window.	「見つける」タブから入手するか、ZIPをこのウィンドウにドロップしてください。
+See the boats of the site	サイトのボートを見る
+Open MODS folder	MODSフォルダーを開く
+Send a boat	ボートを投稿
+You can also drag the ZIP of a boat or a paint onto this window or copy it to the MODS folder.	ボートや塗装のZIPをこのウィンドウにドロップするか、MODSフォルダーにコピーしてもかまいません。
+Paint, upgrades and settings are still kept. The ZIP was deleted.	塗装、強化、設定は残っています。ZIPは削除されました。
+Delete all...	すべて削除...
+Delete all	すべて削除
+Paint, upgrades, settings and statistics do not come back, nor the credits spent on it.	塗装、強化、設定、統計、使ったクレジットは戻りません。
+Keep	残す
+No connection to the site. This is the last whole list; to install, try again online.	サイトに接続できません。前回の一覧を表示しています。導入には接続が必要です。
+The site sent only part of the list. The missing boats can be seen but not installed now.	一覧の一部だけが届きました。不足分のボートは見られますが、今は導入できません。
+The best rated come first. Each boat has 60 days to get 10 ratings and stay on the site.	高評価順です。サイトに残るには60日以内に10件の評価が必要です。
+The most downloaded come first. Each boat has 60 days to get 10 ratings and stay on the site.	ダウンロード数順です。サイトに残るには60日以内に10件の評価が必要です。
+No boat with this filter.	条件に合うボートはありません。
+Drag to turn, use the wheel to come closer. Correct only what is wrong.	ドラッグで回転、ホイールで拡大します。違う所だけ直してください。
+Leave without saving	保存せずに戻る
+Unlink account	アカウント連携を解除
+Link account to rate	評価するにはアカウントを連携
+Search by name, author or hull	名前、作者、船体で検索
+All categories	すべてのカテゴリー
+Best rated first	高評価順
+Account of the site:	サイトのアカウント:
+Cancel	キャンセル
+is ready. It is in the boat selection of the game.	の準備ができました。ゲームのボート選択にあります。
+Review the thrusters. The boat works; check the nozzles in Set up.	スラスターを確認してください。ボートは使えます。ノズルは「設定」で確認できます。
+Choose the model...	モデルを選ぶ...
+It is a new version of...	別のボートの新版...
+Set up	設定
+Previous version	前のバージョン
+Remove...	外す...
+rated	評価
+Low rating: it leaves the site unless it improves,	低評価: 改善しなければ掲載終了、
+Approved so far,	現在は合格、
+Being rated:	評価中:
+ratings,	件の評価、
+last day	最終日
+days left	日残り
+This boat is yours. The stars come from the other players.	自分のボートです。星は他のプレイヤーが付けます。
+star	つ星
+stars	つ星
+Remove rating	評価を取り消す
+Give your rating	評価する
+The code expired. Ask for another one.	コードの期限が切れました。新しいコードを取得してください。
+The site did not take that rating. You cannot rate your own boat, and the boat has to be online.	評価を受け付けられませんでした。自分のボートは評価できず、公開中である必要があります。
+The link to the account of the site ended. Link it again to rate.	アカウント連携が切れました。評価するには再度連携してください。
+No connection to the site. The rating was not sent.	サイトに接続できません。評価は送信されませんでした。
+Your boat left the site:	掲載が終了したボート:
+rating	件の評価
+ratings	件の評価
+The rating was too low: average	評価が低すぎました: 平均
+of 5 in	/ 5、
+It got	獲得:
+in 60 days and needed 10. You can publish it again.	(60日間)。10件必要でした。もう一度公開できます。
+Got it	了解
+Link to the account of the site	サイトのアカウントと連携
+So that each player votes only once, the stars are kept in your account of the site. You do this only once.	1人1票にするため、星はサイトのアカウントに保存されます。この操作は一度だけです。
+Click Open the site and confirm this code. To use your phone, open	「サイトを開く」を押してこのコードを確認してください。スマホの場合はこちらを開きます:
+and tap Ligar o launcher.	そして「ランチャーを連携」をタップします。
+Waiting for the confirmation... This window closes by itself.	確認を待っています...このウィンドウは自動で閉じます。
+Open the site	サイトを開く
+No connection to the site.	サイトに接続できません。
+Try again	再試行
+Asking the site for a code...	サイトからコードを取得中...
+Remove boat	ボートを外す
+will be deleted from the MODS folder.	をMODSフォルダーから削除します。
+Deletes the ZIP. Paint, upgrades, settings and statistics are kept for when it comes back.	ZIPを削除します。塗装、強化、設定、統計は戻したときのために残ります。
+Deletes all of the boat, with no way back: ZIP, paint, upgrades, settings and statistics. The credits spent on it do not come back.	ZIP、塗装、強化、設定、統計をすべて完全に削除します。使ったクレジットは戻りません。
+Use this one	これを使う
+Close	閉じる
+A new version of which boat?	どのボートの新バージョンですか?
+This model brings no identification. Choose the boat it replaces: name, paint, upgrades and points go to it.	このモデルには識別情報がありません。置き換えるボートを選ぶと、名前、塗装、強化、ポイントが引き継がれます。
+(removed)	(削除済み)
+picture of the author did not come along; that sticker stays empty.	枚の作者の画像がなく、そのステッカーは空のままです。
+You do not have this boat yet. The paint is kept and shows up once it is installed; it does not unlock the boat.	このボートはまだありません。塗装は保存され、導入後に表示されます。ボートは解放されません。
+Yes, replace	はい、置き換える
+Stop turbo	ターボを止める
+Try the turbo	ターボを試す
+Turbo opening: %.0f%%	ターボの開き: %.0f%%
+Detected:	検出:
+triangles	個の三角形
+Turn 90°	90°回転
+The hull changes collisions and how it cuts the water. The blue sheet is the surface. Strength, price and points do not change here.	船体で衝突と水の切り方が変わります。青い面が水面です。強さ、価格、ポイントは変わりません。
+Confirmed: no flame at a nozzle. The boost keeps working.	確定: ノズルの炎なし。ブーストは使えます。
+Nozzles corrected by you.	ノズルは修正済みです。
+Nozzles found. Choose one to correct.	ノズルが見つかりました。修正するものを選んでください。
+Click the nozzle...	ノズルをクリック...
+Confirm no flame	炎なしで確定
+Click the centre of the nozzle in the picture. The flame goes astern and follows the part.	画像のノズルの中心をクリックします。炎は後方に出て、部品に追従します。
+Hull (does not move)	船体(動きません)
+Controls	操作
+Opening the profile...	プロフィールを開いています...
+The boats of the game could not be read.	ゲームのボートを読み込めませんでした。
+Boats	ボート
+Maps and boats	マップとボート
+History	履歴
+Players	プレイヤー
+Save changes	変更を保存
+Discard	破棄
+Undo edit	編集を元に戻す
+The last edit was undone.	最後の編集を元に戻しました。
+It could not be undone. Nothing changed.	元に戻せませんでした。何も変わっていません。
+Puts the profile back as it was before the last saved edit. Until the next race.	最後に保存した編集の前に戻します。次のレースまで使えます。
+Insane	インセイン
+Expert	エキスパート
+Pro	プロ
+Novice	ノービス
+The game is open: this is view only. Close the game to change something.	ゲーム起動中は閲覧のみです。変更するにはゲームを閉じてください。
+The balance and the upgrades show up here once the game has been opened in Reworked.	Reworkedで一度ゲームを開くと、残高と強化がここに表示されます。
+Credits	クレジット
+Last difficulty	前回の難易度
+missing	なし
+This boat is not installed. Paint, upgrades and history are still kept.	このボートは未導入です。塗装、強化、履歴は残っています。
+Painting...	塗装中...
+< Turn	< 回転
+Turn >	回転 >
+It is the boat of the last race.	前回のレースのボートです。
+Look	見た目
+Blue: what the boat has. Green: what you are adding. Orange: what you are taking.	青: 現在の値。緑: 追加する分。オレンジ: 減らす分。
+Free points (all boats)	残りポイント(全ボート)
+All to the top	すべて最大
+Factory	初期状態
+As in the save	セーブのまま
+This neither spends nor gives back credits. It is noted as an adjustment of the editor.	クレジットの増減はありません。エディターの調整として記録されます。
+Install the boat to change its look.	見た目を変えるにはボートを導入してください。
+Name of the boat	ボートの名前
+Unlock this skin	このスキンを解放
+Unchecked, it costs %d credits in the game.	オフの場合、ゲーム内で%dクレジットかかります。
+Unchecked, it depends on the challenge of the game.	オフの場合、ゲームのチャレンジ達成が必要です。
+Use in the next race	次のレースで使う
+Colours and stickers	色とステッカー
+Detail	細部
+Plain hull, without the drawings of the skin	スキンの柄なしの無地の船体
+Stickers:	ステッカー:
+visible %d%%	表示 %d%%
+Factory paint	初期の塗装
+This skin already has 2 paints of yours. Pick one of them to change it.	このスキンには自分の塗装が2つあります。変更するものを選んでください。
+Name on the list of skins	スキン一覧での名前
+New stickers are placed in the garage of the game.	新しいステッカーはゲームのガレージで貼ります。
+None kept	保存した塗装なし
+Pick a kept one...	保存した塗装を選ぶ...
+Save as...	名前を付けて保存...
+Export...	書き出す...
+Keep the paint	塗装を保存
+Name of the paint	塗装の名前
+The paint could not be kept.	塗装を保存できませんでした。
+Send my pictures along (only if I may share them)	自分の画像を含める(共有してよい場合のみ)
+Send the name I gave the boat	付けたボート名を含める
+Make the ZIP	ZIPを作成
+Maps and events	マップとイベント
+Championships	チャンピオンシップ
+(free)	(無料)
+Checking or unchecking here neither buys nor gives credits back. Free items stay open, so there is always a boat and a map to play.	ここでの変更は購入や返金になりません。無料のものは常に開いているので、必ず遊べます。
+Nothing has happened in this profile yet.	このプロフィールにはまだ記録がありません。
+Race prize	レース賞金
+Purchase	購入
+Free point	ポイント
+Achievement prize	実績の賞金
+Editor: balance	エディター: 残高
+Editor: given	エディター: 追加
+Editor: taken	エディター: 削除
+Upgrade points	強化ポイント
+Save read	セーブを読み込みました
+Credits:	クレジット:
+given	追加
+locked	ロック
+Difficulty:	難易度:
+Next race:	次のレース:
+: name or paint	: 名前か塗装
+and	ほか
+more	件
+Changes the progress	進行状況が変わります
+Changes only looks and choices	見た目と選択だけが変わります
+A copy of everything is kept first. It can be undone until the next race.	先にすべてのコピーを保存します。次のレースまで元に戻せます。
+Changes saved. The state before was kept.	変更を保存しました。以前の状態も残っています。
+The profile changed while you were editing. It was read again; nothing was written.	編集中にプロフィールが変わりました。読み直し、何も書き込んでいません。
+The backup could not be made. Nothing changed.	バックアップを作れませんでした。何も変わっていません。
+It could not be written. The profile is back as it was.	書き込めませんでした。プロフィールは元のままです。
+The update did not work. The previous version is back and nothing was lost.	更新に失敗しました。前のバージョンに戻り、失われたものはありません。
+First time in Reworked	はじめてのReworked
+Reworked has a save of its own and starts from zero: boats, tracks and upgrades are bought with the credits won in it.	Reworkedは専用のセーブでゼロから始まります。ボート、コース、強化は獲得したクレジットで購入します。
+The save of Original does not change. You can switch modes whenever you like.	Originalのセーブは変わりません。モードはいつでも切り替えられます。
+Start	始める
+Reworked is ready, starting from zero.	Reworkedの準備ができました。ゼロから始まります。
+credits	クレジット
+· no progress yet	· まだ進行なし
+Select a folder with the game and update already prepared. For original packages, use the Game/DLC/Update steps.	準備済みのゲームと更新があるフォルダーを選んでください。元のパッケージはゲーム/DLC/更新の手順で追加します。
+Game folder registered, no files copied:	ゲームフォルダーを登録しました(コピーなし):
+Diagnostics saved to:	診断の保存先:
+Saves backup created in:	セーブのバックアップ先:
+Saves imported. The previous saves were kept in save_backups.	セーブを取り込みました。以前のものはsave_backupsにあります。
+Progress brought from the other mode. What you had here was copied to the backup folder first.	別のモードの進行を取り込みました。ここにあったものは先にバックアップしました。
+Shortcut created. Open Steam: the game starts directly, skipping the launcher.	ショートカットを作成しました。Steamからランチャーを飛ばして直接起動できます。
+Shader cache cleared:	シェーダーキャッシュを消去:
+files. It will be rebuilt in the next race; saves kept.	ファイル。次のレースで作り直されます。セーブは残ります。
+Xenia save imported. The previous save was kept in save_backups.	Xeniaのセーブを取り込みました。以前のものはsave_backupsにあります。
+DLC installed. It shows up in the game the next time it starts.	DLCを導入しました。次回の起動時に使えます。
+The data is already in that folder.	データはすでにそのフォルダーにあります。
+Copying the data folder... please wait.	データフォルダーをコピー中...お待ちください。
+Folder changed. The data already there will be used; the previous folder was not changed.	フォルダーを変更しました。そこにあるデータを使います。以前のフォルダーは変わりません。
+Folder changed:	フォルダーを変更しました:
+files copied. The previous folder was kept as a backup.	個のファイルをコピーしました。以前のフォルダーはバックアップとして残ります。
+What was at the destination became user_data-anterior.	移動先にあったものはuser_data-anteriorになりました。
+Remove the DLC?	DLCを外しますか?
+The extra tracks and boats leave the game (%d MB). Your saves stay the same. The files go to the dlc_removida folder, inside user_data, and you can restore them later.	追加のコースとボートがなくなります(%d MB)。セーブは変わりません。ファイルはuser_data内のdlc_removidaに移り、後で戻せます。
+DLC removed. To bring it back, use Restore removed DLC.	DLCを外しました。「外したDLCを戻す」で戻せます。
+The chosen folder already has data	選んだフォルダーにはデータがあります
+There is already a user_data folder with files there. What do you want to do? Nothing will be deleted.	ファイルの入ったuser_dataフォルダーがあります。どうしますか?何も削除されません。
+Bring my current data	今のデータを移す
+Use the data there	そこにあるデータを使う
+Bring: what is there becomes a copy (user_data-anterior-...). Use: your current data stays where it is.	移す: そこにあるものはコピーになります(user_data-anterior-...)。使う: 今のデータは元の場所に残ります。
+Safe video in use: 720p in a window, without effects. Change it in Graphics whenever you like.	セーフビデオ使用中: 720pウィンドウ、効果なし。グラフィックでいつでも変更できます。
+The video options from the last time the game worked are back.	前回正常に動いたときの映像設定に戻しました。
+Updated to version	更新後のバージョン:
+Not now	今はしない
+Version %s is available (%.0f MB). You have %s.	バージョン%sがあります(%.0f MB)。現在は%sです。
+Saves, game, textures and options stay the same. If the new version does not open, the current one comes back by itself.	セーブ、ゲーム、テクスチャ、設定は変わりません。新版が開かなければ自動で今の版に戻ります。
+Downloading...	ダウンロード中...
+Checking the files...	ファイルを確認中...
+Ready. The launcher will close and open in the new version.	準備完了。ランチャーを閉じ、新しいバージョンで開きます。
+Nothing was changed.	何も変わっていません。
+You already have the latest version.	最新バージョンです。
+Updates	アップデート
+Installed version:	導入済みのバージョン:
+Look when the launcher opens	ランチャーを開いたときに確認
+Look for an update	更新を確認
+Go back to version	戻すバージョン:
+Open the versions page	バージョン一覧を開く
+Could not open the browser.	ブラウザーを開けませんでした。
+This copy does not update itself.	このコピーは自動更新されません。
+Back to the video that worked	動いていた映像設定に戻す
+The game did not close properly	ゲームが正常に終了しませんでした
+Last time it did not get to open. If the video was the cause, choose an option below.	前回は開けませんでした。映像が原因なら、下から選んでください。
+Last time it stopped midway. If the screen went black or froze, choose an option below.	前回は途中で止まりました。画面が黒い、または固まったなら、下から選んでください。
+Saves and other options stay the same.	セーブや他の設定は変わりません。
+Continue without changes	変更せずに続ける
+Home	ホーム
+Save editor	セーブエディター
+Achievements	実績
+Settings	設定
+PLAY	プレイ
+What's new	新着情報
+Display and image	画面と画像
+Frames and profile	フレームとプロファイル
+to update	要更新
+Discover	見つける
+General	一般
+Saves and data	セーブとデータ
+Game and DLC	ゲームとDLC
+Prepare the game	ゲームを準備
+The game is running. Close it before continuing.	ゲームが起動中です。閉じてから続けてください。
+detecting the GPU...	GPUを検出中...
+READY TO PLAY	プレイ可能
+Back to Home	ホームに戻る
+Prepare the game files to enable Play.	プレイするにはゲームファイルを準備してください。
+Game and title update	ゲームとタイトルアップデート
+Ready to play (title update 0.0.2.1)	プレイ可能(アップデート0.0.2.1)
+Change game folder...	ゲームフォルダーを変更...
+Manage installation	インストールを管理
+Additional content (DLC)	追加コンテンツ(DLC)
+Installed: extra tracks and boats active.	導入済み: 追加のコースとボートが有効です。
+Remove DLC...	DLCを外す...
+Optional: LIVE/CON/PIRS package or a folder with Pack01.apf. The chosen files are only read.	任意: LIVE/CON/PIRSパッケージ、またはPack01.apfのあるフォルダー。読み込むだけです。
+Install DLC (file)...	DLCを導入(ファイル)...
+Folder...	フォルダー...
+Restore removed DLC	外したDLCを戻す
+DLC restored. It shows up in the game the next time it starts.	DLCを戻しました。次回の起動時に使えます。
+Checking...	確認中...
+Can be used.	使用できます。
+Replace the file marked in orange.	オレンジ色のファイルを入れ替えてください。
+The game is still missing.	ゲームがまだありません。
+The title update is still missing.	タイトルアップデートがまだありません。
+Choose above what to install or replace.	導入または置き換えるものを上で選んでください。
+Prepare the files	ファイルを準備
+Use your copy of the game. The chosen files are only read; the prepared version goes to a separate folder.	お持ちのゲームを使います。ファイルは読み込むだけで、準備済みの版は別フォルダーに入ります。
+Use an already prepared game folder...	準備済みのゲームフォルダーを使う...
+Use the game found nearby	近くで見つかったゲームを使う
+The previous preparation did not finish. The files you had chosen are below: check them and click Prepare files.	前回の準備が完了していません。選んだファイルを確認し、「ファイルを準備」を押してください。
+You can skip this for now: the other tabs already work without the game.	後回しでもかまいません。他のタブはゲームなしで使えます。
+1. Game	1. ゲーム
+3. Title update	3. タイトルアップデート
+Folder with default.xex and Base.apf, Xbox 360 ISO or original package.	default.xexとBase.apfのあるフォルダー、Xbox 360のISO、または元のパッケージ。
+LIVE/CON/PIRS package, even without an extension, or a folder with Pack01.apf. Optional.	LIVE/CON/PIRSパッケージ(拡張子なしも可)、またはPack01.apfのあるフォルダー。任意。
+UPDATE file, default.xexp or extracted folder. This build uses title update 0.0.2.1.	UPDATEファイル、default.xexp、または展開済みフォルダー。アップデート0.0.2.1を使用します。
+installed	導入済み
+optional	任意
+required	必須
+Folder	フォルダー
+Prepare files	ファイルを準備
+Game folder registered. Saves stay next to the game (you can change it in Saves and logs).	ゲームフォルダーを登録しました。セーブはゲームの横に残ります(「セーブとデータ」で変更できます)。
+The scene is drawn at %dx%d, same as the output.	シーンは%dx%dで描画(出力と同じ)。
+The scene is drawn at %dx%d and enlarged to the output.	シーンは%dx%dで描画し、出力に拡大。
+The scene is drawn at %dx%d and reduced to the output.	シーンは%dx%dで描画し、出力に縮小。
+Display	画面
+Applied the next time the game starts.	次回の起動時に反映されます。
+Borderless fills the screen and lets you switch programs at once. Fullscreen keeps the screen for the game alone.	ボーダーレスは画面全体に表示し、すぐに他のアプリへ切り替えられます。フルスクリーンはゲームが画面を専有します。
+Automatic (your screen's)	自動(画面に合わせる)
+A wider picture shows more to the sides; a taller one, more above and below. Nothing is stretched.	横長は左右、縦長は上下が広く見えます。引き伸ばしはしません。
+Size of the picture sent to the screen. Your screen's own size is best.	画面に送る画像の大きさ。画面本来の大きさが最適です。
+Image	画像
+Same as the output (%dp)	出力と同じ(%dp)
+Size the game draws the 3D scene at.\nSame as the output: every pixel of the screen is really drawn.\nLarger than the output: even smoother edges, much heavier GPU load.\nSmaller: lighter and less sharp.	3Dシーンを描く大きさ。\n出力と同じ: 画面の全画素を実際に描画。\n大きい: 輪郭がさらに滑らか、GPU負荷は大幅増。\n小さい: 軽いが鮮明さは落ちます。
+Combines several frames to smooth the edges and can draw the scene smaller, with more FPS.\nDLSS needs an NVIDIA RTX card. When one is not available, the reason is beside it.	複数のフレームを合わせて輪郭を滑らかにし、シーンを小さく描いてFPSを上げられます。\nDLSSにはNVIDIA RTXが必要です。使えないときは理由が横に出ます。
+. The game will use SMAA.	。ゲームはSMAAを使います。
+Verified	確認済み
+NVIDIA DLSS ready	NVIDIA DLSS 準備完了
+Cancel DLSS download	DLSSのダウンロードを中止
+NVIDIA DLSS installed (nvngx_dlss.dll and nvngx_dlssg.dll).	NVIDIA DLSSを導入しました(nvngx_dlss.dllとnvngx_dlssg.dll)。
+Remove DLSS	DLSSを削除
+I accept the NVIDIA RTX SDK license to download DLSS	NVIDIA RTX SDKのライセンスに同意してDLSSをダウンロードする
+Download NVIDIA DLSS (63 MB)	NVIDIA DLSSをダウンロード(63 MB)
+Connecting to NVIDIA...	NVIDIAに接続中...
+View license	ライセンスを見る
+Native size	ネイティブ
+Ultra performance	ウルトラパフォーマンス
+Native size is the maximum quality. The others draw the scene smaller and enlarge it: lighter at each step.	ネイティブが最高画質です。他は小さく描いて拡大し、段階ごとに軽くなります。
+Enhances the detail of the finished picture. 0 = no extra sharpening (the picture as drawn).	完成した画像の細部を強調します。0 = 追加なし。
+Textures remade in high resolution, from the hd_textures folder. Uses more video memory; turn off to see the originals.	hd_texturesフォルダーの高解像度テクスチャ。ビデオメモリを多く使います。オフで元のものに戻ります。
+HD textures: %d%%	HDテクスチャ: %d%%
+HD textures: see the error	HDテクスチャ: エラーを確認
+Go on with HD textures	HDテクスチャを再開
+Update HD textures	HDテクスチャを更新
+Download HD textures	HDテクスチャを入手
+HD textures on	HDテクスチャ: オン
+HD textures off	HDテクスチャ: オフ
+Downloads about 3.4 GB and takes 4.5 GB. Needs 6 GB free while installing.	約3.4 GBをダウンロードし、4.5 GBを使います。導入時は6 GBの空きが必要です。
+There is a new version of the pack. The current one stays until the new one is ready.	パックに新しい版があります。準備ができるまで今の版が残ります。
+Installed. Turn it on or off whenever you want.	導入済み。いつでもオン/オフできます。
+There is a pack you installed in the hd_textures folder. Turn it on or off whenever you want.	hd_texturesに自分で入れたパックがあります。いつでもオン/オフできます。
+The download stopped midway. It goes on from where it stopped.	ダウンロードが途中で止まりました。続きから再開します。
+Use the HD textures	HDテクスチャを使う
+Downloading part %d of %d: %.0f of %.0f MB	%d/%d をダウンロード中: %.0f / %.0f MB
+Unpacking part %d of %d: %d of %d files	%d/%d を展開中: %d / %d ファイル
+Removing...	削除中...
+Finishing...	仕上げ中...
+Connecting...	接続中...
+If you close the launcher or open the game, the download stops and later goes on from there.	ランチャーを閉じるかゲームを開くと止まり、後で続きから再開します。
+Cancelling...	中止しています...
+Go on with the download	ダウンロードを再開
+Discard what was downloaded	ダウンロード済みの分を破棄
+Remove HD textures	HDテクスチャを削除
+The game goes back to the original textures and 4.5 GB are freed. To use them again you will have to download them again.	元のテクスチャに戻り、4.5 GBが空きます。再び使うには再ダウンロードが必要です。
+With FSR, DLSS or XeSS on, that one smooths the edges. To pick another, turn Upscaling off in Display and image.	FSR、DLSS、XeSSがオンのときは、それが輪郭を滑らかにします。他を選ぶには「画面と画像」でアップスケールをオフにしてください。
+SMAA: smooth outlines at a very low cost.\nMSAA 2x and 4x: every edge is drawn with more samples; more GPU.	SMAA: とても軽く輪郭を滑らかにします。\nMSAA 2xと4x: 輪郭を多くのサンプルで描き、GPUを多く使います。
+How sharp the edges of the shadows are.\nLight: as on the Xbox 360, easier on the GPU. High: sharper edges and more video memory.\nAt 4K, "High" is already what the internal resolution uses.	影の輪郭の鮮明さ。\n軽い: Xbox 360と同じで軽め。高い: 輪郭が鮮明でビデオメモリを多く使います。\n4Kでは内部解像度がすでに「高い」を使います。
+From how far the scenery and its details appear.\nOriginal: as on the Xbox 360. Intermediate and Maximum: fewer things popping up and more GPU use.	景色や細部が見え始める距離。\nOriginal: Xbox 360と同じ。中間と最大: 突然現れる物が減り、GPUを多く使います。
+Game default	ゲームの標準
+Keeps the track and textures seen at an angle sharp in the distance.\n16x is the maximum; very low GPU cost. "Game default" uses the original filtering.	斜めに見えるコースやテクスチャを遠くまで鮮明に保ちます。\n16xが最大で、GPU負荷はごくわずか。「ゲームの標準」は元のフィルターです。
+Graphics effects	グラフィック効果
+With everything on "The game's", the picture is exactly the original one. The first time, each track takes a few seconds more to open.	すべてゲームの設定なら元の画像のままです。初回は各コースを開くのに数秒余計にかかります。
+Hide advanced settings	詳細設定を隠す
+Advanced settings	詳細設定
+One by one	個別に設定
+Frame rate	フレームレート
+FPS counter (F6)	FPSカウンター(F6)
+Shows the frames per second in the corner of the screen. F6 turns it on and off during the game.	画面の隅に毎秒フレーム数を表示します。ゲーム中にF6で切り替えます。
+Graphics profile	グラフィックプロファイル
+Sets the internal resolution, anti-aliasing and texture filtering at once. Maximum uses MSAA 4x; Balanced, SMAA; Performance draws the scene smaller, with FXAA.	内部解像度、アンチエイリアス、フィルターをまとめて設定します。最大はMSAA 4x、バランスはSMAA、パフォーマンスは小さく描いてFXAAを使います。
+On Automatic, the buttons of the connected controller are shown; with no controller, the keys. Xbox keeps the game's original icons.	自動では接続中のコントローラーのボタン、なければキーを表示します。Xboxは元のアイコンのままです。
+confirms	決定
+goes back	戻る
+switch pages	ページ切替
+Xbox, PlayStation and Nintendo controllers work without setup. Controller buttons cannot be remapped in this version.	Xbox、PlayStation、Nintendoのコントローラーは設定なしで使えます。この版ではボタンの変更はできません。
+Controller detected.	コントローラーを検出しました。
+No controller detected right now.	コントローラーが見つかりません。
+Mouse and controller	マウスとコントローラー
+Click a key, on the drawing or in the table, and press the new one. Each action takes two keys; if the key is already used by another action, the two swap. Esc cancels.	図か表のキーをクリックし、新しいキーを押します。操作ごとに2つまで。使用中のキーなら入れ替わります。Escで取消。
+Achievements appear here once the game is set up.	ゲームの準備ができると、実績がここに表示されます。
+Achievements are saved next to your saves, in this folder:	実績はセーブの横、このフォルダーに保存されます:
+Open folder	フォルダーを開く
+Language and startup	言語と起動
+Game language	ゲームの言語
+It also changes inside the game, at once, in Sound and languages. The launcher language is at the top right.	ゲーム内の「サウンドと言語」でもすぐに変更できます。ランチャーの言語は右上です。
+Open the launcher on start	起動時にランチャーを開く
+When off, HydroThunder.exe opens the game directly. Launcher-Config.exe always opens this window.	オフにするとHydroThunder.exeがゲームを直接開きます。Launcher-Config.exeは常にこの画面を開きます。
+Animated	アニメーション
+Still	静止画
+Light (no picture)	軽量(画像なし)
+Launcher background	ランチャーの背景
+The animation stops by itself when the window is minimized or unfocused and when the game starts.	最小化中、非アクティブ時、ゲーム起動時は自動で止まります。
+On Linux the launcher always opens first. The Steam shortcut starts the game directly.	Linuxでは常にランチャーが先に開きます。Steamのショートカットはゲームを直接起動します。
+Creates a Steam shortcut that opens the game directly, skipping the launcher.	ランチャーを飛ばしてゲームを直接開くSteamショートカットを作ります。
+Add to Steam	Steamに追加
+This computer	このパソコン
+What the game will use the next time it starts.	次回の起動時に使われる内容です。
+Graphics backend	グラフィックバックエンド
+not detected (Vulkan unavailable?)	検出できません(Vulkan非対応?)
+Processor	プロセッサー
+Game folder	ゲームフォルダー
+Data folder	データフォルダー
+Preferences	設定
+The game was made for 6 threads. With fewer it opens, but may stutter.	ゲームは6スレッド向けです。少なくても動きますが、カクつくことがあります。
+Black screen?	画面が真っ黒?
+Changes the video options only. Saves and everything else stay as they are.	映像設定だけを変えます。セーブなどはそのままです。
+Performance analyzer	パフォーマンス分析
+Measures the races and makes a page with charts, drops and the likely cause of each.	レースを計測し、グラフや低下とその原因の見込みをページにまとめます。
+Always on in this measuring build	この計測版では常にオン
+Light: can stay on	軽量: オンのままでよい
+Detailed: to investigate	詳細: 調査用
+Open analyses	分析を開く
+The ZIP of each session is ready after a race and when the game closes, without your name or folders.	各回のZIPはレース後と終了時に作られます。名前やフォルダーは含みません。
+Logs	ログ
+To investigate a problem.	問題を調べるために使います。
+Write log files	ログを書き出す
+Logs help investigate problems. When off, the game writes no log files (applies the next time it starts).	ログは問題の調査に役立ちます。オフでは書き出しません(次回起動から)。
+Open logs	ログを開く
+Export diagnostics (ZIP)...	診断を書き出す(ZIP)...
+Report a problem (GitHub)	問題を報告(GitHub)
+The ZIP holds only the version, system, graphics options and the last error. Nothing is sent: attaching it is up to you.	ZIPにはバージョン、システム、グラフィック設定、最後のエラーだけが入ります。自動送信はされません。
+Data folder (user_data)	データフォルダー(user_data)
+Holds the saves, the installed DLC and the achievements. Default: next to the game. You can pick any other folder; when you change it the data is copied and the old folder stays as a backup.	セーブ、導入済みDLC、実績が入ります。標準はゲームの横です。変更するとデータがコピーされ、元のフォルダーはバックアップになります。
+Folder chosen by you	選択したフォルダー
+Default: next to the game	標準: ゲームの横
+Choose another folder...	別のフォルダーを選ぶ...
+Back to default	標準に戻す
+Saves backup	セーブのバックアップ
+Exports just the saves to a folder, or brings a backup back.	セーブだけをフォルダーに書き出すか、バックアップを戻します。
+Import...	取り込む...
+Import from Xenia...	Xeniaから取り込む...
+Pick the Xenia folder (or its content folder). The ht2save.dat is found automatically;\nthe current save goes to save_backups first.	Xeniaのフォルダー(またはcontent)を選んでください。ht2save.datは自動で見つかります。\n今のセーブは先にsave_backupsへ移ります。
+Bring the progress of Reworked...	Reworkedの進行を取り込む...
+Bring the progress?	進行を取り込みますか?
+The save of Reworked takes the place of the one of Original. What you have in Original is copied to the backup folder first.	ReworkedのセーブがOriginalのセーブに置き換わります。Originalの内容は先にバックアップされます。
+Bring	取り込む
+The save file is the same in the FINAL BUILD, in Original and in Reworked: a copy made in any of them can be imported in the others.	セーブファイルはFINAL BUILD、Original、Reworkedで共通です。どれかのコピーを他に取り込めます。
+Automatic copy when the game starts	起動時に自動でコピー
+Only when the save changed. The last 10 are kept in save_backups/automatic; your own copies are never deleted.	セーブが変わったときだけ。直近10件がsave_backups/automaticに残り、自分のコピーは削除されません。
+Restore this copy	このコピーに戻す
+Shaders	シェーダー
+The game keeps the shaders already prepared for your card. Clear them only if the picture is wrong after a driver change.	カード用に準備したシェーダーを保存しています。ドライバー変更後に画像がおかしいときだけ消去してください。
+Clear shaders	シェーダーを消去
+Preferences file	設定ファイル
+Every launcher option is saved here as soon as you change it.	ランチャーの設定は変更するとすぐここに保存されます。
+The balance shows up here once the game has been opened in Reworked.	Reworkedで一度ゲームを開くと、残高がここに表示されます。
+Balance now:	現在の残高:
+Earned since the start:	これまでの獲得:
+· spent:	· 使用:
+Save balance	残高を保存
+What you already bought does not change. Every change is noted apart from races and purchases.	購入済みのものは変わりません。変更はレースや購入とは別に記録されます。
+Balance saved:	残高を保存しました:
+The balance could not be changed. Nothing changed.	残高を変更できませんでした。何も変わっていません。
+Player names (split screen) and the save's credits. Close the game before changing credits.	プレイヤー名(画面分割)とセーブのクレジット。変更前にゲームを閉じてください。
+Player %d	プレイヤー%d
+Up to 15 letters, no accents (the game font lacks them). Applied the next time the game starts.	15文字まで、アクセント記号なし(ゲームのフォントにありません)。次回起動時に反映。
+No save found. Play one race so the game creates the save, then come back here.	セーブがありません。1レース走ってセーブを作ってから戻ってきてください。
+Player save	プレイヤーのセーブ
+In the save now: %d credits	現在のセーブ: %dクレジット
+Save credits	クレジットを保存
+Credits saved:	クレジットを保存しました:
+. The previous save was kept in save_backups.	。以前のセーブはsave_backupsにあります。
+Could not change the credits:	クレジットを変更できませんでした:
+Credits unlock new tracks and boats. Before saving, a copy goes to save_backups beside default.xex or the ISO.	クレジットで新しいコースやボートを解放できます。保存前に、default.xexかISOの横のsave_backupsへコピーします。
+Player %d's save could not be read (%s); it will not be changed.	プレイヤー%dのセーブを読み込めません(%s)。変更しません。
+Confirm shader cache cleanup	シェーダーキャッシュの消去を確認
+Close other game windows before continuing.\nShaders will be rebuilt and may cause some stutter at first.\nSaves, game, DLC and update are kept.	続ける前に他のゲーム画面を閉じてください。\nシェーダーは作り直され、最初はカクつくことがあります。\nセーブ、ゲーム、DLC、更新は残ります。
+Clear now	今すぐ消去
+Makes a new frame between each two of the game's: 30 become 60, 60 become 120.	ゲームの2フレームの間に新しいフレームを作ります。30は60、60は120になります。
+Controls keep the pace of the game's own frames. The counter (F6) shows both numbers.	操作の反応はゲーム本来のフレームに従います。カウンター(F6)は両方を表示します。
+The game draws at most half of your screen's Hz, even with a higher FPS limit: on 120 Hz, 60 drawn become 120. On a 60 Hz screen it only works with the limit at 30 FPS.	FPS上限が高くても、描画は画面のHzの半分までです。120 Hzなら60が120になります。60 Hzの画面では上限30 FPSのときだけ使えます。
+With generation on, MSAA becomes SMAA.	フレーム生成中はMSAAがSMAAになります。
+They work while they are on. Also in the options of the game.	オンの間だけ働きます。ゲームのオプションにもあります。
+Could not save the options. Check that the preferences folder can be written to.	設定を保存できませんでした。設定フォルダーに書き込めるか確認してください。
+Close Steam before adding. Pick the account:	追加する前にSteamを閉じてください。アカウントを選択:
+Account	アカウント
+Preparing shaders	シェーダーを準備中
+Reading the shader cache...	シェーダーキャッシュを読み込み中...
+%u of %u  (only slow the first time)	%u / %u  (遅いのは初回だけ)
+Preparing graphics effects: %u of %u	グラフィック効果を準備中: %u / %u
+Only the first time. Worth waiting about 2 minutes.	初回だけです。2分ほど待つことをおすすめします。
+Races started	開始したレース
+Wins	勝利
+Podiums	表彰台
+Win rate	勝率
+Abandoned and restarted	中断とやり直し
+Distance	走行距離
+Time in use	使用時間
+Credits: boat and upgrades	クレジット: ボートと強化
+Counting since	集計開始日
+Counting starts with the next race.	次のレースから集計します。
+Win 10 races in split screen.	画面分割で10レースに勝利する。
+Unlocked	解除済み
+Locked	未解除
+Filter	絞込
+Unlocked on	解除日
+No results	該当なし
+Import cancelled. You can continue later.	取り込みを中止しました。後で続けられます。
+The files could not be copied. Check the free disk space and that the folder can be written to.	ファイルをコピーできませんでした。空き容量と書き込み権限を確認してください。
+There is not enough free disk space to copy the game.	ゲームをコピーする空き容量が足りません。
+That folder has no default.xex. Choose the extracted game folder.	default.xexがありません。展開したゲームのフォルダーを選んでください。
+The game folder is incomplete: Base.apf is missing.	ゲームフォルダーが不完全です: Base.apfがありません。
+default.xex is damaged. Copy the game again.	default.xexが破損しています。ゲームをコピーし直してください。
+File or folder not found.	ファイルまたはフォルダーが見つかりません。
+The ISO is invalid, incomplete or not from this game.	ISOが無効か不完全、またはこのゲームのものではありません。
+That folder does not have the DLC: Pack01.apf is missing.	DLCがありません: Pack01.apfが見つかりません。
+That folder does not have the update: default.xexp is missing.	アップデートがありません: default.xexpが見つかりません。
+The update is damaged or is not version 0.0.2.1.	アップデートが破損しているか、0.0.2.1ではありません。
+That file is not an Xbox 360 package.	Xbox 360のパッケージではありません。
+That package is from another game.	別のゲームのパッケージです。
+The package is damaged and could not be read.	パッケージが破損していて読み込めません。
+The DLC is not installed.	DLCは導入されていません。
+There is no removed DLC to restore.	戻せるDLCがありません。
+The chosen folder does not exist.	選んだフォルダーは存在しません。
+Choose the original game folder, outside the destination folder.	保存先の外にある元のゲームフォルダーを選んでください。
+The destination cannot be inside the original folder.	保存先を元のフォルダーの中にはできません。
+That folder has links instead of files. Use a copy with the real files.	ファイルではなくリンクが入っています。実際のファイルのコピーを使ってください。
+Choose an extracted folder or a valid Xbox 360 package.	展開済みフォルダーか有効なXbox 360パッケージを選んでください。
+That package is not from Hydro Thunder Hurricane.	Hydro Thunder Hurricaneのパッケージではありません。
+The package could not be extracted. Check that the file is complete and that the disk has free space.	展開できませんでした。ファイルが完全か、空き容量があるか確認してください。
+The temporary folder could not be created. Check the free disk space.	一時フォルダーを作れませんでした。空き容量を確認してください。
+The ISO could not be read. It must contain default.xex and Base.apf.	ISOを読み込めません。default.xexとBase.apfが必要です。
+default.xex is missing from the game folder.	ゲームフォルダーにdefault.xexがありません。
+That package is not the game's DLC: Pack01.apf is missing.	ゲームのDLCではありません: Pack01.apfがありません。
+That package is not the game's update: default.xexp is missing.	ゲームのアップデートではありません: default.xexpがありません。
+Choose the original game first.	先に元のゲームを選んでください。
+The game update is missing. Version 0.0.2.1 is required.	アップデートがありません。0.0.2.1が必要です。
+The preparation tool could not be located.	準備ツールが見つかりません。
+The xextool-re tool is missing. Keep all the files of the package together.	xextool-reがありません。パッケージのファイルはまとめて置いてください。
+The update does not match the chosen game.	アップデートが選んだゲームと合いません。
+The game program could not be prepared.	ゲームのプログラムを準備できませんでした。
+The game files could not be prepared.	ゲームのファイルを準備できませんでした。
+That update is not version 0.0.2.1.	0.0.2.1のアップデートではありません。
+The game or its matching update is still missing.	ゲームか対応するアップデートがまだありません。
+1/3 - Copying the game files...	1/3 - ゲームファイルをコピー中...
+2/3 - Copying the DLC...	2/3 - DLCをコピー中...
+3/3 - Copying the update...	3/3 - アップデートをコピー中...
+Preparing the game with the update...	アップデートを適用して準備中...
+Files ready. The game can now be started.	準備完了。ゲームを起動できます。
+The settings folder could not be found.	設定フォルダーが見つかりません。
+The data folder choice could not be saved.	データフォルダーの選択を保存できませんでした。
+The game folder does not exist.	ゲームフォルダーが存在しません。
+The game folder could not be saved.	ゲームフォルダーを保存できませんでした。
+The game's source could not be saved.	ゲームの場所を保存できませんでした。
+The save_backups folder could not be created. Check that the game folder can be written to.	save_backupsを作れませんでした。ゲームフォルダーに書き込めるか確認してください。
+The game could not be started.	ゲームを起動できませんでした。
+Choose a folder that is not inside the current data folder and does not contain it.	現在のデータフォルダーの中でも外側でもないフォルダーを選んでください。
+The chosen path is too long. Choose a folder closer to the root of the disk (e.g. D:\\Games).	パスが長すぎます。ドライブ直下に近いフォルダーを選んでください(例: D:\\Games)。
+That folder cannot be written to. Choose another one.	そのフォルダーには書き込めません。別のものを選んでください。
+The settings are in use by another program. Try again.	設定は他のプログラムが使用中です。もう一度お試しください。
+The settings could not be read.	設定を読み込めませんでした。
+The settings could not be saved.	設定を保存できませんでした。
+The diagnostic file could not be created.	診断ファイルを作れませんでした。
+The diagnostic file is incomplete. Check the free disk space.	診断ファイルが不完全です。空き容量を確認してください。
+That folder cannot be used. Choose another one.	そのフォルダーは使えません。別のものを選んでください。
+The chosen folder could not be saved.	選んだフォルダーを保存できませんでした。
+The save in this copy is damaged. Nothing was changed.	このコピーのセーブは破損しています。何も変えていません。
+The backup has an invalid path and was not used.	バックアップに無効なパスがあり、使いませんでした。
+The save folder has a link or an invalid path. Nothing was changed.	セーブフォルダーにリンクか無効なパスがあります。何も変えていません。
+Choose a folder outside user_data for the backup.	バックアップ先はuser_dataの外を選んでください。
+The backup could not be created. Check that the folder can be written to.	バックアップを作れませんでした。フォルダーに書き込めるか確認してください。
+No saves found. Play once before exporting.	セーブがありません。書き出す前に一度プレイしてください。
+The achievements file has an invalid path.	実績ファイルのパスが無効です。
+The achievements file could not be read.	実績ファイルを読み込めませんでした。
+The achievements could not be copied.	実績をコピーできませんでした。
+The backup could not be finished.	バックアップを完了できませんでした。
+Choose the Xenia folder, not this game's save folder.	このゲームのセーブではなく、Xeniaのフォルダーを選んでください。
+No save of this game (ht2save.dat) was found. Choose the Xenia folder or its content folder.	このゲームのセーブ(ht2save.dat)が見つかりません。Xeniaのフォルダーかcontentを選んでください。
+Start the game once and let it save. Then import the Xenia save.	一度ゲームを起動してセーブさせてから、Xeniaのセーブを取り込んでください。
+Choose the Hydro-Thunder-saves folder created by the export.	書き出しで作られたHydro-Thunder-savesフォルダーを選んでください。
+That backup has no saves of this game.	そのバックアップにこのゲームのセーブはありません。
+incomplete file	不完全なファイル
+unknown format	不明な形式
+not a Hydro Thunder save	Hydro Thunderのセーブではありません
+unknown save version	不明なセーブのバージョン
+the file could not be opened	ファイルを開けませんでした
+file too large	ファイルが大きすぎます
+value out of range	値が範囲外です
+invalid profile path	プロフィールのパスが無効です
+invalid save path	セーブのパスが無効です
+the save is damaged	セーブが破損しています
+invalid player	無効なプレイヤー
+the save has no credits entry	セーブにクレジットの項目がありません
+the final check failed and nothing was changed	最終確認に失敗し、何も変えていません
+the save could not be written	セーブを書き込めませんでした
+The shader folder was not recognised. Nothing was removed.	シェーダーのフォルダーを認識できません。何も削除していません。
+The shader folder is a link and cannot be cleared here.	シェーダーのフォルダーはリンクのため、ここでは消去できません。
+Steam's shortcuts file is too large. Nothing was changed.	Steamのショートカットファイルが大きすぎます。何も変えていません。
+Steam's shortcuts file is incomplete. Nothing was changed.	Steamのショートカットファイルが不完全です。何も変えていません。
+Steam's shortcuts file is invalid. Nothing was changed.	Steamのショートカットファイルが無効です。何も変えていません。
+Unknown Steam shortcuts format. Nothing was changed.	Steamのショートカットの形式が不明です。何も変えていません。
+Close Steam completely and click again. While open, it may erase the shortcut.	Steamを完全に終了してからもう一度押してください。起動中はショートカットが消えることがあります。
+Choose your account's config folder, inside Steam/userdata.	Steam/userdata内の自分のアカウントのconfigフォルダーを選んでください。
+Steam's shortcuts file is a link. Nothing was changed.	Steamのショートカットファイルがリンクです。何も変えていません。
+Steam's shortcuts file has unknown data. Nothing was changed.	Steamのショートカットファイルに不明なデータがあります。何も変えていません。
+That Steam file has no shortcuts. Nothing was changed.	そのSteamファイルにショートカットはありません。何も変えていません。
+The game program was not found.	ゲームのプログラムが見つかりません。
+The shortcut could not be saved.	ショートカットを保存できませんでした。
+Steam's shortcuts could not be updated.	Steamのショートカットを更新できませんでした。
+The update server could not be reached. Check the connection and try again.	更新サーバーに接続できません。接続を確認して再試行してください。
+This system lacks the libcurl library. Download the new version from the project's page.	libcurlがありません。プロジェクトのページから新しいバージョンを入手してください。
+The list of versions failed the security check.	バージョン一覧が安全確認を通りませんでした。
+The downloaded file is damaged. Try again.	ダウンロードしたファイルが破損しています。もう一度お試しください。
+The new version's package is not valid.	新しいバージョンのパッケージが無効です。
+There is not enough disk space for the update.	更新に必要な空き容量が足りません。
+The game's folder cannot be written. Move it elsewhere or check its permissions.	ゲームのフォルダーに書き込めません。移動するか権限を確認してください。
+There is not enough disk space. Free about 6 GB and go on from where it stopped.	空き容量が足りません。約6 GB空けて続きから再開してください。
+The HD textures are already being downloaded in another launcher window.	HDテクスチャは別のランチャーでダウンロード中です。
+The HD textures are in use. Close the game and try again.	HDテクスチャは使用中です。ゲームを閉じて再試行してください。
+The hd_textures folder is a link. Install the pack by hand.	hd_texturesがリンクです。パックを手動で導入してください。
+This installation uses links and cannot update itself.	リンクを使ったインストールのため自動更新できません。
+Another update is under way.	別の更新が進行中です。
+The update could not be started.	更新を開始できませんでした。
+Something went wrong. Detail:	問題が発生しました。詳細:
+Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.	ボートのバランス: プロ、エキスパート、インセインでは、弱いボート(オリジナルとMOD)の速度と加速が上がり、対等に戦えます。ノービスは変わりません。OriginalとReworkedの両方。
+When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.	ボート選択のバーでは、難易度による上乗せがオレンジで表示されます。ガレージで買った分は緑のまま加算されます。
+Mods in the game: the list now goes down, ten boats at a time, with the bars of each one.	ゲーム内のMod: 一覧が縦になり、10隻ずつ、それぞれのバーも表示されます。
+The most downloaded boats come first, in the launcher and in the game, with the number of downloads.	ダウンロード数の多いボートが、ランチャーでもゲームでも先に表示され、数も分かります。
+stickers	ステッカー
+handling	ハンドリング
+nozzle	ノズル
+vent	通気口
+colour	色
+tint	色合い
+Boat requests	ボートのリクエスト
+Opens the requests on the site: ask for a boat or make one somebody asked for.	サイトのリクエストを開きます。欲しいボートを頼んだり、頼まれたものを作ったりできます。
+Launcher in the 13 languages of the game, by the language of the system. It can still be changed by hand, and the menus of the game no longer mix English.	ランチャーがゲームの13言語に対応し、システムの言語で開きます。手動でも変更でき、ゲームのメニューに英語が混ざらなくなりました。
+Boat requests button in the Mods tab of the game: it opens the requests of the site.	ゲームのModタブに「ボートのリクエスト」ボタンを追加。サイトのリクエストを開きます。
+Splish Splash	Splish Splash
+Earn a bronze or better in any Single Player event.	Earn a bronze or better in any Single Player event.
+It's a Start	It's a Start
+Earn a bronze trophy or better on every track in Single Player Race Mode.	Earn a bronze trophy or better on every track in Single Player Race Mode.
+Medal Master	Medal Master
+Earn a bronze trophy or better in every event in the Single Player game.	Earn a bronze trophy or better in every event in the Single Player game.
+Special Delivery	Special Delivery
+Collect 80 hidden packages.	Collect 80 hidden packages.
+Golden Delicious	Golden Delicious
+Earn a gold trophy in every event in the Single Player game.	Earn a gold trophy in every event in the Single Player game.
+Taste My Wake	Taste My Wake
+People Person	People Person
+Earn 10,000 credits playing online or local Multiplayer events.	Earn 10,000 credits playing online or local Multiplayer events.
+Humans Gooood	Humans Gooood
+Play a 4 way local Multiplayer race in which all the humans beat all the AI.	Play a 4 way local Multiplayer race in which all the humans beat all the AI.
+Ding Dong	Ding Dong
+Hit one buoy at every checkpoint while racing Lake Powell and still take first.	Hit one buoy at every checkpoint while racing Lake Powell and still take first.
+Spare Change	Spare Change
+Earn 1,000 credits.	Earn 1,000 credits.
+Cha Ching!	Cha Ching!
+Earn 5,000 credits.	Earn 5,000 credits.
+Loco For Thunder Pops	Loco For Thunder Pops
+Earn 100,000 credits.	Earn 100,000 credits.
+You already have 100 boats, the most at once. Remove one to install another.	ボートは同時に100隻までです。新しく入れるには1隻削除してください。
+Up to 100 boats installed at once, and the game uses much less memory with many of them. It also no longer closes at the start with many boats.	ボートは同時に100隻まで。多くてもメモリ使用量が大幅に減り、起動時に終了することもなくなりました。
+Daily challenge	今日のチャレンジ
+Daily challenge done!	今日のチャレンジ達成！
+Another one tomorrow.	明日は新しいチャレンジ。
+Done!	達成！
+Prize:	賞品：
+Finish on the podium at {t}.	{t}で表彰台に上がる。
+Finish on the podium {n} times at {t}.	{t}で{n}回表彰台に上がる。
+Win a race at {t}.	{t}のレースで優勝する。
+Win {n} times at {t}.	{t}で{n}回優勝する。
+Finish on the podium in Ring Master at {t}.	{t}のリングマスターで表彰台に上がる。
+Finish on the podium {n} times in Ring Master at {t}.	{t}のリングマスターで{n}回表彰台に上がる。
+Win in Ring Master at {t}.	{t}のリングマスターで優勝する。
+Win {n} times in Ring Master at {t}.	{t}のリングマスターで{n}回優勝する。
+Finish on the podium in Gauntlet at {t}.	{t}のタイムアタックで表彰台に上がる。
+Finish on the podium {n} times in Gauntlet at {t}.	{t}のタイムアタックで{n}回表彰台に上がる。
+Win in Gauntlet at {t}.	{t}のタイムアタックで優勝する。
+Win {n} times in Gauntlet at {t}.	{t}のタイムアタックで{n}回優勝する。
+Go over {n} mph at {t}.	{t}で{n} mphを超える。
+Finish the race at {t} within {n}.	{t}のレースを{n}以内に完走する。
+Finish on the podium {n} times today.	今日{n}回表彰台に上がる。
+Win {n} events today.	今日{n}回優勝する。
+Race {n} km today.	今日レースで{n} km走る。
+Finish on the podium on {n} different tracks today.	今日{n}つの違うコースで表彰台に上がる。
+Win on {n} different tracks today.	今日{n}つの違うコースで優勝する。
+Win {n} events in a row.	{n}回連続で優勝する。
+Level Pro or higher.	難易度：プロ以上。
+Level Expert or Insane.	難易度：エキスパートかインセイン。
+Shows a challenge a day in the main menu, with a prize in credits.	メインメニューに1日1つ、クレジットがもらえるチャレンジを表示します。
+New boat notice	新しいボートのお知らせ
+Puts a gold mark on the Reworked button when the site gets a new boat.	サイトに新しいボートが来るとReworkedボタンに金色の印を付けます。
+Notices	お知らせ
+New	新着
+Rate	評価する
+Give 1 to 5 stars. No account is needed.	1～5の星で評価します。アカウントは不要です。
+Your rating:	あなたの評価：
+Rating sent. Thank you!	評価を送信しました。ありがとうございます！
+Rating removed.	評価を取り消しました。
+Takes back the rating you gave this boat.	このボートへの評価を取り消します。
+Link account of the site	サイトのアカウントを連携
+The link to the account of the site ended. Link it again if you want.	サイトのアカウントとの連携が切れました。必要ならもう一度連携してください。
+The link to the account of the site ended. Rate again to send the rating without an account.	サイトのアカウントとの連携が切れました。もう一度評価するとアカウントなしで送信します。
+The site did not take that rating. A boat gets one rating from each connection, and nobody rates their own boat.	サイトはこの評価を受け付けませんでした。評価は1つの接続につき1隻1回で、自分のボートは評価できません。
+You do not need an account to rate. With one, your ratings are kept on the site and you get the notices of your boats.	評価にアカウントは不要です。アカウントがあると評価がサイトに保存され、自分のボートのお知らせも届きます。
+boat point	強化ポイント
+boat points	強化ポイント
+Daily challenge in Reworked: one each day, 365 different ones, with credits or upgrade points. Seven make a round, each harder than the last. It can be turned off in Game and cheats.	Reworkedに今日のチャレンジ：毎日1つ、365種類。クレジットか強化ポイントがもらえます。7つで1周、日ごとに難しくなります。「ゲームとチート」でオフにできます。
+Rate the boats of the site without an account, in the launcher and now also inside the game.	サイトのボートをアカウントなしで評価できます。ランチャーでも、ゲームの中でも。
+A gold mark on the Reworked button tells when the site has a new boat, until you see it. It can be turned off.	サイトに新しいボートがあると、見るまでReworkedボタンに金色の印が付きます。オフにもできます。
+Mods	Mod
+Letters of the launcher	-

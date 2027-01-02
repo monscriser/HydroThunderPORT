@@ -117,7 +117,8 @@ inline bool Change(akjb::Value& tree) {
   if (auto* v = db->Find("BoatContextValues")) {
     const auto* like = v->Find("Vector");
     if (!like) return false;
-    for (const auto& b : Boats()) { auto one = *like; if (one.kind == Value::kMap) one.Set("StringID", Value::Text("BoatBody_" + b.boat)); v->Set(b.boat, std::move(one)); }
+    const auto plain = *like;  // `like` moves when the list grows
+    for (const auto& b : Boats()) { auto one = plain; if (one.kind == Value::kMap) one.Set("StringID", Value::Text("BoatBody_" + b.boat)); v->Set(b.boat, std::move(one)); }
     { const auto one = *v->Find("Vector"); for (const auto& name : Absent()) if (!IsSkin(name)) v->Set(name, one); }
     return true;
   }
@@ -186,6 +187,15 @@ inline std::string Like(const std::string& type, const std::string& file) {
     return file.starts_with('w') ? "Boats/Banshee_dest00" : type == "AkFluidsMeshAsset" ? "Boats/DeepV" : type == "AkStaticModelAsset" ? "Boats/Banshee_lod2" : "Boats/Banshee";
   return "Boats/Banshee";
 }
+// A part of a boat, read now. With HT_TEST_BOAT_TIME the time of each goes to the log.
+inline std::vector<uint8_t> Timed(const Piece& piece, const std::string& name) {
+  static const bool told = std::getenv("HT_TEST_BOAT_TIME") != nullptr;
+  if (!told) return piece.Read();
+  const auto start = std::chrono::steady_clock::now();
+  auto out = piece.Read();
+  REXLOG_INFO("[ht-boat-time] {} {} bytes {} us", name, out.size(), std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - start).count());
+  return out;
+}
 // The packs are open already. Never throws: a mod that cannot be read stays out, and the game starts.
 inline void Start(const fs::path& executable, const fs::path& data) {
   const auto start = std::chrono::steady_clock::now();
@@ -205,19 +215,19 @@ inline void Start(const fs::path& executable, const fs::path& data) {
   reworked::ModChange = Change;
   if (Boats().empty()) return;
   for (const auto& b : Boats())
-    for (const auto& [name, bytes] : b.files) {
+    for (const auto& [name, piece] : b.files) {
       const auto type = name.substr(0, name.find('/'));
-      assets::Add(name, {Like(type, name.substr(name.rfind('/') + 1)), [bytes] { return *bytes; }});
+      assets::Add(name, {Like(type, name.substr(name.rfind('/') + 1)), [piece, name] { return Timed(piece, name); }});
     }
-  pack::Files().more = [](const std::string& name) -> const pack::Bytes* {
-    if (name.find("/Rw/B/") == name.npos) return nullptr;
-    for (const auto& b : Boats()) if (const auto it = b.files.find(name); it != b.files.end()) return it->second.get();
-    return nullptr;
+  pack::Files().more = [](const std::string& name, bool whole) -> std::optional<pack::Bytes> {
+    if (name.find("/Rw/B/") == name.npos) return {};
+    for (const auto& b : Boats()) if (const auto it = b.files.find(name); it != b.files.end()) return whole ? it->second.Read() : pack::Bytes();
+    return {};
   };
   pack::Files().amend = Amend;
   paint::OwnSet = [](const std::string& boat, const std::string& skin) { const auto* w = WearOf(boat, skin); return w ? w->set : 0; };
   wallet::SkinTier = [](const std::string& skin) { const auto* w = WearOf(paint::BoatOfSkin(skin), skin); return w ? w->tier : std::string(); };
-  paint::OwnSurface = [](const std::string& boat) -> const std::vector<uint8_t>* { const auto* b = Find(boat); return b ? &b->surface : nullptr; };
+  paint::OwnSurface = [](const std::string& boat) -> std::optional<std::vector<uint8_t>> { const auto* b = Find(boat); return b ? std::optional(b->Surface()) : std::nullopt; };
   REXLOG_INFO("[ht-mods] {} boats in {} ms", Boats().size(), std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start).count());
 }
 inline const bool kStarts = (HtStartMods = Start, true);

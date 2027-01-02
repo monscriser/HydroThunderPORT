@@ -236,7 +236,7 @@ inline std::vector<Section> Build() {
     Section s{"Audio", Tr("Som e idiomas", "Sound and languages", "Sonido e idiomas"), Tr("Idioma do jogo, volumes, legendas e unidades.", "Language of the game, volumes, subtitles and units.", "Idioma del juego, volúmenes, subtítulos y unidades."), {}};
     auto language = Names("user_language", Panel("Language"), Tr("Vale para o jogo inteiro: textos, legendas, menus e launcher.", "For the whole game: texts, subtitles, menus and launcher.", "Para todo el juego: textos, subtítulos, menús y launcher."),
                           {{1, "English"}, {9, "Português"}, {5, "Español"}, {4, "Français"}, {6, "Italiano"}, {3, "Deutsch"}, {2, "Japanese"}, {7, "Korean"}, {8, "Chinese (Traditional)"}, {17, "Chinese (Simplified)"}, {12, "Russian"}, {11, "Polski"}, {14, "Türkçe"}});
-    for (auto& c : language.choices) { const auto& code = c.writes["user_language"]; c.writes["ht_ui_language"] = code == "9" ? "pt" : code == "5" ? "es" : "en"; }
+    for (auto& c : language.choices) { const auto& code = c.writes["user_language"]; c.writes["ht_ui_language"] = UiCode(std::atoi(code.c_str())); }
     s.options.push_back(std::move(language));
     all.push_back(std::move(s));
   }
@@ -306,8 +306,12 @@ inline std::vector<Section> Build() {
     s.options.push_back(Toggle("ht_cheat_intro", Panel("Skip the intro"), Panel("The game opens straight at the title, without the logos of the companies.")));
     const std::pair<const char*, const char*> notes[] = {{"ht_cheat_boost", "Your boost tank stays full."}, {"ht_cheat_skins", "Opens every skin of every boat."}, {"ht_cheat_specials", "Skins from feats can be bought with credits."},
                                                          {"ht_cheat_credits", "Every credit prize pays twice."}, {"ht_cheat_intro", "Opens at the title, without the logos."}};
+    const size_t news = s.options.size();
+    if (mode::Reworked()) s.options.push_back(Toggle("ht_daily_challenge", Tr("Desafio do dia", "Daily challenge", "Reto del día"), Tr("Mostra no menu principal um desafio por dia, com prêmio em créditos.", "Shows a challenge a day in the main menu, with a prize in credits.", "Muestra en el menú principal un reto al día, con premio en créditos.")));
+    s.options.push_back(Toggle("ht_new_boat_notice", Tr("Aviso de barco novo", "New boat notice", "Aviso de lancha nueva"), Tr("Põe um sinal dourado no botão Reworked quando chega um barco novo no site.", "Puts a gold mark on the Reworked button when the site gets a new boat.", "Pone una señal dorada en el botón Reworked cuando llega una lancha nueva al sitio.")));
     for (auto& o : s.options) for (const auto& [id, note] : notes) if (o.id == id) o.note = Panel(note);
     s.Group(cheats, Tr("Trapaças", "Cheats", "Trucos"));
+    s.Group(news, Tr("Avisos", "Notices", "Avisos"));
     all.push_back(std::move(s));
   }
   // Of the picture, all change with the game open; what only the start reads (the language) says so.

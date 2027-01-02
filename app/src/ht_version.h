@@ -13,7 +13,7 @@
 #define HT_BUILD_TITLE "htrecomp"
 // Compared by the updater and sent back on the first start of a new version.
 #ifndef HT_BUILD_VERSION
-#define HT_BUILD_VERSION "2.1.0"
+#define HT_BUILD_VERSION "2.2.0"
 #endif
 // The commit, given by the build. Shown with the version and checked by tools/wsl/package_200.py.
 #ifndef HT_BUILD_ID

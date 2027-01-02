@@ -177,15 +177,11 @@ class ModsPages {
       TR("Sem conexão com o site. Esta é a última lista completa; para instalar, tente de novo com internet.","No connection to the site. This is the last whole list; to install, try again online.","Sin conexión con el sitio. Esta es la última lista completa; para instalar, inténtalo con internet."));
     if(state==mods::Network::kPartial)Colored(kWarn,TR("O site mandou só uma parte da lista. Os barcos que faltam podem ser vistos, mas não instalados agora.","The site sent only part of the list. The missing boats can be seen but not installed now.","El sitio envió solo una parte de la lista. Los barcos que faltan se pueden ver, pero no instalar ahora."));
     if(!game_ready)Colored(kWarn,mods::Reason("no-game",g_ui_lang).c_str());
+    if(!offers.empty())Muted(best_?TR("As melhores notas aparecem primeiro. Cada barco tem 60 dias para receber 10 avaliações e ficar no site.","The best rated come first. Each boat has 60 days to get 10 ratings and stay on the site.","Las mejores notas aparecen primero. Cada barco tiene 60 días para recibir 10 valoraciones y quedarse en el sitio."):
+      TR("Os mais baixados aparecem primeiro. Cada barco tem 60 dias para receber 10 avaliações e ficar no site.","The most downloaded come first. Each boat has 60 days to get 10 ratings and stay on the site.","Los más descargados aparecen primero. Cada barco tiene 60 días para recibir 10 valoraciones y quedarse en el sitio."));
     size_t shown=0;
-    int part=-1;
     for(const auto& o:offers){
       if(!Matches(o))continue;
-      if(!best_&&part!=int(o.community)){
-        part=int(o.community);
-        PushSize(kFontTitle);ImGui::TextUnformatted(o.community?TR("Da comunidade","From the community","De la comunidad"):TR("Barcos originais","Original boats","Barcos originales"));ImGui::PopFont();
-        if(o.community)Muted(TR("Os mais novos aparecem primeiro. Cada um tem 60 dias para receber 10 avaliações e ficar no site.","The newest come first. Each one has 60 days to get 10 ratings and stay on the site.","Los más nuevos aparecen primero. Cada uno tiene 60 días para recibir 10 valoraciones y quedarse en el sitio."));
-      }
       ++shown;Row(o,game_ready);
     }
     if(!shown&&!offers.empty())Muted(TR("Nenhum barco com esse filtro.","No boat with this filter.","Ningún barco con ese filtro."));
@@ -280,7 +276,7 @@ class ModsPages {
     }
   }
   std::vector<mods::Item> Items(){if(items_turn_!=store_.Turn()){items_turn_=store_.Turn();items_=store_.Items();std::ranges::stable_partition(items_,[](const mods::Item& i){return !i.error.empty();});}return items_;}
-  const std::vector<mods::Offer>& Offers(){if(offers_turn_!=catalog_.Turn()){offers_turn_=catalog_.Turn();offers_=catalog_.Offers();mods::Order(offers_,best_);covers_turn_=offers_turn_;}return offers_;}
+  const std::vector<mods::Offer>& Offers(){if(offers_turn_!=catalog_.Turn()){offers_turn_=catalog_.Turn();offers_=catalog_.Offers();if(catalog_.State()==mods::Network::kWhole)mods::News().Look(offers_);mods::Order(offers_,best_);covers_turn_=offers_turn_;}return offers_;}
   const mods::Offer* OfferOf(const std::string& id){for(const auto& o:Offers())if(o.id==id)return &o;return nullptr;}
   static bool Newer(const mods::Offer& o,const mods::Item& i){return o.fresh&&o.Whole()&&i.error.empty()&&mods::Compare(o.version,i.about.version)>0;}
   std::string Seen(){
@@ -323,7 +319,8 @@ class ModsPages {
   void InstallOffer(const mods::Offer& offer){
     Add(std::string(TR("Baixando ","Downloading ","Descargando "))+offer.name,[this,offer]{
       std::filesystem::path zip;
-      auto why=Bring(offer,zip);
+      auto why=store_.Room(offer.id); // before the download
+      if(why.empty())why=Bring(offer,zip);
       if(why.empty())why=store_.Install(zip,offer.id,nullptr,offer.version);
       std::error_code ec;if(!zip.empty())std::filesystem::remove(zip,ec);
       if(why.empty())Said(offer.name);
@@ -342,7 +339,7 @@ class ModsPages {
     if(!catalog_.Origin().empty()){
       if(flow.Button(TR("Enviar barco###mod_send","Send a boat###mod_send","Enviar barco###mod_send"),false))SDL_OpenURL(catalog_.Origin().c_str());
       if(account_.Linked()){if(flow.Button(TR("Desligar conta###mod_leave","Unlink account###mod_leave","Desvincular cuenta###mod_leave"),false))account_.Leave();}
-      else if(flow.Button(TR("Ligar conta para avaliar###mod_link","Link account to rate###mod_link","Vincular cuenta para valorar###mod_link"),false))AskLink({},0);
+      else if(flow.Button(TR("Ligar conta do site###mod_link","Link account of the site###mod_link","Vincular cuenta del sitio###mod_link"),false))AskLink();
     }
     ImGui::SetNextItemWidth(-1);
     ImGui::InputTextWithHint("##mod_search",TR("Procurar por nome, autor ou casco","Search by name, author or hull","Buscar por nombre, autor o casco"),search_.data(),search_.size());
@@ -352,9 +349,9 @@ class ModsPages {
     if(category_>=0&&!offers.empty()&&!has(category_))category_=-1;
     const char* all=TR("Todas as categorias","All categories","Todas las categorías");
     ImGui::AlignTextToFramePadding();ImGui::TextUnformatted(TR("Categoria","Category","Categoría"));ImGui::SameLine();ImGui::SetNextItemWidth(S(240));
-    if(ImGui::BeginCombo("##mod_category",category_<0?all:mods::kCategories[category_].name[g_ui_lang])){
+    if(ImGui::BeginCombo("##mod_category",category_<0?all:Say(mods::kCategories[category_].name,g_ui_lang))){
       if(ImGui::Selectable(all,category_<0))category_=-1;
-      for(int k=0;k<mods::kCategoryCount;++k)if(has(k)&&ImGui::Selectable(mods::kCategories[k].name[g_ui_lang],category_==k))category_=k;
+      for(int k=0;k<mods::kCategoryCount;++k)if(has(k)&&ImGui::Selectable(Say(mods::kCategories[k].name,g_ui_lang),category_==k))category_=k;
       ImGui::EndCombo();
     }
     ImGui::SameLine();
@@ -373,7 +370,7 @@ class ModsPages {
         ImGui::ProgressBar(part,ImVec2(std::max(S(120),ImGui::GetContentRegionAvail().x-S(130)),S(24)));ImGui::SameLine();
         if(StyledButton(TR("Cancelar###mod_cancel","Cancel###mod_cancel","Cancelar###mod_cancel"),ImVec2(-1,S(28)),false))cancel_=true;
       }
-    }else if(!told.empty())Colored(kWarn,((what.empty()?"":what+": ")+mods::Reason(told,g_ui_lang)).c_str());
+    }else if(!told.empty())Colored(kWarn,((what.empty()||told=="mod-full"?"":what+": ")+mods::Reason(told,g_ui_lang)).c_str());
     else if(!done.empty()&&paint)Colored(kGreen,(done+TR(" foi guardada. Use na garagem do barco, em Minhas pinturas."," was kept. Use it in the garage of the boat, in My paints."," se guardó. Úsala en el garaje del barco, en Mis pinturas.")).c_str());
     else if(!done.empty())Colored(kGreen,(done+TR(" está pronto. Ele aparece na seleção de barcos do jogo."," is ready. It is in the boat selection of the game."," está listo. Aparece en la selección de barcos del juego.")).c_str());
   }
@@ -420,6 +417,22 @@ class ModsPages {
       }
       auto r=store_.Boat(i,false);return r?std::optional(std::move(r->photo)):std::nullopt;});
   }
+  // The five bars, as many in a line as fit.
+  static void Bars(const std::array<int,5>& bars){
+    PushSize(kFontSmall);
+    float word=0;
+    for(int k=0;k<5;++k)word=std::max(word,ImGui::CalcTextSize(mods::BarName(k,g_ui_lang)).x+S(12));
+    const float step=S(10),wide=word+step*10+S(20),high=ImGui::GetTextLineHeightWithSpacing(),room=ImGui::GetContentRegionAvail().x;
+    const int across=std::clamp(int((room+S(20))/wide),1,5);
+    const auto from=ImGui::GetCursorScreenPos();
+    for(int k=0;k<5;++k){
+      const ImVec2 at(from.x+wide*float(k%across),from.y+high*float(k/across));
+      ImGui::SetCursorScreenPos(at);
+      ImGui::TextUnformatted(mods::BarName(k,g_ui_lang));
+      mods::DrawBar(ImGui::GetWindowDrawList(),ImVec2(at.x+word,at.y+(ImGui::GetFontSize()-S(9))/2+S(1)),step,S(9),bars[size_t(k)]);
+    }
+    ImGui::PopFont();
+  }
   void Actions(const mods::Item& i){
     const auto* offer=i.about.declared?OfferOf(i.about.id):nullptr;
     using mods::State;
@@ -435,6 +448,7 @@ class ModsPages {
     if(i.error.empty())line(TR("Versão ","Version ","Versión ")+i.about.version);
     line(i.about.author);
     if(i.error.empty()&&i.size.y>0){line(mods::ShapeName(i.shape,g_ui_lang));line(Metres(i.size.y)+" x "+Metres(i.size.x)+" m");line(Nozzles(i.jets));if(i.looks.size()>1)line(mods::SkinsLine(int(i.looks.size()),i.about.paid,mods::Tiers(i.wears),g_ui_lang));}
+    ImGui::PopFont();if(i.error.empty())Bars(mods::Strength(i.about.plan.specs,i.shape));PushSize(kFontSmall);
     line(offer?TR("Do site","From the site","Del sitio"):i.file);
     ImGui::PopFont();
     ImGui::Dummy(ImVec2(1,S(6)));
@@ -477,16 +491,20 @@ class ModsPages {
     for(const auto& i:items_)if(i.about.id==o.id&&i.error.empty()&&i.state!=mods::State::kOther)mine=&i;
     Card(o.id,picture,[&]{
       PushSize(kFontTitle);ImGui::TextWrapped("%s",o.name.c_str());ImGui::PopFont();
+      if(mods::News().Is(o.id)){new_.insert(o.id);if(ImGui::IsItemVisible()&&ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows))mods::News().Saw(o.id);}
+      if(new_.contains(o.id))Colored(kGreen,TR("Novo","New","Nueva"));
       std::string line=std::string(TR("Versão ","Version ","Versión "))+o.version;
       if(!o.author.empty())line+="  -  "+o.author;else if(!o.community)line+=TR("  -  oficial","  -  official","  -  oficial");
       if(o.bytes)line+="  -  "+Size(o.bytes);
-      std::string more=mods::kCategories[o.category].name[g_ui_lang];
-      if(!o.hull.empty())more+="  -  "+o.hull;
+      if(o.downloads)line+="  -  "+mods::DownloadsLine(o.downloads,g_ui_lang);
+      std::string more=Say(mods::kCategories[o.category].name,g_ui_lang);
+      if(!o.hull.empty())more+="  -  "+mods::HullName(o.hull,g_ui_lang);
       if(o.length>0)more+=(more.empty()?"":"  -  ")+Metres(o.length)+" x "+Metres(o.width)+" m";
       if(o.jets)more+=(more.empty()?"":"  -  ")+Nozzles(o.jets);
       if(o.skins>1)more+=(more.empty()?"":"  -  ")+mods::SkinsLine(o.skins,o.paid,o.tiers,g_ui_lang);
       if(o.votes)more+=(more.empty()?"":"  -  ")+std::string(TR("nota ","rated ","nota "))+Metres(o.rating)+TR(" de 5"," of 5"," de 5")+" ("+std::to_string(o.votes)+(o.votes==1?TR(" voto"," vote"," voto"):TR(" votos"," votes"," votos"))+")";
       Muted((more.empty()?line:line+"\n"+more).c_str());
+      Bars(mods::Strength(o.bars,o.hull));
       if(!o.description.empty())ImGui::TextWrapped("%s",o.description.c_str());
       if(o.community)Stars(o);
       ButtonFlow flow;
@@ -533,7 +551,7 @@ class ModsPages {
     for(const auto c:{ImGuiCol_Button,ImGuiCol_ButtonHovered,ImGuiCol_ButtonActive})ImGui::PushStyleColor(c,ImVec4(0,0,0,0));
     for(int n=1;n<=5;++n){
       if(n>1)ImGui::SameLine();
-      if(ImGui::Button(("##star"+std::to_string(n)).c_str(),ImVec2(side,side))){if(account_.Linked())account_.Vote(o.id,n);else AskLink(o.id,n);}
+      if(ImGui::Button(("##star"+std::to_string(n)).c_str(),ImVec2(side,side)))account_.Vote(o.id,n);
       if(ImGui::IsItemHovered())ImGui::SetTooltip("%s",(std::to_string(n)+(n==1?TR(" estrela"," star"," estrella"):TR(" estrelas"," stars"," estrellas"))).c_str());
       const auto a=ImGui::GetItemRectMin();
       const bool on=n<=lit;
@@ -548,12 +566,12 @@ class ModsPages {
   const char* LinkTrouble()const{
     switch(account_.Problem()){
       case mods::Account::Trouble::kCode:return TR("O código venceu. Peça outro.","The code expired. Ask for another one.","El código venció. Pide otro.");
-      case mods::Account::Trouble::kRefused:return account_.Linked()?TR("O site não aceitou essa nota. Você não pode avaliar o próprio barco, e o barco precisa estar no ar.","The site did not take that rating. You cannot rate your own boat, and the boat has to be online.","El sitio no aceptó esa nota. No puedes valorar tu propio barco y el barco debe estar en línea."):
-        TR("A ligação com a conta do site terminou. Ligue de novo para avaliar.","The link to the account of the site ended. Link it again to rate.","La vinculación con la cuenta del sitio terminó. Vincúlala de nuevo para valorar.");
+      case mods::Account::Trouble::kRefused:return Say(mods::kVoteRefused,g_ui_lang);
+      case mods::Account::Trouble::kEnded:return TR("A ligação com a conta do site terminou. Ligue de novo se quiser.","The link to the account of the site ended. Link it again if you want.","La vinculación con la cuenta del sitio terminó. Vincúlala de nuevo si quieres.");
       default:return TR("Sem conexão com o site. A nota não foi enviada.","No connection to the site. The rating was not sent.","Sin conexión con el sitio. La nota no se envió.");
     }
   }
-  void AskLink(const std::string& id,int stars){link_id_=id;link_stars_=stars;account_.Link(id,stars);open_link_=true;}
+  void AskLink(){account_.Link();open_link_=true;}
   // What the site tells the owner: a boat left it, and why.
   void News(){
     for(const auto& n:account_.News()){
@@ -578,7 +596,7 @@ class ModsPages {
     }
     CloseOnBack();
     if(account_.Linked()){linking_=false;ImGui::CloseCurrentPopup();ImGui::EndPopup();return;}
-    ImGui::TextWrapped("%s",TR("Para que cada jogador vote uma vez só, as estrelas ficam na sua conta do site. Você faz isso uma única vez.","So that each player votes only once, the stars are kept in your account of the site. You do this only once.","Para que cada jugador vote una sola vez, las estrellas quedan en tu cuenta del sitio. Esto se hace una única vez."));
+    ImGui::TextWrapped("%s",TR("Para avaliar não precisa de conta. Com ela, suas notas ficam guardadas no site e você recebe os avisos dos seus barcos.","You do not need an account to rate. With one, your ratings are kept on the site and you get the notices of your boats.","Para valorar no necesitas cuenta. Con ella, tus notas quedan guardadas en el sitio y recibes los avisos de tus barcos."));
     ImGui::Spacing();
     const auto code=account_.Code();
     ButtonFlow flow;
@@ -593,7 +611,7 @@ class ModsPages {
       if(flow.Button(TR("Abrir o site###link_open","Open the site###link_open","Abrir el sitio###link_open"),true))SDL_OpenURL((catalog_.Origin()+"?ligar="+code).c_str());
     }else if(account_.Problem()!=mods::Account::Trouble::kNone){
       Colored(kWarn,account_.Problem()==mods::Account::Trouble::kCode?LinkTrouble():TR("Sem conexão com o site.","No connection to the site.","Sin conexión con el sitio."));
-      if(flow.Button(TR("Tentar de novo###link_again","Try again###link_again","Intentar de nuevo###link_again"),true))account_.Link(link_id_,link_stars_);
+      if(flow.Button(TR("Tentar de novo###link_again","Try again###link_again","Intentar de nuevo###link_again"),true))account_.Link();
     }else Muted(TR("Pedindo um código ao site...","Asking the site for a code...","Pidiendo un código al sitio..."));
     if(flow.Button(TR("Cancelar###link_stop","Cancel###link_stop","Cancelar###link_stop"),false))ImGui::CloseCurrentPopup();
     ImGui::EndPopup();
@@ -880,7 +898,7 @@ class ModsPages {
   mods::Store store_;
   mods::Catalog catalog_;
   mods::Account account_;
-  unsigned voted_=0;bool open_link_=false,linking_=false;std::string link_id_;int link_stars_=0;
+  unsigned voted_=0;bool open_link_=false,linking_=false;
   std::vector<mods::Item> items_;
   std::vector<mods::Offer> offers_;
   unsigned items_turn_=~0u,offers_turn_=~0u,covers_turn_=0,gone_turn_=~0u;
@@ -888,6 +906,7 @@ class ModsPages {
   std::set<std::string> has_cover_;
   std::map<std::string,std::string> kept_cover_;
   std::deque<std::pair<share::Opened,bool>> received_;std::string over_,paint_turn_;int paint_number_=0;bool paint_boat_=false,sure_=false;  // paints to be seen by the player
+  std::set<std::string> new_;  // not seen before this window
   std::string chosen_;  // the file of the boat shown
   std::array<char,64> search_{};
   bool best_=false; // the best rated first

@@ -49,7 +49,7 @@ inline void AddTurbo(const PPCContext& local, uint8_t* base, uint32_t moving) {
   Turbo turbo;
   turbo.open_for = std::max(0.05f, own.open);
   turbo.close_for = std::max(0.05f, own.close);
-  for (const auto& [file_name, bytes] : boat->files) {
+  for (const auto& [file_name, piece] : boat->files) {
     if (!file_name.starts_with("AkAnimationAsset/Rw/B/")) continue;
     const auto name = file_name.substr(file_name.find('/', 22) + 1);  // "x", or "2/x" of a skin with its own
     uint32_t* const place = name == set + "x" ? &turbo.open : name == set + "l" ? &turbo.loop : name == set + "f" ? &turbo.close : nullptr;

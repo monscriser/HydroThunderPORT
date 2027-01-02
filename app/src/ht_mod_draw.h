@@ -33,8 +33,8 @@ inline std::string Text(const Plan& p) { return json::Write(WriteFix(p)); }
 inline std::string SkinTitle(const std::string& name, std::string_view tier, int lang) { const auto rare = TierName(tier, lang); return rare.empty() ? name : name.empty() ? rare : name + " - " + rare; }
 // "5 skins, 150 to 450 credits each": the first one is free.
 inline std::string SkinsLine(int n, bool paid, const std::vector<std::string>& tiers, int lang) {
-  const auto say = [&](const char* pt, const char* en, const char* es) { return std::string(lang == 1 ? en : lang == 2 ? es : pt); };
-  std::string text = std::to_string(n) + " skins";
+  const auto say = [&](const char* pt, const char* en, const char* es) { return std::string(Say(pt, en, es, lang)); };
+  std::string text = std::to_string(n) + say(" skins", " skins", " skins");
   if (!paid) return text + say(" grátis", ", free", " gratis");
   int low = 1 << 20, high = 0;
   for (int k = 2; k <= n; ++k) { const int p = wallet::SkinPrice(k, size_t(k) <= tiers.size() ? tiers[size_t(k) - 1] : std::string()); low = std::min(low, p); high = std::max(high, p); }
@@ -48,6 +48,22 @@ inline Report Worn(Report r, int skin) {
 }
 // The turbo of a boat: opens, holds, closes. Its own loop, as in the game: it turns with energy in the tank, faster while it
 // blows, and closes with the tank empty.
+// The name of a bar (kSpecs) and its ten steps, leaning as those of the game do.
+inline const char* BarName(int k, int lang) {
+  static constexpr const char* kNames[5][3] = {{"Velocidade", "Speed", "Velocidad"}, {"Aceleração", "Acceleration", "Aceleración"}, {"Direção", "Handling", "Dirección"}, {"Ar", "Air", "Aire"}, {"Nitro", "Nitro", "Nitro"}};
+  return Say(kNames[k], lang);
+}
+inline void DrawBar(ImDrawList* draw, ImVec2 at, float step, float high, int value) {
+  for (int i = 0; i < 10; ++i) {
+    const float x = at.x + step * float(i), lean = high * .5f, wide = step - high * .22f;
+    draw->AddQuadFilled(ImVec2(x, at.y), ImVec2(x + wide, at.y), ImVec2(x + wide + lean, at.y + high), ImVec2(x + lean, at.y + high), i < value ? IM_COL32(255, 206, 44, 255) : IM_COL32(8, 30, 56, 190));
+  }
+}
+inline std::string DownloadsLine(int n, int lang) {
+  static constexpr const char* kMany[3] = {" downloads", " downloads", " descargas"};
+  static constexpr const char* kOne[3] = {" download", " download", " descarga"};
+  return std::to_string(n) + Say(n == 1 ? kOne : kMany, lang);
+}
 struct TurboPlay {
   double since = -1, until = -1;
   bool On() const { return since >= 0; }

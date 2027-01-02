@@ -26,6 +26,39 @@ inline float BigFloat(const uint8_t* p) { return std::bit_cast<float>(Big(p)); }
 inline void PutBig(std::vector<uint8_t>& out, uint32_t v) { for (int s = 24; s >= 0; s -= 8) out.push_back(uint8_t(v >> s)); }
 inline void PutBig(std::vector<uint8_t>& out, float v) { PutBig(out, std::bit_cast<uint32_t>(v)); }
 
+// ---- how wide a text is --------------------------------------------------------------------------------------------
+inline std::map<uint32_t, float>& Widths(bool bold) { static std::map<uint32_t, float> all[2]; return all[bold]; }  // ems, as the fonts are read
+inline void Measure(const uint8_t* data, size_t size, bool bold) {
+  if (size < 16) return;
+  const size_t count = Big(data + 12);
+  if (count > 65536 || 16 + count * 44 > size) return;
+  for (size_t i = 0; i < count; ++i) Widths(bold)[Big(data + 16 + i * 44)] = BigFloat(data + 16 + i * 44 + 36);
+}
+inline std::vector<uint32_t> Codes(const std::string& text) {
+  std::vector<uint32_t> out;
+  for (size_t i = 0; i < text.size();) {
+    const uint8_t c = uint8_t(text[i++]);
+    uint32_t code = c < 0x80 ? c : c < 0xE0 ? c & 31 : c < 0xF0 ? c & 15 : c & 7;
+    for (int n = c < 0x80 ? 0 : c < 0xE0 ? 1 : c < 0xF0 ? 2 : 3; n && i < text.size(); --n) code = code << 6 | (uint8_t(text[i++]) & 63);
+    out.push_back(code);
+  }
+  return out;
+}
+inline float Wide(uint32_t code, bool bold) { const auto& w = Widths(bold); const auto it = w.find(code); return it != w.end() ? it->second : code >= 0x2E80 ? 1.0f : 0.6f; }
+inline float Wide(const std::string& text, bool bold) { float w = 0; for (const auto c : Codes(text)) w += Wide(c, bold); return w; }
+// The widths of its lines when none may pass `most` ems: broken at the spaces, or after any letter of the East.
+inline std::vector<float> Lines(const std::string& text, bool bold, float most) {
+  std::vector<float> lines(1);
+  float word = 0, gap = 0;
+  const auto end = [&] { if (!word) return; if (lines.back() && lines.back() + gap + word > most) lines.push_back(word); else lines.back() += gap + word; word = gap = 0; };
+  for (const auto c : Codes(text)) {
+    const float w = Wide(c, bold);
+    if (c == ' ') { end(); gap += w; } else { word += w; if (c >= 0x2E80) end(); }
+  }
+  end();
+  return lines;
+}
+
 // ---- a letter from others ------------------------------------------------------------------------------------------
 struct Canvas {  // pixels around the origin of the letter
   static constexpr int kSide = 160, kX = 48, kY = 104;
@@ -132,14 +165,15 @@ inline std::vector<Letter> Marked(const std::map<uint32_t, Letter>& own, float p
 }
 
 // ---- the file of a font ----------------------------------------------------------------------------------------------
-// font: 0 Title, 1 UI, 2 UIBold. chinese: with those letters too. Empty when the file is not what is expected.
-inline std::vector<uint8_t> Extend(const uint8_t* data, size_t size, int font, bool chinese, const std::string& more) {
+// font: 0 Title, 1 UI, 2 UIBold. group: the letters of letters.bin besides the Cyrillic ones (0 none, 1 simplified Chinese,
+// 2 Japanese, 3 Korean, 4 traditional Chinese). Empty when the file is not what is expected.
+inline std::vector<uint8_t> Extend(const uint8_t* data, size_t size, int font, int group, const std::string& more) {
   if (size < 16) return {};
   const uint32_t count = Big(data + 12);
   const size_t picture = 16 + size_t(count) * 44;
-  if (count > 4000 || size < picture + 8) return {};
+  if (count > 8000 || size < picture + 8) return {};
   const uint32_t width = Big(data + picture), height = Big(data + picture + 4);
-  if (width != 512 || height != 512 || size < picture + 8 + size_t(width) * height) return {};
+  if (width < 256 || width > 2048 || height < 256 || height > 2048 || size < picture + 8 + size_t(width) * height) return {};
   const uint8_t* pixels = data + picture + 8;
   std::map<uint32_t, Letter> own;
   float px = 0;
@@ -158,7 +192,9 @@ inline std::vector<uint8_t> Extend(const uint8_t* data, size_t size, int font, b
     own.emplace(l.code, std::move(l));
   }
   if (px < 20 || px > 120) return {};
+  if (std::max(width, height) > 512 && !group) return {};
   std::vector<Letter> added = Marked(own, px);
+  for (const auto& l : added) own.try_emplace(l.code);  // those put together above stay
   if (more.starts_with("HTL1"))
     for (size_t at = 4; at + 28 <= more.size();) {
       const auto* p = reinterpret_cast<const uint8_t*>(more.data()) + at;
@@ -168,14 +204,14 @@ inline std::vector<uint8_t> Extend(const uint8_t* data, size_t size, int font, b
       std::memcpy(&l.code, p + 4, 4);
       std::memcpy(&l.left, p + 8, 20);
       if (at + 28 + bytes > more.size()) break;
-      if (p[0] == font && (p[1] == 0 || (p[1] == 1 && chinese)) && !own.contains(l.code)) {
+      if (p[0] == font && (p[1] == 0 || p[1] == group) && !own.contains(l.code)) {
         l.map.assign(p + 28, p + 28 + bytes);
         added.push_back(std::move(l));
       }
       at += 28 + bytes;
     }
   // The picture of the game in the corner, the new letters in rows beside and below it.
-  const uint32_t side = chinese ? 2048 : 1024;
+  const uint32_t side = group ? (std::max(width, height) > 1024 ? 4096 : 2048) : 1024;
   std::stable_sort(added.begin(), added.end(), [](const Letter& a, const Letter& b) { return a.h > b.h; });
   std::vector<uint8_t> atlas(size_t(side) * side);
   for (uint32_t y = 0; y < height; ++y) std::memcpy(&atlas[size_t(y) * side], pixels + y * width, width);

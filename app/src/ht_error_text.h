@@ -1,10 +1,12 @@
 #pragma once
 
-// Errors and progress messages the launcher shows, in its three languages. The code that fails throws its own short
+// Errors and progress messages the launcher shows, in its languages (ht_say.h). The code that fails throws its own short
 // text, which is also the key here (and what goes to the log); tools/test/native/error_text_check.py finds the ones
 // without a line in this table.
 #include <string>
 #include <string_view>
+
+#include "ht_say.h"
 
 namespace ht {
 struct MessageText {
@@ -268,7 +270,7 @@ inline constexpr MessageText kMessageTexts[] = {
 // `language`: 0 Portuguese, 1 English, 2 Spanish. Null when the table has no line for this text.
 inline const char* FindMessage(std::string_view key, int language) {
   for (const auto& text : kMessageTexts)
-    if (key == text.key) return language == 1 ? text.en : language == 2 ? text.es : text.pt;
+    if (key == text.key) return Say(text.pt, text.en, text.es, language);
   return nullptr;
 }
 
@@ -277,6 +279,6 @@ inline std::string ErrorText(std::string_view error, int language) {
   if (const char* text = FindMessage(error, language)) return text;
   static constexpr const char* kUnknown[] = {"Algo deu errado. Detalhe: ", "Something went wrong. Detail: ",
                                              "Algo salió mal. Detalle: "};
-  return kUnknown[language == 1 ? 1 : language == 2 ? 2 : 0] + std::string(error);
+  return Say(kUnknown, language) + std::string(error);
 }
 }  // namespace ht

@@ -71,6 +71,19 @@ class Canvas {
       Over(to, Mix(top, bottom, std::clamp((py - y) / height, 0.0f, 1.0f)), ink);
     });
   }
+  // Any picture: `ink` gives the colour of a point, and sixteen points make a pixel.
+  template <typename F>
+  void Fill(float x0, float y0, float x1, float y1, const F& ink) {
+    Each(x0, y0, x1, y1, [&](Rgba& to, float x, float y, float) {
+      const float sx = w / image.width / 4, sy = h / image.height / 4;
+      Ink sum{0, 0, 0, 0};
+      for (int j = 0; j < 4; ++j) for (int i = 0; i < 4; ++i) {
+        const Ink c = ink(x + (i - 1.5f) * sx, y + (j - 1.5f) * sy);
+        sum.r += c.r * c.a; sum.g += c.g * c.a; sum.b += c.b * c.a; sum.a += c.a;
+      }
+      if (sum.a > 0) Over(to, {sum.r / sum.a, sum.g / sum.a, sum.b / sum.a, sum.a / 16}, 1);
+    });
+  }
   float w, h;
   Image image;
 
@@ -212,6 +225,92 @@ inline std::string Ball(bool next) {
     c.Disc(12, 12, 7.6f, {232, 92, 10});
     c.Disc(12, 11, 6.2f, {255, 150, 30}, 3);
     c.Disc(10, 9, 2.0f, {255, 255, 255, 0.85f}, 1.5f);
+  });
+}
+// A smooth line through points given from left to right.
+inline float Along(const std::vector<Point>& p, float x) {
+  if (x <= p.front().x) return p.front().y;
+  for (size_t i = 0; i + 1 < p.size(); ++i) {
+    if (x > p[i + 1].x) continue;
+    const auto slope = [&](size_t k) { const auto &a = p[k ? k - 1 : 0], &b = p[std::min(k + 1, p.size() - 1)]; return (b.y - a.y) / (b.x - a.x); };
+    const float d = p[i + 1].x - p[i].x, t = (x - p[i].x) / d, u = 1 - t;
+    return u * u * (1 + 2 * t) * p[i].y + t * t * (3 - 2 * t) * p[i + 1].y + d * (t * u * u * slope(i) - t * t * u * slope(i + 1));
+  }
+  return p.back().y;
+}
+// The challenge of the day: a wave of the water of the menu. 620 x 110.
+inline std::string Wave() {
+  return Use("Wave", 620, 110, [](Canvas& c) {
+    const auto soft = [](float a, float b, float v) { const float t = std::clamp((v - a) / (b - a), 0.0f, 1.0f); return t * t * (3 - 2 * t); };
+    const std::vector<Point> low = {{4, 57}, {40, 53}, {76, 63}, {112, 82}, {156, 95}, {240, 101}, {350, 101}, {440, 95}, {506, 78}, {560, 57}, {616, 45}};
+    const std::vector<Point> left = {{4, 57}, {34, 48}, {62, 47}, {92, 58}, {122, 78}, {156, 95}}, right = {{428, 96}, {474, 80}, {518, 59}, {564, 46}, {616, 45}};
+    // the body of the water: dark at its foot, gone over the title
+    c.Fill(0, 0, 620, 110, [&](float x, float y) {
+      const float foot = Along(low, x), inside = soft(foot + 0.6f, foot - 0.6f, y);
+      const float top = x < 156 ? Along(left, x) : x > 428 ? Along(right, x) : -1000, wing = top > -999 ? soft(top - 0.6f, top + 0.6f, y) : 0.0f;
+      const float middle = soft(80, 190, x) * soft(570, 440, x);  // behind the words the water has no upper edge
+      const float body = std::max(wing, middle * soft(2, 74, y));
+      const float down = std::clamp((y - 30) / 70, 0.0f, 1.0f);
+      return Ink{6 + 10 * (1 - down), 52 + 30 * (1 - down), 84 + 34 * (1 - down), inside * body * (0.50f + 0.22f * down)};
+    });
+    const auto line = [&](const std::vector<Point>& p, float strength) {
+      c.Fill(p.front().x, 30, p.back().x, 110, [&](float x, float y) {
+        const float at = Along(p, x), slope = Along(p, x + 0.5f) - Along(p, x - 0.5f), d = std::fabs(y - at) / std::sqrt(1 + slope * slope);
+        const float ends = soft(p.front().x, p.front().x + 24, x) * soft(p.back().x, p.back().x - 24, x);
+        const float core = soft(1.3f, 0.3f, d), glow = soft(7, 0, d) * 0.28f;
+        return Ink{70 + 90 * core, 190 + 40 * core, 224 + 20 * core, ends * strength * std::min(1.0f, core * 0.85f + glow)};
+      });
+    };
+    line(left, 0.95f); line(right, 0.95f); line(low, 0.75f);
+  });
+}
+// A chequered flag in a ring with a piece for each day of the round, gold up to today. 96 x 96.
+inline std::string Flag(int step, int all) {
+  return Use("Flag" + std::to_string(step) + "." + std::to_string(all), 96, 96, [=](Canvas& c) {
+    constexpr float kX = 48, kY = 48, kOut = 41, kIn = 36.6f, kTurn = 6.2831853f;
+    c.Disc(kX, kY, 34, {4, 34, 58, 0.34f}, 14);
+    c.Fill(kX - 45, kY - 45, kX + 45, kY + 45, [&](float x, float y) {
+      const float dx = x - kX, dy = y - kY, r = std::hypot(dx, dy);
+      if (r < kIn - 1 || r > kOut + 1) return Ink{0, 0, 0, 0};
+      float turn = std::atan2(dx, -dy) / kTurn - 0.57f;  // from the top, clockwise; the first piece is at the lower left
+      turn -= std::floor(turn);
+      const float piece = turn * all, in = (piece - std::floor(piece)) * kTurn * r / all, edge = std::min(in, kTurn * r / all - in) - 2.6f;
+      if (edge < -1) return Ink{0, 0, 0, 0};
+      if (edge < 0 || r < kIn || r > kOut) return Ink{8, 34, 54, 0.75f};
+      const float light = std::clamp(0.5f - (dx * 0.5f + dy) / (2 * kOut) + 0.25f * (r - kIn) / (kOut - kIn), 0.0f, 1.0f);
+      return int(piece) <= step ? Mix({236, 166, 16}, {255, 222, 80}, light) : Mix({184, 196, 208}, {252, 254, 255}, light);
+    });
+    // the flag
+    c.Fill(kX - 42, kY - 36, kX + 46, kY + 34, [&](float px, float py) {
+      const float x = px - kX, y = py - kY;
+      const auto wave = [](float u) { return 4.2f * std::sin(u * 6.6f + 0.5f) - 2 * u; };
+      float u = 0.5f, v = 0.5f;
+      for (int i = 0; i < 8; ++i) { v = (y + 23 - wave(u)) / 31; u = (x + 14 + 8 * v) / 52; }
+      const float out = std::max(std::max(-u, u - 1) * 52, std::max(-v, v - 1) * 31);
+      // the pole, from the foot to a little over the cloth
+      const float t = std::clamp((y + 29) / 53, 0.0f, 1.0f), pole = std::hypot(x - (-13 - 14 * t), y - (-29 + 53 * t));
+      if (pole < 1.7f) return Mix({250, 252, 254}, {150, 162, 176}, std::clamp((x + 13 + 14 * t) / 3 + 0.5f, 0.0f, 1.0f));
+      if (out < 0) {
+        const bool white = (int(u * 5) + int(v * 4)) % 2 == 0;
+        const float fold = 0.5f + 0.5f * std::cos(u * 6.6f + 0.5f);
+        return white ? Mix({164, 178, 192}, {255, 255, 255}, fold) : Mix({16, 26, 36}, {64, 80, 96}, fold);
+      }
+      if (out < 1 || pole < 2.7f) return Ink{6, 24, 40, 0.8f};
+      return Ink{0, 0, 0, 0};
+    });
+  });
+}
+// The mark of something new: two strokes in the gold of the game that lean as the silver end of a button does and stay inside it,
+// at one of the strengths they go through as they breathe.
+inline constexpr int kDots = 12;
+inline std::string Dot(int level, int all = kDots) {
+  return Use("Mark" + std::to_string(level) + "." + std::to_string(all), 24, 24, [=](Canvas& c) {
+    const float a = 0.12f + 0.88f * level / (all - 1);
+    for (const float x : {6.5f, 13.5f}) {  // its left edge, half way down
+      const auto stroke = [&](float d) { return std::vector<Point>{{x - 5.5f - d * 2, 6.5f - d}, {x - 1.5f + d, 6.5f - d}, {x + 9.5f + d * 2, 17.5f + d}, {x + 5.5f - d, 17.5f + d}}; };
+      c.Shape(stroke(0.5f), {120, 74, 4, 0.8f * a}, {96, 56, 2, 0.8f * a});
+      c.Shape(stroke(0), {255, 206, 44, a}, {240, 160, 10, a});
+    }
   });
 }
 // The name of this mode under the logo: a plate of chrome with a red heart, slanted like the word THUNDER.

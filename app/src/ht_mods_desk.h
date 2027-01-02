@@ -2,6 +2,7 @@
 // What the tab of the mods in the game works with. Everything slow (disk, network, building a boat, pictures) is done on two
 // threads that live as long as this object: the game only asks and reads what is ready. ht_mods_menu.h has the pages.
 #include "ht_garage_files.h"
+#include "ht_mod_account.h"
 #include "ht_mod_catalog.h"
 #include "ht_mod_place.h"
 #include "ht_mod_view.h"
@@ -34,6 +35,7 @@ class Desk {
 
   Store& Boats() { return Mine(); }
   Catalog& Site() { return catalog_; }
+  Account& Stars() { return account_; }
   bool Busy() { std::lock_guard guard(lock_); return busy_ || !jobs_.empty(); }
   bool Downloading() { std::lock_guard guard(lock_); return part_ >= 0; }
   std::string Status() {
@@ -58,7 +60,8 @@ class Desk {
   void Install(const Offer& offer) {
     Add(In("Baixando ", "Downloading ", "Descargando ") + offer.name, [this, offer] {
       fs::path zip;
-      auto why = Bring(offer, zip);
+      auto why = Mine().Room(offer.id);  // before the download
+      if (why.empty()) why = Bring(offer, zip);
       if (why.empty()) why = Mine().Install(zip, offer.id, nullptr, offer.version);
       std::error_code ec;
       if (!zip.empty()) fs::remove(zip, ec);
@@ -154,7 +157,7 @@ class Desk {
  private:
   struct Job { std::string label; std::function<std::string()> work; std::string done; };
   struct Wanted { std::string key; unsigned turn; Load load; };
-  std::string In(const char* pt, const char* en, const char* es) const { return lang_ == 1 ? en : lang_ == 2 ? es : pt; }
+  std::string In(const char* pt, const char* en, const char* es) const { return ht::Say(pt, en, es, lang_); }
   std::string Bring(const Offer& offer, fs::path& zip) {
     { std::lock_guard guard(lock_); part_ = 0; }
     auto why = catalog_.Download(offer, zip, [&](uint64_t done) { std::lock_guard guard(lock_); part_ = float(double(done) / double(offer.bytes)); return !cancel_; });
@@ -172,7 +175,10 @@ class Desk {
   }
   void Loop() {
     catalog_.Open(data_, address_);
-    if (!address_.empty()) catalog_.Refresh();  // asked each time the tab is opened
+    if (!address_.empty()) {
+      catalog_.Refresh();  // asked each time the tab is opened
+      account_.Open(data_, catalog_.Origin());
+    }
     { auto gone = Mine().Gone(); std::lock_guard guard(lock_); gone_ = std::move(gone); ++turn_; }
     for (;;) {
       Job job;
@@ -196,7 +202,7 @@ class Desk {
       REXLOG_INFO("[ht-mods] tab: {} {}", found ? job.label : "folder checked", problem.empty() ? "done" : problem);
       std::lock_guard guard(lock_);
       busy_ = false; label_.clear(); part_ = -1; ++turn_;
-      if (!problem.empty() && problem != "stopped") words_.push_back({job.label + "\n" + Reason(problem, lang_), true});
+      if (!problem.empty() && problem != "stopped") words_.push_back({(problem == "mod-full" ? std::string() : job.label + "\n") + Reason(problem, lang_), true});
       else if (problem.empty() && !job.done.empty()) words_.push_back({job.done, false});
     }
   }
@@ -225,6 +231,7 @@ class Desk {
   const std::string address_;
   const int lang_;
   Catalog catalog_;
+  Account account_;
   std::mutex lock_;
   std::condition_variable wake_;
   std::deque<Job> jobs_;

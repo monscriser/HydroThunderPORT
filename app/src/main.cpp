@@ -287,6 +287,8 @@ REXCVAR_DEFINE_INT32(ht_button_icons, 0, "Input", "Buttons on screen: 0 automati
 REXCVAR_DEFINE_INT32(ht_analyzer, 0, "Game", "Performance analyzer: 0 off, 1 light, 2 detailed (from the next start of the game)").range(0, 2);
 REXCVAR_DEFINE_BOOL(ht_update_check, true, "Game", "The launcher looks for a new version when it opens");
 REXCVAR_DEFINE_BOOL(ht_save_auto_backup, true, "Game", "Keep automatic copies of the saves, made when the game starts");
+REXCVAR_DEFINE_BOOL(ht_daily_challenge, true, "Game", "Reworked: show the challenge of the day in the main menu");
+REXCVAR_DEFINE_BOOL(ht_new_boat_notice, true, "Game", "A dot on the button Reworked when the site has a boat not seen yet");
 REXCVAR_DEFINE_BOOL(ht_achievement_notice, true, "Game", "Show a notice when the game unlocks an achievement");
 REXCVAR_DEFINE_BOOL(ht_achievement_rewards, true, "Game", "Reworked: each achievement pays credits, the hardest also free points for the boats");
 REXCVAR_DEFINE_BOOL(ht_achievement_sound, true, "Game", "Play a short chime with the achievement notice");
@@ -350,7 +352,7 @@ class HtPureApp : public HtBaseApp {
 
  protected:
   void OnConfigureFonts(ImFontAtlas* atlas) override {
-    ht::theme::LoadFonts(atlas, rex::filesystem::GetExecutableFolder() / "ui");
+    ht::theme::LoadFonts(atlas, rex::filesystem::GetExecutableFolder() / "ui", ht::PortLocale(ht::UiLanguage()));
   }
 
   void OnConfigureStyle(ImGuiStyle& style, rex::ui::Style& sdk_style) override {

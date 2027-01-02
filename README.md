@@ -14,12 +14,12 @@ Hydro Thunder Hurricane running as native code on Windows and Linux, with a Vulk
 
 > The game is not included. You need your own copy, its update 0.0.2.1 and, if you have it, the DLC.
 
-## New in 2.1.0
+## New in 2.2.0
 
-- **Races over the local network** in Original: in Multiplayer, search for a match, create one or join by address, also over a VPN, with a lobby code if you want. Tested with two games, Windows with Windows and Windows with Linux, on one computer; a VPN, more than two players and two separate devices are not tested yet. Work by Xarishark.
-- **The five Xbox LIVE skins open offline**: Cutthroat, Razorback, Rad Hazard, Whiplash and Psyclone ask for Gold alone or in split screen, on the same track and with the same boat. If you already had that Gold, win the race once more. Cutthroat and Razorback were tested in the game; the other three use the same path.
-- **Linux with Wayland**: a guard against the picture that froze in full screen. It was tested in a simulation; we still need to hear from players who had the problem.
-- **RecompLauncher**: HD textures can be downloaded during setup, and mods, textures and save copies stay in the library it uses. If you put mods in `data\MODS` or beside your ISO, move them by hand to `recompdata\library\MODS`. Work by Xarishark.
+- **Boat balance**: on Pro, Expert and Insane the weaker boats, original and mods, get speed and acceleration to compete. Novice does not change. In Original and in Reworked. Thank you to [avidichard](https://github.com/avidichard) for the idea.
+- **Challenge of the day** in Reworked: 365 of them, paid in credits or upgrade points.
+- **Mods**: a list that goes down, the most downloaded first, with the bars of each boat. Rate without an account, in the launcher and in the game. Up to 100 boats installed, with much less memory, and a golden sign when there is a new one.
+- **13 languages** in the launcher and on the mods site, picked from your system.
 
 ## What changed since the FINAL BUILD
 
@@ -172,6 +172,7 @@ This version has no online matches over the internet, only the local network and
 
 | | |
 | --- | --- |
+| **2.2.0 REWORKED** | Boat balance by difficulty, challenge of the day, a better mods list, ratings without an account, 13 languages |
 | **2.1.0 REWORKED** | LAN races in Original, the Xbox LIVE skins open offline, a guard against the full-screen freeze on Wayland, HD textures in RecompLauncher |
 | **2.0.0 REWORKED** | Native Vulkan renderer, Reworked mode, graphics effects, boats made by players, new launcher |
 | **1.3.0 FINAL BUILD** | Shaders of every track prepared before the menu |
@@ -249,8 +250,9 @@ Thank you to every person and project below. The licenses are in [`licenses/`](l
 **Community**
 
 - [Xarishark](https://github.com/Xarishark): the RecompLauncher support and the LAN races
+- [avidichard](https://github.com/avidichard): the idea of the boat balance by difficulty and of the bars of each mod
 - [undecuple](https://github.com/undecuple): the frame rate limit that was not saved
-- [Reports](https://github.com/monscriser/HydroThunderPORT/issues?q=is%3Aissue): I-IALIL, CasePB85, suxel33, FaboDiaz, LanderExtremo, ncflagg, socraiorio-max, avidichard, KChito-HDMI and game713
+- [Reports](https://github.com/monscriser/HydroThunderPORT/issues?q=is%3Aissue): I-IALIL, CasePB85, suxel33, FaboDiaz, LanderExtremo, ncflagg, socraiorio-max, KChito-HDMI and game713
 - [Boats](https://hydrothunderport.pages.dev/): everyone who makes, rates and races them
 
 Unofficial community project, not affiliated with Microsoft, Xbox or Vector Unit. Names and artwork of the game belong to their owners. No game files are distributed.

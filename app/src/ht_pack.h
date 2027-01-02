@@ -5,6 +5,7 @@
 #include <rex/system/lzx.h>
 
 #include <algorithm>
+#include <bit>
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
@@ -18,6 +19,7 @@
 
 #include "ht_own_skins.h"
 #include "ht_akjb.h"
+#include "ht_balance.h"
 #include "ht_upgrades.h"
 
 namespace ht::pack {
@@ -88,15 +90,15 @@ class Game {
   }
   bool Ready() const { return !packs_.empty(); }
   // Files and entries of the mods, which are in no pack (ht_mods.h). Set once, before the game starts.
-  std::function<const Bytes*(const std::string& name)> more;
+  std::function<std::optional<Bytes>(const std::string& name, bool whole)> more;  // not whole: only whether it is there
   std::function<void(const std::string& database, akjb::Value& entries)> amend;
   bool Has(const std::string& name) {
     std::lock_guard guard(lock_);
-    return (more && more(name)) || std::any_of(packs_.begin(), packs_.end(), [&](auto& p) { return p->Has(name); });
+    return (more && more(name, false)) || std::any_of(packs_.begin(), packs_.end(), [&](auto& p) { return p->Has(name); });
   }
   Bytes Read(const std::string& name) {
     std::lock_guard guard(lock_);
-    if (more) if (const auto* b = more(name)) return *b;
+    if (more) if (auto b = more(name, true)) return std::move(*b);
     for (auto& p : packs_) if (p->Has(name)) return p->Read(name);
     return {};
   }
@@ -143,17 +145,22 @@ inline std::vector<Boat> Boats(Game& game) {
   }
   return boats;
 }
-// The bars every boat comes with, for the limits of its upgrades.
-inline void ReadBars(Game& game) {
+// The bars every boat comes with, for the limits of its upgrades, and what is behind them, for the balance of the races.
+inline void ReadBars(Game& game, bool limits = true) {
   auto bodies = game.Database("BoatBodyDB");
   auto& all = upgrades::Factory();
-  all.clear();
+  auto& known = balance::Boats();
+  all.clear(); known.clear();
+  const auto number = [](const akjb::Value* v) { return !v ? 0.0f : v->kind == akjb::Value::kFloat ? std::bit_cast<float>(uint32_t(v->bits)) : float(int32_t(v->bits)); };
   for (auto& [id, body] : bodies.map) {
     if (!body.Find("Class")) continue;  // the police and the like, which nobody drives
     upgrades::Bars bars{5, 5, 5, 5};
     static constexpr const char* kNames[] = {"TopSpeed", "Acceleration", "Handling", "AirControl"};
     for (size_t i = 0; i < bars.size(); ++i) if (const auto* v = body.At({"Stats", kNames[i]}); v && v->kind == akjb::Value::kInt) bars[i] = int(v->bits);
-    all[id] = bars;
+    if (limits) all[id] = bars;
+    const auto group = TextOf(body.Find("Class"));
+    const float mass = number(body.Find("Mass"));
+    known[id] = {bars, group.empty() ? char(0) : group[0], number(body.At({"Engine", "Max Forward Speed"})), mass > 0 ? number(body.At({"Engine", "Max Thrust"})) / mass : 0};
   }
 }
 }  // namespace ht::pack

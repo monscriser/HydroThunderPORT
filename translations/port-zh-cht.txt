@@ -1,0 +1,1675 @@
+# Menus of the port: English<TAB>text. Made by tools/languages/make_game.py.
+# ’、。一三上下不且世並中串主之乎乘也乾亂了予事二互些亞亡交亮人什仍他代令以件任伍休估似但位低住何作你佳使來例供依係保俱個們倒倫值假偏做停偶偽備僅像優儲允充先光免入內全兩八公共其具典再冰凱出刀分切列初別利到制刺刻剃則前剛剩割創劃力功加助努勁勃動勝勵勿包化匙區千卓協南卡危即卻原去參又及友取受口古句另只叮可台右各合吉同名向否吧含吱吸呃告呢命和咚咳品哇哈員啊問啟啦喉喔喜單嗎嗚嗡嘎嘗嘛嘯嘲嘿噓器噴嚨嚴囉回因困圈園圖團土在地均坡型城域執基堆堡堪場塗塞境增壁壞士壯外多夠大天太夫央失夾奇套奮女好如妖妨妲姆始姬威娜子字存學它守安完定客宣家容密實寫寬寶射將專尋對導小少尚就尾屬岩島峽嶼州工左巧差己已巴市布師帶常幅幕幣幫平序底度座廳建式引張強彎形彼往待很律後徑得從復徵德心必忘快怎思急性怪恤恩恭息悅您情惠惡想意愛感愧態慕慘慢慮應懲成我或戰戲所手才打扣找技把折抵拉拐拿持按挑捷授掉排探接控推提換握損搜搭搶撕撞撿擁擅擇擊擋操擎據擬擷攜收改放效敗教整數料斯新斷方於旁旅旋既日昇明易星是時暫暴更替最會有未本朵李束杯東果枝柄某查根格案桶條梭棒業極榜榮樂標模樣機橡檔檢權次歡止正此步歸死殊殺毀每比水求決沈沒沙河況法波注洶活派流浪浮海消淑深混清減測湖湧準溜溪滑滴滿漂漢激濺瀏灘灣火炸為無焰然煞照熟熱燥爆爛爭爾版牌牙物特牽狀狂狹獎獨獲獸率玩班現球理環甜生用甩界留畢略畫異當疾痛瘋登發白百的皮盃盟盡目直相看真眩眼眾睡瞬知短研破硬碩確礎礙示神私科秒秘移程稍種稱穩究空穿窄立站端競笑符第等筒答策算管箭篷簡米粹系紅紋納純級索細終結絕給絨統絲經綜維網緊緒線練縱總績繼續缺置罰羅美羞群羨習耀老考者而耶聯聲聳職聽能腦自至致與興舞航般舵船艇艘良色艷花苛若莉華萊萬落著薩薯藍藏蘋處虛號蜒蜿融蠅行術衡表裂補裝裡製西要覆見視覺覽觀角解言訂計訊記設許訴試話該誌認誤說誰課調請諾謝證識警議讀變讓讚谷負費資賣賭賴賽贏起超越趕趣足距跟跡路跳踏踢蹤躍身軍較載輕輩輪輸轉轟辣迂迎近返迴迷追透這通速造連進遊運過道達遞適選遺避邀邁還邊那部郵都配酷釋重野量金針銀銅錄錢錦錯鍵鎖鎚鐘鐵鑰長門閃閉開間閘關防限除陸隊際障險隱隻雀集雖雙離難雨零雷電需震靈非靠面韓音響頁頂項順須預頒領頭題額類顯風颶飆飛餘首馬馭駕駛驗驚體高鬆鬧魔魚鮑鮫鴨鷹麗麥麼黃黎黑點鼠龐！，：？
+Cheats	作弊
+Infinite boost	無限加速
+The boost tank never empties. Works at once, even during a race.	加速槽永不耗盡。立即生效，比賽中也可用。
+Your boost tank stays full.	加速槽始終是滿的。
+Opens every skin of every boat.	開放所有船隻的全部塗裝。
+Skins from feats can be bought with credits.	壯舉塗裝可用點數購買。
+Every credit prize pays twice.	所有點數獎勵翻倍。
+Opens at the title, without the logos.	直接進入標題畫面，跳過標誌。
+Double credits	雙倍點數
+Every prize in credits pays twice. Works from the next race on.	所有點數獎勵翻倍。從下一場比賽起生效。
+Skip the intro	跳過開場
+The game opens straight at the title, without the logos of the companies.	遊戲直接進入標題畫面，不顯示公司標誌。
+Buy the special skins	購買特別塗裝
+Skins that need a special feat can also be bought with credits. They cost more than the common ones.	需要特殊壯舉的塗裝也可用點數購買，價格高於普通塗裝。
+All boat skins	全部船隻塗裝
+Every skin of every boat can be picked. Turn it on before opening the boat screen.	可選擇任意船隻的任意塗裝。請在開啟選船畫面前啟用。
+Diagnostics	診斷
+Graphics	畫面
+Audio	聲音
+Input	操作
+Game	遊戲
+Trophies	成就
+Custom	自訂
+restart	重啟後生效
+Windows only	僅限 Windows
+not included in this version	此版本不包含
+needs Microsoft Visual C++ 2015-2022 (x64)	需要 Microsoft Visual C++ 2015-2022 (x64)
+Size of the picture and of the window. Applies the next time the game starts.	畫面和視窗的大小。下次啟動遊戲時生效。
+Output resolution	輸出解析度
+Aspect ratio	畫面比例
+Automatic follows the screen. A wider picture shows more to the sides, a taller one more above and below. Applies the next time the game starts.	自動跟隨螢幕。更寬的畫面顯示更多兩側內容，更高的畫面顯示更多上下內容。下次啟動時生效。
+Display mode	顯示模式
+Windowed	視窗
+Borderless	無邊框
+Fullscreen	全螢幕
+Borderless switches to other windows faster. Applies the next time the game starts.	無邊框模式切換視窗更快。下次啟動時生效。
+FPS limit	影格率上限
+Without a limit the game goes up to the Hz of the screen, or past them with V-Sync off. Race speed does not change. Applies the next time the game starts.	無上限時可達螢幕刷新率，關閉垂直同步則可超過。比賽速度不變。下次啟動時生效。
+Other value	其他數值
+Buttons on screen	螢幕按鍵圖標
+Automatic follows the controller or the keyboard in use.	自動跟隨正在使用的手把或鍵盤。
+Automatic	自動
+Keyboard	鍵盤
+Keyboard keys	鍵盤按鍵
+Monitor	顯示器
+0 lets the OS decide. 1 is the primary display.	0 由系統決定，1 為主顯示器。
+Profile	配置
+Sets the resolution, the anti-aliasing and the filter at once. Applies the next time the game starts.	一次設定解析度、抗鋸齒和過濾。下次啟動時生效。
+Maximum quality	最高畫質
+Balanced (default)	均衡（預設）
+Balanced	均衡
+Performance (Deck, Ally, weak GPU)	性能（Deck、Ally、入門顯示卡）
+Performance	性能
+Quality	品質
+Frame generation	影格生成
+Makes a new frame between each two of the game's. The game draws at most half of the screen's Hz: on 120 Hz, 60 drawn become 120.	在遊戲每兩影格之間生成一影格。遊戲最多繪製螢幕刷新率的一半：120 Hz 時，60 影格變為 120 影格。
+Same as the output	與輸出相同
+Internal resolution	內部解析度
+Size the 3D scene is drawn at.	3D 場景的繪製尺寸。
+Off	關
+On	開
+No	否
+Yes	是
+Open	開啟
+Native	原生
+Anything but the native size draws the scene smaller.	除原生尺寸外，場景會以更小尺寸繪製。
+Anti-aliasing	抗鋸齒
+0 leaves the picture as drawn.	0 表示保持原畫面。
+Shadows	陰影
+Light is the Xbox 360's size. High has sharper edges and uses more video memory.	“輕量”為 Xbox 360 的尺寸。“高”邊緣更清晰，佔用更多視訊記憶體。
+Original	原版
+Intermediate	中等
+Maximum	最高
+Same as the internal resolution	與內部解析度相同
+Light	輕量
+High	高
+HD textures	高畫質貼圖
+Anisotropic filtering	各向異性過濾
+Sharpens the track surface ahead of you. Nearly free, and the best value here.	讓前方賽道表面更清晰，幾乎不耗性能。
+Game default (no override)	遊戲預設
+Hide idle cursor	隱藏閑置光標
+Lets the game see the Guide button of the controller.	讓遊戲識別手把的 Guide 鍵。
+Mouse & keyboard mode	鍵鼠模式
+Keyboard and mouse as a controller. Steering is all-or-nothing, so harsh for driving.	鍵鼠模擬手把。轉向只有全開或全關，駕駛手感較生硬。
+Mouse sensitivity	滑鼠靈敏度
+Scales mouse movement into right-stick travel.	將滑鼠移動換算為右搖桿幅度。
+Controller slot	手把位置
+Which of the four pad slots the keyboard occupies.	鍵盤佔用四個手把位置中的哪一個。
+Achievement notices	成就通知
+Shown during play when the game unlocks one.	遊戲中解鎖成就時顯示。
+Career bonus!	生涯獎勵！
+Career bonus	生涯獎勵
+Achievement prizes	成就獎勵
+Each achievement pays credits, the hardest also boat points. Those already done are paid when the game opens.	每個成就獎勵點數，最難的還有升級點。已完成的會在遊戲啟動時發放。
+Each achievement pays credits; the hardest, upgrade points too.	每個成就獎勵點數，最難的還獎勵升級點。
+Achievement sound	成就音效
+A short chime with the notice.	通知出現時播放短音。
+Language	語言
+60 FPS (original)	60 FPS（原版）
+30 FPS (maximum GPU savings)	30 FPS（最省顯示卡）
+40 FPS (Steam Deck / 40 Hz screen)	40 FPS（Steam Deck / 40 Hz 螢幕）
+Unlimited (experimental)	無上限（實驗性）
+MSAA does not work together with frame generation. The game is using SMAA.	MSAA 不能與影格生成同時使用。遊戲正在使用 SMAA。
+MSAA is on. The first time, the scenery may come in little by little for a few seconds.	MSAA 已開啟。首次使用時，場景可能在幾秒內逐漸出現。
+On. In use now.	已開啟，正在使用。
+This screen has too few Hz for the FPS limit in use. Use the 30 FPS limit.	螢幕刷新率不足以使用當前影格率上限。請使用 30 FPS 上限。
+It could not start on this graphics card. The game goes on without it.	無法在此顯示卡上啟動。遊戲將在不使用它的情況下繼續。
+needs an NVIDIA RTX card	需要 NVIDIA RTX 顯示卡
+needs an NVIDIA RTX 40 card or newer	需要 NVIDIA RTX 40 或更新的顯示卡
+Video and graphics	影片與畫面
+Screen, resolution, frames per second, textures and graphics effects.	螢幕、解析度、影格率、貼圖和畫面特效。
+Unlimited	無上限
+Whole pictures, at the pace of the screen. Off, the controls answer a little sooner, but the picture may tear. With frame generation it is always on.	按螢幕節奏顯示完整畫面。關閉後操作響應稍快，但畫面可能撕裂。使用影格生成時始終開啟。
+FPS counter	影格率顯示
+Shows the frames per second and the time of each frame in the corner.	在角落顯示每秒影格數和每影格時間。
+Video	影片
+Upscaling	超採樣放大
+Combines several frames: smooth edges and, below the native size, more FPS. Its quality is picked in the line below.	合成多影格：邊緣平滑，低於原生尺寸時影格率更高。品質在下一行選擇。
+Upscaling quality	放大品質
+No upscaling	不放大
+SMAA is nearly free. MSAA draws every edge with more samples. With FSR, DLSS or XeSS on, that one smooths the edges.	SMAA 幾乎不耗性能。MSAA 用更多採樣繪製邊緣。開啟 FSR、DLSS 或 XeSS 時由其平滑邊緣。
+By the upscaling	由放大處理
+Sharpness	銳度
+Draw distance	繪製距離
+From how far the scenery and its details appear. Intermediate and Maximum use the GPU more.	場景和細節的可見距離。中等和最高更耗顯示卡。
+They are downloaded once, in the launcher.	在啟動器中下載一次即可。
+Graphics effects: image	畫面特效：影像
+Graphics effects: scene	畫面特效：場景
+Graphics effects: camera	畫面特效：鏡頭
+Effects, one by one	逐項特效
+What the groups above put together, apart.	將上面各組合併的內容分開設定。
+Scene	場景
+Camera	鏡頭
+Preset for each track	每條賽道的預設
+A heavier track can have a preset of its own.	較耗性能的賽道可單獨設定。
+Tracks of the game	遊戲賽道
+Tracks of the DLC	DLC 賽道
+Graphics effects: details	畫面特效：細節
+Sound and languages	聲音與語言
+Language of the game, volumes, subtitles and units.	遊戲語言、音量、字幕和單位。
+For the whole game: texts, subtitles, menus and launcher.	適用於整個遊戲：文本、字幕和選單。立即切換。
+Buttons on screen, keys, mouse and the commands of the game.	螢幕圖標、按鍵、滑鼠和遊戲指令。
+Move the mouse to show it again.	移動滑鼠即可再次顯示。
+Guide button in game	遊戲內 Guide 鍵
+Pick the keyboard key of each action.	為每個操作選擇按鍵。
+Controller commands	手把指令
+See what each button of the controller does.	檢視手把每個按鍵的作用。
+Press accept and then the new key. Esc cancels. If another action used it, the two swap.	按確定，然後按新按鍵。Esc 取消。若已被佔用，則兩者互換。
+Driving	駕駛
+Buttons	按鍵
+Game and cheats	遊戲與作弊
+Achievement notices, boost, skins, credits and intro.	成就通知、加速、塗裝、點數和開場。
+First turn on FSR, DLSS or XeSS in Upscaling, in the line above.	請先在上一行開啟 FSR、DLSS 或 XeSS。
+Press the key...	請按鍵……
+none	無
+minimal	極低
+low	低
+medium	中
+high	高
+very high	很高
+. Appears on the next track that opens.	。在下一條開啟的賽道上生效。
+Handheld	掌機
+Low	低
+Medium	中
+Cinematic	電影級
+Ultra	極致
+The game's	遊戲原有
+Strong	強
+Effects preset	特效預設
+Sets all the effects at once. Original is the picture of the game, with no change at all.	一次設定所有特效。“原版”即遊戲原始畫面，毫無改動。
+Colours	色彩
+The game's keeps the original saturation with any preset. Livelier makes the colours stronger, also the same with all of them.	“遊戲原有”在任何預設下保持原飽和度。“更鮮艷”增強色彩。
+Livelier	更鮮艷
+Lighting and materials	光照與材質
+Medium: highlights and reflections by angle. High: also relief, wet rock, varnish on the boats and stronger lamps.	中：隨角度變化的高光與反射。高：另有凹凸、濕岩石、船體清漆和更強的燈光。
+Shadow softness	陰影柔和度
+Shadows of the sun with a soft edge, without steps.	太陽陰影邊緣柔和，無鋸齒。
+Ambient occlusion	環境光遮蔽
+Darkens corners and where surfaces meet, in place of the game's own.	加深角落和表面交界處，取代遊戲自帶效果。
+Water	水面
+Ripples, glint of the sun, light through the waves, dancing reflections and wet shores.	漣漪、陽光閃爍、透過波浪的光、搖曳的反射和潮濕的岸邊。
+Fog and sun shafts	霧與陽光光束
+Fog that follows height and the sun, and shafts of light when it is in view.	隨高度和太陽變化的霧，太陽可見時有光束。
+Post-processing	後期處理
+Light that spills from what is bright, film contrast and automatic exposure.	亮處泛光、電影對比度和自動曝光。
+Motion blur	動態模糊
+Blurs what goes by fast. The boat stays sharp.	模糊快速掠過的景物，船隻保持清晰。
+Vignette	暗角
+Darkens the corners of the picture a little.	略微加深畫面四角。
+Film grain	膠片顆粒
+A fine texture, as in a film.	如電影般的細微顆粒。
+Chromatic aberration	色差
+Splits the colours near the edges, as an old lens does.	邊緣處色彩分離，如老式鏡頭。
+Water surface	水體表面
+Fine ripples, glint and light through the waves. High: more waves, sky reflected by angle and foam with volume.	細膩漣漪、閃光和透過波浪的光。高：更多波浪、隨角度反射天空和立體泡沫。
+Water light on rocks	岩石上的水光
+The light of the waves dances on what is near the water.	波光在水邊物體上搖曳。
+Wet shore	潮濕岸邊
+Darker, shinier ground and rock beside the water.	水邊的地面和岩石更深、更有光澤。
+Fog	霧
+Fog that follows height and brightens towards the sun.	隨高度變化，朝太陽方向變亮的霧。
+Sun shafts	陽光光束
+Shafts of light between the rocks when the sun is ahead.	太陽在前方時，岩石間出現光束。
+Bloom	泛光
+Light spills from what is very bright.	非常亮的地方溢出光芒。
+Film contrast	電影對比度
+Deeper darks and stronger lights, without changing the colours.	暗部更深、亮部更強，不改變色彩。
+Automatic exposure	自動曝光
+Brightens dark places and holds back very bright ones, as the eye does.	如人眼般提亮暗處，壓制過亮處。
+A preset for this track alone. Used when it opens.	僅用於此賽道的預設，開啟時生效。
+Same as the others	與其他相同
+Throttle	加速行駛
+Brake	剎車
+Boost / confirm	加速 / 確定
+Jump	跳躍
+Steer left	左轉
+Steer right	右轉
+Up (menus)	上（選單）
+Down (menus)	下（選單）
+Back	返回
+Y button	Y 鍵
+Start / pause	開始 / 暫停
+Applies the next time the game starts.	下次啟動遊戲時生效。
+Chosen: it applies when the game restarts.	已選擇：重啟遊戲後生效。
+Needs a restart.	需要重啟。
+1 more option below	下方還有 1 個選項
+more options below	個選項在下方
+CREDITS	點數
+Price:	價格：
+credits.	點數。
+You need	還差
+more.	點數。
+Press ACCEPT to buy it.	按確定鍵購買。
+(unsupported)	（不支援）
+Secret achievement	隱藏成就
+Keep playing to find out.	繼續遊戲即可揭曉。
+Race with up to 4 players on this device, in split screen.	在本機分割畫面，最多 4 名玩家。
+Garage	車庫
+GARAGE	車庫
+Pick a boat	選擇船隻
+See your boats, change their paint and upgrade each one.	檢視您的船隻，更換塗裝並進行升級。
+Upgrades	升級
+GAIN	提升
+COST	花費
+NOTICE	提示
+UPGRADE	升級
+All the options	全部選項
+Video, graphics, sound, controls, language, cheats and help.	影片、畫面、聲音、操作、語言、作弊和幫助。
+CHANGE THE KEY	更改按鍵
+Restart needed	需要重啟
+Restart the game	重啟遊戲
+Waiting for a restart:	等待重啟：
+No option is waiting for a restart.	沒有等待重啟的選項。
+DEFAULTS	預設
+Could not save. Check that the settings folder can be written to.	無法儲存。請檢查設定資料夾是否可寫。
+Everything on this screen is back to the default.	此畫面的所有設定已恢復預設。
+PRIZES	獎勵
+See the achievements still to do and those you have done.	檢視未完成和已完成的成就。
+DLC installed	DLC 已安裝
+DLC not installed	DLC 未安裝
+The Tempest Pack is active. It adds new tracks, boats, skins and achievements to the game. Everything is already in the races.	Tempest Pack 已啟用，新增賽道、船隻、塗裝和成就，均已可用。
+We recommend installing the Tempest Pack DLC: it adds new tracks, boats, skins and achievements. Use the launcher, in Extra content (DLC).	建議安裝 Tempest Pack DLC：新增賽道、船隻、塗裝和成就。請在啟動器的 Extra content (DLC) 中安裝。
+Not enough credits	點數不足
+. Your balance:	。您的餘額：
+. You need	。還差
+more. Race on the tracks you own to earn more.	點數。在已有賽道比賽即可賺取。
+Buy	購買
+for	，價格
+credits?	點數？
+Balance:	餘額：
+. After buying:	。購買後：
+The boats and tracks already open stay open.	已解鎖的船隻和賽道保持解鎖。
+and others	等
+Restart the game now?	現在重啟遊戲？
+If not, it is already saved and applies the next time you open it.	否則設定已儲存，下次啟動時生效。
+The game closes and opens again with the new options. A race in progress is lost. Restart now?	遊戲將關閉並以新選項重新開啟，正在進行的比賽會遺失。現在重啟？
+The old screen mode is back.	已恢復原顯示模式。
+Keep this screen mode? Without an answer the old one returns in	保留此顯示模式？若無響應將恢復原模式，剩餘
+Saved	已儲存
+The options were saved.	選項已儲存。
+Prizes off: the achievements pay nothing.	獎勵已關閉：成就不發放獎勵。
+Prizes on.	獎勵已開啟。
+Buy this boat to open its garage.	購買此船即可開啟其車庫。
+English	英語
+Japanese	日語
+Korean	韓語
+Chinese (Traditional)	繁體中文
+Russian	俄語
+Chinese (Simplified)	簡體中文
+Top speed	最高速度
+Acceleration	加速度
+Handling	操控
+Stability	穩定性
+Speed limit	速度上限
+Engine thrust	引擎推力
+Turning speed	轉向速度
+Steadiness on waves and jumps	在波浪和跳躍中的穩定性
+Boost strength	加速強度
+MAX	已滿
+1 point	1 點
+points	點
+Use the upgrades	使用升級
+Use it as factory	使用原廠狀態
+The boat races as it left the factory. The upgrades are kept.	船隻以原廠狀態參賽，升級會保留。
+Races with the factory boat without losing what you bought.	以原廠船隻參賽，已購內容不會遺失。
+Already at its best.	已達最佳。
+This is the limit of this boat: it is not one of its strengths.	這是此船的上限：並非其強項。
+Free points:	可用點數：
+Costs	花費
+Statistics	統計
+Races, wins, distance and credits of this boat.	此船的比賽、勝場、里程和點數。
+Use 1 free point? You have	使用 1 個可用點數？您有
+Upgrade for	升級價格
+. After:	。之後：
+more. Race to earn more.	點數。比賽可賺取更多。
+Bars	條形
+Lines	線形
+This skin already has 2 paints of yours.\nPick one of them on the list of skins to change it, or give one its original look to make room.	此塗裝已有 2 個您的版本。\n請在塗裝清單中選擇一個修改，或將其中一個恢復原樣以騰出位置。
+My paint	我的塗裝
+It could not be saved.\nCheck the free space on the disk.	無法儲存。\n請檢查磁碟可用空間。
+Main	主色
+Secondary	副色
+Details	細節
+Effects	效果
+Tattoos	紋身
+Symbols	符號
+Flags	旗幟
+Letters	字母
+My pictures	我的圖片
+None	無
+Hull	船體
+Plain	純色
+Original keeps the drawing of the skin. Plain paints it all in the main colour, for stickers.	“原版”保留塗裝圖案。“純色”全部塗成主色，便於貼紙。
+Part	部位
+Which of the three colours of the paint changes.	更改塗裝三種顏色中的哪一種。
+Colour	顏色
+Ready colours. The original one is before white.	預設顏色。原色在白色之前。
+Recent	最近使用
+The last colours you saved.	您最近儲存的顏色。
+Hue	色相
+Turns the colour around the rainbow.	在色環上改變顏色。
+Saturation	飽和度
+From grey to vivid.	從灰到鮮艷。
+Brightness	亮度
+From dark to light.	從暗到亮。
+Sticker	貼紙
+Picks which sticker of the hull you change.	選擇要修改的船體貼紙。
+Kind	類型
+Your pictures: PNG with a clear background in the ADESIVOS folder, beside the game.	您的圖片：放在遊戲旁 ADESIVOS 資料夾中的透明背景 PNG。
+Picture	圖片
+Changes the picture, shown on the boat at once.	更換圖片，立即顯示在船上。
+Tints the picture. White ones take the whole colour.	為圖片著色。白色圖片會完全呈現該顏色。
+Size	大小
+Width of the sticker.	貼紙寬度。
+Turn	旋轉
+Turns 5 degrees at a time.	每次旋轉 5 度。
+Opacity	不透明度
+Less opacity lets the paint show through.	越低越能透出底色。
+Mirror	鏡像
+Turns the picture the other way.	將圖片左右翻轉。
+Layer	圖層
+To the right, the sticker goes over the others.	向右則貼紙位於其他貼紙之上。
+Paint	塗裝
+On the boat	船上的
+None kept yet. Use Save as.	尚未儲存。請使用“另存為”。
+Pick one and see it on the boat. It only counts after SAVE.	選擇後可在船上預覽，儲存後才生效。
+Your pictures	您的圖片
+Go along	一並匯出
+Name only	僅名稱
+When exporting: send along only pictures you may share.	匯出時：僅附帶您有權分享的圖片。
+Boat name	船名
+Goes along	一並匯出
+Left out	不附帶
+When exporting: the name you gave the boat may go or not.	匯出時：可選擇是否附帶船名。
+SPACE	空格
+DELETE	刪除
+Your boat	您的船
+The colours of the boat, ready made or your own.	船隻顏色：預設或自訂。
+Stickers	貼紙
+Tattoos, effects, flags, letters and your own pictures.	紋身、效果、旗幟、字母和您的圖片。
+Speed, acceleration, handling, stability and nitro.	速度、加速度、操控、穩定性和加速。
+The name shown in the lists, in the race and in the results.	顯示在清單、比賽和結果中的名稱。
+Paint name	塗裝名稱
+The name of your paint on the list of skins.	您的塗裝在清單中的名稱。
+Name on the hull	船體上的名稱
+Writes the name on both sides. Then move it like any sticker.	在兩側寫上名稱，之後可像貼紙一樣移動。
+See the boat	檢視船隻
+Turn it, zoom in and see the turbo open.	旋轉、放大並檢視加速器展開。
+New sticker	新貼紙
+Puts a sticker on the side of the boat in view.	在當前可見的一側貼上貼紙。
+Write	文字
+A sticker with any words you like.	包含任意文字的貼紙。
+Move it	移動
+Drag it over the hull with the stick. LB and RB turn it, LT and RT change the size.	用搖桿在船體上拖動。LB/RB 旋轉，LT/RT 調整大小。
+Picture and settings	圖片與設定
+Picture, colour, size, turn, opacity and layer.	圖片、顏色、大小、旋轉、不透明度和圖層。
+Duplicate	複製
+Another one like it, a little to the side.	在旁邊再放一個相同的。
+Copy to the other side	複製到另一側
+The same sticker on the other side of the hull. Words can still be read.	船體另一側的相同貼紙，文字仍可閱讀。
+Delete	刪除
+Takes this sticker off. Undo brings it back.	移除此貼紙，可復原。
+My paints	我的塗裝
+Keep several paints, switch between them, send and receive.	儲存多個塗裝，切換、發送和接收。
+Save as	另存為
+Keeps the paint on the boat under a new name.	以新名稱儲存當前塗裝。
+Update this one	更新此塗裝
+Replaces the picked paint with the one the boat had.	用船上的塗裝替換所選塗裝。
+Replace the kept paint	替換已儲存的塗裝
+with the one the boat had?	為船上的塗裝？
+Export paint	匯出塗裝
+Makes a ZIP in the PINTURAS folder, beside the game. Nothing is published.	在遊戲旁的 PINTURAS 資料夾生成 ZIP，不會發佈任何內容。
+Import paint	匯入塗裝
+Takes in the paint ZIPs that are in the PINTURAS folder, beside the game.	匯入遊戲旁 PINTURAS 資料夾中的塗裝 ZIP。
+Take off the list	從清單移除
+Takes the picked paint off the list. The boat stays the same.	從清單移除所選塗裝，船隻不變。
+Take off the kept paint	移除已儲存的塗裝
+Pick a kept paint first.	請先選擇已儲存的塗裝。
+Undo	復原
+Redo	重做
+Goes one change back.	復原一步更改。
+Does the undone change again.	重做已復原的更改。
+Original look	原始外觀
+Takes the colours and stickers off this skin. The upgrades stay.	移除此塗裝的顏色和貼紙，升級保留。
+SAVE	儲存
+UNDO	復原
+Original skin back.	已恢復原塗裝。
+Saved on the list of skins:	已儲存到塗裝清單：
+Pick or make a sticker first.	請先選擇或建立貼紙。
+The hull already has 24 stickers, the limit.	船體已有 24 個貼紙，達到上限。
+You changed the paint. Save it?	塗裝已更改，是否儲存？
+Up to 20 letters.	最多 20 個字母。
+Up to 20 letters. Empty goes back to the original name.	最多 20 個字母。留空則恢復原名。
+MIRROR	鏡像
+NEXT PICTURE	下一張
+Grid	網格
+White	白色
+Silver	銀色
+Graphite	石墨色
+Black	黑色
+Red	紅色
+Wine	酒紅
+Orange	橙色
+Amber	琥珀色
+Yellow	黃色
+Gold	金色
+Lime	青檸色
+Green	綠色
+Dark green	深綠
+Turquoise	青綠
+Light blue	淺藍
+Blue	藍色
+Navy	藏藍
+Purple	紫色
+Pink	粉色
+Brown	棕色
+The name could not be saved.	無法儲存名稱。
+Paint kept:	塗裝已儲存：
+Paint updated:	塗裝已更新：
+Paint taken off the list:	已從清單移除：
+Could not write in the PINTURAS folder.	無法寫入 PINTURAS 資料夾。
+Ready in PINTURAS:	已儲存至 PINTURAS：
+No paint in the PINTURAS folder, beside the game.	遊戲旁的 PINTURAS 資料夾中沒有塗裝。
+Paints:	塗裝：
+This is a skin of the game, and its name stays.\nChange the colours or add stickers and save: your paint goes on the list of skins under the name you give it.	這是遊戲自帶塗裝，名稱不可更改。\n更改顏色或新增貼紙並儲存，您的塗裝會以您起的名稱出現在清單中。
+Paint saved	塗裝已儲存
+Field of view	視野
+Fewer degrees bring it closer, more show more of the scene.	角度小則更近，角度大則看到更多場景。
+Exposure	曝光
+Makes only the picture brighter or darker.	僅調整照片的明暗。
+Blur	虛化
+Puts out of focus what is far from the chosen point.	虛化遠離所選點的景物。
+Focus	對焦
+The boat	船隻
+The distance that stays sharp when the blur is on.	開啟虛化時保持清晰的距離。
+Of the screen	螢幕尺寸
+Photo mode	拍照模式
+Walk the camera around the paused race and keep pictures.	在暫停的比賽中移動鏡頭並拍照。
+Take the picture	拍照
+Keeps a PNG in the FOTOS folder, beside the game.	在遊戲旁的 FOTOS 資料夾儲存 PNG。
+Reset the camera	重置鏡頭
+Puts the camera back where the race stopped.	將鏡頭恢復到比賽暫停處。
+Open the folder	開啟資料夾
+Shows the FOTOS folder on the computer.	在電腦上顯示 FOTOS 資料夾。
+PHOTO	拍照
+HIDE	隱藏
+Boat	船隻
+of	/
+Left and right change the boat.	左右切換船隻。
+Get boats in Community boats or install a ZIP.	從社區船隻下載或安裝 ZIP。
+No boat in this list.	清單中沒有船隻。
+Category	類別
+All	全部
+What inspired the boat. Only the ones with a boat are here.	船隻的靈感來源，僅列出有船隻的類別。
+Best rated	評分最高
+Yes: best rated first. No: newest first.	是：評分最高優先。否：最新優先。
+File	檔案
+Looking...	正在查找……
+Put the ZIP in Downloads, on the desktop or beside the game.	將 ZIP 放在下載資料夾、桌面或遊戲旁。
+The newest come first.	最新的在前。
+The boats you take out of the selection stay in this list.	從選擇中移除的船隻保留在此清單。
+Model	模型
+This ZIP brings more than one model.	此 ZIP 含多個模型。
+Name, paint, upgrades and points of this boat go to the new version.	此船的名稱、塗裝、升級和點數將轉移到新版本。
+Front	前方
+Length	長度
+Height on water	水面高度
+View	視角
+Stern	船尾
+Bow	船首
+Side	側面
+Top	頂部
+The right stick turns it. RT comes closer and LT goes away.	右搖桿旋轉，RT 拉近，LT 拉遠。
+Shows the water in the picture.	在畫面中顯示水面。
+1 m grid	1 米網格
+Shows squares of 1 metre, to compare the size.	顯示 1 米方格以比較大小。
+Turbo opening	加速器展開
+Nozzle	噴口
+Pick one	請選擇
+Height	高度
+Tilt	傾斜
+Ready, with your corrections	就緒（含您的修正）
+Ready	就緒
+It works, but check the thrusters in Set up	可用，但請在設定中檢查推進器
+Turned off	已關閉
+Another version of this boat is in use	正在使用此船的另一版本
+It cannot be used	無法使用
+Version	版本
+There is a new version on the site:	網站上有新版本：
+From the site	來自網站
+Looking for boats on the site...	正在網站上查找船隻……
+No connection to the site. The installed boats keep working.	無法連線網站，已安裝的船隻仍可使用。
+The site sent only part of the list.	網站僅返回了部分清單。
+The changes apply after a restart of the game.	更改在重啟遊戲後生效。
+Install, update and set up new boats, all with the pad.	用手把即可安裝、更新和設定新船隻。
+Installed boats	已安裝的船隻
+Turn on, update, set up or remove the boats you have.	啟用、更新、設定或移除您的船隻。
+Community boats	社區船隻
+See and install the boats published on the site.	檢視並安裝網站上發佈的船隻。
+Install a ZIP	安裝 ZIP
+Boats and paints in ZIPs that are on your device.	您設備上 ZIP 中的船隻和塗裝。
+Removed	已移除
+The list of the boats you took out of the selection.	您從選擇中移除的船隻清單。
+Open the MODS folder	開啟 MODS 資料夾
+You can also copy a ZIP into it; the game notices by itself.	也可將 ZIP 複製到其中，遊戲會自動識別。
+The boats changed: restart to race with them.	船隻已更改：重啟後即可使用。
+Nothing waits for a restart now.	目前無需重啟。
+The boats changed and come up after a restart of the game.	船隻已更改，重啟遊戲後出現。
+The race in progress is lost.	正在進行的比賽將遺失。
+Restart now?	現在重啟？
+A download is under way. Cancel it and leave?	正在下載。取消並離開？
+Your mod boats	您的模組船隻
+in use	使用中
+with a problem	有問題
+with a new version on the site	網站上有新版本
+boats on the site	艘船在網站上
+OPTIONS	選項
+No boat installed	未安裝船隻
+Get ready boats in Community boats or install a ZIP.	從社區船隻獲取或安裝 ZIP。
+Update to	更新至
+Downloads the new version from the site. This one is kept.	從網站下載新版本，保留當前版本。
+Choose the model	選擇模型
+Set up in 3D	3D 設定
+Correct the front, the size, the height on the water and the thrusters.	修正朝向、大小、水面高度和推進器。
+Turn on	啟用
+Turn off	停用
+Turned off, it stays in the folder but is not in the selection.	停用後保留在資料夾中，但不出現在選擇中。
+Go back a version	返回上一版本
+Brings back the version from before the last change.	恢復最近一次更改前的版本。
+Remove	移除
+Takes the boat out of the selection or deletes all of it. You choose.	從選擇中移除或徹底刪除，由您決定。
+Delete the file	刪除檔案
+Remove the boat	移除船隻
+Only from the selection	僅從選擇中移除
+Deletes the ZIP. Paint, upgrades and settings wait for its return.	刪除 ZIP。塗裝、升級和設定會保留以備恢復。
+Remove for good	徹底刪除
+Deletes all of the boat: ZIP, paint, upgrades, settings, statistics.	刪除該船的一切：ZIP、塗裝、升級、設定和統計。
+Delete all of	徹底刪除
+Paint, upgrades and statistics do not come back, nor the credits spent on it.	塗裝、升級、統計以及花費的點數都無法恢復。
+Use this model	使用此模型
+No boat in this list	清單中沒有船隻
+Not installed yet	尚未安裝
+Installed, with a new version	已安裝，有新版本
+Installed	已安裝
+Cancel the download	取消下載
+Install	安裝
+Update	更新
+Downloads and makes the boat ready. You can go on looking at the others.	下載並準備船隻，您可以繼續瀏覽其他船隻。
+See in 3D	3D 檢視
+Turn the boat and see it with and without the turbo.	旋轉船隻，檢視加速開啟和關閉的樣子。
+VIEW	視角
+Search by name	按名稱搜尋
+Searching:	正在搜尋：
+Search a boat	搜尋船隻
+Open on the site	在網站上開啟
+Opens the browser at the boat, with all there is about it.	在瀏覽器中開啟此船的頁面。
+No ZIP found	未找到 ZIP
+Install this one	安裝此檔案
+Look again	重新查找
+Download again	重新下載
+Thrusters	推進器
+Restore detection	恢復自動檢測
+Save	儲存
+Add	新增
+You changed the boat. Save it?	船隻已更改，是否儲存？
+No flame	無火焰
+Nothing to undo.	沒有可復原的操作。
+Nothing changed.	沒有更改。
+No picture	無圖片
+Loading...	正在載入……
+No boat	無船隻
+Preparing the picture...	正在準備圖片……
+Analysing...	正在分析……
+turbo nozzle	個加速噴口
+turbo nozzles	個加速噴口
+Player names, boost, skins, credits and intro.	玩家名稱、加速、塗裝、點數和開場。
+Player names	玩家名稱
+Player	玩家
+Press ACCEPT to type the name shown in split screen.	按“接受”輸入分割畫面時顯示的名稱。
+Name of player	玩家名稱
+Up to 15 letters. Empty goes back to the factory name.	最多 15 個字母。留空則恢復預設名稱。
+Your name	名稱
+Choose the name of player 1 now? You can change it later in Reworked, Game and cheats.	現在輸入玩家 1 的名稱？以後可在 Reworked 的遊戲與作弊中更改。
+LAN play	局域網
+This is not an IPv4 address, like 192.168.1.20.	這不是 IPv4，例如 192.168.1.20。
+See the open matches on the local network.	檢視局域網中的比賽。
+Create a match for the players on the local network.	為局域網玩家建立比賽。
+Player name	玩家名稱
+The name the others see:	其他玩家看到的名稱：
+Different version	版本不同
+plays version	的版本是
+. To race together, everyone needs the same version.	。一起比賽需要相同的版本。
+Multiplayer also opens the matches of the local network or a VPN. Off, it goes straight to split screen.	多人遊戲也會開啟局域網或 VPN 的比賽。關閉後直接進入分割畫面。
+Race over the local network or a VPN, or in split screen on this device.	在局域網或 VPN 比賽，或在本機分割畫面。
+Join a match without a code on the local network. If there is none, one is created.	加入局域網中沒有口令的比賽。如果沒有，則建立一個。
+Create a match. To join, players need the code	建立比賽。加入需要口令
+Join by address	用 IP 加入
+Type the address of the match's host. For a VPN such as Radmin, or if the search does not find it.	輸入建立者的 IP。用於 Radmin 等 VPN，或找不到比賽時。
+The address of the match's host, like 192.168.1.20. On a VPN, the one it shows.	建立者的 IP，例如 192.168.1.20。使用 VPN 時，用它顯示的 IP。
+Lobby code:	比賽口令：
+Lobby code	比賽口令
+(code)	（口令）
+Local network	局域網
+For the matches you create: keeps out players who were not invited. It is no strong password, as nothing is encrypted.	用於你建立的比賽：防止沒有受到邀請的玩家加入。它不是很強的保護，由於沒有加密。
+This lobby asks for a code of 6 letters and numbers. Its host knows it.	此比賽需要 6 位字母和數字的口令。建立者知道它。
+A code has 6 letters and numbers, without 0, 1, I, L and O.	口令有 6 位字母和數字，不含 0、1、I、L、O。
+Asking...	正在連線...
+That is not the code of this lobby. Try again.	這不是此比賽的口令。請重試。
+Too many wrong codes. Wait a little and try again.	錯誤的口令太多。請稍等後重試。
+The match is full.	比賽已滿。
+The match does not answer. It may be over.	比賽沒有回應，可能已經結束。
+The match there is of another version of the game.	那裡的比賽是遊戲的其他版本。
+No match answers there. Is it open? Does the firewall there let the game through?	那裡沒有比賽回應。比賽開啟了嗎？那裡的防火墻讓遊戲通過嗎？
+You are the host now. The code stays the same.	現在由你主持。口令不變。
+Give it to the players you want in the match.	把它告訴你想邀請的玩家。
+Could not join	加入不成功
+Most downloaded	下載最多
+downloads	次下載
+download	次下載
+Up and down: another boat.  Sides: category.  LB and RB: a page.	上下：切換船隻。左右：類別。LB 和 RB：翻頁。
+Up and down: another boat.  LB and RB: a page.	上下：切換船隻。LB 和 RB：翻頁。
+Speed	速度
+Air	空中
+Nitro	氮氣
+In use	使用中
+To review	待檢查
+Other version	其他版本
+New version	新版本
+Can come back	可恢復
+With a problem	有問題
+ORDER	排序
+SEARCH	搜尋
+INSTALL	安裝
+LOOK AGAIN	重新查找
+DOWNLOAD AGAIN	重新下載
+DELETE ALL	全部刪除
+USE THIS	使用此項
+new	個新塗裝
+for another boat	個屬於其他船隻
+for other boats	個屬於其他船隻
+of a boat to be installed	個屬於未安裝的船隻
+of boats to be installed	個屬於未安裝的船隻
+was already here	個已存在
+were already here	個已存在
+refused	個被拒絕
+The model of this boat could not be opened to write on it.	無法開啟此船的模型來寫字。
+is already on the hull.\nTo move or resize it: Stickers, Move it.	已在船體上。\n要移動或調整大小：貼紙 > 移動。
+No flat side was found on this hull for the name.\nUse Stickers, Write to put the words where you like.	此船體上沒有可寫名稱的平整側面。\n請用“貼紙 > 文字”放到您喜歡的位置。
+written on both sides of the hull and saved.	已寫在船體兩側並儲存。
+written on one side of the hull and saved.	已寫在船體一側並儲存。
+To move it: Stickers, Move it.	要移動：貼紙 > 移動。
+Turns the boat 90 degrees at a time, if the bow is wrong.	船頭方向不對時，每次旋轉 90 度。
+The size of the whole boat. The boats of the game have about 7 metres.	整條船的大小。遊戲中的船約 7 米長。
+Raises or lowers the hull. The blue sheet is the water.	升高或降低船體。藍色平面是水面。
+Changes collisions and how it cuts the water. Strength and points stay.	改變碰撞和破水方式。性能和點數不變。
+Opens the parts of the turbo little by little, to check the nozzles.	逐步開啟加速部件，以檢查噴口。
+Confirmed: no flame. The boost keeps working.	已確認：無火焰。加速仍然有效。
+The picked nozzle is yellow in the picture.	選中的噴口在圖中為黃色。
+Sideways	橫向
+Moves the nozzle to the left or the right of the boat.	向船的左側或右側移動噴口。
+Forward	前後
+Moves the nozzle towards the bow or the stern.	向船頭或船尾移動噴口。
+Raises or lowers the nozzle.	升高或降低噴口。
+Points the flame to a side.	將火焰轉向一側。
+Points the flame up or down.	將火焰轉向上方或下方。
+The width of the flame.	火焰的寬度。
+The part that carries the nozzle as it moves. The hull does not move.	帶動噴口移動的部件。船體不動。
+-  official	-  官方
+Rated	評分
+of 5	/ 5
+vote	票
+votes	票
+The ZIP brings more than one model: see each one and choose.	ZIP 中有多個模型：請逐個檢視並選擇。
+Make it a boat apart	設為獨立船隻
+It stops being a version of another boat and has its own garage again.	不再是其他船隻的版本，重新擁有自己的車庫。
+New version of...	作為新版本替換...
+Says which boat this model replaces, to keep its garage.	指定此模型替換哪條船，以保留其車庫。
+Use as a new version	用作新版本
+Use this version	使用此版本
+This boat has more than one file in the folder; this one is used.	資料夾中有此船的多個檔案；當前使用這個。
+Makes the boat with the model in the picture.	用圖中的模型製作船隻。
+Sticks: turn.  RT and LT: closer and away.	搖桿：旋轉。RT 和 LT：拉近和拉遠。
+Name, author or hull. Empty shows them all.	名稱、作者或船體。留空則顯示全部。
+The game looks in Downloads, on the desktop and beside the game.	遊戲會在下載資料夾、桌面和遊戲目錄中查找。
+It is in:	位於：
+The file stays where it is. It is checked before it goes in the game.	檔案保留在原處。加入遊戲前會先檢查。
+Checks the whole file and makes the boat or the paint ready.	檢查整個檔案並準備好船隻或塗裝。
+Use it after you download or copy a file.	下載或複製檔案後使用。
+No boat removed	沒有已移除的船隻
+It can be downloaded again.	可以重新下載。
+Looking on the site...	正在網站上查找...
+Not on the site now. To bring it back, install its ZIP.	目前不在網站上。要恢復，請安裝其 ZIP。
+The boat comes back with the paint and the upgrades it had.	船隻會帶著原有的塗裝和升級恢復。
+Paint received	收到塗裝
+Boat:	船隻：
+picture did not come along and stays empty.	張圖片未隨附，將留空。
+You do not have this boat yet. The paint is kept and shows up once it is installed.	您還沒有這條船。塗裝會被儲存，安裝後即可顯示。
+Keep as a new one	另存為新塗裝
+It goes to My paints, in the garage of the boat.	存入該船車庫的“我的塗裝”。
+Replace mine	替換我的
+You already have a paint with this name on this boat.	此船已有同名塗裝。
+Replace your paint	是否替換您的塗裝
+with this one?	？
+See the boat on the site	在網站上檢視船隻
+Keeps the paint and shows its boat to install.	儲存塗裝並顯示要安裝的船隻。
+Opening the boat...	正在開啟船隻...
+Left stick: aim. A: puts the nozzle. B: gives up.	左搖桿：瞄準。A：放置噴口。B：取消。
+Right stick: turn. RT and LT: closer and away. X: turbo.	右搖桿：旋轉。RT 和 LT：拉近和拉遠。X：加速。
+Where the flame of the turbo comes out: move, add, mirror and delete.	加速火焰的噴出位置：移動、新增、鏡像和刪除。
+Everything goes back to what the game detected. Undo brings it back.	全部恢復為遊戲檢測的結果。可復原。
+Keeps the corrections and makes the boat again.	儲存修正並重新製作船隻。
+Aim at the nozzle with the left stick and press A.	用左搖桿瞄準噴口並按 A。
+Makes one like it on the other side of the boat.	在船的另一側生成相同的噴口。
+Takes the picked nozzle off. Undo brings it back.	移除選中的噴口。可復原。
+Takes them all off. The boost keeps working.	全部移除。加速仍然有效。
+This boat has no such page.	此船沒有該頁面。
+The browser could not be opened. The address is:	無法開啟瀏覽器。地址：
+Desktop	桌面
+Folder of the game	遊戲資料夾
+Wait for this to end:	請等待完成：
+The address of the site is turned off in the options.	網站地址已在選項中關閉。
+There is no other mod boat, installed or removed.	沒有其他已安裝或已移除的模組船隻。
+This boat is not on the site now. If you have its ZIP, use Install a ZIP.	此船目前不在網站上。如果您有它的 ZIP，請使用“安裝 ZIP”。
+No connection to the site now. Leave Mods and come in again to retry.	目前無法連線網站。請退出 Mods 後重新進入再試。
+was kept. Use it in the garage of the boat, in My paints.	已儲存。可在該船車庫的“我的塗裝”中使用。
+The limit is 8 nozzles.	最多 8 個噴口。
+Pick a nozzle in the first line.	請在第一行選擇噴口。
+The boat could not be opened.	無法開啟船隻。
+The aim was not over the boat.	準星未對準船隻。
+V-Sync	垂直同步
+Achievement options	成就選項
+Notices, sound and prizes of the achievements.	成就的通知、聲音和獎勵。
+Notices and sound of the achievements.	成就的通知和聲音。
+Does not fit the free memory of this GPU. The most now is	超出顯示卡可用視訊記憶體。目前最大為
+Those larger than the screen are drawn again at that size, not stretched.	大於螢幕的尺寸會重新算繪，而不是拉伸。
+Left stick or WASD: move	左搖桿或 WASD：移動
+Right stick or mouse drag: look	右搖桿或拖動滑鼠：環視
+RT and LT, or E and Q: up and down	RT 和 LT，或 E 和 Q：上升和下降
+RB and LB, or C and Z: tilt. Shift: faster	RB 和 LB，或 C 和 Z：傾斜。Shift：加快
+The last picture is still being kept.	上一張照片仍在儲存。
+Pictures need the native Vulkan renderer.	拍照需要原生 Vulkan 算繪器。
+Not enough free memory for that size. Changed to:	可用記憶體不足以使用該尺寸。已改為：
+The picture could not be taken. Try again.	無法拍照。請重試。
+Kept in FOTOS:	已儲存到 FOTOS：
+It could not be written. Check the free space on the disk.	無法寫入。請檢查磁碟可用空間。
+Futuristic	未來
+Anime	動漫
+Pirate	海盜
+Racing	競速
+Military	軍事
+Classic	經典
+Animals	動物
+Horror	恐怖
+Movies and games	電影與遊戲
+Other	其他
+Deep V	深 V 型
+Catamaran	雙體船
+Flat bottom	平底
+Common	普通
+Epic	史詩
+Legendary	傳說
+skins	個塗裝
+, free	，免費
+to	至
+credits each	點數/個
+Downloading	正在下載
+Checking	正在檢查
+is ready. Restart the game to race with it.	已就緒。重啟遊戲後即可駕駛。
+Preparing	正在準備
+Checking the boats...	正在檢查船隻...
+The hull changed since this paint:	船體在此塗裝之後已更改：
+stickers moved,	張貼紙已移動，
+without a place.	張無處放置。
+Pictures that did not come:	缺少的圖片：
+Made on another skin.	基於其他塗裝製作。
+Space	空格
+Enter	Enter
+Backspace	Backspace
+Left arrow	左箭頭
+Right arrow	右箭頭
+Up arrow	上箭頭
+Down arrow	下箭頭
+The ZIP is damaged or incomplete. Download or copy it again.	ZIP 已損壞或不完整。請重新下載或複製。
+The ZIP is too large (at most 256 MB and 512 files).	ZIP 過大（最多 256 MB 和 512 個檔案）。
+The ZIP has paths that leave its own folder. Refused for safety.	ZIP 中有超出自身資料夾的路徑。出於安全已拒絕。
+The ZIP has links instead of files. Refused for safety.	ZIP 中是連結而不是檔案。出於安全已拒絕。
+The ZIP has the same file twice.	ZIP 中有重複的檔案。
+The ZIP has programs or scripts. Boat mods carry only a model and pictures.	ZIP 中有程式或腳本。船隻模組只能包含模型和圖片。
+The paint file is too large or could not be read.	塗裝檔案過大或無法讀取。
+The paint file is damaged or has something that does not belong in a paint. Nothing was changed.	塗裝檔案已損壞或含有不屬於塗裝的內容。未作任何更改。
+Paints only work in Reworked mode. Change the mode in the launcher and drop the file again.	塗裝僅在 Reworked 模式下可用。請在啟動器中切換模式後重新拖入檔案。
+You already have this paint.	您已有此塗裝。
+There is no .glb model in the ZIP.	ZIP 中沒有 .glb 模型。
+The ZIP only has a .blend file. In Blender, export it as binary glTF (.glb) and put it in the ZIP.	ZIP 中只有 .blend 檔案。請在 Blender 中匯出為二進位 glTF (.glb) 並放入 ZIP。
+The ZIP has more than one model. Choose which one to use.	ZIP 中有多個模型。請選擇要使用的模型。
+The ZIP has more than one mod.json. Each ZIP carries one boat.	ZIP 中有多個 mod.json。每個 ZIP 只能包含一條船。
+mod.json could not be read.	無法讀取 mod.json。
+This mod was made for a newer version of the game.	此模組適用於更新版本的遊戲。
+The model named in mod.json is not in the ZIP.	mod.json 中指定的模型不在 ZIP 中。
+The boat's id in mod.json is not valid.	mod.json 中的船隻代碼無效。
+mod.json gives a direction the game does not know.	mod.json 中的方向無法識別。
+The boat is too small or too large. Its length has to be between 2.5 and 20 metres.	船隻過小或過大。長度須在 2.5 至 20 米之間。
+The model has no volume.	模型沒有體積。
+The ZIP is of another boat or another version. Nothing was replaced.	ZIP 屬於其他船隻或版本。未替換任何內容。
+The model asked for too much memory and could not be analysed.	模型佔用記憶體過多，無法分析。
+The model has too many moving parts (at most 55).	模型的活動部件過多（最多 55 個）。
+The hull for collisions and water could not be made.	無法生成用於碰撞和水面的船體。
+The model has too many parts for the paint sheet.	模型部件過多，塗裝圖無法容納。
+The model has too much detail and could not be reduced.	模型細節過多，無法簡化。
+The game files could not be read.	無法讀取遊戲檔案。
+Prepare the game first, in Settings > Game and DLC.	請先準備遊戲：設定 > 遊戲和 DLC。
+Another mod already uses this boat's id.	其他模組已使用此船的代碼。
+The MODS folder beside the game could not be created.	無法在遊戲旁建立 MODS 資料夾。
+The MODS folder or the settings folder cannot be written. Move the game to a folder of yours, such as Documents.	無法寫入 MODS 或設定資料夾。請將遊戲移到您自己的資料夾，例如“文檔”。
+There is not enough free disk space for this boat.	磁碟可用空間不足以安裝此船。
+The download did not finish. Check the connection and try again.	下載未完成。請檢查網路後重試。
+The downloaded file is not the size the site says. Nothing was installed.	下載的檔案大小與網站標注不符。未安裝任何內容。
+The downloaded file is not the one published on the site. Nothing was installed.	下載的檔案與網站發佈的不一致。未安裝任何內容。
+The site did not give all that is needed to install this boat safely.	網站未提供安全安裝此船所需的全部資訊。
+The .glb model is damaged.	.glb 模型已損壞。
+The .glb model is empty.	.glb 模型為空。
+The model is too heavy.	模型過於復雜。
+The model needs files from outside. Export everything inside a single .glb.	模型依賴外部檔案。請全部匯出到一個 .glb 中。
+The model uses compression (Draco or Meshopt). Export it without compression.	模型使用了壓縮（Draco 或 Meshopt）。請不壓縮匯出。
+A texture of the model could not be read. Use PNG or JPEG.	無法讀取模型的貼圖。請使用 PNG 或 JPEG。
+The model uses a deforming skeleton. Animate the parts as separate objects.	模型使用了變形骨骼。請將部件作為獨立物件製作動畫。
+The model uses a kind of mesh the game does not read. Export it as triangles.	模型使用了遊戲無法讀取的網格。請匯出為三角形。
+The model's animation is damaged.	模型動畫已損壞。
+No turbo nozzle found. The boost works, but without the flame at the nozzle.	未找到加速噴口。加速有效，但沒有噴口火焰。
+The nozzles were guessed from the shape of the boat. Check that they are right.	噴口是根據船形推測的。請檢查是否正確。
+The package names a nozzle the model does not have	包中指定的噴口在模型中不存在
+Nozzle with something in front of it, turned off	噴口前有遮擋，已關閉
+Nozzle mark away from the metal, turned off	噴口標記遠離船身，已關閉
+The mark of the wake is not a nozzle, turned off	尾流標記不是噴口，已關閉
+A nozzle mark of the package was wrong. The place was corrected from the shape of the boat.	包中的噴口標記有誤。已根據船形修正位置。
+Nozzle that does not point astern, turned off	噴口未朝向船尾，已關閉
+The pieces of each skin could not be told apart. Whoever made the mod has to correct the model.	無法區分各塗裝的部件。需要模組作者修正模型。
+The skins of this boat were made for a newer version of the game. Only the first is shown.	此船的塗裝適用於更新版本的遊戲。僅顯示第一個。
+The list of skins of the model does not match its paints. Only the first is shown.	模型的塗裝清單與實際不符。僅顯示第一個。
+Two skins of the model have the same code, or one is missing. Only the first is shown.	兩個塗裝代碼相同，或缺少代碼。僅顯示第一個。
+A skin of the model has an unknown rarity. Only the first is shown.	有塗裝的稀有度未知。僅顯示第一個。
+A turbo animation of a skin is missing, or two have the same name. Only the first is shown.	缺少某塗裝的加速動畫，或有兩個同名。僅顯示第一個。
+The size was guessed. Check that it is right.	尺寸是推測的。請檢查是否正確。
+The parts that take paint were chosen by the area of each material.	可塗裝部件是按各材質面積選定的。
+Open as it is	照常開啟
+Use safe video	使用安全畫面
+The game could not open the last few times. Safe video uses 720p in a window, without effects. Saves and other options stay the same.	遊戲最近幾次未能開啟。安全畫面使用720p視窗，無特效。存檔和其他選項不變。
+no save yet	尚無存檔
+Autopilot	自動駕駛
+On: it races the tracks left. L3 + R3 turns it off.	已開啟：將跑完剩餘賽道。L3 + R3關閉。
+On: it drives, you choose the tracks. L3 + R3 turns it off.	已開啟：它負責駕駛，賽道由你選擇。L3 + R3關閉。
+Off.	已關閉。
+Done: the end of the list.	完成：清單已結束。
+Enter a list of tracks or a race and press L3 + R3.	進入賽道清單或比賽，然後按L3 + R3。
+%d on screen (%d generated)	螢幕%d(生成%d)
+Frame generation is not running	影格生成未執行
+worst frame %.1f ms	最差影格 %.1f 毫秒
+Footer	頁腳
+Flames	火焰
+Blue flames	藍色火焰
+Green flames	綠色火焰
+Purple flames	紫色火焰
+Long flames	長火焰
+Blue lightning	藍色閃電
+Purple lightning	紫色閃電
+Golden lightning	金色閃電
+Water splash	水花
+Lava splash	熔岩飛濺
+Ink	墨跡
+Smoke	煙霧
+Claws	爪痕
+Shark mouth	鯊魚嘴
+Beast eye	獸眼
+Tribal blade	部落之刃
+Twin tribal	雙部落紋
+Tribal wave	部落波浪
+Maori sun	毛利太陽
+Wing	翅膀
+Waves	波浪
+Scales	鱗片
+Skull	骷髏
+Compass rose	羅盤玫瑰
+Anchor	船錨
+Trident	三叉戟
+Shark	鯊魚
+Star	星星
+Bolt	閃電
+Stripes	條紋
+Checkers	棋盤格
+Chevrons	V形紋
+Crown	皇冠
+Brazil	巴西
+Portugal	葡萄牙
+Argentina	阿根廷
+Uruguay	烏拉圭
+Paraguay	巴拉圭
+Chile	智利
+Colombia	哥倫比亞
+Peru	秘魯
+United States	美國
+Canada	加拿大
+Jamaica	牙買加
+United Kingdom	英國
+Ireland	愛爾蘭
+France	法國
+Spain	西班牙
+Italy	意大利
+Germany	德國
+Netherlands	荷蘭
+Belgium	比利時
+Switzerland	瑞士
+Austria	奧地利
+Sweden	瑞典
+Norway	挪威
+Denmark	丹麥
+Finland	芬蘭
+Poland	波蘭
+Czechia	捷克
+Ukraine	烏克蘭
+Greece	希臘
+Turkey	土耳其
+Japan	日本
+South Korea	韓國
+China	中國
+India	印度
+Australia	澳大利亞
+South Africa	南非
+Nigeria	尼日利亞
+Cape Verde	佛得角
+Israel	以色列
+Russia	俄羅斯
+Action	操作
+Key	按鍵
+Alternative	備用鍵
+Press a key...	請按一個鍵...
+Restore defaults	恢復預設
+Blue keys have an action. Click one to change it.	藍色按鍵已分配操作。點選即可更改。
+press the new key or pick it on the drawing. Esc cancels.	按下新按鍵或在圖上選擇。Esc取消。
+Correct the boat	修正船隻
+error	錯誤
+check	請檢查
+Install ZIP...	安裝ZIP...
+Get ready boats in the Discover tab or drag a ZIP onto this window.	在“發現”分頁獲取現成船隻，或將ZIP拖到此視窗。
+See the boats of the site	檢視網站上的船隻
+Open MODS folder	開啟MODS資料夾
+Send a boat	上傳船隻
+You can also drag the ZIP of a boat or a paint onto this window or copy it to the MODS folder.	也可以把船隻或塗裝的ZIP拖到此視窗，或複製到MODS資料夾。
+Paint, upgrades and settings are still kept. The ZIP was deleted.	塗裝、升級和設定仍保留。ZIP已刪除。
+Delete all...	全部刪除...
+Delete all	全部刪除
+Paint, upgrades, settings and statistics do not come back, nor the credits spent on it.	塗裝、升級、設定、統計以及花費的積分都無法恢復。
+Keep	保留
+No connection to the site. This is the last whole list; to install, try again online.	無法連線網站。這是上次的完整清單；要安裝請聯網後重試。
+The site sent only part of the list. The missing boats can be seen but not installed now.	網站只發送了部分清單。缺少的船隻可以檢視，但暫時無法安裝。
+The best rated come first. Each boat has 60 days to get 10 ratings and stay on the site.	評分最高的排在前面。每艘船有60天時間獲得10個評分才能留在網站上。
+The most downloaded come first. Each boat has 60 days to get 10 ratings and stay on the site.	下載最多的排在前面。每艘船有60天時間獲得10個評分才能留在網站上。
+No boat with this filter.	沒有符合篩選條件的船隻。
+Drag to turn, use the wheel to come closer. Correct only what is wrong.	拖動旋轉，滾輪縮放。只修正錯誤之處。
+Leave without saving	不儲存並離開
+Unlink account	解除帳號關聯
+Link account to rate	關聯帳號以評分
+Search by name, author or hull	按名稱、作者或船體搜尋
+All categories	所有類別
+Best rated first	評分最高優先
+Account of the site:	網站帳號：
+Cancel	取消
+is ready. It is in the boat selection of the game.	已就緒，可在遊戲的船隻選擇中找到。
+Review the thrusters. The boat works; check the nozzles in Set up.	請檢查推進器。船隻可用；請在“設定”中核對噴口。
+Choose the model...	選擇模型...
+It is a new version of...	這是新版本，屬於...
+Set up	設定
+Previous version	上一版本
+Remove...	移除...
+rated	評分
+Low rating: it leaves the site unless it improves,	評分過低：若不提高將下架，
+Approved so far,	目前通過，
+Being rated:	評分中：
+ratings,	個評分，
+last day	最後一天
+days left	天剩餘
+This boat is yours. The stars come from the other players.	這是你的船。星級由其他玩家評定。
+star	星
+stars	星
+Remove rating	取消評分
+Give your rating	給出評分
+The code expired. Ask for another one.	代碼已過期。請重新獲取。
+The site did not take that rating. You cannot rate your own boat, and the boat has to be online.	網站未接受該評分。不能給自己的船評分，且船隻必須線上。
+The link to the account of the site ended. Link it again to rate.	與網站帳號的關聯已失效。請重新關聯以評分。
+No connection to the site. The rating was not sent.	無法連線網站。評分未發送。
+Your boat left the site:	你的船已下架：
+rating	個評分
+ratings	個評分
+The rating was too low: average	評分過低：平均
+of 5 in	/ 5，共
+It got	獲得了
+in 60 days and needed 10. You can publish it again.	(60天內),需要10個。你可以重新發佈。
+Got it	知道了
+Link to the account of the site	關聯網站帳號
+So that each player votes only once, the stars are kept in your account of the site. You do this only once.	為保證每位玩家只投一次票，星級儲存在你的網站帳號中。只需操作一次。
+Click Open the site and confirm this code. To use your phone, open	點選“開啟網站”並確認此代碼。若用手機，請開啟
+and tap Ligar o launcher.	並點按“關聯啟動器”。
+Waiting for the confirmation... This window closes by itself.	等待確認...此視窗會自動關閉。
+Open the site	開啟網站
+No connection to the site.	無法連線網站。
+Try again	重試
+Asking the site for a code...	正在向網站獲取代碼...
+Remove boat	移除船隻
+will be deleted from the MODS folder.	將從MODS資料夾中刪除。
+Deletes the ZIP. Paint, upgrades, settings and statistics are kept for when it comes back.	刪除ZIP。塗裝、升級、設定和統計會保留，以便日後恢復。
+Deletes all of the boat, with no way back: ZIP, paint, upgrades, settings and statistics. The credits spent on it do not come back.	徹底刪除且無法恢復：ZIP、塗裝、升級、設定和統計。花費的積分不會退還。
+Use this one	使用此項
+Close	關閉
+A new version of which boat?	這是哪艘船的新版本？
+This model brings no identification. Choose the boat it replaces: name, paint, upgrades and points go to it.	此模型沒有標識。請選擇它要替換的船隻：名稱、塗裝、升級和點數將轉移給它。
+(removed)	(已移除)
+picture of the author did not come along; that sticker stays empty.	張作者圖片未附帶；該貼紙保持空白。
+You do not have this boat yet. The paint is kept and shows up once it is installed; it does not unlock the boat.	你還沒有這艘船。塗裝已保留，安裝後會顯示；它不會解鎖船隻。
+Yes, replace	是，替換
+Stop turbo	停止渦輪
+Try the turbo	試用渦輪
+Turbo opening: %.0f%%	渦輪開度：%.0f%%
+Detected:	檢測到：
+triangles	個三角形
+Turn 90°	旋轉90°
+The hull changes collisions and how it cuts the water. The blue sheet is the surface. Strength, price and points do not change here.	船體會改變碰撞和破水方式。藍色平面是水面。力量、價格和點數不在此改變。
+Confirmed: no flame at a nozzle. The boost keeps working.	已確認：噴口無火焰。加速仍可使用。
+Nozzles corrected by you.	噴口已由你修正。
+Nozzles found. Choose one to correct.	已找到噴口。選擇一個進行修正。
+Click the nozzle...	點選噴口...
+Confirm no flame	確認無火焰
+Click the centre of the nozzle in the picture. The flame goes astern and follows the part.	點選圖中噴口的中心。火焰向後噴出並跟隨部件。
+Hull (does not move)	船體（不動）
+Controls	控制
+Opening the profile...	正在開啟檔案...
+The boats of the game could not be read.	無法讀取遊戲的船隻。
+Boats	船隻
+Maps and boats	地圖和船隻
+History	歷史
+Players	玩家
+Save changes	儲存更改
+Discard	放棄
+Undo edit	復原編輯
+The last edit was undone.	已復原上次編輯。
+It could not be undone. Nothing changed.	無法復原。沒有任何更改。
+Puts the profile back as it was before the last saved edit. Until the next race.	將檔案恢復到上次儲存編輯之前。下一場比賽前有效。
+Insane	瘋狂
+Expert	專家
+Pro	職業
+Novice	新手
+The game is open: this is view only. Close the game to change something.	遊戲正在執行：僅供檢視。關閉遊戲後方可更改。
+The balance and the upgrades show up here once the game has been opened in Reworked.	在Reworked模式下開啟過遊戲後，餘額和升級會顯示在這裡。
+Credits	積分
+Last difficulty	上次難度
+missing	缺失
+This boat is not installed. Paint, upgrades and history are still kept.	此船未安裝。塗裝、升級和歷史仍保留。
+Painting...	正在塗裝...
+< Turn	< 旋轉
+Turn >	旋轉 >
+It is the boat of the last race.	這是上一場比賽的船。
+Look	外觀
+Blue: what the boat has. Green: what you are adding. Orange: what you are taking.	藍色：船隻已有。綠色：正在增加。橙色：正在減少。
+Free points (all boats)	可用點數（所有船隻）
+All to the top	全部拉滿
+Factory	出廠
+As in the save	與存檔相同
+This neither spends nor gives back credits. It is noted as an adjustment of the editor.	這不會花費或退還積分，會記錄為編輯器調整。
+Install the boat to change its look.	安裝該船後才能更改外觀。
+Name of the boat	船隻名稱
+Unlock this skin	解鎖此皮膚
+Unchecked, it costs %d credits in the game.	不勾選時，在遊戲中需花費%d積分。
+Unchecked, it depends on the challenge of the game.	不勾選時，取決於遊戲中的挑戰。
+Use in the next race	下一場比賽使用
+Colours and stickers	顏色和貼紙
+Detail	細節
+Plain hull, without the drawings of the skin	純色船體，不含皮膚圖案
+Stickers:	貼紙：
+visible %d%%	可見%d%%
+Factory paint	出廠塗裝
+This skin already has 2 paints of yours. Pick one of them to change it.	此皮膚已有2個你的塗裝。選擇其中一個進行更改。
+Name on the list of skins	皮膚清單中的名稱
+New stickers are placed in the garage of the game.	新貼紙需在遊戲車庫中放置。
+None kept	沒有儲存的塗裝
+Pick a kept one...	選擇已儲存的...
+Save as...	另存為...
+Export...	匯出...
+Keep the paint	儲存塗裝
+Name of the paint	塗裝名稱
+The paint could not be kept.	無法儲存塗裝。
+Send my pictures along (only if I may share them)	附帶我的圖片（僅限可分享的）
+Send the name I gave the boat	附帶我給船隻起的名字
+Make the ZIP	生成ZIP
+Maps and events	地圖和賽事
+Championships	錦標賽
+(free)	(免費)
+Checking or unchecking here neither buys nor gives credits back. Free items stay open, so there is always a boat and a map to play.	在此勾選或取消既不購買也不退還積分。免費專案保持開放，始終有船和地圖可玩。
+Nothing has happened in this profile yet.	此檔案暫無記錄。
+Race prize	比賽獎金
+Purchase	購買
+Free point	可用點數
+Achievement prize	成就獎金
+Editor: balance	編輯器：餘額
+Editor: given	編輯器：給予
+Editor: taken	編輯器：收回
+Upgrade points	升級點數
+Save read	已讀取存檔
+Credits:	積分：
+given	已給予
+locked	已鎖定
+Difficulty:	難度：
+Next race:	下一場比賽：
+: name or paint	:名稱或塗裝
+and	以及
+more	項
+Changes the progress	會更改進度
+Changes only looks and choices	僅更改外觀和選擇
+A copy of everything is kept first. It can be undone until the next race.	會先保留完整備份。下一場比賽前可復原。
+Changes saved. The state before was kept.	更改已儲存。之前的狀態已保留。
+The profile changed while you were editing. It was read again; nothing was written.	編輯期間檔案發生了變化。已重新讀取；未寫入任何內容。
+The backup could not be made. Nothing changed.	無法建立備份。沒有任何更改。
+It could not be written. The profile is back as it was.	無法寫入。檔案已恢復原狀。
+The update did not work. The previous version is back and nothing was lost.	更新失敗。已恢復上一版本，沒有遺失任何內容。
+First time in Reworked	首次使用Reworked
+Reworked has a save of its own and starts from zero: boats, tracks and upgrades are bought with the credits won in it.	Reworked有獨立存檔，從零開始：船隻、賽道和升級都用其中贏得的積分購買。
+The save of Original does not change. You can switch modes whenever you like.	Original的存檔不變。可隨時切換模式。
+Start	開始
+Reworked is ready, starting from zero.	Reworked已就緒，從零開始。
+credits	積分
+· no progress yet	· 暫無進度
+Select a folder with the game and update already prepared. For original packages, use the Game/DLC/Update steps.	請選擇已準備好遊戲和更新的資料夾。原始安裝檔請使用“遊戲/DLC/更新”步驟。
+Game folder registered, no files copied:	已登記遊戲資料夾，未複製檔案：
+Diagnostics saved to:	診斷已儲存到：
+Saves backup created in:	存檔備份已建立於：
+Saves imported. The previous saves were kept in save_backups.	已匯入存檔。之前的存檔保留在save_backups中。
+Progress brought from the other mode. What you had here was copied to the backup folder first.	已從另一模式匯入進度。這裡原有的內容已先複製到備份資料夾。
+Shortcut created. Open Steam: the game starts directly, skipping the launcher.	捷徑已建立。開啟Steam：遊戲將跳過啟動器直接啟動。
+Shader cache cleared:	著色器快取已清除：
+files. It will be rebuilt in the next race; saves kept.	個檔案。下一場比賽會重建；存檔已保留。
+Xenia save imported. The previous save was kept in save_backups.	已匯入Xenia存檔。之前的存檔保留在save_backups中。
+DLC installed. It shows up in the game the next time it starts.	DLC已安裝。下次啟動遊戲時生效。
+The data is already in that folder.	資料已在該資料夾中。
+Copying the data folder... please wait.	正在複製資料資料夾...請稍候。
+Folder changed. The data already there will be used; the previous folder was not changed.	資料夾已更改。將使用那裡已有的資料；原資料夾未改動。
+Folder changed:	資料夾已更改：
+files copied. The previous folder was kept as a backup.	個檔案已複製。原資料夾保留作備份。
+What was at the destination became user_data-anterior.	目標位置原有內容已改名為user_data-anterior。
+Remove the DLC?	移除DLC？
+The extra tracks and boats leave the game (%d MB). Your saves stay the same. The files go to the dlc_removida folder, inside user_data, and you can restore them later.	額外的賽道和船隻將從遊戲中移除（%d MB）。存檔不變。檔案會移到user_data內的dlc_removida資料夾，以後可恢復。
+DLC removed. To bring it back, use Restore removed DLC.	DLC已移除。要恢復請使用“恢復已移除的DLC”。
+The chosen folder already has data	所選資料夾已有資料
+There is already a user_data folder with files there. What do you want to do? Nothing will be deleted.	那裡已有包含檔案的user_data資料夾。你想怎么做？不會刪除任何內容。
+Bring my current data	帶入我當前的資料
+Use the data there	使用那裡的資料
+Bring: what is there becomes a copy (user_data-anterior-...). Use: your current data stays where it is.	帶入：那裡的內容變為備份（user_data-anterior-...）。使用：你當前的資料留在原處。
+Safe video in use: 720p in a window, without effects. Change it in Graphics whenever you like.	正在使用安全畫面:720p視窗，無特效。可隨時在“圖形”中更改。
+The video options from the last time the game worked are back.	已恢復上次正常執行時的畫面選項。
+Updated to version	已更新到版本
+Not now	以後再說
+Version %s is available (%.0f MB). You have %s.	新版本%s可用（%.0f MB）。當前版本%s。
+Saves, game, textures and options stay the same. If the new version does not open, the current one comes back by itself.	存檔、遊戲、材質和選項不變。如果新版本無法開啟，會自動恢復當前版本。
+Downloading...	正在下載...
+Checking the files...	正在檢查檔案...
+Ready. The launcher will close and open in the new version.	已就緒。啟動器將關閉並以新版本開啟。
+Nothing was changed.	沒有任何更改。
+You already have the latest version.	已是最新版本。
+Updates	更新
+Installed version:	已安裝版本：
+Look when the launcher opens	啟動器開啟時檢查
+Look for an update	檢查更新
+Go back to version	恢復到版本
+Open the versions page	開啟版本頁面
+Could not open the browser.	無法開啟瀏覽器。
+This copy does not update itself.	此副本不會自動更新。
+Back to the video that worked	恢復正常的畫面設定
+The game did not close properly	遊戲未正常關閉
+Last time it did not get to open. If the video was the cause, choose an option below.	上次未能開啟。如果是畫面原因，請選擇下面的選項。
+Last time it stopped midway. If the screen went black or froze, choose an option below.	上次中途停止。如果黑屏或卡死，請選擇下面的選項。
+Saves and other options stay the same.	存檔和其他選項不變。
+Continue without changes	不更改並繼續
+Home	主頁
+Save editor	存檔編輯器
+Achievements	成就
+Settings	設定
+PLAY	開始遊戲
+What's new	更新內容
+Display and image	顯示和影像
+Frames and profile	影格和配置
+to update	待更新
+Discover	發現
+General	常規
+Saves and data	存檔和資料
+Game and DLC	遊戲和DLC
+Prepare the game	準備遊戲
+The game is running. Close it before continuing.	遊戲正在執行。請先關閉再繼續。
+detecting the GPU...	正在檢測GPU...
+READY TO PLAY	可以開始
+Back to Home	返回主頁
+Prepare the game files to enable Play.	準備好遊戲檔案後才能開始遊戲。
+Game and title update	遊戲和更新
+Ready to play (title update 0.0.2.1)	可以開始（更新0.0.2.1）
+Change game folder...	更改遊戲資料夾...
+Manage installation	管理安裝
+Additional content (DLC)	附加內容（DLC）
+Installed: extra tracks and boats active.	已安裝：額外賽道和船隻已啟用。
+Remove DLC...	移除DLC...
+Optional: LIVE/CON/PIRS package or a folder with Pack01.apf. The chosen files are only read.	可選：LIVE/CON/PIRS包或含Pack01.apf的資料夾。只會讀取所選檔案。
+Install DLC (file)...	安裝DLC(檔案)...
+Folder...	資料夾...
+Restore removed DLC	恢復已移除的DLC
+DLC restored. It shows up in the game the next time it starts.	DLC已恢復。下次啟動遊戲時生效。
+Checking...	正在檢查...
+Can be used.	可以使用。
+Replace the file marked in orange.	請更換標為橙色的檔案。
+The game is still missing.	還缺少遊戲。
+The title update is still missing.	還缺少更新。
+Choose above what to install or replace.	請在上方選擇要安裝或替換的內容。
+Prepare the files	準備檔案
+Use your copy of the game. The chosen files are only read; the prepared version goes to a separate folder.	請使用你自己的遊戲副本。只會讀取所選檔案；準備好的版本放在單獨的資料夾。
+Use an already prepared game folder...	使用已準備好的遊戲資料夾...
+Use the game found nearby	使用附近找到的遊戲
+The previous preparation did not finish. The files you had chosen are below: check them and click Prepare files.	上次準備未完成。之前選擇的檔案在下方：請檢查後點選“準備檔案”。
+You can skip this for now: the other tabs already work without the game.	可以暫時跳過：其他分頁無需遊戲也能使用。
+1. Game	1. 遊戲
+3. Title update	3. 更新
+Folder with default.xex and Base.apf, Xbox 360 ISO or original package.	含default.xex和Base.apf的資料夾、Xbox 360 ISO或原始包。
+LIVE/CON/PIRS package, even without an extension, or a folder with Pack01.apf. Optional.	LIVE/CON/PIRS包（可無擴展名）或含Pack01.apf的資料夾。可選。
+UPDATE file, default.xexp or extracted folder. This build uses title update 0.0.2.1.	UPDATE檔案、default.xexp或解壓資料夾。本版本使用更新0.0.2.1。
+installed	已安裝
+optional	可選
+required	必需
+Folder	資料夾
+Prepare files	準備檔案
+Game folder registered. Saves stay next to the game (you can change it in Saves and logs).	已登記遊戲資料夾。存檔儲存在遊戲旁（可在“存檔和資料”中更改）。
+The scene is drawn at %dx%d, same as the output.	場景以%dx%d繪製，與輸出相同。
+The scene is drawn at %dx%d and enlarged to the output.	場景以%dx%d繪製並放大到輸出。
+The scene is drawn at %dx%d and reduced to the output.	場景以%dx%d繪製並縮小到輸出。
+Display	顯示
+Applied the next time the game starts.	下次啟動遊戲時生效。
+Borderless fills the screen and lets you switch programs at once. Fullscreen keeps the screen for the game alone.	無邊框填滿螢幕並可立即切換程式。全螢幕則由遊戲獨佔螢幕。
+Automatic (your screen's)	自動（按螢幕）
+A wider picture shows more to the sides; a taller one, more above and below. Nothing is stretched.	更寬的畫面兩側顯示更多，更高的畫面上下顯示更多。不會拉伸。
+Size of the picture sent to the screen. Your screen's own size is best.	發送到螢幕的畫面尺寸。螢幕原生尺寸最佳。
+Image	影像
+Same as the output (%dp)	與輸出相同（%dp）
+Size the game draws the 3D scene at.\nSame as the output: every pixel of the screen is really drawn.\nLarger than the output: even smoother edges, much heavier GPU load.\nSmaller: lighter and less sharp.	遊戲繪製3D場景的尺寸。\n與輸出相同：螢幕每個像素都真實繪製。\n大於輸出：邊緣更平滑，GPU負擔更重。\n更小：更輕但不夠清晰。
+Combines several frames to smooth the edges and can draw the scene smaller, with more FPS.\nDLSS needs an NVIDIA RTX card. When one is not available, the reason is beside it.	合併多影格以平滑邊緣，並可縮小繪製場景以提高FPS。\nDLSS需要NVIDIA RTX顯示卡。不可用時旁邊會顯示原因。
+. The game will use SMAA.	。遊戲將使用SMAA。
+Verified	已驗證
+NVIDIA DLSS ready	NVIDIA DLSS已就緒
+Cancel DLSS download	取消下載DLSS
+NVIDIA DLSS installed (nvngx_dlss.dll and nvngx_dlssg.dll).	NVIDIA DLSS已安裝（nvngx_dlss.dll和nvngx_dlssg.dll）。
+Remove DLSS	移除DLSS
+I accept the NVIDIA RTX SDK license to download DLSS	我接受NVIDIA RTX SDK許可以下載DLSS
+Download NVIDIA DLSS (63 MB)	下載NVIDIA DLSS(63 MB)
+Connecting to NVIDIA...	正在連線NVIDIA...
+View license	檢視許可
+Native size	原生尺寸
+Ultra performance	超級性能
+Native size is the maximum quality. The others draw the scene smaller and enlarge it: lighter at each step.	原生尺寸畫質最高。其他選項縮小繪製後再放大，逐級更輕。
+Enhances the detail of the finished picture. 0 = no extra sharpening (the picture as drawn).	增強成品畫面的細節。0=不額外銳化。
+Textures remade in high resolution, from the hd_textures folder. Uses more video memory; turn off to see the originals.	hd_textures資料夾中的高解析度重制材質。佔用更多視訊記憶體；關閉可檢視原版。
+HD textures: %d%%	高畫質材質：%d%%
+HD textures: see the error	高畫質材質：檢視錯誤
+Go on with HD textures	繼續下載高畫質材質
+Update HD textures	更新高畫質材質
+Download HD textures	下載高畫質材質
+HD textures on	高畫質材質已開啟
+HD textures off	高畫質材質已關閉
+Downloads about 3.4 GB and takes 4.5 GB. Needs 6 GB free while installing.	下載約3.4 GB，佔用4.5 GB。安裝時需要6 GB可用空間。
+There is a new version of the pack. The current one stays until the new one is ready.	材質包有新版本。新版就緒前保留當前版本。
+Installed. Turn it on or off whenever you want.	已安裝。可隨時開關。
+There is a pack you installed in the hd_textures folder. Turn it on or off whenever you want.	hd_textures資料夾中有你自行安裝的材質包。可隨時開關。
+The download stopped midway. It goes on from where it stopped.	下載中斷。將從停止處繼續。
+Use the HD textures	使用高畫質材質
+Downloading part %d of %d: %.0f of %.0f MB	正在下載第%d/%d部分：%.0f/%.0f MB
+Unpacking part %d of %d: %d of %d files	正在解壓第%d/%d部分：%d/%d個檔案
+Removing...	正在移除...
+Finishing...	正在完成...
+Connecting...	正在連線...
+If you close the launcher or open the game, the download stops and later goes on from there.	關閉啟動器或開啟遊戲會暫停下載，之後從該處繼續。
+Cancelling...	正在取消...
+Go on with the download	繼續下載
+Discard what was downloaded	放棄已下載內容
+Remove HD textures	移除高畫質材質
+The game goes back to the original textures and 4.5 GB are freed. To use them again you will have to download them again.	遊戲將恢復原版材質，並釋放4.5 GB。再次使用需重新下載。
+With FSR, DLSS or XeSS on, that one smooths the edges. To pick another, turn Upscaling off in Display and image.	啟用FSR、DLSS或XeSS時由其平滑邊緣。要選擇其他方式，請在“顯示和影像”中關閉放大。
+SMAA: smooth outlines at a very low cost.\nMSAA 2x and 4x: every edge is drawn with more samples; more GPU.	SMAA：以極低開銷平滑輪廓。\nMSAA 2x和4x：每條邊用更多採樣繪製；GPU佔用更高。
+How sharp the edges of the shadows are.\nLight: as on the Xbox 360, easier on the GPU. High: sharper edges and more video memory.\nAt 4K, "High" is already what the internal resolution uses.	陰影邊緣的清晰度。\n輕：與Xbox 360相同，GPU負擔小。高：邊緣更清晰，佔用更多視訊記憶體。\n4K下內部解析度已使用“高”。
+From how far the scenery and its details appear.\nOriginal: as on the Xbox 360. Intermediate and Maximum: fewer things popping up and more GPU use.	景物及細節的可見距離。\nOriginal：與Xbox 360相同。中和最大：突然出現的物體更少，GPU佔用更高。
+Game default	遊戲預設
+Keeps the track and textures seen at an angle sharp in the distance.\n16x is the maximum; very low GPU cost. "Game default" uses the original filtering.	讓遠處傾斜的賽道和材質保持清晰。\n16x為最高，GPU開銷極低。“遊戲預設”使用原版過濾。
+Graphics effects	圖形特效
+With everything on "The game's", the picture is exactly the original one. The first time, each track takes a few seconds more to open.	全部設為“遊戲自帶”時，畫面與原版完全一致。首次開啟每條賽道會多花幾秒。
+Hide advanced settings	隱藏高級設定
+Advanced settings	高級設定
+One by one	逐項設定
+Frame rate	影格率
+FPS counter (F6)	FPS計數器（F6）
+Shows the frames per second in the corner of the screen. F6 turns it on and off during the game.	在螢幕角落顯示每秒影格數。遊戲中按F6開關。
+Graphics profile	圖形配置
+Sets the internal resolution, anti-aliasing and texture filtering at once. Maximum uses MSAA 4x; Balanced, SMAA; Performance draws the scene smaller, with FXAA.	一次設定內部解析度、抗鋸齒和材質過濾。最高使用MSAA 4x；平衡使用SMAA；性能縮小繪製並用FXAA。
+On Automatic, the buttons of the connected controller are shown; with no controller, the keys. Xbox keeps the game's original icons.	自動會顯示已連線手把的按鍵；無手把時顯示鍵盤按鍵。Xbox保留遊戲原版圖標。
+confirms	確認
+goes back	返回
+switch pages	切換頁面
+Xbox, PlayStation and Nintendo controllers work without setup. Controller buttons cannot be remapped in this version.	Xbox、PlayStation和Nintendo手把無需設定即可使用。本版本不能重新映射手把按鍵。
+Controller detected.	已檢測到手把。
+No controller detected right now.	當前未檢測到手把。
+Mouse and controller	滑鼠和手把
+Click a key, on the drawing or in the table, and press the new one. Each action takes two keys; if the key is already used by another action, the two swap. Esc cancels.	點選圖上或表格中的按鍵，再按新鍵。每個操作可設兩個鍵；若該鍵已被佔用，兩者會互換。Esc取消。
+Achievements appear here once the game is set up.	遊戲設定完成後，成就會顯示在這裡。
+Achievements are saved next to your saves, in this folder:	成就儲存在存檔旁的此資料夾中：
+Open folder	開啟資料夾
+Language and startup	語言和啟動
+Game language	遊戲語言
+It also changes inside the game, at once, in Sound and languages. The launcher language is at the top right.	也可在遊戲內“聲音和語言”中立即更改。啟動器語言在右上角。
+Open the launcher on start	啟動時開啟啟動器
+When off, HydroThunder.exe opens the game directly. Launcher-Config.exe always opens this window.	關閉後，HydroThunder.exe直接開啟遊戲。Launcher-Config.exe始終開啟此視窗。
+Animated	動態
+Still	靜態
+Light (no picture)	輕量（無圖片）
+Launcher background	啟動器背景
+The animation stops by itself when the window is minimized or unfocused and when the game starts.	視窗最小化、失去焦點或遊戲啟動時，動畫會自動停止。
+On Linux the launcher always opens first. The Steam shortcut starts the game directly.	在Linux上總是先開啟啟動器。Steam捷徑直接啟動遊戲。
+Creates a Steam shortcut that opens the game directly, skipping the launcher.	建立跳過啟動器、直接開啟遊戲的Steam捷徑。
+Add to Steam	新增到Steam
+This computer	本機
+What the game will use the next time it starts.	遊戲下次啟動時將使用的配置。
+Graphics backend	圖形後端
+not detected (Vulkan unavailable?)	未檢測到（Vulkan不可用？）
+Processor	處理器
+Game folder	遊戲資料夾
+Data folder	資料資料夾
+Preferences	偏好設定
+The game was made for 6 threads. With fewer it opens, but may stutter.	遊戲為6線程設計。更少也能執行，但可能卡頓。
+Black screen?	黑屏？
+Changes the video options only. Saves and everything else stay as they are.	只更改畫面選項。存檔和其他內容保持不變。
+Performance analyzer	性能分析器
+Measures the races and makes a page with charts, drops and the likely cause of each.	測量比賽並生成包含圖表、掉影格及可能原因的頁面。
+Always on in this measuring build	在此測量版本中始終開啟
+Light: can stay on	輕量：可一直開啟
+Detailed: to investigate	詳細：用於排查
+Open analyses	開啟分析
+The ZIP of each session is ready after a race and when the game closes, without your name or folders.	每次會話的ZIP在比賽後及關閉遊戲時生成，不含你的姓名或資料夾。
+Logs	記錄
+To investigate a problem.	用於排查問題。
+Write log files	寫入記錄檔案
+Logs help investigate problems. When off, the game writes no log files (applies the next time it starts).	記錄有助於排查問題。關閉後遊戲不寫記錄（下次啟動生效）。
+Open logs	開啟記錄
+Export diagnostics (ZIP)...	匯出診斷（ZIP）...
+Report a problem (GitHub)	報告問題（GitHub）
+The ZIP holds only the version, system, graphics options and the last error. Nothing is sent: attaching it is up to you.	ZIP只包含版本、系統、圖形選項和最近的錯誤。不會自動發送，是否附上由你決定。
+Data folder (user_data)	資料資料夾（user_data）
+Holds the saves, the installed DLC and the achievements. Default: next to the game. You can pick any other folder; when you change it the data is copied and the old folder stays as a backup.	存放存檔、已安裝的DLC和成就。預設在遊戲旁。可選擇其他資料夾；更改時會複製資料，舊資料夾保留作備份。
+Folder chosen by you	你選擇的資料夾
+Default: next to the game	預設：遊戲旁
+Choose another folder...	選擇其他資料夾...
+Back to default	恢復預設
+Saves backup	存檔備份
+Exports just the saves to a folder, or brings a backup back.	僅將存檔匯出到資料夾，或恢復備份。
+Import...	匯入...
+Import from Xenia...	從Xenia匯入...
+Pick the Xenia folder (or its content folder). The ht2save.dat is found automatically;\nthe current save goes to save_backups first.	選擇Xenia資料夾（或其content資料夾）。會自動找到ht2save.dat;\n當前存檔會先存入save_backups。
+Bring the progress of Reworked...	匯入Reworked的進度...
+Bring the progress?	匯入進度？
+The save of Reworked takes the place of the one of Original. What you have in Original is copied to the backup folder first.	Reworked的存檔將取代Original的存檔。Original現有內容會先複製到備份資料夾。
+Bring	匯入
+The save file is the same in the FINAL BUILD, in Original and in Reworked: a copy made in any of them can be imported in the others.	FINAL BUILD、Original和Reworked的存檔檔案相同：任一處的備份都可匯入其他版本。
+Automatic copy when the game starts	遊戲啟動時自動備份
+Only when the save changed. The last 10 are kept in save_backups/automatic; your own copies are never deleted.	僅在存檔有變化時。最近10份儲存在save_backups/automatic；你自己的備份絕不會被刪除。
+Restore this copy	恢復此備份
+Shaders	著色器
+The game keeps the shaders already prepared for your card. Clear them only if the picture is wrong after a driver change.	遊戲會保留為你顯示卡準備好的著色器。僅在更換驅動程式後畫面異常時清除。
+Clear shaders	清除著色器
+Preferences file	偏好設定檔案
+Every launcher option is saved here as soon as you change it.	啟動器的每個選項更改後立即儲存在這裡。
+The balance shows up here once the game has been opened in Reworked.	在Reworked模式下開啟過遊戲後，餘額會顯示在這裡。
+Balance now:	當前餘額：
+Earned since the start:	累計獲得：
+· spent:	· 已花費：
+Save balance	儲存餘額
+What you already bought does not change. Every change is noted apart from races and purchases.	已購買的內容不變。每次更改都與比賽和購買分開記錄。
+Balance saved:	餘額已儲存：
+The balance could not be changed. Nothing changed.	無法更改餘額。沒有任何更改。
+Player names (split screen) and the save's credits. Close the game before changing credits.	玩家名稱（分割畫面）和存檔積分。更改積分前請關閉遊戲。
+Player %d	玩家%d
+Up to 15 letters, no accents (the game font lacks them). Applied the next time the game starts.	最多15個字母，不帶重音（遊戲字體不支援）。下次啟動時生效。
+No save found. Play one race so the game creates the save, then come back here.	未找到存檔。先跑一場比賽讓遊戲建立存檔，再回到這裡。
+Player save	玩家存檔
+In the save now: %d credits	當前存檔：%d積分
+Save credits	儲存積分
+Credits saved:	積分已儲存：
+. The previous save was kept in save_backups.	。之前的存檔保留在save_backups中。
+Could not change the credits:	無法更改積分：
+Credits unlock new tracks and boats. Before saving, a copy goes to save_backups beside default.xex or the ISO.	積分可解鎖新賽道和船隻。儲存前會在default.xex或ISO旁的save_backups中留一份備份。
+Player %d's save could not be read (%s); it will not be changed.	無法讀取玩家%d的存檔（%s）;不會更改。
+Confirm shader cache cleanup	確認清除著色器快取
+Close other game windows before continuing.\nShaders will be rebuilt and may cause some stutter at first.\nSaves, game, DLC and update are kept.	繼續前請關閉其他遊戲視窗。\n著色器將重建，開始時可能略有卡頓。\n存檔、遊戲、DLC和更新均保留。
+Clear now	立即清除
+Makes a new frame between each two of the game's: 30 become 60, 60 become 120.	在遊戲每兩影格之間生成一影格:30變60,60變120。
+Controls keep the pace of the game's own frames. The counter (F6) shows both numbers.	操作響應仍按遊戲自身影格數。計數器（F6）顯示兩個數值。
+The game draws at most half of your screen's Hz, even with a higher FPS limit: on 120 Hz, 60 drawn become 120. On a 60 Hz screen it only works with the limit at 30 FPS.	即使FPS上限更高，遊戲最多也只繪製螢幕刷新率的一半:120 Hz下60變120。60 Hz螢幕僅在上限為30 FPS時有效。
+With generation on, MSAA becomes SMAA.	啟用影格生成時，MSAA會變為SMAA。
+They work while they are on. Also in the options of the game.	開啟期間有效。遊戲選項中也可設定。
+Could not save the options. Check that the preferences folder can be written to.	無法儲存選項。請檢查偏好設定資料夾是否可寫。
+Close Steam before adding. Pick the account:	新增前請關閉Steam。選擇帳號：
+Account	帳號
+Preparing shaders	正在準備著色器
+Reading the shader cache...	正在讀取著色器快取...
+%u of %u  (only slow the first time)	%u / %u  (僅首次較慢)
+Preparing graphics effects: %u of %u	正在準備圖形特效：%u / %u
+Only the first time. Worth waiting about 2 minutes.	僅首次需要。建議等待約2分鐘。
+Races started	開始的比賽
+Wins	勝利
+Podiums	登上領獎臺
+Win rate	勝率
+Abandoned and restarted	放棄和重新開始
+Distance	距離
+Time in use	使用時間
+Credits: boat and upgrades	積分：船隻和升級
+Counting since	統計開始於
+Counting starts with the next race.	從下一場比賽開始統計。
+Win 10 races in split screen.	在分割畫面模式下贏得10場比賽。
+Unlocked	已解鎖
+Locked	未解鎖
+Filter	篩選
+Unlocked on	解鎖於
+No results	無結果
+Import cancelled. You can continue later.	已取消匯入。可稍後繼續。
+The files could not be copied. Check the free disk space and that the folder can be written to.	無法複製檔案。請檢查磁碟可用空間以及資料夾是否可寫。
+There is not enough free disk space to copy the game.	磁碟空間不足，無法複製遊戲。
+That folder has no default.xex. Choose the extracted game folder.	該資料夾沒有default.xex。請選擇解壓後的遊戲資料夾。
+The game folder is incomplete: Base.apf is missing.	遊戲資料夾不完整：缺少Base.apf。
+default.xex is damaged. Copy the game again.	default.xex已損壞。請重新複製遊戲。
+File or folder not found.	未找到檔案或資料夾。
+The ISO is invalid, incomplete or not from this game.	ISO無效、不完整或不屬於此遊戲。
+That folder does not have the DLC: Pack01.apf is missing.	該資料夾沒有DLC：缺少Pack01.apf。
+That folder does not have the update: default.xexp is missing.	該資料夾沒有更新：缺少default.xexp。
+The update is damaged or is not version 0.0.2.1.	更新已損壞或不是0.0.2.1版。
+That file is not an Xbox 360 package.	該檔案不是Xbox 360安裝檔。
+That package is from another game.	該安裝檔屬於其他遊戲。
+The package is damaged and could not be read.	安裝檔已損壞，無法讀取。
+The DLC is not installed.	未安裝DLC。
+There is no removed DLC to restore.	沒有可恢復的已移除DLC。
+The chosen folder does not exist.	所選資料夾不存在。
+Choose the original game folder, outside the destination folder.	請選擇目標資料夾以外的原始遊戲資料夾。
+The destination cannot be inside the original folder.	目標不能位於原始資料夾內。
+That folder has links instead of files. Use a copy with the real files.	該資料夾包含連結而非檔案。請使用含真實檔案的副本。
+Choose an extracted folder or a valid Xbox 360 package.	請選擇解壓後的資料夾或有效的Xbox 360安裝檔。
+That package is not from Hydro Thunder Hurricane.	該安裝檔不屬於Hydro Thunder Hurricane。
+The package could not be extracted. Check that the file is complete and that the disk has free space.	無法解壓安裝檔。請檢查檔案是否完整以及磁碟是否有空間。
+The temporary folder could not be created. Check the free disk space.	無法建立臨時資料夾。請檢查磁碟可用空間。
+The ISO could not be read. It must contain default.xex and Base.apf.	無法讀取ISO。其中必須包含default.xex和Base.apf。
+default.xex is missing from the game folder.	遊戲資料夾缺少default.xex。
+That package is not the game's DLC: Pack01.apf is missing.	該安裝檔不是遊戲的DLC：缺少Pack01.apf。
+That package is not the game's update: default.xexp is missing.	該安裝檔不是遊戲的更新：缺少default.xexp。
+Choose the original game first.	請先選擇原始遊戲。
+The game update is missing. Version 0.0.2.1 is required.	缺少遊戲更新。需要0.0.2.1版。
+The preparation tool could not be located.	找不到準備工具。
+The xextool-re tool is missing. Keep all the files of the package together.	缺少xextool-re工具。請將軟體包的所有檔案放在一起。
+The update does not match the chosen game.	更新與所選遊戲不匹配。
+The game program could not be prepared.	無法準備遊戲程式。
+The game files could not be prepared.	無法準備遊戲檔案。
+That update is not version 0.0.2.1.	該更新不是0.0.2.1版。
+The game or its matching update is still missing.	仍缺少遊戲或匹配的更新。
+1/3 - Copying the game files...	1/3 - 正在複製遊戲檔案...
+2/3 - Copying the DLC...	2/3 - 正在複製DLC...
+3/3 - Copying the update...	3/3 - 正在複製更新...
+Preparing the game with the update...	正在準備遊戲和更新...
+Files ready. The game can now be started.	檔案已就緒。現在可以啟動遊戲。
+The settings folder could not be found.	找不到設定資料夾。
+The data folder choice could not be saved.	無法儲存資料資料夾的選擇。
+The game folder does not exist.	遊戲資料夾不存在。
+The game folder could not be saved.	無法儲存遊戲資料夾。
+The game's source could not be saved.	無法儲存遊戲來源。
+The save_backups folder could not be created. Check that the game folder can be written to.	無法建立save_backups資料夾。請檢查遊戲資料夾是否可寫。
+The game could not be started.	無法啟動遊戲。
+Choose a folder that is not inside the current data folder and does not contain it.	請選擇既不在當前資料資料夾內、也不包含它的資料夾。
+The chosen path is too long. Choose a folder closer to the root of the disk (e.g. D:\\Games).	所選路徑過長。請選擇更靠近磁碟根目錄的資料夾（如D:\\Games）。
+That folder cannot be written to. Choose another one.	該資料夾不可寫。請選擇其他資料夾。
+The settings are in use by another program. Try again.	設定正被其他程式使用。請重試。
+The settings could not be read.	無法讀取設定。
+The settings could not be saved.	無法儲存設定。
+The diagnostic file could not be created.	無法建立診斷檔案。
+The diagnostic file is incomplete. Check the free disk space.	診斷檔案不完整。請檢查磁碟可用空間。
+That folder cannot be used. Choose another one.	無法使用該資料夾。請選擇其他資料夾。
+The chosen folder could not be saved.	無法儲存所選資料夾。
+The save in this copy is damaged. Nothing was changed.	此備份中的存檔已損壞。沒有任何更改。
+The backup has an invalid path and was not used.	備份包含無效路徑，未使用。
+The save folder has a link or an invalid path. Nothing was changed.	存檔資料夾包含連結或無效路徑。沒有任何更改。
+Choose a folder outside user_data for the backup.	請為備份選擇user_data以外的資料夾。
+The backup could not be created. Check that the folder can be written to.	無法建立備份。請檢查資料夾是否可寫。
+No saves found. Play once before exporting.	未找到存檔。匯出前請先玩一次。
+The achievements file has an invalid path.	成就檔案的路徑無效。
+The achievements file could not be read.	無法讀取成就檔案。
+The achievements could not be copied.	無法複製成就。
+The backup could not be finished.	無法完成備份。
+Choose the Xenia folder, not this game's save folder.	請選擇Xenia資料夾，而不是本遊戲的存檔資料夾。
+No save of this game (ht2save.dat) was found. Choose the Xenia folder or its content folder.	未找到本遊戲的存檔（ht2save.dat）。請選擇Xenia資料夾或其content資料夾。
+Start the game once and let it save. Then import the Xenia save.	先啟動一次遊戲並讓它儲存，然後再匯入Xenia存檔。
+Choose the Hydro-Thunder-saves folder created by the export.	請選擇匯出時建立的Hydro-Thunder-saves資料夾。
+That backup has no saves of this game.	該備份中沒有本遊戲的存檔。
+incomplete file	檔案不完整
+unknown format	未知格式
+not a Hydro Thunder save	不是Hydro Thunder存檔
+unknown save version	未知存檔版本
+the file could not be opened	無法開啟檔案
+file too large	檔案過大
+value out of range	數值超出范圍
+invalid profile path	檔案路徑無效
+invalid save path	存檔路徑無效
+the save is damaged	存檔已損壞
+invalid player	無效的玩家
+the save has no credits entry	存檔中沒有積分記錄
+the final check failed and nothing was changed	最終檢查失敗，沒有任何更改
+the save could not be written	無法寫入存檔
+The shader folder was not recognised. Nothing was removed.	無法識別著色器資料夾。未刪除任何內容。
+The shader folder is a link and cannot be cleared here.	著色器資料夾是連結，無法在此清除。
+Steam's shortcuts file is too large. Nothing was changed.	Steam捷徑檔案過大。沒有任何更改。
+Steam's shortcuts file is incomplete. Nothing was changed.	Steam捷徑檔案不完整。沒有任何更改。
+Steam's shortcuts file is invalid. Nothing was changed.	Steam捷徑檔案無效。沒有任何更改。
+Unknown Steam shortcuts format. Nothing was changed.	未知的Steam捷徑格式。沒有任何更改。
+Close Steam completely and click again. While open, it may erase the shortcut.	請完全關閉Steam後再點選。Steam執行時可能會刪除捷徑。
+Choose your account's config folder, inside Steam/userdata.	請選擇Steam/userdata中你帳號的config資料夾。
+Steam's shortcuts file is a link. Nothing was changed.	Steam捷徑檔案是連結。沒有任何更改。
+Steam's shortcuts file has unknown data. Nothing was changed.	Steam捷徑檔案含未知資料。沒有任何更改。
+That Steam file has no shortcuts. Nothing was changed.	該Steam檔案沒有捷徑。沒有任何更改。
+The game program was not found.	找不到遊戲程式。
+The shortcut could not be saved.	無法儲存捷徑。
+Steam's shortcuts could not be updated.	無法更新Steam捷徑。
+The update server could not be reached. Check the connection and try again.	無法連線更新伺服器。請檢查網路後重試。
+This system lacks the libcurl library. Download the new version from the project's page.	系統缺少libcurl庫。請從專案頁面下載新版本。
+The list of versions failed the security check.	版本清單未通過安全檢查。
+The downloaded file is damaged. Try again.	下載的檔案已損壞。請重試。
+The new version's package is not valid.	新版本的安裝檔無效。
+There is not enough disk space for the update.	磁碟空間不足，無法更新。
+The game's folder cannot be written. Move it elsewhere or check its permissions.	遊戲資料夾不可寫。請移動到其他位置或檢查權限。
+There is not enough disk space. Free about 6 GB and go on from where it stopped.	磁碟空間不足。請釋放約6 GB後從中斷處繼續。
+The HD textures are already being downloaded in another launcher window.	高畫質材質正在另一個啟動器視窗中下載。
+The HD textures are in use. Close the game and try again.	高畫質材質正在使用中。請關閉遊戲後重試。
+The hd_textures folder is a link. Install the pack by hand.	hd_textures資料夾是連結。請手動安裝材質包。
+This installation uses links and cannot update itself.	此安裝使用連結，無法自動更新。
+Another update is under way.	另一項更新正在進行。
+The update could not be started.	無法開始更新。
+Something went wrong. Detail:	出現問題。詳情：
+Boat balance: on Pro, Expert and Insane, the weaker boats, original and mods, get speed and acceleration to really compete. Nothing changes on Novice. In Original and in Reworked.	船隻平衡：在職業、專家和瘋狂難度下，較弱的船隻（原版和模組）會獲得速度和加速，真正具備競爭力。新手難度不變。Original和Reworked均適用。
+When you pick the boat, the bars show in orange what the difficulty added. What you bought in the garage stays green and adds on top.	選船時，橙色條表示難度增加的部分。車庫中購買的仍為綠色，並在其上疊加。
+Mods in the game: the list now goes down, ten boats at a time, with the bars of each one.	遊戲內模組：清單改為向下滾動，每屏十艘船，並顯示各船的屬性條。
+The most downloaded boats come first, in the launcher and in the game, with the number of downloads.	啟動器和遊戲中，下載最多的船隻排在前面，並顯示下載次數。
+stickers	貼紙
+handling	操控
+nozzle	噴口
+vent	通風口
+colour	顏色
+tint	色調
+Boat requests	船隻請求
+Opens the requests on the site: ask for a boat or make one somebody asked for.	開啟網站上的請求頁：提出想要的船隻，或製作別人請求的船隻。
+Launcher in the 13 languages of the game, by the language of the system. It can still be changed by hand, and the menus of the game no longer mix English.	啟動器支援遊戲的13種語言，按系統語言自動選擇，也可手動更改；遊戲選單不再混入英文。
+Boat requests button in the Mods tab of the game: it opens the requests of the site.	遊戲模組頁新增“船隻請求”按鈕：開啟網站上的請求。
+Splish Splash	水花四濺
+Earn a bronze or better in any Single Player event.	在任意單人賽事中獲得銅牌或更好成績。
+It's a Start	好的開始
+Earn a bronze trophy or better on every track in Single Player Race Mode.	在單人競速模式的每條賽道上獲得銅杯或更好成績。
+Medal Master	獎牌大師
+Earn a bronze trophy or better in every event in the Single Player game.	在單人遊戲的每項賽事中獲得銅杯或更好成績。
+Special Delivery	特別快遞
+Collect 80 hidden packages.	收集80個隱藏包裹。
+Golden Delicious	金色美味
+Earn a gold trophy in every event in the Single Player game.	在單人遊戲的每項賽事中獲得金杯。
+Taste My Wake	嘗嘗我的尾浪
+People Person	社交達人
+Earn 10,000 credits playing online or local Multiplayer events.	線上或本地多人賽事中贏得10,000積分。
+Humans Gooood	人類真棒
+Play a 4 way local Multiplayer race in which all the humans beat all the AI.	進行一場4人本地比賽，並讓所有玩家都擊敗全部AI對手。
+Ding Dong	叮咚
+Hit one buoy at every checkpoint while racing Lake Powell and still take first.	在鮑威爾湖比賽中，於每個檢查點撞到一個浮標並仍獲得第一。
+Spare Change	零錢
+Earn 1,000 credits.	贏得1,000積分。
+Cha Ching!	叮當入賬！
+Earn 5,000 credits.	贏得5,000積分。
+Loco For Thunder Pops	為Thunder Pops瘋狂
+Earn 100,000 credits.	贏得100,000積分。
+You already have 100 boats, the most at once. Remove one to install another.	你已安裝100艘船，已達上限。請先移除一艘再安裝新的。
+Up to 100 boats installed at once, and the game uses much less memory with many of them. It also no longer closes at the start with many boats.	最多可同時安裝100艘船，船多時記憶體佔用大幅減少，啟動時也不再閃退。
+Daily challenge	今日挑戰
+Daily challenge done!	今日挑戰已完成！
+Another one tomorrow.	明天還有新的。
+Done!	已完成！
+Prize:	獎勵：
+Finish on the podium at {t}.	在{t}登上領獎臺。
+Finish on the podium {n} times at {t}.	在{t}登上領獎臺{n}次。
+Win a race at {t}.	在{t}贏得一場比賽。
+Win {n} times at {t}.	在{t}獲勝{n}次。
+Finish on the podium in Ring Master at {t}.	在{t}的過圈大師賽中登上領獎臺。
+Finish on the podium {n} times in Ring Master at {t}.	在{t}的過圈大師賽中登上領獎臺{n}次。
+Win in Ring Master at {t}.	在{t}的過圈大師賽中獲勝。
+Win {n} times in Ring Master at {t}.	在{t}的過圈大師賽中獲勝{n}次。
+Finish on the podium in Gauntlet at {t}.	在{t}的技術挑戰賽中登上領獎臺。
+Finish on the podium {n} times in Gauntlet at {t}.	在{t}的技術挑戰賽中登上領獎臺{n}次。
+Win in Gauntlet at {t}.	在{t}的技術挑戰賽中獲勝。
+Win {n} times in Gauntlet at {t}.	在{t}的技術挑戰賽中獲勝{n}次。
+Go over {n} mph at {t}.	在{t}超過{n} mph。
+Finish the race at {t} within {n}.	在{n}內完成{t}的比賽。
+Finish on the podium {n} times today.	今天登上領獎臺{n}次。
+Win {n} events today.	今天贏得{n}場比賽。
+Race {n} km today.	今天比賽行駛{n}公里。
+Finish on the podium on {n} different tracks today.	今天在{n}條不同賽道登上領獎臺。
+Win on {n} different tracks today.	今天在{n}條不同賽道獲勝。
+Win {n} events in a row.	連續贏得{n}場比賽。
+Level Pro or higher.	難度：專業或更高。
+Level Expert or Insane.	難度：專家或瘋狂。
+Shows a challenge a day in the main menu, with a prize in credits.	每天在主選單顯示一個挑戰，獎勵為點數。
+New boat notice	新船通知
+Puts a gold mark on the Reworked button when the site gets a new boat.	網站有新船時，在 Reworked 按鈕上顯示金色標記。
+Notices	通知
+New	新
+Rate	評分
+Give 1 to 5 stars. No account is needed.	給出 1 到 5 星，無需帳號。
+Your rating:	你的評分：
+Rating sent. Thank you!	評分已發送，謝謝！
+Rating removed.	評分已撤回。
+Takes back the rating you gave this boat.	撤回你給此船的評分。
+Link account of the site	關聯網站帳號
+The link to the account of the site ended. Link it again if you want.	與網站帳號的關聯已結束。需要時可重新關聯。
+The link to the account of the site ended. Rate again to send the rating without an account.	與網站帳號的關聯已結束。再次評分即可在無帳號情況下發送。
+The site did not take that rating. A boat gets one rating from each connection, and nobody rates their own boat.	網站未接受此評分。每個網路連線對每艘船只能評一次，且不能給自己的船評分。
+You do not need an account to rate. With one, your ratings are kept on the site and you get the notices of your boats.	評分無需帳號。有帳號時，評分會儲存在網站上，你還會收到自己船隻的通知。
+boat point	升級點
+boat points	升級點
+Daily challenge in Reworked: one each day, 365 different ones, with credits or upgrade points. Seven make a round, each harder than the last. It can be turned off in Game and cheats.	Reworked 中的今日挑戰：每天一個，共 365 個，獎勵點數或升級點。七個為一輪，難度逐日提升。可在“遊戲和作弊”中關閉。
+Rate the boats of the site without an account, in the launcher and now also inside the game.	無需帳號即可給網站上的船評分，啟動器和遊戲內均可。
+A gold mark on the Reworked button tells when the site has a new boat, until you see it. It can be turned off.	Reworked 按鈕上的金色標記提示網站有新船，直到你檢視為止。可以關閉。
+Mods	模組
+Letters of the launcher	-

@@ -31,4 +31,27 @@ inline std::map<std::string,std::string> LoadPtBrTable(const std::string& name){
 }
 // The number of the console for the languages added here (user_language), or "" for the nine of the game.
 inline const char* AddedLocale(int id) { return id == 10 || id == 17 ? "zh-chs" : id == 11 ? "pl-pl" : id == 12 ? "ru-ru" : id == 14 ? "tr-tr" : ""; }
+// The languages whose menus of the port are in translations/port-<locale>.txt: all but English, Portuguese and Spanish.
+// `code` is the one of ht_ui_language.
+struct PortLanguage { int id; const char *locale, *code; };
+inline constexpr PortLanguage kPortLanguages[] = {{2, "ja-jp", "ja"}, {3, "de-de", "de"}, {4, "fr-fr", "fr"}, {6, "it-it", "it"}, {7, "ko-kr", "ko"}, {8, "zh-cht", "zh-hant"},
+                                                  {17, "zh-chs", "zh-hans"}, {12, "ru-ru", "ru"}, {11, "pl-pl", "pl"}, {14, "tr-tr", "tr"}};
+inline const char* PortLocale(int id) {
+  for (const auto& l : kPortLanguages) if (l.id == (id == 10 ? 17 : id)) return l.locale;
+  return "";
+}
+inline const char* UiCode(int id) {
+  for (const auto& l : kPortLanguages) if (l.id == id) return l.code;
+  return id == 9 ? "pt" : id == 5 ? "es" : "en";
+}
+// The language of the launcher and of what is drawn over the game, as the number of the console. Without a choice it is the one
+// of the game. Before the 2.2.0 the launcher had only three and wrote "en" for the others: there it is the one of the game too,
+// and who wants English beside a game in another language has "en-us".
+inline int UiLanguageOf(const std::string& code, int game) {
+  if (code == "pt") return 9;
+  if (code == "es") return 5;
+  if (code == "en-us") return 1;
+  for (const auto& l : kPortLanguages) if (code == l.code) return l.id;
+  return code == "en" && !*PortLocale(game) ? 1 : game == 0 ? 1 : game == 10 ? 17 : game;
+}
 }  // namespace ht

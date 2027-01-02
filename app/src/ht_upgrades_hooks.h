@@ -39,6 +39,12 @@ inline Levels LevelsOf(uint8_t* base, uint32_t boat) {
   const auto name = BoatName(base, boat);
   return Stock(name) ? kStock : Bought(name);
 }
+// What the difficulty gives to the boat of who plays here. Bench only: HT_BOOT_TEST=1 with HT_TEST_BALANCE=0 takes it out.
+inline balance::Raised Lifted(const PPCContext& ctx, uint8_t* base, uint32_t boat) {
+  static const bool off = [] { const char *test = std::getenv("HT_BOOT_TEST"), *text = std::getenv("HT_TEST_BALANCE"); return test && text && *text == '0'; }();
+  if (off || !Local(base, boat)) return {};
+  return balance::Of(BoatName(base, boat), reworked::Chosen(ctx, base));
+}
 template <size_t N> void Raise(uint8_t* base, uint32_t object, const Change (&changes)[N], const Levels& levels) {
   for (const auto& c : changes) Put(base, object + c.at, Get(base, object + c.at) * Gain(levels, c.by));
 }
@@ -63,9 +69,15 @@ inline void (*Stepped)(uint8_t* base, uint32_t boat) = nullptr;  // ht_history_h
 REX_EXTERN(rex_original_sub_82284660);
 REX_HOOK_RAW(sub_82284660) {
   const uint32_t engine = ctx.r3.u32;
+  const PPCContext local = ctx;
   rex_original_sub_82284660(ctx, base);
   using namespace ht::upgrades;
   const uint32_t boat = REX_LOAD_U32(engine);
+  if (const auto raised = Lifted(local, base, boat); raised.any) {
+    const float speed = Get(base, engine + 8), thrust = Get(base, engine + 16);
+    Put(base, engine + 8, speed * raised.speed); Put(base, engine + 16, thrust * raised.thrust);
+    REXLOG_INFO("[ht-balance] {} at level {}: speed {} ({:.2f} > {:.2f}), acceleration {} ({:.0f} > {:.0f})", BoatName(base, boat), ht::reworked::Chosen(local, base), raised.bars[0], speed, speed * raised.speed, raised.bars[1], thrust, thrust * raised.thrust);
+  }
   const auto levels = LevelsOf(base, boat);
   if (levels == kStock) return;
   Raise(base, engine, kEngine, levels);

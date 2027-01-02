@@ -2,6 +2,7 @@
 // The statistics of a boat in words, for the garage and for the launcher. Language: 0 Portuguese, 1 English, 2 Spanish.
 #include <cstdio>
 
+#include "ht_say.h"
 #include "ht_history.h"
 #include "ht_wallet.h"
 
@@ -12,7 +13,7 @@ inline const char* Name(int i, int language) {
       {"Corridas disputadas", "Races started", "Carreras disputadas"}, {"Vitórias", "Wins", "Victorias"}, {"Pódios", "Podiums", "Podios"},
       {"Aproveitamento", "Win rate", "Efectividad"}, {"Abandonos e reinícios", "Abandoned and restarted", "Abandonos y reinicios"}, {"Distância", "Distance", "Distancia"},
       {"Velocidade máxima", "Top speed", "Velocidad máxima"}, {"Tempo de uso", "Time in use", "Tiempo de uso"}, {"Créditos: barco e melhorias", "Credits: boat and upgrades", "Créditos: lancha y mejoras"}};
-  return kNames[i][language];
+  return Say(kNames[i], language);
 }
 inline std::string Value(const Boat& b, wallet::Wallet& money, const std::string& boat, int i, int language) {
   const auto one = [&](double v) { char t[32]; std::snprintf(t, sizeof t, "%.1f", v); std::string s = t; if (language != 1) std::replace(s.begin(), s.end(), '.', ','); return s; };
@@ -43,6 +44,6 @@ inline std::string Day(int64_t when, int language) {
 inline std::string SinceWords(int64_t since, int language) {
   static constexpr const char *kSince[3] = {"Contagem desde ", "Counting since ", "Contando desde "},
                               *kNot[3] = {"A contagem começa na próxima corrida.", "Counting starts with the next race.", "La cuenta empieza en la próxima carrera."};
-  return since ? kSince[language] + Day(since, language) + "." : kNot[language];
+  return since ? Say(kSince, language) + Day(since, language) + "." : std::string(Say(kNot, language));
 }
 }  // namespace ht::history

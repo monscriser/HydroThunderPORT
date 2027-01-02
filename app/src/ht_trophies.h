@@ -18,6 +18,7 @@
 #include <rex/ui/imgui_drawer.h>
 
 #include "ht_prizes.h"
+#include "ht_say.h"
 #include "ht_theme.h"
 
 namespace ht::trophies {
@@ -112,14 +113,15 @@ inline bool RepairLedger(const fs::path& user_data) {
   return !ec;
 }
 
-// language: 0 Portuguese, 1 English, 2 Spanish, like the rest of the interface.
-inline std::vector<Item> Load(const fs::path& xex, const fs::path& user_data, int language) {
+// language: 0 Portuguese, 1 English, 2 Spanish, like the rest of the interface; `own`: the number of the console for the names of
+// the achievements, which the game has in nine languages.
+inline std::vector<Item> Load(const fs::path& xex, const fs::path& user_data, int language, int own = 0) {
   const Database data(ReadAll(xex));
   const auto dates = Ledger(user_data / "achievements" / "5841096A.toml");
   const int codes[] = {9, 1, 5};
   const auto text = [&](uint64_t id) {
-    auto words = data.Text(codes[std::clamp(language, 0, 2)], id);
-    return words.empty() ? data.Text(1, id) : words;
+    auto words = data.Text(own ? own : codes[std::clamp(language, 0, 2)], id);
+    return words.empty() ? std::string(own ? Said(data.Text(1, id).c_str()) : data.Text(1, id)) : words;  // not one of the console: translations/port-*.txt
   };
   const auto table = data.Block(1, 0x58414348);  // XACH
   std::vector<Item> items;
@@ -132,7 +134,7 @@ inline std::vector<Item> Load(const fs::path& xex, const fs::path& user_data, in
     item.locked_text = text(field(6, 2));
     if (item.id == 17) {  // Taste My Wake: online in the file, split screen here (ht_offline_wins.h)
       static constexpr const char* kWins[] = {"Vença 10 corridas em tela dividida.", "Win 10 races in split screen.", "Gana 10 carreras a pantalla dividida."};
-      item.unlocked_text = item.locked_text = kWins[std::clamp(language, 0, 2)];
+      item.unlocked_text = item.locked_text = Say(kWins, std::clamp(language, 0, 2));
     }
     item.score = unsigned(field(12, 2));
     item.secret = !(field(16, 4) & 8);
@@ -165,7 +167,7 @@ class View {
   // scale: pixels per unit of the caller's layout.
   // How many there are, and which ones the list shows.
   void DrawTotal(int language, float scale, float size = theme::kSizeHero) {
-    const auto tr = [&](const char* pt, const char* en, const char* es) { return language == 1 ? en : language == 2 ? es : pt; };
+    const auto tr = [&](const char* pt, const char* en, const char* es) { return Say(pt, en, es, language); };
     int count = 0;
     unsigned earned = 0, total = 0;
     for (const auto& item : items_) {
@@ -183,7 +185,7 @@ class View {
     ImGui::Combo(tr("Filtro", "Filter", "Filtro"), &filter_, filters, 3);
   }
   void DrawList(rex::ui::ImGuiDrawer* drawer, int language, float scale, bool prizes = false) {
-    const auto tr = [&](const char* pt, const char* en, const char* es) { return language == 1 ? en : language == 2 ? es : pt; };
+    const auto tr = [&](const char* pt, const char* en, const char* es) { return Say(pt, en, es, language); };
     if (pictures_.empty())
       for (const auto& item : items_) {
         int width = 0, height = 0;

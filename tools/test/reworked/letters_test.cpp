@@ -6,7 +6,7 @@
 static std::string Read(const char* p) { std::ifstream f(p, std::ios::binary); return {std::istreambuf_iterator<char>(f), {}}; }
 int main(int, char** a) {
   const auto font = Read(a[1]), more = Read(a[3]);
-  const auto out = ht::letters::Extend(reinterpret_cast<const uint8_t*>(font.data()), font.size(), a[2][0] - '0', a[4][0] == '1', more);
+  const auto out = ht::letters::Extend(reinterpret_cast<const uint8_t*>(font.data()), font.size(), a[2][0] - '0', a[4][0] - '0', more);
   std::ofstream(a[5], std::ios::binary).write(reinterpret_cast<const char*>(out.data()), out.size());
   std::printf("%zu -> %zu\n", font.size(), out.size());
   // Every letter of the game: the same pixels and the same size.
